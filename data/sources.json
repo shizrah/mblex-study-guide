@@ -744,6 +744,158 @@
       "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2019/understanding-assessment-biomechanics",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-7-1",
+      "title": "Anatomy and Physiology 2e, 7.1 Divisions of the Skeletal System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-4-1",
+      "title": "Anatomy and Physiology 2e, 4.1 Types of Tissues (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-15-1",
+      "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-21-1",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-1-6",
+      "title": "Anatomy and Physiology 2e, 1.6 Anatomical Terminology (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-5-1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap-20-1",
+      "title": "Anatomy and Physiology, 20.1 Structure and Function of Blood Vessels (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/20-1-structure-and-function-of-blood-vessels",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-pharm-6-4",
+      "title": "Pharmacology, 6.4 Introduction to the Inflammatory Response (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/pharmacology/pages/6-4-introduction-to-the-inflammatory-response-and-anti-inflammatory-drugs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-diaphragm",
+      "title": "Anatomy, Thorax: Diaphragm (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519558/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-wound-healing",
+      "title": "Physiology, Wound Healing (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-wound-assessment",
+      "title": "Wound Assessment (StatPearls): phase timelines",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482198/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "informedhealth-inflammation",
+      "title": "In brief: What is an inflammation? (InformedHealth.org, IQWiG)",
+      "publisher": "IQWiG via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK279298/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "diego-field-moderate-pressure",
+      "title": "Moderate pressure massage elicits a parasympathetic nervous system response (PubMed abstract)",
+      "publisher": "Diego and Field, via PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19283590/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "meier-2020-massage-relaxation",
+      "title": "Standardized massage interventions as protocols for the induction of psychophysiological relaxation (Sci Rep 2020)",
+      "publisher": "Meier et al., via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7479151/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "pmc-2025-abdominal-massage-protocol",
+      "title": "A Primary Care Program Based on Behavioral Reeducation and Abdominal Massage for Chronic Constipation: RCT protocol (2025)",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677732/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amber-2017-abdominal-massage",
+      "title": "Abdominal massage for neurogenic bowel dysfunction in MS (AMBER trial protocol, Trials 2017)",
+      "publisher": "via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5372315/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "tcm-clin-pharm-2020",
+      "title": "Traditional Chinese Medicine and Clinical Pharmacology (2020), acupuncture section",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7356495/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-alternative-medicine",
+      "title": "Alternative Medicine (StatPearls): acupuncture, Ayurveda doshas",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538520/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nap-cam-appendix-a",
+      "title": "Complementary and Alternative Medicine in the United States, Appendix A: CAM Therapies, Practices, and Systems (IOM 2005)",
+      "publisher": "National Academies Press via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK83796/",
+      "tier": "official",
+      "accessed": "2026-12-10"
     }
   ]
 }

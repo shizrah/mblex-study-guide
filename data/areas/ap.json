@@ -4,50 +4,118 @@
     {
       "id": "ap-f01",
       "text": "206 bones: 80 axial, 126 appendicular.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-7-1",
+          "note": "206; axial 80; appendicular 126"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f02",
       "text": "Four tissue types: epithelial, connective, muscle, nervous.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-1",
+          "note": "four tissue types"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f03",
-      "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. Relaxation massage favours parasympathetic.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. Moderate-pressure massage has been shown to shift activity toward the parasympathetic side.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-15-1",
+          "note": "fight or flight; rest and digest"
+        },
+        {
+          "id": "diego-field-moderate-pressure",
+          "note": "moderate vs light pressure HRV"
+        },
+        {
+          "id": "meier-2020-massage-relaxation",
+          "note": "massage raises HF-HRV"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f04",
-      "text": "Lymph flows one way toward the heart with no pump, draining into the subclavian veins.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Lymph flows one way toward the heart. The heart does not pump it; muscle contraction, body movement and breathing move it, and valves stop backflow. It drains into the subclavian veins.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-21-1",
+          "note": "no pump; valves; subclavian veins"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f05",
       "text": "The diaphragm is the main muscle of inhalation.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-diaphragm",
+          "note": "most important muscle of inspiration"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f06",
       "text": "Abdominal massage follows the colon clockwise: ascending, transverse, descending.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "pmc-2025-abdominal-massage-protocol",
+          "note": "clockwise, mirrors the colon"
+        },
+        {
+          "id": "amber-2017-abdominal-massage",
+          "note": "ascending, transverse, descending"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f07",
-      "text": "Inflammation: redness, heat, swelling, pain, loss of function. Healing: inflammatory, proliferative, remodeling.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Inflammation: redness, heat, swelling, pain, loss of function. Healing: inflammatory (some sources list hemostasis first), proliferative, remodeling.",
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "five signs"
+        },
+        {
+          "id": "statpearls-wound-healing",
+          "note": "phases"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "hemostasis sometimes included in inflammatory"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-f08",
-      "text": "Energetic anatomy: TCM qi and 12 primary meridians; Ayurveda 7 chakras and 3 doshas.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Energetic anatomy: in TCM, qi flows along 12 primary meridians (plus the conception and governing vessels). In Ayurveda, 3 doshas (vata, pitta, kapha); energy-field traditions describe 7 major chakras. These are traditional concepts, not anatomical structures.",
+      "sources": [
+        {
+          "id": "tcm-clin-pharm-2020",
+          "note": "12 major meridians plus 2 central"
+        },
+        {
+          "id": "statpearls-alternative-medicine",
+          "note": "doshas; chi along meridians"
+        },
+        {
+          "id": "nap-cam-appendix-a",
+          "note": "seven major chakras"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "flashcards": [
@@ -55,78 +123,141 @@
       "id": "ap-c001",
       "front": "Bones in the adult skeleton?",
       "back": "206 (80 axial, 126 appendicular)",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-7-1",
+          "note": "bone counts"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c002",
       "front": "Four tissue types?",
       "back": "Epithelial, connective, muscle, nervous",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-1",
+          "note": "four tissue types"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c003",
       "front": "Sympathetic vs parasympathetic?",
       "back": "Fight or flight vs rest and digest",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-15-1",
+          "note": "divisions"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c004",
       "front": "Where does lymph return to the blood?",
       "back": "The subclavian veins, via the thoracic duct and right lymphatic duct",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-21-1",
+          "note": "thoracic duct, right lymphatic duct"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c005",
       "front": "Main muscle of inhalation?",
       "back": "Diaphragm",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-diaphragm",
+          "note": "inspiration"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c006",
       "front": "Direction of abdominal massage?",
       "back": "Clockwise: ascending, transverse, descending colon",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "pmc-2025-abdominal-massage-protocol",
+          "note": "clockwise"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c007",
       "front": "Five signs of inflammation?",
       "back": "Redness, heat, swelling, pain, loss of function",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "five signs"
+        },
+        {
+          "id": "openstax-pharm-6-4",
+          "note": "cardinal signs"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c008",
       "front": "Three phases of tissue healing?",
-      "back": "Inflammatory, proliferative (repair), remodeling",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Inflammatory (hemostasis sometimes listed separately), proliferative (repair), remodeling",
+      "sources": [
+        {
+          "id": "statpearls-wound-healing",
+          "note": "phases"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "phase notes"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c009",
       "front": "Arteries vs veins?",
       "back": "Arteries carry blood away from the heart; veins carry it back",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap-20-1",
+          "note": "arteries vs veins"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c010",
       "front": "Which plane divides left from right?",
       "back": "Sagittal",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "body planes"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-c011",
       "front": "Primary meridians in TCM?",
-      "back": "12",
-      "sources": [],
-      "status": "needs-source"
+      "back": "12 (plus the conception and governing vessels)",
+      "sources": [
+        {
+          "id": "tcm-clin-pharm-2020",
+          "note": "12 major meridians"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "questions": [
@@ -141,8 +272,13 @@
       ],
       "answer": 0,
       "explanation": "Lymph vessels collect interstitial fluid.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-21-1",
+          "note": "drains interstitial fluid to bloodstream"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-q002",
@@ -154,8 +290,17 @@
       ],
       "answer": 0,
       "explanation": "Rest and digest.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-15-1",
+          "note": "rest and digest"
+        },
+        {
+          "id": "diego-field-moderate-pressure",
+          "note": "parasympathetic response"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-q003",
@@ -168,8 +313,13 @@
       ],
       "answer": 0,
       "explanation": "Frontal (coronal) = front and back.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "frontal plane"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-q004",
@@ -180,9 +330,18 @@
         "Remodeling"
       ],
       "answer": 0,
-      "explanation": "Repair runs roughly days 3 to 21.",
-      "sources": [],
-      "status": "needs-source"
+      "explanation": "Fibroblasts lay down new collagen in the proliferative phase, roughly from day 3 to week 3.",
+      "sources": [
+        {
+          "id": "statpearls-wound-healing",
+          "note": "proliferation day 3-10 onward; remodeling from day 21"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "proliferative day 4 to week 3"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-q005",
@@ -194,12 +353,17 @@
       ],
       "answer": 0,
       "explanation": "The epidermis is avascular.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1",
+          "note": "epidermis is avascular"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "ap-q006",
-      "stem": "In Ayurveda, energy centres along the spine are:",
+      "stem": "In energy-based bodywork, the seven major energy centres of the body are called:",
       "options": [
         "Chakras",
         "Meridians",
@@ -207,9 +371,18 @@
         "Doshas"
       ],
       "answer": 0,
-      "explanation": "Seven chakras run from the base of the spine to the crown.",
-      "sources": [],
-      "status": "needs-source"
+      "explanation": "Chakras are the energy centres. Meridians are TCM pathways for qi, and doshas are Ayurvedic constitutional types.",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a",
+          "note": "seven major chakras"
+        },
+        {
+          "id": "statpearls-alternative-medicine",
+          "note": "doshas"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
