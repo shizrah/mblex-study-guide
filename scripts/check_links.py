@@ -108,6 +108,7 @@ def check(src):
         return {**res, "result": "blocked", "detail": "captcha or bot check"}
     if NOT_FOUND.search(body):
         return {**res, "result": "broken", "detail": "page says not found", "final": final}
+    final = re.sub(r"^(https://[^/]+):443(?=/)", r"\1", final)  # some redirects spell out the default port
     permanent = [h for h in hops if h[0] in (301, 308)]
     if permanent and not same_page(url, final):
         return {**res, "result": "moved", "detail": f"HTTP {permanent[0][0]}", "final": final}

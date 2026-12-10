@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # to run the smoke test from the commit the live page was built from
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,19 +36,27 @@ jobs:
           python3 scripts/site_health.py --save "$RUNNER_TEMP/live.html" --json "$RUNNER_TEMP/health.json" > "$RUNNER_TEMP/health.md"
           cat "$RUNNER_TEMP/health.md" >> "$GITHUB_STEP_SUMMARY"
           echo "state=$(jq -r .state "$RUNNER_TEMP/health.json")" >> "$GITHUB_ENV"
+          echo "live_commit=$(jq -r '.commit // empty' "$RUNNER_TEMP/health.json")" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         if: env.state == 'ok'
         with:
           node-version: "20"
       - name: Smoke test the live page
-        # Only when the live page is current: an older build may lack features the newest smoke test checks.
+        # Uses the smoke test from the commit the live page was built from, so a page that is
+        # merely a few commits behind isn't failed for features it doesn't have yet.
         if: env.state == 'ok'
         run: |
           npm install --no-save --no-package-lock playwright@1.49
           npx playwright install --with-deps chromium
-          if ! node scripts/smoke_test.mjs "$RUNNER_TEMP/live.html" > "$RUNNER_TEMP/smoke.txt" 2>&1; then
+          test="scripts/smoke_test.mjs"
+          if [ -n "$live_commit" ] && git show "$live_commit:scripts/smoke_test.mjs" > scripts/.live_smoke_test.mjs 2>/dev/null; then
+            test="scripts/.live_smoke_test.mjs"
+          fi
+          echo "Running $test"
+          if ! node "$test" "$RUNNER_TEMP/live.html" > "$RUNNER_TEMP/smoke.txt" 2>&1; then
             echo "state=broken" >> "$GITHUB_ENV"
-            { echo; echo "- 🔴 The live page fails the smoke test:"; echo '```'; head -20 "$RUNNER_TEMP/smoke.txt"; echo '```'; } >> "$RUNNER_TEMP/health.md"
+            sed -i '1s/.*/**🔴 The live page fails the smoke test** · https:\/\/shizrah.github.io\/shizrah_dev\/mblex-study-guide\//' "$RUNNER_TEMP/health.md"
+            { echo; echo '```'; head -20 "$RUNNER_TEMP/smoke.txt"; echo '```'; } >> "$RUNNER_TEMP/health.md"
           fi
           cat "$RUNNER_TEMP/smoke.txt"
       - name: Open, update or close the issue
