@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- asmt-q027 reworded to test hyperlordosis directly (dropped the ambiguous "swayback" label, also from asmt-c031 and the curves topic). Sources can carry a `flag`; flagged sources become `flagged-sources` tasks for the freshness agent (first: the archived StatPearls Kyphosis chapter).
 - Research queue adds `replace-sources` tasks for items citing OpenStax (129 today: 112 ap, 17 kin), picked up once those areas leave `pauseAreas`; the writer swaps in permitted sources.
 - OpenStax put on hold for agents (its pages now show CC BY-NC-SA and restrict AI use): no new reading or images until the licence is clarified; runbooks and `docs/sources-and-citations.md` point to StatPearls, NIH/CDC, Gray's Anatomy (PD) and Wikimedia PD/CC BY instead.
 

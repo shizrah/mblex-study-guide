@@ -12,9 +12,10 @@ Keeps exam facts and sources current. Follows the shared rules in [`README.md`](
    - Works and still supports its use: update `accessed` to today.
    - Moved: update `url` to the new page if it is clearly the same content; note it in the PR body.
    - Gone or changed meaning: leave the entry, list it in the PR body under "Broken sources" with the items that cite it (search `data/areas/`), so the reviewer or researcher can replace it.
-4. Validate, build, `CHANGELOG.md` line, PR titled `chore: freshness check <yyyy-mm-dd>`, merge per the shared policy unless step 2 found a change.
+4. **Flagged sources.** Tasks of kind `flagged-sources` name sources a reviewer marked with a `flag` (archived, retracted, weak). Find a current replacement from the allowed sources, add it to `data/sources.json`, switch the citing items in `data/areas/` to the new id (citations only, never wording), then delete the `flag`. If no replacement is found, leave the flag and say so in the PR body.
+5. Validate, build, `CHANGELOG.md` line, PR titled `chore: freshness check <yyyy-mm-dd>`, merge per the shared policy unless step 2 found a change.
 
 ## Limits
 
-- Never edit study items' wording; report problems instead.
+- Never edit study items' wording; report problems instead. Swapping a flagged source's citation (step 4) is allowed.
 - If fsmtb.org can't be reached, say so and only do the source check.
