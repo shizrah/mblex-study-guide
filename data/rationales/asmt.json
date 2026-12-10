@@ -1,0 +1,9 @@
+{
+  "area": "asmt",
+  "rationales": [
+    {"id": "asmt-q001", "author": "claude", "why": {
+      "Objective": "Objective holds what the therapist observes, measures or palpates. A pain rating the client gives is their own report.",
+      "Assessment": "Assessment holds the therapist's interpretation of findings and the client's response to treatment, not the client's words.",
+      "Plan": "Plan holds what happens next: future sessions, homework, referrals."}}
+  ]
+}
