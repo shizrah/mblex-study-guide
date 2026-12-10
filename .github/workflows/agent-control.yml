@@ -1,0 +1,32 @@
+name: Agent control
+
+# Handles the owner's pause / resume / run-now issues from the agent dashboard
+# (label agent-control). Plain workflow, no AI: it acknowledges pauses and
+# run-now requests, closes pause issues when a resume arrives, and closes
+# requests from anyone but the owner. See docs/agents/README.md rule 0a.
+
+on:
+  issues:
+    types: [opened, labeled, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: agent-control-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: contains(github.event.issue.labels.*.name, 'agent-control')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Handle the request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: python3 scripts/agent_control.py

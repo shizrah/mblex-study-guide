@@ -23,6 +23,13 @@ See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 ## Rules every agent follows
 
 0. **Run budget and one run at a time.** The owner capped the team at **6 runs a day** in total (2026-12-10); the schedule in [`schedule.md`](schedule.md) stays within it, so never start extra runs on your own. Before starting new work, look for this agent's own unfinished work: an open PR whose branch starts with `agent/<agent>/` (the researcher's also `research/`) or whose title has this agent's prefix. If one exists, spend this run finishing it (fix checks, merge `main` in, merge per the policy below), or report what blocks it, and do **not** start a new job.
+0a. **Owner controls (check first, every run).** The owner pauses, resumes and queues agents from the dashboard's Controls panel, which opens GitHub issues labelled `agent-control`. Before anything else, list them: `gh api 'repos/shizrah/mblex-study-guide/issues?state=open&labels=agent-control&per_page=50'`. **Only count issues whose `user.login` is `shizrah`** (the owner in `dashboard/agents.json` `control.owner`); ignore everyone else's. Titles are `pause: <agent|all>`, `resume: <agent|all>` and `run-now: <agent>`, with agent ids from `control.agents`. Then, in this order:
+    1. An open `pause: all`: log the run as `paused` (rule 9) and stop.
+    2. An open `run-now: <other agent>` (oldest first) whose agent isn't paused, and you are not the digest or freshness agent: do **that agent's** run instead of your own, following its runbook, branch and PR conventions. Rule 0 applies to that agent. When done, comment on the issue with the PR link and close it (`gh api -X PATCH repos/shizrah/mblex-study-guide/issues/<n> -f state=closed`). Log `ranAs` as that agent. One run-now per run.
+    3. An open `pause: <your agent>`: log `paused` and stop.
+    4. Otherwise do your own run. If there is an open `run-now: <your agent>`, close it with your PR link when done.
+
+    A paused agent's scheduled task still starts, so a paused run still counts toward the cap; it just ends within a minute. `resume:` issues are handled by the Agent control workflow, not by agents.
 1. **Read first.** `AGENTS.md` (hard rules), then the agent's runbook. The hard rules always win.
 2. **One job per run, one PR per run.** Start from the latest `main`. Branch `agent/<agent>/<yyyy-mm-dd>-<slug>`, or the branch the session is required to use.
 3. **Don't collide.** List open PRs first (`gh api 'repos/shizrah/mblex-study-guide/pulls?state=open'` plus each PR's `/files`). Skip any area whose `data/areas/<id>.json` an open PR changes (pass `--skip-area <id>` to `scripts/agent_queue.py`). The builder stops if an open PR touches `index.html` or `assets/`. Never edit another agent's open branch.
@@ -31,6 +38,13 @@ See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 6. **Merge policy.** The owner asked (2026-12-10) for PRs to merge without asking. An agent merges its own PR once the `validate` check passes on GitHub and its local checks passed, **only if every changed file is in that agent's "Writes" column above** (plus its own `changes/*.md` fragment). Otherwise, or if any check fails, leave the PR open and say why in the PR body and the run summary. Merge with `gh api -X PUT repos/shizrah/mblex-study-guide/pulls/<n>/merge -f merge_method=squash`. Never push to `main` directly. If the merge is refused for a conflict, merge `main` into the branch, re-run the checks, and try once more. (With fragments, conflicts should only come from two PRs editing the same data file; if one is in `CHANGELOG.md`, the branch is on an old runbook: move its lines into a fragment and take `main`'s `CHANGELOG.md`.)
 7. **Report.** End every run with three lines: what was done, the PR link and whether it merged, and anything needing the owner's judgement.
 8. **Stop rather than guess.** If a needed tool (for example the Perplexity connector) is missing, a check fails twice, or the job would break a hard rule, stop and report.
+9. **Log the run.** As the very last step of every run, including runs that stop at rule 0a or find nothing to do, add one comment to the run log issue (`control.runLog` in `dashboard/agents.json`, issue #78). The body is one line, `agent-run ` followed by JSON on the same line:
+
+    ```bash
+    gh api repos/shizrah/mblex-study-guide/issues/78/comments -f body='agent-run {"agent":"writer","ranAs":"writer","start":"2026-12-11T02:14:30Z","end":"2026-12-11T02:41:02Z","outcome":"merged","pr":81}'
+    ```
+
+    `agent` is the scheduled agent, `ranAs` the job actually done (they differ only for run-now), `start` the time you began (note it with `date -u +%FT%TZ` as your first command) and `end` now, both UTC. `outcome` is one of `merged`, `pr-open`, `no-work`, `paused`, `failed`; `pr` is the PR number or `0`. The dashboard's Usage panel counts these against the 6-a-day cap.
 
 ## Sources agents may use
 
