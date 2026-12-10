@@ -3,11 +3,13 @@
 - Area: asmt
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbtmb.org, fsmtb.org): 'massage informed consent ongoing consent during session draping sensitive areas breast gluteal written consent'; pages opened with perplexity_context.
 
 ## Summary
+
+Applied 2026-12-10 by the writer agent: 14 items added (asmt-f09..f11, asmt-c056..c060, asmt-q052..q057) plus study-note topic asmt-t10.
 
 The area already covers the basics (competent and voluntary, minors, stopping mid-session, what the discussion includes), so this note adds consent as an ongoing process: consent to the session plan, renewing it when the plan changes, sensitive areas (gluteals, abdomen, upper chest, inner thigh) and the NCBTMB written-consent rule for therapeutic breast massage. State-specific: breast massage is prohibited by law or professional guidelines in many US states; where allowed, written consent is required. Exact draping distances (2 inches above the pubic bone, 2 to 3 inches from the genitals) are professional guidance, not a national rule.
 

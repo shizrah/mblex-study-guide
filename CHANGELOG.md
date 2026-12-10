@@ -6,9 +6,11 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ### Changed
 - Reviewer: 40 ethics questions (eth-q001 to q040) reviewed with a cold Perplexity check; 5 small wording fixes, no answer changes. Note in `research/reviews/2026-12-10-eth.md`.
+- Freshness check 2026-12-10: the archived StatPearls Kyphosis chapter is replaced in six assessment items (asmt-t05, c030, c033, c034, q028, q029) by current StatPearls Kyphoscoliosis and Scheuermann Disease chapters (citations only, wording unchanged). FSMTB exam facts unchanged.
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added
+- Writer agent: 44 items from three research notes. Ethics boundaries depth (venting to clients, selling products, self-assertion, social media; eth-f09..f10, eth-c051..c056, eth-q049..q054). Assessment informed consent as an ongoing process (new study note asmt-t10; asmt-f09..f11, asmt-c056..c060, asmt-q052..q057) and intake/health history (update cadence, medication timing, red flags, suspected DVT; asmt-f12..f14, asmt-c061..c066, asmt-q058..q064). Six ABMP sources added.
 - Diagrams tab: new **Find it** mode. The labels disappear and the app asks "Tap the axilla"; tap the structure on the diagram itself. A wrong tap names what you hit, "show me" reveals the answer, and the right structure is ringed after each question. Hit areas use the diagram's `reg` outlines, copied above the art so overlapping artwork can't swallow a tap, with a small nearest-point allowance for fingers; diagrams without outlines fall back to the nearest label point. The zoom bar no longer covers the art in this mode. The smoke test covers it. Works with zoom and pan, by keyboard (Tab to each spot, Enter), and saves the best score per diagram in this browser.
 - Nine more realistic diagrams finish the illustrator backlog: contraction types, rotator cuff, synovial joint types (animated), pitting edema grades, clean/sanitize/disinfect/sterilize, autonomic balance, breathing, DVT warning signs and boundary types. Labels checked against StatPearls, CDC, NHLBI, Open RN and NCBTMB; four sources added. Each label has a Find it hit area.
 
