@@ -43,6 +43,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 - Review my misses: wrong answers are saved per question and can be reviewed per area or across all areas; a "Still learning" flashcard filter.
 - Source `openstax-ap2e-9-5` (OpenStax Types of Body Movements).
 - `validate.py` checks topics, the diagram registry, SVG well-formedness, labels, and every `diagram`/`highlight` reference.
+- Research notes (depth, awaiting the writer): asmt intake and health history (16 items), eth boundaries (14 items), asmt informed consent process (14 items); 6 new ABMP sources verified 2026-12-10 (the writer adds them to `data/sources.json`).
 
 ### Changed
 - Flashcard progress is now stored by card id (old position-based progress is migrated once).
