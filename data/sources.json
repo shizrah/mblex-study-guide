@@ -1,15 +1,157 @@
 {
   "_comment": "Source registry. Content items cite sources by id. Add new sources here first. tier: official = FSMTB or a state board; professional = AMTA, ABMP, peer-reviewed or government health sources; textbook = a named massage textbook (give edition and page in the item's citation note); third-party = prep companies, blogs (use only to find leads, never as the sole source for a fact).",
   "sources": [
-    {"id": "fsmtb-handbook-2026", "title": "MBLEx Candidate Handbook 2026 (effective Sept 17, 2026)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-handbook-2025", "title": "MBLEx Handbook 2025 (effective July 2025)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/01/MBLEx_Handbook_2025.pdf", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-faq", "title": "MBLEx FAQs", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-faqs/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-study-tools", "title": "MBLEx Study Tools", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-study-tools/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-exam-content", "title": "Exam Content (job task analysis history)", "publisher": "FSMTB", "url": "https://fsmtb.org/exam-content/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "abmp-2018-outline-change", "title": "FSMTB Announces Upcoming Changes to MBLEx Content", "publisher": "ABMP", "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "amta-mblex-guide", "title": "Prepare for the MBLEx", "publisher": "AMTA", "url": "https://www.amtamassage.org/mblex-study-guide", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "abmp-exam-coach", "title": "ABMP Exam Coach", "publisher": "ABMP", "url": "https://seven.abmp.com/students/abmp-exam-coach", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "mea-mblex-2027", "title": "Tips for Passing the 2027 MBLEx", "publisher": "Massage Exam Academy", "url": "https://www.massageexamacademy.com/mblex-2026/", "tier": "third-party", "accessed": "2026-12-10"},
-    {"id": "oep-pass-rate-2026", "title": "MBLEx Pass Rate 2026", "publisher": "Open Exam Prep", "url": "https://open-exam-prep.com/blog/mblex-pass-rate-cat-scoring-2026", "tier": "third-party", "accessed": "2026-12-10"}
+    {
+      "id": "fsmtb-handbook-2026",
+      "title": "MBLEx Candidate Handbook 2026 (effective Sept 17, 2026)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-handbook-2025",
+      "title": "MBLEx Handbook 2025 (effective July 2025)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2026/01/MBLEx_Handbook_2025.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-faq",
+      "title": "MBLEx FAQs",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/mblex-faqs/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-study-tools",
+      "title": "MBLEx Study Tools",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/mblex-study-tools/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-exam-content",
+      "title": "Exam Content (job task analysis history)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/exam-content/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-2018-outline-change",
+      "title": "FSMTB Announces Upcoming Changes to MBLEx Content",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-mblex-guide",
+      "title": "Prepare for the MBLEx",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/mblex-study-guide",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-exam-coach",
+      "title": "ABMP Exam Coach",
+      "publisher": "ABMP",
+      "url": "https://seven.abmp.com/students/abmp-exam-coach",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "mea-mblex-2027",
+      "title": "Tips for Passing the 2027 MBLEx",
+      "publisher": "Massage Exam Academy",
+      "url": "https://www.massageexamacademy.com/mblex-2026/",
+      "tier": "third-party",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "oep-pass-rate-2026",
+      "title": "MBLEx Pass Rate 2026",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/blog/mblex-pass-rate-cat-scoring-2026",
+      "tier": "third-party",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-content-outline",
+      "title": "MBLEx Content Outline",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2025/12/MBLEx-Content-Outline.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-soap-notes",
+      "title": "Massage Therapy SOAP Notes",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/resources/forms-templates/soap-notes/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-soap-charting",
+      "title": "SOAP Charting (Massage & Bodywork, Jan/Feb 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2021/soap-charting",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-informed-consent",
+      "title": "Informed Consent (Massage & Bodywork, Jan/Feb 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2014/informed-consent",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ma-269-cmr-5",
+      "title": "269 CMR 5.00: Code of Professional Ethics and Standards of Professional Practice",
+      "publisher": "Massachusetts Board of Registration of Massage Therapy",
+      "url": "https://www.mass.gov/doc/269-cmr-5-code-of-professional-ethics-and-standards-of-ethical-practice/download",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "peterson-1997-jospt",
+      "title": "Investigation of the Validity and Reliability of Four Objective Techniques for Measuring Forward Shoulder Posture (JOSPT 1997;25(1):34)",
+      "publisher": "Journal of Orthopaedic & Sports Physical Therapy",
+      "url": "https://www.jospt.org/doi/pdf/10.2519/jospt.1997.25.1.34",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "chang-2023-ucs-review",
+      "title": "Treatment of Upper Crossed Syndrome: A Narrative Systematic Review (Healthcare 2023;11:2328)",
+      "publisher": "MDPI Healthcare via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10454745/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ghaffari-2026-lcs-rct",
+      "title": "NASM-based corrective exercises in women with lower cross syndrome: a randomized clinical trial (PLOS ONE 2026)",
+      "publisher": "PLOS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337804",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "racgp-2021-gait",
+      "title": "Gait assessment in general practice (Aust J Gen Pract, Nov 2021)",
+      "publisher": "Royal Australian College of General Practitioners",
+      "url": "https://www1.racgp.org.au/ajgp/2021/november/gait-assessment-in-general-practice",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    }
   ]
 }
