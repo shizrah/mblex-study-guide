@@ -1,5 +1,53 @@
 {
   "id": "kin",
+  "topics": [
+    {
+      "id": "kin-t01",
+      "title": "Planes of motion",
+      "diagram": "kin-planes",
+      "body": [
+        "Sagittal plane: divides the body into left and right. Midsagittal (median) makes equal halves; parasagittal makes unequal halves. Flexion and extension happen here.",
+        "Frontal (coronal) plane: divides front from back. Abduction, adduction and lateral flexion of the spine happen here.",
+        "Transverse plane: divides upper from lower and produces cross sections. Medial and lateral rotation happen here.",
+        "A movement happens in a plane and turns around an axis at a right angle to that plane."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "body planes"
+        },
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "flexion/extension sagittal; abduction/adduction coronal"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t02",
+      "title": "Movement terms",
+      "diagram": "kin-movements",
+      "body": [
+        "Flexion decreases the angle at a joint; extension increases it. For the spine, bending forward is flexion and bending back is extension.",
+        "Abduction moves a limb away from the midline; adduction brings it back toward or across the midline.",
+        "Medial (internal) rotation turns the front of the limb toward the midline; lateral (external) rotation turns it away.",
+        "Circumduction combines flexion, abduction, extension and adduction in sequence, so the limb traces a cone.",
+        "Dorsiflexion lifts the top of the foot toward the shin; plantar flexion points the toes.",
+        "Inversion turns the sole toward the midline; eversion turns it away.",
+        "Supination turns the palm forward (anatomical position); pronation turns it back, crossing the radius over the ulna.",
+        "Lateral flexion bends the neck or trunk to the side."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "types of body movements"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "kin-f01",
@@ -360,6 +408,94 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "kin-q007",
+      "stem": "Which movements happen mainly in the marked plane?",
+      "diagram": "kin-planes",
+      "highlight": "Transverse plane: upper and lower",
+      "options": [
+        "Medial and lateral rotation",
+        "Flexion and extension",
+        "Abduction and adduction",
+        "Lateral flexion"
+      ],
+      "answer": 0,
+      "explanation": "The transverse plane divides upper from lower; rotation happens in it. Flexion and extension are sagittal; abduction, adduction and lateral flexion are frontal.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "transverse plane"
+        },
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "rotation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q008",
+      "stem": "Which pair of movements is shown in the marked panel?",
+      "diagram": "kin-movements",
+      "highlight": "Dorsiflexion / plantar flexion",
+      "options": [
+        "Dorsiflexion and plantar flexion",
+        "Inversion and eversion",
+        "Pronation and supination",
+        "Flexion and extension of the knee"
+      ],
+      "answer": 0,
+      "explanation": "Dorsiflexion lifts the top of the foot toward the shin; plantar flexion points the toes. Both happen at the ankle, a hinge joint.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "dorsiflexion and plantar flexion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q009",
+      "stem": "Raising the arm out to the side, away from the body, is:",
+      "options": [
+        "Abduction",
+        "Adduction",
+        "Flexion",
+        "Medial rotation"
+      ],
+      "answer": 0,
+      "explanation": "Abduction moves a limb laterally away from the midline, in the frontal (coronal) plane.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "abduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q010",
+      "stem": "Turning the forearm so the palm faces backward (from anatomical position) is:",
+      "options": [
+        "Pronation",
+        "Supination",
+        "Eversion",
+        "Lateral rotation"
+      ],
+      "answer": 0,
+      "explanation": "Pronation turns the palm backward and crosses the radius over the ulna. Supination returns the palm forward.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "pronation and supination"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

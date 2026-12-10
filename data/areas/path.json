@@ -1,5 +1,30 @@
 {
   "id": "path",
+  "topics": [
+    {
+      "id": "path-t01",
+      "title": "Endangerment sites",
+      "diagram": "path-endangerment",
+      "body": [
+        "Endangerment (cautionary) sites are places where careless pressure could injure delicate structures such as nerves, blood vessels, lymph nodes or fragile bone.",
+        "They are not no-touch zones. Use broad, flat, often light pressure and avoid sharp, sustained or intrusive pressure.",
+        "Anterior triangle of the neck (medial to the sternocleidomastoid): carotid artery, jugular vein, trachea, thyroid.",
+        "Posterior triangle of the neck (between the sternocleidomastoid, trapezius and clavicle): roots of the brachial plexus, external jugular vein.",
+        "Axilla: brachial plexus, axillary artery and vein, lymph nodes.",
+        "Elbow: median nerve and vessels in the antecubital fossa (front); ulnar nerve in the cubital tunnel (back, between olecranon and medial epicondyle).",
+        "Trunk: xiphoid process (can break and injure the liver beneath), kidneys (only partly protected by the ribs).",
+        "Lower limb: femoral triangle (femoral nerve, artery and vein) and popliteal fossa behind the knee (popliteal artery and vein, tibial nerve)."
+      ],
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "definition and sites by location"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "path-f01",
@@ -429,6 +454,70 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "path-q007",
+      "stem": "Which endangerment site is marked on the diagram?",
+      "diagram": "path-endangerment",
+      "highlight": "Femoral triangle",
+      "options": [
+        "Femoral triangle",
+        "Popliteal fossa",
+        "Axilla",
+        "Antecubital fossa (inner elbow)"
+      ],
+      "answer": 0,
+      "explanation": "The femoral triangle, bordered by the inguinal ligament, sartorius and adductor longus, holds the femoral nerve, artery and vein. Use broad, careful pressure when working the adductors.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "femoral triangle"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q008",
+      "stem": "The marked site is vulnerable mainly because it contains which structures?",
+      "diagram": "path-endangerment",
+      "highlight": "Posterior triangle of the neck",
+      "options": [
+        "Roots of the brachial plexus and the external jugular vein",
+        "The kidneys",
+        "The ulnar nerve",
+        "The popliteal artery and tibial nerve"
+      ],
+      "answer": 0,
+      "explanation": "The posterior triangle of the neck, between the sternocleidomastoid, trapezius and clavicle, contains the brachial plexus roots and the external jugular vein.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "posterior triangle structures"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q009",
+      "stem": "How should a therapist work over an endangerment site such as the popliteal fossa?",
+      "options": [
+        "Broad, flat, light pressure",
+        "Deep, specific thumb pressure",
+        "Avoid the whole leg",
+        "Brisk tapotement"
+      ],
+      "answer": 0,
+      "explanation": "Endangerment sites are not no-touch zones, but they call for broad, flat and often light pressure rather than intrusive, specific work.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "broad, flat, light pressure"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

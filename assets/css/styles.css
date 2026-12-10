@@ -45,7 +45,8 @@ h3{font-size:21px;font-weight:700}
 .btn:hover{border-color:var(--c,var(--ink))}
 .btn[aria-pressed=true],.btn.pri{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
 .pb{padding:22px}
-.pb ul{margin:0;padding-left:20px;columns:2 300px;column-gap:32px}
+.pb ul{margin:0;padding-left:20px}
+.pb ul.cols{columns:2 300px;column-gap:32px}
 .pb li{margin-bottom:10px;break-inside:avoid}
 .flip{display:grid;place-items:center;text-align:center;width:100%;min-height:230px;padding:28px;border-radius:14px;border:2px solid var(--c);background:var(--bg);color:var(--ink);font:600 clamp(19px,2.4vw,24px)/1.35 "Source Sans 3",sans-serif;cursor:pointer}
 .flip.back{background:var(--tile);font-weight:400}
@@ -77,6 +78,18 @@ h3{font-size:21px;font-weight:700}
 .plan p{margin:4px 0 0}
 footer{font-size:14px;color:var(--mut)}
 footer a{color:inherit}
+.topic{margin:0 0 30px}.topic h3{margin:0 0 12px}
+.pb hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.dg{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:#16181d}
+.dg svg{display:block;width:100%;height:auto;max-height:540px}
+.dg figcaption{font-size:14px;color:#5a5f6b;padding:6px 4px 0}
+.dg.quiz .lbl{cursor:pointer}
+.dg.quiz .lbl text,.dg.hlm .lbl text{opacity:0}
+.dg.quiz .lbl.show text{opacity:1}
+.dg.quiz .lbl .dot{fill:var(--c);stroke:#fff}
+.dg.quiz .lbl.show .dot{fill:#fff;stroke:#333}
+.dg.hlm .lbl .dot{opacity:.2}
+.dg.hlm .lbl.hl .dot{opacity:1;fill:var(--c);stroke:#111;stroke-width:3;r:11px}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.nav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.nav button{flex:none;width:230px;scroll-snap-align:start;border-color:var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}.ph svg{max-height:190px}.plan li{grid-template-columns:minmax(0,1fr);gap:2px}.pr{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.flip{transition:background .25s}.bar i,.track i{transition:width .4s}}
+@media(prefers-reduced-motion:no-preference){.dg.hlm .lbl.hl .dot{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{r:7px}}.flip{transition:background .25s}.bar i,.track i{transition:width .4s}}

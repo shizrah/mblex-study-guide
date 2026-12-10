@@ -1,5 +1,29 @@
 {
   "id": "asmt",
+  "topics": [
+    {
+      "id": "asmt-t01",
+      "title": "SOAP notes",
+      "diagram": "asmt-soap",
+      "body": [
+        "SOAP notes document the client's condition and progress at intake and every session after.",
+        "S, Subjective: what the client tells you, such as pain level, location, history and goals.",
+        "O, Objective: what you observe, palpate and do, including the techniques and areas treated.",
+        "A, Assessment: what changed and how the client responded to treatment.",
+        "P, Plan: what happens next, such as session frequency, focus and self-care."
+      ],
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        },
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "asmt-f01",
@@ -415,6 +439,50 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-q007",
+      "stem": "\"Taut band palpated in the right upper trapezius\" belongs in which SOAP section?",
+      "options": [
+        "Objective",
+        "Subjective",
+        "Assessment",
+        "Plan"
+      ],
+      "answer": 0,
+      "explanation": "Objective holds what the therapist observes, palpates and does. Subjective is what the client reports.",
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        },
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q008",
+      "stem": "\"Client to apply heat and stretch the neck twice daily; rebook in one week\" belongs in which SOAP section?",
+      "options": [
+        "Plan",
+        "Assessment",
+        "Objective",
+        "Subjective"
+      ],
+      "answer": 0,
+      "explanation": "Plan records next steps, including session frequency and self-care.",
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        },
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

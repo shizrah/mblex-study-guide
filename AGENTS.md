@@ -21,7 +21,8 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 | Path | What it is | Who edits it |
 |---|---|---|
 | `data/areas.json` | The 7 content areas: id, name, weight %, colour, file | Rarely; only when FSMTB changes the outline |
-| `data/areas/<id>.json` | Facts, flashcards, questions for one area | Most content work happens here |
+| `data/areas/<id>.json` | Study-note topics, facts, flashcards, questions for one area | Most content work happens here |
+| `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals) | Builders; licensed images need a credit and a source |
 | `data/sources.json` | Registry of citable sources | Add a source here before citing it |
 | `data/study-plan.json` | Phases of the Dec 2026 to Apr 2027 plan | When the plan changes |
 | `data/schema/area.schema.json` | JSON Schema for area files | When the data shape changes |
@@ -50,8 +51,10 @@ Illustrative example; `werner-pathology-7e` would need adding to `data/sources.j
 }
 ```
 
-- Ids: `<area>-f01` facts, `<area>-c001` flashcards, `<area>-q001` questions. Never reuse or renumber an id; retire instead (`"status": "retired"`).
+- Ids: `<area>-t01` study-note topics, `<area>-f01` facts, `<area>-c001` flashcards, `<area>-q001` questions. Never reuse or renumber an id; retire instead (`"status": "retired"`).
 - `answer` is the zero-based index of the correct option. The app shuffles options.
+- Topics (`title`, `body` list, optional `diagram`) are the Study notes tab. Cards and questions may add `diagram` and `highlight` (a label's `data-label`) for image-based items.
+- Diagrams are original SVGs or public-domain / CC images with the licence in `credit` and the file page in `data/sources.json`. Every label must be supported by the diagram's `sources`.
 - 3 or 4 options. No "all of the above" / "none of the above". Distractors must be plausible and from the same category.
 - `status`: `needs-source` → `draft` (cited) → `reviewed` (passed `docs/content-review-checklist.md`). `retired` hides an item.
 - `author`: `claude`, `perplexity`, or a person's name. `reviewedBy` should be a different model or a person.

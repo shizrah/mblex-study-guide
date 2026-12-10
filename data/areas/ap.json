@@ -1,5 +1,28 @@
 {
   "id": "ap",
+  "topics": [
+    {
+      "id": "ap-t01",
+      "title": "Anatomical position and directional terms",
+      "diagram": "ap-directional",
+      "body": [
+        "Anatomical position: standing upright, facing forward, arms at the sides, palms facing forward. Every direction is described from this position, even if the client is lying down.",
+        "Superior (cranial) is above; inferior (caudal) is below.",
+        "Anterior (ventral) is the front; posterior (dorsal) is the back.",
+        "Medial is toward the midline; lateral is away from it. The thumb is lateral to the other fingers.",
+        "Proximal and distal are used on limbs: proximal is nearer the trunk, distal is farther away. The knee is proximal to the ankle.",
+        "Superficial is nearer the surface; deep is farther in. Skin is superficial to bone."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "directional terms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "ap-f01",
@@ -383,6 +406,48 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "ap-q007",
+      "stem": "The marked arrow on the arm points in which direction?",
+      "diagram": "ap-directional",
+      "highlight": "Distal: farther from the trunk",
+      "options": [
+        "Distal",
+        "Proximal",
+        "Medial",
+        "Superior"
+      ],
+      "answer": 0,
+      "explanation": "On a limb, distal means farther from the trunk and proximal means nearer to it.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "proximal and distal"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q008",
+      "stem": "The wrist is ____ to the elbow.",
+      "options": [
+        "Distal",
+        "Proximal",
+        "Superficial",
+        "Medial"
+      ],
+      "answer": 0,
+      "explanation": "The wrist is farther from the trunk along the limb than the elbow, so it is distal.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "proximal and distal"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

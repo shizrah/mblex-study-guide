@@ -1,6 +1,6 @@
 # Expansion plan: diagrams, flashcards, study notes and quiz bank
 
-Status: proposed 2026-12-10. Targets are scaled by the FSMTB 2023 outline weights (see `data/areas.json`).
+Status: targets agreed 2026-12-10 (300 questions, 450 flashcards). Batch 1 in progress. Targets are scaled by the FSMTB 2023 outline weights (see `data/areas.json`).
 
 ## Targets per area
 

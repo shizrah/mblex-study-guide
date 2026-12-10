@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 510" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Endangerment sites, front and back</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="970" height="510" fill="#fff"/>
+<g transform="translate(70,0)"><ellipse cx="260.0" cy="62.0" rx="22.0" ry="26.0" fill="#ead7c5"/>
+<rect x="251.0" y="84.0" width="18.0" height="18.0" fill="#ead7c5"/>
+<path d="M212.0,106.0 Q260.0,94.0 308.0,106.0 L302.0,180.0 Q298.0,210.0 306.0,242.0 L214.0,242.0 Q222.0,210.0 218.0,180.0 Z" fill="#ead7c5"/>
+<polyline points="300.0,114.0 318.0,188.0 326.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="328.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="282.0,236.0 286.0,328.0 288.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="291.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<polyline points="220.0,114.0 202.0,188.0 194.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="192.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="238.0,236.0 234.0,328.0 232.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="229.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<circle cx="252.0" cy="58.0" r="2.0" fill="#8a7563"/><circle cx="268.0" cy="58.0" r="2.0" fill="#8a7563"/>
+<ellipse cx="540.0" cy="62.0" rx="22.0" ry="26.0" fill="#ead7c5"/>
+<rect x="531.0" y="84.0" width="18.0" height="18.0" fill="#ead7c5"/>
+<path d="M492.0,106.0 Q540.0,94.0 588.0,106.0 L582.0,180.0 Q578.0,210.0 586.0,242.0 L494.0,242.0 Q502.0,210.0 498.0,180.0 Z" fill="#ead7c5"/>
+<polyline points="580.0,114.0 598.0,188.0 606.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="608.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="562.0,236.0 566.0,328.0 568.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="566.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<polyline points="500.0,114.0 482.0,188.0 474.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="472.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="518.0,236.0 514.0,328.0 512.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="514.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<line x1="540.0" y1="106.0" x2="540.0" y2="236.0" stroke="#c9b29d" stroke-width="2.0" stroke-dasharray="3.0 4.0"/>
+<text x="260" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Front</text>
+<text x="540" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Back</text>
+<circle cx="254" cy="94" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Anterior triangle of the neck"><line x1="254" y1="94" x2="175" y2="60" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="60" r="6"/><text x="165" y="64" text-anchor="end" font-size="14">Anterior triangle of the neck</text></g>
+<circle cx="236" cy="98" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Posterior triangle of the neck"><line x1="236" y1="98" x2="175" y2="95" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="95" r="6"/><text x="165" y="99" text-anchor="end" font-size="14">Posterior triangle of the neck</text></g>
+<circle cx="222" cy="118" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Axilla"><line x1="222" y1="118" x2="175" y2="130" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="130" r="6"/><text x="165" y="134" text-anchor="end" font-size="14">Axilla</text></g>
+<circle cx="202" cy="182" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Antecubital fossa (inner elbow)"><line x1="202" y1="182" x2="175" y2="175" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="175" r="6"/><text x="165" y="179" text-anchor="end" font-size="14">Antecubital fossa (inner elbow)</text></g>
+<circle cx="260" cy="150" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Xiphoid process"><line x1="260" y1="150" x2="175" y2="215" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="215" r="6"/><text x="165" y="219" text-anchor="end" font-size="14">Xiphoid process</text></g>
+<circle cx="242" cy="240" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Femoral triangle"><line x1="242" y1="240" x2="175" y2="255" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="175" cy="255" r="6"/><text x="165" y="259" text-anchor="end" font-size="14">Femoral triangle</text></g>
+<circle cx="550" cy="76" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Occipital nerves (below the skull)"><line x1="550" y1="76" x2="625" y2="60" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="625" cy="60" r="6"/><text x="635" y="64" text-anchor="start" font-size="14">Occipital nerves (below the skull)</text></g>
+<circle cx="562" cy="196" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Kidney area (below the 12th rib)"><line x1="562" y1="196" x2="625" y2="195" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="625" cy="195" r="6"/><text x="635" y="199" text-anchor="start" font-size="14">Kidney area (below the 12th rib)</text></g>
+<circle cx="488" cy="182" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Cubital tunnel (ulnar nerve, elbow)"><line x1="488" y1="182" x2="625" y2="160" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="625" cy="160" r="6"/><text x="635" y="164" text-anchor="start" font-size="14">Cubital tunnel (ulnar nerve, elbow)</text></g>
+<circle cx="566" cy="330" r="7" fill="#d23b3b" fill-opacity=".85"/>
+<g class="lbl" data-label="Popliteal fossa (back of the knee)"><line x1="566" y1="330" x2="625" y2="330" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="625" cy="330" r="6"/><text x="635" y="334" text-anchor="start" font-size="14">Popliteal fossa (back of the knee)</text></g>
+<text x="20" y="495" text-anchor="start" font-size="12" font-weight="400" fill="#555">Not no-touch zones: use broad, flat, light pressure and avoid sustained or sharp pressure.</text></g>
+</svg>

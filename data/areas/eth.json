@@ -1,5 +1,6 @@
 {
   "id": "eth",
+  "topics": [],
   "facts": [
     {
       "id": "eth-f01",
