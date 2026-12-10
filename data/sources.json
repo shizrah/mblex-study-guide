@@ -320,6 +320,134 @@
       "url": "https://health.clevelandclinic.org/reflexology",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-handwashing",
+      "title": "About Handwashing (Clean Hands)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-disinfection-terms",
+      "title": "Guideline for Disinfection and Sterilization in Healthcare Facilities (2008): Definition of Terms",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/introduction-methods-definition-of-terms.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-standard-precautions",
+      "title": "Isolation Precautions, III. Precautions to Prevent Transmission of Infectious Agents",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/precautions.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-body-mechanics",
+      "title": "Work Smarter, Not Harder: Body Mechanics for Massage Therapists (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/work-smarter-not-harder/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-seated-body-mechanics",
+      "title": "Seated Body Mechanics (Massage & Bodywork, Mar/Apr 2022)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2022/seated-body-mechanics-applying-core-principles-movement-when-youre-not-your-feet",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-pour-dont-push",
+      "title": "Pour, Don't Push (Massage & Bodywork, Nov/Dec 2016)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2016/pour-dont-push",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-dance-body-mechanics",
+      "title": "The Dance: Four Steps to Put Your Body Mechanics in Motion (Massage & Bodywork, Jul/Aug 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2019/dance-four-steps-put-your-body-mechanics-motion",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-good-housekeeping",
+      "title": "Good Housekeeping (Massage & Bodywork, Mar/Apr 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2019/good-housekeeping",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-healthy-practice-toolkit",
+      "title": "Toolkit #9: Your Healthy Practice (Standards for Hygiene and Sanitation Checklist)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/members/biz_fit/your_healthy_practice.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-sexual-misconduct-2017",
+      "title": "Massage Therapy and Sexual Misconduct (Massage & Bodywork, Sep/Oct 2017)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2017/massage-therapy-and-sexual-misconduct",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-appropriate-guidelines",
+      "title": "Educating Massage Clients: What's Appropriate and What's Not",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-today/appropriate-guidelines-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-business-structure",
+      "title": "Choose a business structure",
+      "publisher": "U.S. Small Business Administration",
+      "url": "https://legacy.sba.gov/business-guide/launch-your-business/choose-business-structure",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-contractor-or-employee",
+      "title": "Independent contractor (self-employed) or employee?",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openrn-medical-terminology",
+      "title": "Medical Terminology, 2nd ed., Ch. 1 Identifying Word Parts (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607453/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-1099-nec-faq",
+      "title": "Form 1099-NEC and independent contractors (FAQ: W-2 vs 1099-NEC)",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/faqs/small-business-self-employed-other-business/form-1099-nec-and-independent-contractors",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbi-nbk36548-abbrev",
+      "title": "Glossary for Evidence Tables (abbreviations: hx, dx, tx)",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK36548/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
     }
   ]
 }
