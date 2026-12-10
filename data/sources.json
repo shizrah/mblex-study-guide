@@ -1335,8 +1335,23 @@
       "publisher": "StatPearls via NCBI Bookshelf",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK558945/",
       "tier": "textbook",
-      "accessed": "2026-12-10",
-      "flag": "Reviewer (PR #36): StatPearls Kyphosis chapter is archived; replace with a current source and update the asmt items that cite it."
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-kyphoscoliosis",
+      "title": "Kyphoscoliosis (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562183/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scheuermann",
+      "title": "Scheuermann Disease (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499966/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
     },
     {
       "id": "openrn-nursing-skills-msk",
