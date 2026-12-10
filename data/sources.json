@@ -152,6 +152,62 @@
       "url": "https://www1.racgp.org.au/ajgp/2021/november/gait-assessment-in-general-practice",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbtmb-code-of-ethics",
+      "title": "Code of Ethics",
+      "publisher": "NCBTMB",
+      "url": "https://ncbtmb.org/code-of-ethics/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbtmb-standards-of-practice",
+      "title": "Standards of Practice",
+      "publisher": "NCBTMB",
+      "url": "https://ncbtmb.org/standards-of-practice/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-code-of-ethics",
+      "title": "ABMP's Code of Ethics for Massage Therapists",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/abmp-s-code-of-ethics-for-massage-therapists",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-transference",
+      "title": "Transference and Countertransference (Massage & Bodywork, Nov/Dec 2018)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2018/transference-and-countertransference",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-sexual-assault-2026",
+      "title": "How Therapists Can Protect Themselves from Sexual Assault (Massage & Bodywork, Autumn 2026)",
+      "publisher": "ABMP / Massage Ethics Council",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2026/how-therapists-can-protect-themselves-from-sexual-assault",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-model-practice-act",
+      "title": "Model Massage Therapy Practice Act",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2024/03/model_massage_therapy_practice_act.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wi-stat-460",
+      "title": "Wisconsin Statutes ch. 460, Massage Therapy and Bodywork Therapy (460.11-460.12)",
+      "publisher": "Wisconsin Legislature",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/460/12",
+      "tier": "official",
+      "accessed": "2026-12-10"
     }
   ]
 }

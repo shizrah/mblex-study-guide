@@ -3,51 +3,162 @@
   "facts": [
     {
       "id": "eth-f01",
-      "text": "Massage therapists do not diagnose, prescribe or perform joint manipulation. Self-care advice stays within training and state law.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Massage therapists do not diagnose. They work within their state's scope of practice and their training, and refer clients to other health professionals when needed.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form: massage therapists do not diagnose"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "III-IV: scope limits, refer"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "2: state scope, fully trained"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f02",
       "text": "The therapist holds more power, so the therapist is always responsible for boundaries.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "1: the therapeutic relationship is the therapist's responsibility"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(d): power differential"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f03",
-      "text": "Transference: the client's feelings toward the therapist. Countertransference: the therapist's toward the client.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Transference: the client projects unresolved feelings onto the therapist. Countertransference: the therapist lets their own unresolved feelings influence the relationship with the client.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "definitions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f04",
-      "text": "Avoid dual relationships (business, social, romantic). Waiting periods after care ends vary by state and code.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Avoid dual relationships (social, business, romantic) that could impair judgment or exploit the client. Rules after care ends vary by state and code; NCBTMB requires at least 6 months before any sexual relationship.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(d), definition of dual relationships"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XIV: 6-month minimum for sexual relationships"
+        },
+        {
+          "id": "abmp-sexual-assault-2026",
+          "note": "dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f05",
-      "text": "Sexual misconduct is zero tolerance. Stop and address a sexual remark; end the session if it continues; document it.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Sexual conduct with a client is never allowed. If a client makes a sexual comment, pause and restate the boundary; end the session if it continues; document it.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "8"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(b)"
+        },
+        {
+          "id": "abmp-sexual-assault-2026",
+          "note": "client sexual comments protocol; documentation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f06",
-      "text": "Share records only with written consent, except where law requires (court order, suspected abuse, threat of harm).",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Share client information only with the client's written consent, or when medically necessary or required by law. Exact rules vary by state.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "7"
+        },
+        {
+          "id": "wi-stat-460",
+          "note": "460.11(2)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f07",
       "text": "The client can withdraw consent at any time, including mid-session.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XI"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "5"
+        },
+        {
+          "id": "wi-stat-460",
+          "note": "460.11(1)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f08",
       "text": "State boards exist to protect the public.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "purpose: protect the health, safety and welfare of the public"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -55,71 +166,185 @@
       "id": "eth-c001",
       "front": "Can a massage therapist diagnose?",
       "back": "No. Describe what you notice and refer to a licensed healthcare provider",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form: massage therapists do not diagnose"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IV: refer to appropriate health professionals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c002",
       "front": "Power differential?",
       "back": "The therapist holds more power and is responsible for keeping boundaries",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(d)"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c003",
       "front": "Transference?",
-      "back": "The client projects feelings onto the therapist",
-      "sources": [],
-      "status": "needs-source"
+      "back": "The client projects unresolved feelings onto the therapist",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c004",
       "front": "Countertransference?",
-      "back": "The therapist projects feelings onto the client",
-      "sources": [],
-      "status": "needs-source"
+      "back": "The therapist lets their own unresolved feelings influence the relationship with the client",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c005",
       "front": "Dual relationship?",
       "back": "A second role with a client (friend, business partner, romantic) that blurs the professional one",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "definition of dual relationships"
+        },
+        {
+          "id": "abmp-sexual-assault-2026",
+          "note": "dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c006",
       "front": "Client makes a sexual comment. What do you do?",
-      "back": "Stop, state the boundary clearly, end the session if it continues, and document it",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Pause, restate the boundary and the purpose of the session, end it if the behavior continues, and document it",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(b)"
+        },
+        {
+          "id": "abmp-sexual-assault-2026",
+          "note": "client sexual comments protocol"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c007",
       "front": "Exceptions to confidentiality?",
-      "back": "Written client consent, court order, suspected abuse, threat of harm",
-      "sources": [],
-      "status": "needs-source"
+      "back": "The client's written consent, medical necessity, or when the law requires disclosure",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "7"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c008",
       "front": "Main purpose of a state massage board?",
       "back": "Protect the public",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "purpose: protect the health, safety and welfare of the public"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c009",
       "front": "Can informed consent be withdrawn?",
       "back": "Yes, at any time, even mid-session",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XI"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "5"
+        },
+        {
+          "id": "wi-stat-460",
+          "note": "460.11(1)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c010",
       "front": "Examples of practicing outside scope?",
-      "back": "Diagnosing, prescribing medication or supplements, joint manipulation",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Diagnosing, psychoanalyzing a client, or using techniques you aren't trained or credentialed for",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form: massage therapists do not diagnose"
+        },
+        {
+          "id": "abmp-transference",
+          "note": "psychoanalyzing is out of scope"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "2: only techniques you are trained and credentialed for"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -134,8 +359,20 @@
       ],
       "answer": 0,
       "explanation": "Diagnosis is outside massage scope.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form: massage therapists do not diagnose"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IV"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q002",
@@ -148,8 +385,15 @@
       ],
       "answer": 0,
       "explanation": "Feelings flowing from client to therapist are transference.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q003",
@@ -162,8 +406,16 @@
       ],
       "answer": 0,
       "explanation": "Bartering adds a business role on top of the therapeutic one.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "definition of dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q004",
@@ -175,8 +427,20 @@
       ],
       "answer": 0,
       "explanation": "Release of records requires written consent.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX: disclosure requested by the client in writing"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "7"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q005",
@@ -189,8 +453,16 @@
       ],
       "answer": 0,
       "explanation": "Boards and laws exist for public protection.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "purpose: protect the health, safety and welfare of the public"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q006",
@@ -202,8 +474,20 @@
       ],
       "answer": 0,
       "explanation": "The power differential puts it on the therapist.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "1"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(d)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }

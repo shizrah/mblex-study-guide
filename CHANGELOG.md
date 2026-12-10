@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Sourced all 24 Ethics (`eth`) items: 7 new sources (NCBTMB, ABMP, FSMTB Model Practice Act, Wisconsin statute). Scope, dual-relationship, confidentiality and countertransference wording corrected to match sources. Research note: `research/eth/2026-12-10-source-check.md`.
 - Sourced all 24 Assessment (`asmt`) items: 9 new sources, items moved from `needs-source` to `draft`. Palpation, SOAP-goals and plumb-line wording corrected to match sources. Research note: `research/asmt/2026-12-10-source-check.md`.
 
 ## [0.1.0] - 2026-12-10
