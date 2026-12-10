@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- OpenStax put on hold for agents (its pages now show CC BY-NC-SA and restrict AI use): no new reading or images until the licence is clarified; runbooks and `docs/sources-and-citations.md` point to StatPearls, NIH/CDC, Gray's Anatomy (PD) and Wikimedia PD/CC BY instead.
+
 ### Added
 - Professional practice sprint, batch 2: terminology and strategic-planning study notes, 19 flashcards and 17 questions (records, insurance, HIPAA, policies, premises and table safety, draping, SWOT and SMART goals, medical word parts); 2 new SCORE sources. Area now at target: 8 topics, 50 flashcards, 45 questions.
 - Anatomy & physiology (`ap`) at target: 35 questions (+27), 70 flashcards (+59), 9 study-note topics (+8) covering planes and cavities, tissues and homeostasis, skin, bones, muscle tissue, nervous system, heart, blood and lymph, breathing, digestion, hormones and kidneys. 29 new OpenStax Anatomy and Physiology 2e sources, each claim checked against the section text.
