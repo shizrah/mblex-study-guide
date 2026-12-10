@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Anatomy & physiology (`ap`) at target: 35 questions (+27), 70 flashcards (+59), 9 study-note topics (+8) covering planes and cavities, tissues and homeostasis, skin, bones, muscle tissue, nervous system, heart, blood and lymph, breathing, digestion, hormones and kidneys. 29 new OpenStax Anatomy and Physiology 2e sources, each claim checked against the section text.
 - Batched daily agent runs: researcher 2 to 3 topics, writer every waiting note, reviewer 40 items, illustrator 2 diagrams; writer and reviewer exit at once when idle; builder pauses itself when its backlog is empty. New digest agent sends one daily summary (`docs/agents/digest.md`); per-run notifications are off. `docs/agents/focus.json` lets the owner's weak areas jump the queues.
 - Run budget: at most 6 agent runs a day (researcher twice daily, writer and illustrator daily, reviewer and builder on alternate days, freshness monthly); an agent with an unfinished PR finishes it instead of starting new work. Pause/resume procedure in `docs/agents/schedule.md`.
 - Illustrator queue skips diagram ids reserved by another thread (`reserved` in `docs/agents/visual-backlog.json`); runbook notes the stepped-animation classes to keep.

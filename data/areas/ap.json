@@ -21,6 +21,252 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "ap-t02",
+      "title": "Body planes, cavities and membranes",
+      "diagram": "kin-planes",
+      "body": [
+        "The sagittal plane divides the body into right and left parts. Through the exact midline it is the midsagittal (median) plane.",
+        "The frontal (coronal) plane divides the body into anterior and posterior parts. The transverse (horizontal) plane divides it into superior and inferior parts and gives cross sections.",
+        "The dorsal (posterior) cavity holds the cranial cavity (brain) and the spinal or vertebral cavity (spinal cord).",
+        "The ventral (anterior) cavity holds the thoracic cavity (lungs, and the heart in the mediastinum) and the abdominopelvic cavity, the largest cavity. The diaphragm separates them.",
+        "Serous membranes line these cavities: pleura around the lungs, pericardium around the heart, peritoneum in the abdominopelvic cavity. Their thin fluid cushions organs and reduces friction as they move.",
+        "The abdomen is mapped as four quadrants or nine regions."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "planes; cavities; serous membranes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t03",
+      "title": "Organization, homeostasis and tissues",
+      "body": [
+        "Levels of organization, small to large: atoms and molecules, organelles, cells, tissues, organs, organ systems, the organism.",
+        "Homeostasis keeps conditions such as body temperature near a set point. Negative feedback reverses a change (sweating when hot). Positive feedback intensifies a change until an end point (childbirth).",
+        "Mitochondria convert energy from nutrients into ATP (adenosine triphosphate), the cell's usable energy.",
+        "Epithelial tissue covers surfaces, lines organs and passages, and forms glands. Connective tissue supports, connects and protects; it includes tendons, ligaments, cartilage, bone, fat, blood and lymph.",
+        "Collagen fibres give tendons and ligaments their tensile strength. Cartilage has no blood vessels, so it heals slowly.",
+        "Muscle tissue contracts; nervous tissue carries signals."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-2"
+        },
+        {
+          "id": "openstax-ap2e-1-5"
+        },
+        {
+          "id": "openstax-ap2e-3-2"
+        },
+        {
+          "id": "openstax-ap2e-4-1"
+        },
+        {
+          "id": "openstax-ap2e-4-2"
+        },
+        {
+          "id": "openstax-ap2e-4-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t04",
+      "title": "Skin (integumentary system)",
+      "body": [
+        "The epidermis is avascular, keratinized epithelium. Thin skin has four layers, deep to superficial: stratum basale, spinosum, granulosum, corneum. Thick skin on the palms and soles adds the stratum lucidum.",
+        "Melanocytes make melanin, which colours skin and hair and protects living cells from ultraviolet (UV) light.",
+        "The dermis (papillary and reticular layers) is connective tissue with collagen and elastin, blood and lymph vessels, nerves, hair follicles and glands.",
+        "The hypodermis (subcutaneous layer) is loose connective tissue and fat. It stores fat, cushions and insulates.",
+        "Eccrine sweat glands cool the body. Sebaceous glands release sebum that lubricates and waterproofs skin and hair. Arrector pili are smooth muscles that raise hairs when the sympathetic system fires.",
+        "Skin protects, senses, helps regulate temperature and makes vitamin D in sunlight. Meissner (tactile) corpuscles sense light touch; Pacinian (lamellated) corpuscles sense vibration."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1"
+        },
+        {
+          "id": "openstax-ap2e-5-2"
+        },
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t05",
+      "title": "Skeletal system",
+      "body": [
+        "Functions: support, protection, movement (bones act as levers), storage of calcium and phosphorus, blood cell production (hematopoiesis) in red marrow, and fat storage in yellow marrow.",
+        "206 bones. Axial (80): skull, vertebral column, thoracic cage. Appendicular (126): the limbs and the girdles that attach them.",
+        "Shapes: long (femur, humerus, phalanges), short (carpals and tarsals only), flat (cranial bones, scapula, sternum, ribs), irregular (vertebrae, some facial bones), sesamoid (patella, formed in a tendon).",
+        "A long bone has a shaft (diaphysis) with a marrow-filled medullary cavity, and ends (epiphyses) of spongy bone. The periosteum covers the outside; tendons and ligaments attach to it.",
+        "Osteoblasts build bone, osteoclasts break it down (resorption) and osteocytes maintain mature bone."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-1"
+        },
+        {
+          "id": "openstax-ap2e-6-2"
+        },
+        {
+          "id": "openstax-ap2e-6-3"
+        },
+        {
+          "id": "openstax-ap2e-7-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t06",
+      "title": "Muscle tissue",
+      "diagram": "ap-sliding-filament",
+      "body": [
+        "Skeletal muscle: striated, voluntary, many nuclei per fibre, attached to bones. It moves the body, produces heat and protects organs.",
+        "Cardiac muscle: striated, branched, involuntary, found only in the heart. Intercalated discs link cells so they contract together. Pacemaker cells set the rate; the autonomic nervous system speeds or slows it.",
+        "Smooth muscle: no striations, involuntary, in the walls of hollow organs (stomach, intestines, bladder, uterus), blood vessels and airways.",
+        "Connective tissue wraps each level of a skeletal muscle: epimysium around the whole muscle, perimysium around each bundle (fascicle), endomysium around each fibre.",
+        "A nerve signal releases calcium from the sarcoplasmic reticulum, which starts contraction; ATP powers the myosin cross-bridges that pull actin."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-4"
+        },
+        {
+          "id": "openstax-ap2e-10-2"
+        },
+        {
+          "id": "openstax-ap2e-10-3"
+        },
+        {
+          "id": "openstax-ap2e-10-7"
+        },
+        {
+          "id": "openstax-ap2e-10-8"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t07",
+      "title": "Nervous system",
+      "diagram": "kin-reflex-arc",
+      "body": [
+        "The central nervous system (CNS) is the brain and spinal cord. The peripheral nervous system (PNS) is everything else, including 12 pairs of cranial nerves and 31 pairs of spinal nerves.",
+        "The somatic system handles conscious sensation and voluntary skeletal muscle. The autonomic system controls smooth muscle, cardiac muscle and glands without conscious control.",
+        "Sympathetic outflow is thoracolumbar; parasympathetic outflow is craniosacral.",
+        "A neuron receives signals on its dendrites and sends them along a single axon. Myelin, made by glial cells, insulates many axons.",
+        "Brain regions: cerebrum, diencephalon (thalamus and hypothalamus, which regulates homeostasis), brain stem and cerebellum. Meninges, outer to inner: dura mater, arachnoid mater, pia mater.",
+        "Plexuses: cervical (neck; phrenic nerve to the diaphragm), brachial (arm), lumbar (anterior leg), sacral (posterior leg; sciatic nerve = tibial + fibular).",
+        "Receptors: mechanoreceptors (touch, pressure), thermoreceptors, nociceptors (pain), proprioceptors such as muscle spindles (muscle stretch) and Golgi tendon organs (tendon stretch)."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-1"
+        },
+        {
+          "id": "openstax-ap2e-12-2"
+        },
+        {
+          "id": "openstax-ap2e-13-2"
+        },
+        {
+          "id": "openstax-ap2e-13-3"
+        },
+        {
+          "id": "openstax-ap2e-13-4"
+        },
+        {
+          "id": "openstax-ap2e-14-1"
+        },
+        {
+          "id": "openstax-ap2e-15-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t08",
+      "title": "Heart, blood vessels, blood and lymph",
+      "diagram": "ap-lymph-flow",
+      "body": [
+        "The heart has four chambers: atria receive blood, ventricles pump it. Wall layers: epicardium, myocardium (thickest, cardiac muscle), endocardium.",
+        "Right side: venae cavae to right atrium, through the tricuspid valve to the right ventricle, then the pulmonary trunk to the lungs (pulmonary circuit).",
+        "Left side: pulmonary veins to left atrium, through the mitral (bicuspid) valve to the left ventricle, then the aorta to the body (systemic circuit).",
+        "Arteries carry blood away from the heart, capillaries exchange nutrients and wastes, veins return blood. Limb veins have valves; the skeletal muscle pump and breathing help venous return.",
+        "Blood is plasma plus formed elements: red blood cells (erythrocytes), white blood cells (leukocytes) and platelets.",
+        "Lymph from the right head, right thorax and right arm drains via the right lymphatic duct to the right subclavian vein; the rest drains via the thoracic duct to the left subclavian vein. Lymph nodes filter lymph and swell during infection."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-18-1"
+        },
+        {
+          "id": "openstax-ap2e-19-1"
+        },
+        {
+          "id": "openstax-ap-20-1"
+        },
+        {
+          "id": "openstax-ap2e-20-2"
+        },
+        {
+          "id": "openstax-ap2e-21-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-t09",
+      "title": "Breathing, digestion, hormones and kidneys",
+      "body": [
+        "Air passes the nasal cavity, pharynx, larynx, trachea, bronchi and bronchioles to the alveoli, where gas exchange happens.",
+        "Quiet inhalation uses the diaphragm and external intercostals. Quiet exhalation is passive (elastic recoil). Forced breathing adds accessory muscles such as the scalenes (in) and the abdominal obliques (out).",
+        "The alimentary canal runs mouth, pharynx, esophagus, stomach, small intestine, large intestine. Waves of peristalsis push food along.",
+        "Hormones travel in the blood, so endocrine signals act more slowly than nerve signals. Glands include the pituitary, thyroid, parathyroid, adrenal and pineal.",
+        "Adrenal medulla: epinephrine and norepinephrine (fight or flight). Adrenal cortex: cortisol and other steroids for the long-term stress response.",
+        "The kidneys are retroperitoneal, against the posterior abdominal wall, protected by muscle, fat and the lower ribs. Nephrons make urine."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-22-1"
+        },
+        {
+          "id": "openstax-ap2e-22-3"
+        },
+        {
+          "id": "openstax-ap2e-23-1"
+        },
+        {
+          "id": "openstax-ap2e-23-3"
+        },
+        {
+          "id": "openstax-ap2e-17-1"
+        },
+        {
+          "id": "openstax-ap2e-17-6"
+        },
+        {
+          "id": "openstax-ap2e-25-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -281,6 +527,720 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "ap-c012",
+      "front": "What is the midsagittal (median) plane?",
+      "back": "A sagittal plane through the midline, giving equal right and left halves",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c013",
+      "front": "Where does gas exchange happen in the lungs?",
+      "back": "In the alveoli (respiratory zone)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-22-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c014",
+      "front": "The transverse plane divides the body into?",
+      "back": "Superior and inferior parts (cross sections)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c015",
+      "front": "Two parts of the dorsal (posterior) cavity?",
+      "back": "Cranial cavity (brain) and spinal or vertebral cavity (spinal cord)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c016",
+      "front": "What separates the thoracic and abdominopelvic cavities?",
+      "back": "The diaphragm",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c017",
+      "front": "Peristalsis?",
+      "back": "Waves of muscle contraction that push food through the digestive tract",
+      "sources": [
+        {
+          "id": "openstax-ap2e-23-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c018",
+      "front": "Serous membrane around the lungs?",
+      "back": "Pleura",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c019",
+      "front": "Serous membrane around the heart?",
+      "back": "Pericardium",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c020",
+      "front": "Serous membrane of the abdominopelvic cavity?",
+      "back": "Peritoneum",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c021",
+      "front": "What does serous fluid do?",
+      "back": "Cushions organs and reduces friction as they move",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c022",
+      "front": "Levels of organization, small to large?",
+      "back": "Atoms and molecules, organelles, cells, tissues, organs, organ systems, organism",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c023",
+      "front": "Negative feedback?",
+      "back": "Reverses a change to bring a value back toward its set point (e.g. sweating when hot)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-5"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c024",
+      "front": "Example of normal positive feedback?",
+      "back": "Childbirth (also the response to blood loss); it intensifies a change until an end point",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-5"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c025",
+      "front": "Function of epithelial tissue?",
+      "back": "Covers body surfaces, lines organs and passages, forms glands",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c026",
+      "front": "Why does cartilage heal slowly?",
+      "back": "It is avascular; nutrients must diffuse through the matrix",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c027",
+      "front": "Is quiet exhalation active or passive?",
+      "back": "Passive: the lungs recoil elastically as the diaphragm relaxes",
+      "sources": [
+        {
+          "id": "openstax-ap2e-22-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c028",
+      "front": "What do mitochondria do?",
+      "back": "Convert energy from nutrients into ATP, the cell's usable energy",
+      "sources": [
+        {
+          "id": "openstax-ap2e-3-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c029",
+      "front": "Epidermis layers in thin skin, deep to superficial?",
+      "back": "Stratum basale, spinosum, granulosum, corneum (thick skin adds the lucidum)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c030",
+      "front": "What do melanocytes make, and why?",
+      "back": "Melanin; it colours skin and protects living cells from UV light",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c031",
+      "front": "Which duct drains most of the body's lymph?",
+      "back": "Thoracic duct, into the left subclavian vein",
+      "sources": [
+        {
+          "id": "openstax-ap2e-21-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c032",
+      "front": "Hypodermis: made of and does what?",
+      "back": "Loose connective tissue and fat; stores fat, cushions, insulates",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1"
+        },
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c033",
+      "front": "Eccrine sweat glands?",
+      "back": "Make watery sweat for cooling (thermoregulation)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c034",
+      "front": "Sebaceous glands?",
+      "back": "Release sebum that lubricates and waterproofs skin and hair",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c035",
+      "front": "Arrector pili?",
+      "back": "Smooth muscles that raise hairs, triggered by the sympathetic system",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c036",
+      "front": "Meissner (tactile) corpuscle detects?",
+      "back": "Light touch",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c037",
+      "front": "Pacinian (lamellated) corpuscle detects?",
+      "back": "Vibration",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c038",
+      "front": "Which vitamin does skin make in sunlight?",
+      "back": "Vitamin D",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c039",
+      "front": "Functions of the skeleton?",
+      "back": "Support, protection, movement, mineral storage, blood cell production, fat storage",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c040",
+      "front": "Red vs yellow marrow?",
+      "back": "Red makes blood cells (hematopoiesis); yellow stores fat",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c041",
+      "front": "What helps venous return from the legs?",
+      "back": "The skeletal muscle pump squeezing veins, with valves preventing backflow",
+      "sources": [
+        {
+          "id": "openstax-ap2e-20-2"
+        },
+        {
+          "id": "openstax-ap-20-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c042",
+      "front": "Where are the only short bones?",
+      "back": "Carpals (wrist) and tarsals (ankle)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c043",
+      "front": "Sesamoid bone everyone has?",
+      "back": "Patella (kneecap)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c044",
+      "front": "Shaft of a long bone?",
+      "back": "Diaphysis (contains the medullary cavity)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c045",
+      "front": "Adrenal medulla vs adrenal cortex hormones?",
+      "back": "Medulla: epinephrine and norepinephrine (fight or flight). Cortex: cortisol (long-term stress)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-17-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c046",
+      "front": "Membrane covering the outside of bone?",
+      "back": "Periosteum; tendons and ligaments attach to it",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c047",
+      "front": "Osteoblast vs osteoclast?",
+      "back": "Osteoblast builds bone; osteoclast breaks it down (resorption)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c048",
+      "front": "Muscles of quiet inhalation?",
+      "back": "Diaphragm and external intercostals",
+      "sources": [
+        {
+          "id": "openstax-ap2e-22-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c049",
+      "front": "Three types of muscle tissue?",
+      "back": "Skeletal, cardiac, smooth",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c050",
+      "front": "Which muscle types are striated?",
+      "back": "Skeletal and cardiac",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c051",
+      "front": "Intercalated discs?",
+      "back": "Junctions between cardiac muscle cells that let the heart contract as one pump",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-7"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c052",
+      "front": "Where is smooth muscle found?",
+      "back": "Walls of hollow organs (stomach, intestines, bladder, uterus), blood vessels and airways",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-8"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c053",
+      "front": "What sets the heart rate?",
+      "back": "Pacemaker cells; the autonomic nervous system speeds or slows them",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-7"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c054",
+      "front": "Muscle connective tissue layers, outer to inner?",
+      "back": "Epimysium (muscle), perimysium (fascicle), endomysium (fibre)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c055",
+      "front": "What starts and powers muscle contraction?",
+      "back": "Calcium released from the sarcoplasmic reticulum starts it; ATP powers cross-bridge cycling",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c056",
+      "front": "CNS vs PNS?",
+      "back": "CNS: brain and spinal cord. PNS: all other nerves",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c057",
+      "front": "Somatic vs autonomic nervous system?",
+      "back": "Somatic: conscious sensation, voluntary skeletal muscle. Autonomic: involuntary control of smooth and cardiac muscle and glands",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c058",
+      "front": "Dendrite vs axon?",
+      "back": "Dendrites receive signals; the single axon sends the impulse to target cells",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c059",
+      "front": "Myelin?",
+      "back": "Insulating wrap around many axons, made by glial cells",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c060",
+      "front": "Pairs of cranial nerves and spinal nerves?",
+      "back": "12 cranial, 31 spinal",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c061",
+      "front": "Brain region that regulates homeostasis?",
+      "back": "Hypothalamus (directs the autonomic and endocrine systems)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c062",
+      "front": "Meninges, outer to inner?",
+      "back": "Dura mater, arachnoid mater, pia mater",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c063",
+      "front": "Which plexus supplies the arm?",
+      "back": "Brachial plexus",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c064",
+      "front": "The sciatic nerve combines which two nerves?",
+      "back": "Tibial and fibular",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c065",
+      "front": "Muscle spindle vs Golgi tendon organ?",
+      "back": "Spindle senses muscle stretch; Golgi tendon organ senses tendon stretch",
+      "sources": [
+        {
+          "id": "openstax-ap2e-14-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c066",
+      "front": "Nociceptor?",
+      "back": "A pain receptor",
+      "sources": [
+        {
+          "id": "openstax-ap2e-14-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c067",
+      "front": "Path of blood through the right heart?",
+      "back": "Venae cavae, right atrium, tricuspid valve, right ventricle, pulmonary trunk, lungs",
+      "sources": [
+        {
+          "id": "openstax-ap2e-19-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c068",
+      "front": "Path of blood through the left heart?",
+      "back": "Pulmonary veins, left atrium, mitral (bicuspid) valve, left ventricle, aorta",
+      "sources": [
+        {
+          "id": "openstax-ap2e-19-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c069",
+      "front": "Thickest layer of the heart wall?",
+      "back": "Myocardium (cardiac muscle)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-19-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-c070",
+      "front": "Formed elements of blood?",
+      "back": "Red blood cells (erythrocytes), white blood cells (leukocytes), platelets",
+      "sources": [
+        {
+          "id": "openstax-ap2e-18-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -444,6 +1404,539 @@
         {
           "id": "openstax-ap2e-1-6",
           "note": "proximal and distal"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q009",
+      "stem": "The kidneys sit between the parietal peritoneum and the posterior abdominal wall. This position is called:",
+      "options": [
+        "Retroperitoneal",
+        "Intraperitoneal",
+        "Mediastinal",
+        "Subcutaneous"
+      ],
+      "answer": 0,
+      "explanation": "They lie behind the peritoneum, protected by muscle, fat and the lower ribs.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-25-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q010",
+      "stem": "Which cavity contains the brain?",
+      "options": [
+        "Cranial",
+        "Vertebral",
+        "Thoracic",
+        "Abdominopelvic"
+      ],
+      "answer": 0,
+      "explanation": "The cranial cavity is part of the dorsal (posterior) cavity; the vertebral cavity holds the spinal cord.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q011",
+      "stem": "Compared with nerve signals, hormone signals generally:",
+      "options": [
+        "Act more slowly, because hormones travel in the blood",
+        "Act faster, because they skip synapses",
+        "Only affect skeletal muscle",
+        "Travel along axons"
+      ],
+      "answer": 0,
+      "explanation": "Endocrine signalling takes more time than neural signalling.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-17-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q012",
+      "stem": "The serous membrane that surrounds the lungs is the:",
+      "options": [
+        "Pleura",
+        "Pericardium",
+        "Peritoneum",
+        "Periosteum"
+      ],
+      "answer": 0,
+      "explanation": "Pleura: lungs. Pericardium: heart. Peritoneum: abdominopelvic organs. Periosteum covers bone.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6"
+        },
+        {
+          "id": "openstax-ap2e-6-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q013",
+      "stem": "A client becomes hot during a session and starts to sweat, which cools the body back toward normal. This is an example of:",
+      "options": [
+        "Negative feedback",
+        "Positive feedback",
+        "A voluntary reflex",
+        "Sympathetic failure"
+      ],
+      "answer": 0,
+      "explanation": "Negative feedback reverses a deviation from the set point.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-5"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q014",
+      "stem": "Which tissue type covers body surfaces and lines body cavities and passages?",
+      "options": [
+        "Epithelial",
+        "Connective",
+        "Muscle",
+        "Nervous"
+      ],
+      "answer": 0,
+      "explanation": "Epithelium covers and lines surfaces and forms glands.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-2"
+        },
+        {
+          "id": "openstax-ap2e-4-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q015",
+      "stem": "A client asks why their knee cartilage injury is taking so long to heal. The best explanation is that cartilage:",
+      "options": [
+        "Has no direct blood supply",
+        "Contains no living cells",
+        "Is constantly replaced by muscle",
+        "Is the hardest tissue in the body"
+      ],
+      "answer": 0,
+      "explanation": "Cartilage is avascular, so nutrients must diffuse through the matrix to the chondrocytes.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q016",
+      "stem": "Which layer stores fat, cushions underlying structures and insulates the body?",
+      "options": [
+        "Hypodermis",
+        "Dermis",
+        "Epidermis",
+        "Stratum corneum"
+      ],
+      "answer": 0,
+      "explanation": "The hypodermis (subcutaneous layer) is mainly loose connective and fatty tissue.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-1"
+        },
+        {
+          "id": "openstax-ap2e-5-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q017",
+      "stem": "Which skin receptor responds mainly to vibration?",
+      "options": [
+        "Pacinian (lamellated) corpuscle",
+        "Meissner (tactile) corpuscle",
+        "Merkel cell",
+        "Muscle spindle"
+      ],
+      "answer": 0,
+      "explanation": "Meissner corpuscles sense light touch; Pacinian corpuscles sense vibration.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-3"
+        },
+        {
+          "id": "openstax-ap2e-14-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q018",
+      "stem": "A client in a cool room develops goose bumps. The arrector pili contract in response to the:",
+      "options": [
+        "Sympathetic nervous system",
+        "Parasympathetic nervous system",
+        "Somatic motor nerves",
+        "Sebaceous glands"
+      ],
+      "answer": 0,
+      "explanation": "Arrector pili are smooth muscles driven by sympathetic signals.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-5-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q019",
+      "stem": "Blood cells are produced in:",
+      "options": [
+        "Red bone marrow",
+        "Yellow bone marrow",
+        "The periosteum",
+        "Compact bone"
+      ],
+      "answer": 0,
+      "explanation": "Red marrow is where hematopoiesis occurs; yellow marrow stores fat.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q020",
+      "stem": "The carpals and tarsals are classified as:",
+      "options": [
+        "Short bones",
+        "Long bones",
+        "Flat bones",
+        "Sesamoid bones"
+      ],
+      "answer": 0,
+      "explanation": "Short bones are cube-like; the only ones are the carpals and tarsals.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q021",
+      "stem": "Which cell breaks down bone tissue?",
+      "options": [
+        "Osteoclast",
+        "Osteoblast",
+        "Osteocyte",
+        "Chondrocyte"
+      ],
+      "answer": 0,
+      "explanation": "Osteoclasts resorb bone; osteoblasts build it; osteocytes maintain it; chondrocytes are cartilage cells.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-6-3"
+        },
+        {
+          "id": "openstax-ap2e-4-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q022",
+      "stem": "Which muscle tissue is striated but involuntary?",
+      "options": [
+        "Cardiac",
+        "Skeletal",
+        "Smooth"
+      ],
+      "answer": 0,
+      "explanation": "Skeletal is striated and voluntary; smooth is involuntary without striations; cardiac is striated and involuntary.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-4-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q023",
+      "stem": "Smooth muscle is found in the:",
+      "options": [
+        "Walls of the stomach and blood vessels",
+        "Biceps brachii",
+        "Muscles attached to the skull",
+        "Heart wall"
+      ],
+      "answer": 0,
+      "explanation": "Smooth muscle lines hollow organs and vessels. The heart wall is cardiac muscle.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-8"
+        },
+        {
+          "id": "openstax-ap2e-10-7"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q024",
+      "stem": "The connective tissue that wraps a bundle (fascicle) of muscle fibres is the:",
+      "options": [
+        "Perimysium",
+        "Epimysium",
+        "Endomysium",
+        "Periosteum"
+      ],
+      "answer": 0,
+      "explanation": "Epimysium wraps the whole muscle, perimysium each fascicle, endomysium each fibre.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q025",
+      "stem": "Which ion, released from the sarcoplasmic reticulum, starts skeletal muscle contraction?",
+      "options": [
+        "Calcium",
+        "Potassium",
+        "Chloride",
+        "Iron"
+      ],
+      "answer": 0,
+      "explanation": "Calcium release starts contraction; ATP sustains cross-bridge cycling.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q026",
+      "stem": "The brain and spinal cord together make up the:",
+      "options": [
+        "Central nervous system",
+        "Peripheral nervous system",
+        "Autonomic nervous system",
+        "Somatic nervous system"
+      ],
+      "answer": 0,
+      "explanation": "The CNS is the brain and spinal cord; the PNS is everything else.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q027",
+      "stem": "Which part of a neuron carries the impulse away from the cell body to target cells?",
+      "options": [
+        "Axon",
+        "Dendrite",
+        "Myelin",
+        "Synapse"
+      ],
+      "answer": 0,
+      "explanation": "Dendrites receive; the single axon propagates the impulse.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-12-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q028",
+      "stem": "Which nerve is formed from the tibial and fibular nerves?",
+      "options": [
+        "Sciatic",
+        "Femoral",
+        "Radial",
+        "Phrenic"
+      ],
+      "answer": 0,
+      "explanation": "The sciatic nerve comes from the sacral plexus and combines the tibial and fibular nerves.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-4"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q029",
+      "stem": "Which receptor senses stretch within a skeletal muscle?",
+      "options": [
+        "Muscle spindle",
+        "Golgi tendon organ",
+        "Nociceptor",
+        "Meissner corpuscle"
+      ],
+      "answer": 0,
+      "explanation": "Muscle spindles sense muscle stretch; Golgi tendon organs sense tendon stretch.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-14-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q030",
+      "stem": "Which heart chamber pumps blood into the aorta?",
+      "options": [
+        "Left ventricle",
+        "Right ventricle",
+        "Left atrium",
+        "Right atrium"
+      ],
+      "answer": 0,
+      "explanation": "The left ventricle is the main pump of the systemic circuit.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-19-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q031",
+      "stem": "Blood leaving the right ventricle goes next to the:",
+      "options": [
+        "Lungs, through the pulmonary trunk",
+        "Body, through the aorta",
+        "Left atrium, directly",
+        "Brain, through the carotid arteries"
+      ],
+      "answer": 0,
+      "explanation": "The right ventricle pumps deoxygenated blood into the pulmonary trunk toward the lungs.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-19-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q032",
+      "stem": "A client asks why walking helps move blood back up from the legs. The best explanation is that:",
+      "options": [
+        "Contracting leg muscles squeeze the veins, and valves stop backflow",
+        "Arteries in the legs pull blood upward",
+        "The lymph nodes pump blood toward the heart",
+        "Gravity helps venous blood rise"
+      ],
+      "answer": 0,
+      "explanation": "The skeletal muscle pump raises venous pressure, and one-way valves keep blood moving toward the heart.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-20-2"
+        },
+        {
+          "id": "openstax-ap-20-1"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q033",
+      "stem": "During quiet breathing, exhalation happens mainly by:",
+      "options": [
+        "Elastic recoil of the lungs",
+        "Contraction of the diaphragm",
+        "Contraction of the scalenes",
+        "Contraction of the external intercostals"
+      ],
+      "answer": 0,
+      "explanation": "Normal expiration is passive; the diaphragm and external intercostals work during inhalation.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-22-3"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q034",
+      "stem": "Which hormone does the adrenal cortex release in the long-term stress response?",
+      "options": [
+        "Cortisol",
+        "Epinephrine",
+        "Melatonin",
+        "Insulin"
+      ],
+      "answer": 0,
+      "explanation": "The adrenal cortex releases cortisol; the adrenal medulla releases epinephrine and norepinephrine.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-17-6"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q035",
+      "stem": "Which brain region regulates homeostasis and directs the autonomic and endocrine systems?",
+      "options": [
+        "Hypothalamus",
+        "Cerebellum",
+        "Thalamus",
+        "Pons"
+      ],
+      "answer": 0,
+      "explanation": "The hypothalamus is the executive region for the autonomic nervous system and the endocrine system.",
+      "sources": [
+        {
+          "id": "openstax-ap2e-13-2"
         }
       ],
       "status": "draft",
