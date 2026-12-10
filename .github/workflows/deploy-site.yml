@@ -1,0 +1,83 @@
+name: Deploy site
+
+# After "Validate content" passes on main, build the guide and the agent
+# dashboard and push them to shizrah/shizrah_dev, whose own Pages workflow then
+# publishes https://shizrah.github.io/shizrah_dev/mblex-study-guide/.
+# Needs the SITE_DEPLOY_TOKEN secret (fine-grained token, Contents: read and
+# write on shizrah/shizrah_dev only). See docs/site-deploy.md.
+
+on:
+  workflow_run:
+    workflows: ["Validate content"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      CI_URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - name: Check the deploy token
+        id: token
+        env:
+          T: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then
+            echo "::warning title=deploy-site::SITE_DEPLOY_TOKEN is not set, so nothing was deployed. See docs/site-deploy.md."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-python@v5
+        if: steps.token.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - name: Build guide and dashboard
+        if: steps.token.outputs.ok == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/validate.py
+          python3 scripts/build.py
+          python3 scripts/build_dashboard.py --snapshot
+      - name: Check out the site repo
+        if: steps.token.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: shizrah/shizrah_dev
+          token: ${{ secrets.SITE_DEPLOY_TOKEN }}
+          path: site
+      - name: Copy into the site and push
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          MSG="$(git log -1 --format=%s "$SHA")"
+          RESULT=$(python3 scripts/deploy_site.py site --commit "$SHA" --message "$MSG" --run-url "$CI_URL")
+          cd site
+          git config user.name "mblex-deploy[bot]"
+          git config user.email "mblex-deploy@users.noreply.github.com"
+          git add mblex-study-guide
+          git commit -m "mblex: deploy ${SHA:0:7} ($RESULT)" -m "$MSG" -m "From https://github.com/${{ github.repository }}/commit/$SHA"
+          pushed=no
+          for i in 1 2 3 4; do
+            if git push origin HEAD:main; then pushed=yes; break; fi
+            sleep $((i * 5)); git pull --rebase origin main
+          done
+          [ "$pushed" = yes ] || { echo "::error title=deploy-site::Could not push to shizrah/shizrah_dev"; exit 1; }
+          echo "### Site deploy" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pushed \`${SHA:0:7}\` to shizrah/shizrah_dev (site files $RESULT). Pages publishes it in about a minute." >> "$GITHUB_STEP_SUMMARY"
