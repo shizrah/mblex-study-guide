@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Research
+- Research notes (depth): postural assessment (four non-structural sagittal postures, flexible vs structural, scoliosis 10-degree line, replacement sources for the archived StatPearls Kyphosis chapter), transference and countertransference (signs, positive countertransference, supervision), and range-of-motion testing (resisted test interpretation, springy block and spasm end feels, strain pain pattern). 59 proposed items waiting for the writer.
+
 ### Changed
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
