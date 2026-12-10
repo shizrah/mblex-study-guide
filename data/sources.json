@@ -1554,6 +1554,190 @@
       "accessed": "2026-12-10"
     },
     {
+      "id": "abmp-essential-effleurage-2017",
+      "title": "Essential Effleurage (Massage & Bodywork, Sep/Oct 2017)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2017/essential-effleurage-key-smooth-transitions",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-chair-swedish-2015",
+      "title": "Using Swedish Massage Techniques in Chair Massage (Massage & Bodywork, Nov/Dec 2015)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2015/using-swedish-massage-techniques-chair-massage",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "callaghan-1993-athlete-massage",
+      "title": "The role of massage in the management of the athlete: a review (Br J Sports Med 1993;27(1))",
+      "publisher": "Callaghan MJ, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1332102/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-massage",
+      "title": "Massage Therapy: What You Need To Know",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-cancer-complementary",
+      "title": "Cancer and Complementary Health Approaches: What You Need To Know",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-chronic-pain-digest",
+      "title": "Complementary Health Approaches for Chronic Pain: What the Science Says",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/providers/digest/complementary-health-approaches-for-chronic-pain-science",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-reiki",
+      "title": "Reiki",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/reiki",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "moyer-2004-meta",
+      "title": "A meta-analysis of massage therapy research (Psychol Bull 2004;130(1):3)",
+      "publisher": "Moyer CA, Rounds J, Hannum JW, via PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14717648/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "moyer-2011-cortisol",
+      "title": "Does massage therapy reduce cortisol? A comprehensive quantitative review (J Bodyw Mov Ther 2011;15(1):3)",
+      "publisher": "Moyer CA et al., via PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21147413/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "dakic-2023-massage-performance",
+      "title": "The Effects of Massage Therapy on Sport and Exercise Performance: A Systematic Review (Sports 2023;11(6):110)",
+      "publisher": "Dakic M et al., via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10302181/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "guo-2017-doms",
+      "title": "Massage Alleviates Delayed Onset Muscle Soreness after Strenuous Exercise: A Systematic Review and Meta-Analysis (Front Physiol 2017)",
+      "publisher": "Guo J et al., via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623674/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ijspt-2018-preperformance-massage",
+      "title": "Is pre-performance massage effective to improve maximal muscle strength and functional performance? A systematic review (Int J Sports Phys Ther 2018;13(5):789)",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6159489/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hindle-2012-pnf",
+      "title": "Proprioceptive Neuromuscular Facilitation (PNF): Its Mechanisms and Effects on Range of Motion and Muscular Function (J Hum Kinet 2012;31:105)",
+      "publisher": "Hindle KB et al., via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3588663/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-met-counterstrain-psoas",
+      "title": "Osteopathic Manipulative Treatment: Muscle Energy and Counterstrain Procedure - Psoas Muscle Procedures (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560799/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-counterstrain-fpr",
+      "title": "Physiology, Counterstrain and Facilitated Positional Release (FPR) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562152/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-fascia-layers",
+      "title": "Anatomy, Fascia Layers (StatPearls): myofascial release",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526038/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "informedhealth-massage-forms",
+      "title": "In brief: The \"classic\" and Asian forms of massage (InformedHealth.org, IQWiG)",
+      "publisher": "IQWiG, via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK279473/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "pdq-lymphedema",
+      "title": "Lymphedema (PDQ), Health Professional Version: manual lymphedema therapy",
+      "publisher": "National Cancer Institute, via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK65803/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "tjpmr-2018-lymphedema",
+      "title": "Lymphedema diagnosis, treatment, and follow-up from the view point of physical medicine and rehabilitation specialists (Turk J Phys Med Rehabil 2018)",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657795/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cochrane-dtfm-2014",
+      "title": "Deep transverse friction massage for treating lateral elbow or lateral knee tendinitis (Cochrane review, 2014)",
+      "publisher": "Cochrane, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7154576/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-aging-body",
+      "title": "Massage and the Aging Body (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-for-aging-bodies/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-medically-fragile",
+      "title": "Massage and the Medically Fragile Client (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-and-the-medically-fragile-client/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-seniors",
+      "title": "Massage Therapy for Seniors (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-for-elderly/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "score-swot-questions",
       "title": "Important Questions to Ask in Your SWOT Analysis",
       "publisher": "SCORE",
