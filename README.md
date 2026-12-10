@@ -115,6 +115,7 @@ mblex-study-guide/
 ├── CLAUDE.md                  Claude-specific additions (imports AGENTS.md)
 ├── PERPLEXITY.md              Perplexity Project instructions to paste in
 ├── CONTRIBUTING.md
+├── changes/                   Changelog fragments, one file per PR (folded into CHANGELOG.md at release)
 ├── CHANGELOG.md
 └── LICENSE                    MIT
 ```
@@ -170,7 +171,7 @@ The loop: plan a batch → Perplexity researches and drafts → Claude converts,
 2. Add a source to `data/sources.json` if it's new.
 3. Add items to `data/areas/<id>.json` with the next free id (`path-q007`, …), `status: "draft"`, and `author`.
 4. Run `python3 scripts/validate.py` until it prints `OK`.
-5. Add a line to `CHANGELOG.md` under **Unreleased**.
+5. Add a changelog fragment: a new file in `changes/` (see `changes/README.md`).
 6. Commit, push, open a pull request, and run the [review checklist](docs/content-review-checklist.md).
 
 ## Validating and building
@@ -182,6 +183,8 @@ python3 scripts/build.py               # writes dist/mblex-study-guide.html
 ```
 
 The validator checks JSON structure, id format and uniqueness, answer indexes, option counts, unknown source ids, status rules, duplicate text, and that weights total 100. GitHub Actions runs it plus the build on every push and pull request (`.github/workflows/validate.yml`).
+
+More automated checks (accessibility scan, image size budgets, a content summary comment on each PR, weekly source link check, nightly live-site health check, CodeQL and Dependabot) are listed in [`docs/quality-checks.md`](docs/quality-checks.md).
 
 ## Publishing the guide
 

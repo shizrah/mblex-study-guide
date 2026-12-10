@@ -17,7 +17,7 @@ Turns one merged research note into study content. Follows the shared rules in [
    - Use `diagram` and `highlight` on an item only with an existing diagram and label.
 6. Apply the note's "Corrections to existing items" where the cited source confirms them. For OpenStax replacement notes: add the new source ids, remove the OpenStax ones, and set items no permitted source supports to `needs-source`. Leave the OpenStax entries in `data/sources.json` until nothing cites them.
 7. Set the note's header to `Status: applied` and add one line under its Summary saying how many items were added, by id range.
-8. Validate, build, run `node scripts/smoke_test.mjs`, add a `CHANGELOG.md` line, then open the PR titled `content: <area> <topic> (<n> items)` and merge per the shared merge policy.
+8. Validate, build, run `node scripts/smoke_test.mjs`, add a changelog fragment in `changes/`, then open the PR titled `content: <area> <topic> (<n> items)` and merge per the shared merge policy.
 
 ## Limits
 

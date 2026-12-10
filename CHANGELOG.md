@@ -2,6 +2,8 @@
 
 All notable changes to this project are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+New entries are written as fragments in [`changes/`](changes/README.md), one file per pull request, and folded in here at each release. `python3 scripts/changelog.py show` prints the full Unreleased list, and every build writes it to `dist/CHANGELOG.md`.
+
 ## [Unreleased]
 
 ### Added

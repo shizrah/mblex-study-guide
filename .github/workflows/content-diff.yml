@@ -1,0 +1,52 @@
+name: Content diff
+
+# Posts one comment on each PR summarising the study-content changes
+# ("+14 questions in eth, 5 reworded, 2 sources changed") and updates it on every push,
+# so a merge decision shows what is being approved. Also checks the changelog fragment.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: content-diff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  summary:
+    # A fork's token can't comment; same-repo branches only.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Summarise content changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 scripts/content_diff.py "$BASE" HEAD > "$RUNNER_TEMP/diff.md"
+          cat "$RUNNER_TEMP/diff.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/changelog.py pr-check "$BASE"
+      - name: Post or update the PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+                 --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- content-diff -->")))][0].id // empty')
+          if [ -z "$id" ] && grep -q "No study-content changes" "$RUNNER_TEMP/diff.md"; then
+            echo "Nothing to report and no earlier comment; skipping."
+            exit 0
+          fi
+          jq -Rs '{body: .}' "$RUNNER_TEMP/diff.md" > "$RUNNER_TEMP/body.json"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" --input "$RUNNER_TEMP/body.json" > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" --input "$RUNNER_TEMP/body.json" > /dev/null
+          fi

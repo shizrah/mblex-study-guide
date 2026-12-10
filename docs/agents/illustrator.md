@@ -41,8 +41,8 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
    - Valid XML.
 5. Register or update it in `data/diagrams.json`: `id`, `area`, `title`, `file`, `alt` (describe what is shown and any motion), `credit`, `sources`, and **`"style": "realistic"`**. `scripts/make_diagrams.py` skips diagrams marked realistic, so the redraw isn't overwritten.
 6. Put it to work: attach it to the matching study-note topic (`diagram`) if there is one, and add 2 to 4 cited image questions or flashcards using `diagram` and `highlight` (ids per `AGENTS.md`, `author: "claude"`, `status: "draft"`). For upgrades, only add items if the new art shows structures the old one didn't.
-7. **Look at it.** Validate, build, smoke test, then render the built page with Playwright, open the area's Diagrams tab and screenshot the diagram at 1280 px and 390 px. Check that labels point at the right structure (compare with the source figure), don't overlap, and are readable on a phone. Fix and re-check before opening the PR.
-8. `CHANGELOG.md` line, PR titled `diagram: <title>; <title>` (prefix `realistic` for upgrades, e.g. `diagram: realistic Swedish strokes; realistic SOAP note`), merge per the shared policy.
+7. **Look at it.** Validate, build, smoke test, run `python3 scripts/check_images.py` (if a new file is over budget, run it with `--fix`, or simplify the drawing or its generator), then render the built page with Playwright, open the area's Diagrams tab and screenshot the diagram at 1280 px and 390 px. Check that labels point at the right structure (compare with the source figure), don't overlap, and are readable on a phone. Fix and re-check before opening the PR.
+8. changelog fragment in `changes/`, PR titled `diagram: <title>; <title>` (prefix `realistic` for upgrades, e.g. `diagram: realistic Swedish strokes; realistic SOAP note`), merge per the shared policy.
 
 ## Limits
 

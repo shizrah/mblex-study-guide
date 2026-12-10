@@ -16,7 +16,7 @@ Read [`AGENTS.md`](AGENTS.md). It applies to people and AI models alike. The sho
 2. Branch from `main`: `content/<area>-<topic>`, `app/<feature>`, `docs/<topic>`, or `fix/<thing>`.
 3. Make the change. For content, see "Adding or editing content" in the README.
 4. Run `python3 scripts/validate.py` (must print `OK`) and `python3 scripts/build.py`.
-5. Update `CHANGELOG.md` under **Unreleased**.
+5. Add a changelog fragment, a new file in `changes/` (see `changes/README.md`). Don't edit `CHANGELOG.md` directly.
 6. Open a pull request using the template. Content PRs need the [review checklist](docs/content-review-checklist.md) filled in by someone (or some model) other than the author.
 
 ## Commit messages
@@ -25,4 +25,4 @@ Short, imperative, with a prefix: `content: add 10 kinesiology flashcards`, `app
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/), loosely: minor for new content batches or features, patch for fixes, major if the data format changes in a breaking way. Tag releases `vX.Y.Z` and move **Unreleased** notes under the new version in `CHANGELOG.md`.
+[Semantic Versioning](https://semver.org/), loosely: minor for new content batches or features, patch for fixes, major if the data format changes in a breaking way. Tag releases `vX.Y.Z` and run `python3 scripts/changelog.py release X.Y.Z`, which folds the `changes/` fragments and the **Unreleased** notes under the new version in `CHANGELOG.md`.

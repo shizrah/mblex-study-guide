@@ -1,0 +1,78 @@
+name: Site health
+
+# Nightly check of the live guide (https://shizrah.github.io/shizrah_dev/mblex-study-guide/):
+# the page loads, is the guide, passes the smoke test, and isn't behind main.
+# Keeps one issue labelled "site-health" open while something is wrong and closes it when healthy.
+# Deploys are done by deploy-site.yml; this only watches. See scripts/site_health.py.
+
+on:
+  schedule:
+    - cron: "53 10 * * *"   # daily 10:53 UTC, before the 11:37 digest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the live page
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/site_health.py --save "$RUNNER_TEMP/live.html" --json "$RUNNER_TEMP/health.json" > "$RUNNER_TEMP/health.md"
+          cat "$RUNNER_TEMP/health.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "state=$(jq -r .state "$RUNNER_TEMP/health.json")" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        if: env.state == 'ok'
+        with:
+          node-version: "20"
+      - name: Smoke test the live page
+        # Only when the live page is current: an older build may lack features the newest smoke test checks.
+        if: env.state == 'ok'
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          if ! node scripts/smoke_test.mjs "$RUNNER_TEMP/live.html" > "$RUNNER_TEMP/smoke.txt" 2>&1; then
+            echo "state=broken" >> "$GITHUB_ENV"
+            { echo; echo "- 🔴 The live page fails the smoke test:"; echo '```'; head -20 "$RUNNER_TEMP/smoke.txt"; echo '```'; } >> "$RUNNER_TEMP/health.md"
+          fi
+          cat "$RUNNER_TEMP/smoke.txt"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api -X POST "repos/$REPO/labels" -f name=site-health -f color=b60205 \
+            -f description="Live site down, broken or behind main (nightly check)" > /dev/null 2>&1 || true
+          num=$(gh api "repos/$REPO/issues?state=open&labels=site-health&per_page=1" --jq '.[0].number // empty')
+          { cat "$RUNNER_TEMP/health.md"; echo; echo "<sub>Checked $(date -u '+%Y-%m-%d %H:%M') UTC by [this run]($RUN_URL) of \`.github/workflows/site-health.yml\`.</sub>"; } > "$RUNNER_TEMP/body.md"
+          if [ "$state" != "ok" ]; then
+            case "$state" in down) t="Live site is down";; stale) t="Live site is behind main";; *) t="Live site fails the smoke test";; esac
+            jq -Rs --arg t "$t" '{title: $t, body: ., labels: ["site-health"]}' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/issue.json"
+            if [ -n "$num" ]; then
+              gh api -X PATCH "repos/$REPO/issues/$num" --input "$RUNNER_TEMP/issue.json" > /dev/null
+              echo "Updated issue #$num: $t"
+            else
+              gh api -X POST "repos/$REPO/issues" --input "$RUNNER_TEMP/issue.json" --jq '"Opened issue #\(.number)"'
+            fi
+          elif [ -n "$num" ]; then
+            jq -Rs '{body: .}' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/c.json"
+            gh api -X POST "repos/$REPO/issues/$num/comments" --input "$RUNNER_TEMP/c.json" > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed > /dev/null
+            echo "Healthy again; closed issue #$num"
+          else
+            echo "Healthy."
+          fi

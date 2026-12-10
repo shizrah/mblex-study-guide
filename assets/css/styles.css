@@ -43,7 +43,7 @@ h3{font-size:21px;font-weight:700}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--c,var(--ink))}
-.btn[aria-pressed=true],.btn.pri{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.btn[aria-pressed=true],.btn.pri{background:color-mix(in srgb,var(--c,var(--ink)) 70%,#000);border-color:color-mix(in srgb,var(--c,var(--ink)) 70%,#000);color:#fff} /* darkened so white text keeps 4.5:1 on the gold and orange areas */
 .pb{padding:22px}
 .pb ul{margin:0;padding-left:20px}
 .pb ul.cols{columns:2 300px;column-gap:32px}
@@ -175,7 +175,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .bm-info dt{color:var(--mut)}.bm-info dd{margin:0}
 .bm-info details p{margin:6px 0 4px}
 .bm-cards li{border-left:4px solid var(--c);border-radius:10px}
-.bm-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.bm-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--c) 70%,#000);border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
 .bm-prog{margin:14px 0 6px}
 .bm-list{display:grid;gap:8px}
 .bm-list .btn{min-height:40px;font-size:15px;padding:6px 12px}
