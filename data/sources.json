@@ -2131,46 +2131,6 @@
       "accessed": "2026-12-10"
     },
     {
-      "id": "statpearls-upper-limb-muscles",
-      "title": "Anatomy, Shoulder and Upper Limb, Muscles (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482410/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "statpearls-arm-muscles",
-      "title": "Anatomy, Shoulder and Upper Limb, Arm Muscles (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554420/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "statpearls-forearm-muscles",
-      "title": "Anatomy, Shoulder and Upper Limb, Forearm Muscles (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536975/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "statpearls-hip",
-      "title": "Anatomy, Bony Pelvis and Lower Limb, Hip (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526019/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "statpearls-gluteus-medius",
-      "title": "Anatomy, Bony Pelvis and Lower Limb, Gluteus Medius Muscle (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557509/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
       "id": "statpearls-foot-muscles",
       "title": "Anatomy, Bony Pelvis and Lower Limb, Foot Muscles (StatPearls)",
       "publisher": "StatPearls / NCBI Bookshelf",
@@ -2195,14 +2155,6 @@
       "accessed": "2026-12-10"
     },
     {
-      "id": "statpearls-abdominal-wall",
-      "title": "Anatomy, Abdomen and Pelvis: Abdominal Wall (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK551649/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
       "id": "statpearls-anterolateral-abdominal-muscles",
       "title": "Anatomy, Anterolateral Abdominal Wall Muscles (StatPearls)",
       "publisher": "StatPearls / NCBI Bookshelf",
@@ -2223,14 +2175,6 @@
       "title": "Anatomy, Back, Lumbar Spine (StatPearls)",
       "publisher": "StatPearls / NCBI Bookshelf",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557616/",
-      "tier": "professional",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "statpearls-mastication",
-      "title": "Anatomy, Head and Neck, Mastication Muscles (StatPearls)",
-      "publisher": "StatPearls / NCBI Bookshelf",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK541027/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
