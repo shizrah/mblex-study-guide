@@ -24,6 +24,238 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "ben-t02",
+      "title": "Mechanical and reflexive effects",
+      "body": [
+        "Mechanical effects come from pressure and movement acting directly on tissue: stretching, compressing and moving fluid. Reflexive effects work through the nervous system, such as a calmer heart rate.",
+        "The same stroke changes with pace. Slow, superficial effleurage tends to calm (parasympathetic); a fast pace tends to stimulate (sympathetic), whatever the depth.",
+        "Petrissage squeezes the muscle belly (muscle spindles) and lifts it, stretching the tendon (Golgi tendon organs); the result is muscle relaxation.",
+        "Gate control theory: touch signals compete with pain signals at the spinal cord, which can reduce the pain felt.",
+        "Evidence varies by effect. Research on athletes found massage did not speed blood lactate clearance or change muscle blood flow, but did reduce soreness and improve mood and perceived recovery."
+      ],
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "Massage: effects"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "pace and depth; petrissage, spindles and GTOs"
+        },
+        {
+          "id": "field-2014-massage-review",
+          "note": "gate control theory"
+        },
+        {
+          "id": "dakic-2023-massage-performance",
+          "note": "lactate, blood flow, soreness, psychological effects"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t03",
+      "title": "Psychological effects and the stress response",
+      "body": [
+        "Relaxation massage shifts the body toward the parasympathetic (rest-and-digest) side of the autonomic nervous system: lower heart rate and blood pressure.",
+        "A single session reliably lowers state anxiety (how anxious you feel right now), heart rate and blood pressure.",
+        "A course of sessions gives the largest effects: lower trait anxiety (the usual tendency to be anxious) and depression.",
+        "The popular claim that massage works by lowering cortisol is weak: the measured effect on cortisol is very small and usually not significant.",
+        "Other reported psychological effects include better mood, less perceived fatigue and a sense of recovery."
+      ],
+      "sources": [
+        {
+          "id": "field-2014-massage-review",
+          "note": "heart rate, blood pressure, vagal activity"
+        },
+        {
+          "id": "moyer-2004-meta",
+          "note": "single vs multiple sessions"
+        },
+        {
+          "id": "moyer-2011-cortisol"
+        },
+        {
+          "id": "dakic-2023-massage-performance",
+          "note": "psychological mechanisms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t04",
+      "title": "Hot and cold applications",
+      "body": [
+        "Heat: vasodilation and muscle relaxation, used for subacute to chronic problems. Superficial heat (hot packs, paraffin) reaches less than 1 cm deep.",
+        "Hot pack: wrap in several towel layers, check the skin after a few minutes, about 15 to 20 minutes. Paraffin suits irregular surfaces such as hands and feet.",
+        "Do not use heat with acute inflammation or injury, impaired sensation, bleeding disorders, malignancy, open wounds, edema or poor circulation.",
+        "Cold: vasoconstriction, less swelling and pain; used for acute injury. Cold packs about 15 to 20 minutes (no more than 20 at a time); ice massage about 5 to 10 minutes.",
+        "Do not use cold with Raynaud's, cold intolerance, impaired sensation, peripheral vascular disease or open wounds. Impaired sensation rules out both heat and cold."
+      ],
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities",
+          "note": "superficial heat, contraindications, cold durations"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "heat and cryotherapy guidelines and contraindications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t05",
+      "title": "Session flow and stroke variations",
+      "diagram": "ben-strokes",
+      "body": [
+        "A full-body Swedish session usually starts with effleurage, moves to petrissage, friction, vibration and tapotement, and finishes with effleurage: general to specific and back to general.",
+        "A stroke or two of effleurage between specific techniques lets the client settle; it gives a calming pause after stimulating strokes such as tapotement.",
+        "Cross-fiber (deep transverse) friction, popularized by Dr James Cyriax, is applied across the fibres of a specific tendon, ligament or muscle.",
+        "Skin rolling lifts the skin to warm and release superficial fascia. Jostling rhythmically shakes a muscle.",
+        "Tapotement hand positions include hacking, cupping, beating and tapping. Avoid it over the kidneys, floating ribs and bony areas such as the spine, and directly after athletic activity, because it stimulates muscle spindles and may cause cramping."
+      ],
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "friction, skin rolling, jostling, percussion"
+        },
+        {
+          "id": "cochrane-dtfm-2014",
+          "note": "Cyriax; transverse to fibre direction"
+        },
+        {
+          "id": "abmp-chair-swedish-2015",
+          "note": "tapotement cautions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t06",
+      "title": "Clinical and stretching techniques",
+      "body": [
+        "Trigger point work: sustained (ischemic) compression on a hyperirritable spot in a taut band.",
+        "Myofascial release: sustained pressure combined with stretching to restore tissue length and reduce pain.",
+        "Manual lymphatic drainage: very light, rhythmic skin stretching (about 30 to 45 mmHg) that starts by clearing central and unaffected areas, then works the limb from proximal to distal.",
+        "PNF contract-relax: the muscle is lengthened, contracts isometrically against resistance, relaxes, then is stretched further. Proposed mechanisms include autogenic inhibition (via the Golgi tendon organ) and reciprocal inhibition (contracting the opposite muscle).",
+        "Muscle energy technique is direct and active: the client contracts against the therapist's counterforce at the barrier. Strain-counterstrain is indirect: a tender point is held in a position of ease for about 90 seconds."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-myofascial-pain"
+        },
+        {
+          "id": "statpearls-fascia-layers",
+          "note": "myofascial release"
+        },
+        {
+          "id": "pdq-lymphedema",
+          "note": "manual lymphedema therapy"
+        },
+        {
+          "id": "tjpmr-2018-lymphedema",
+          "note": "sequence of MLD"
+        },
+        {
+          "id": "hindle-2012-pnf"
+        },
+        {
+          "id": "statpearls-met-counterstrain-psoas"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t07",
+      "title": "Eastern, energy and reflex approaches",
+      "body": [
+        "Massage styles fall into four broad goals: relaxation (Swedish, spa), clinical (trigger point, myofascial release), movement re-education (PNF, Trager) and energy work (reiki, polarity, acupressure).",
+        "Shiatsu is Japanese bodywork that works along the acupuncture meridians; acupressure presses meridian points without needles; tuina is Chinese massage.",
+        "Thai massage stretches and pulls the limbs, with rhythmic pressure from the hands, elbows, knees or feet.",
+        "Reflexology applies pressure to areas of the feet, hands or ears thought to correspond to other parts of the body.",
+        "Reiki: hands rest lightly on or just above the body to direct energy. Craniosacral therapy uses light touch on the cranial bones, spine and sacrum. Neither has strong scientific support for health effects."
+      ],
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy",
+          "note": "four principal goals"
+        },
+        {
+          "id": "nap-cam-appendix-a",
+          "note": "acupressure, craniosacral, shiatsu, tuina, reiki"
+        },
+        {
+          "id": "informedhealth-massage-forms",
+          "note": "Thai massage, acupressure"
+        },
+        {
+          "id": "nccih-reflexology"
+        },
+        {
+          "id": "nccih-reiki"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-t08",
+      "title": "Adapting for specific clients",
+      "body": [
+        "Athletes: pre-event massage is short, quick and light; post-event is gentle and flushing. Massage after hard exercise reduces delayed-onset muscle soreness (DOMS), but it does not improve maximal strength or jump performance before an event.",
+        "Older adults: skin tears easily and heals slowly, so reduce pressure and sliding force. Supine and seated positions are safest; keep position changes few and sessions shorter for frail clients.",
+        "Cancer: with appropriate precautions massage can be part of supportive care. Use lighter pressure on areas sensitive from cancer or treatment and avoid direct firm pressure over an active tumour site.",
+        "Clients on anticoagulants or with bleeding disorders: avoid forceful and deep tissue work. Avoid weakened skin such as healing wounds.",
+        "Serious harm from massage is rare (blood clot, nerve injury, fracture) and has mostly involved vigorous techniques or higher-risk clients such as the elderly."
+      ],
+      "sources": [
+        {
+          "id": "amta-event-day"
+        },
+        {
+          "id": "amta-post-event"
+        },
+        {
+          "id": "guo-2017-doms"
+        },
+        {
+          "id": "ijspt-2018-preperformance-massage"
+        },
+        {
+          "id": "amta-aging-body"
+        },
+        {
+          "id": "amta-seniors"
+        },
+        {
+          "id": "nccih-cancer-complementary"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "avoid direct firm pressure over active tumour"
+        },
+        {
+          "id": "nccih-chronic-pain-digest",
+          "note": "anticoagulants, weak skin"
+        },
+        {
+          "id": "nccih-massage",
+          "note": "risks"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -75,9 +307,19 @@
     },
     {
       "id": "ben-f04",
-      "text": "Sequence: general to specific to general; superficial to deep to superficial.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Sequence: general to specific to general; superficial to deep to superficial. Effleurage opens and closes the session and prepares tissue for deeper, more specific work.",
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017",
+          "note": "begin and finish with effleurage; general to specific and back to general; prepares tissue for deeper work"
+        },
+        {
+          "id": "callaghan-1993-athlete-massage",
+          "note": "begin and end with effleurage, the most gentle technique; frictions start light and go deeper"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ben-f05",
@@ -202,16 +444,40 @@
     {
       "id": "ben-c004",
       "front": "Tapotement effect?",
-      "back": "Stimulating percussion: hacking, cupping, tapping",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Usually stimulating percussion: hacking, cupping, beating, tapping",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015",
+          "note": "invigorating; hacking, cupping, beating, slapping, pincement, tapping"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "hacking, beating, cupping"
+        },
+        {
+          "id": "abmp-essential-effleurage-2017",
+          "note": "tapotement can stimulate the sympathetic nervous system"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ben-c005",
       "front": "Session sequence rule?",
       "back": "General, specific, general; superficial, deep, superficial",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017",
+          "note": "general to specific and back to general"
+        },
+        {
+          "id": "callaghan-1993-athlete-massage",
+          "note": "begin and end with effleurage; frictions start light and become deeper"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ben-c006",
@@ -317,6 +583,574 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "ben-c013",
+      "front": "Mechanical vs reflexive effects?",
+      "back": "Mechanical: pressure acting directly on tissue. Reflexive: through the nervous system",
+      "sources": [
+        {
+          "id": "uw-physical-agents"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c014",
+      "front": "Slow, superficial effleurage tends to cause?",
+      "back": "A calming, parasympathetic response",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c015",
+      "front": "Fast stroke pace tends to cause?",
+      "back": "A more stimulating, sympathetic response",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage and petrissage pace"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c016",
+      "front": "Petrissage stimulates which receptors?",
+      "back": "Muscle spindles (squeeze) and Golgi tendon organs (lift); the muscle relaxes",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "petrissage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c017",
+      "front": "Tapotement hand positions?",
+      "back": "Hacking, cupping, beating, tapping, pincement",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "percussion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c018",
+      "front": "Where to avoid tapotement?",
+      "back": "Over the kidneys, floating ribs and bony areas such as the spine",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c019",
+      "front": "Why skip tapotement right after athletic activity?",
+      "back": "It stimulates muscle spindles and may cause cramping",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c020",
+      "front": "Cross-fiber friction direction?",
+      "back": "Across (transverse to) the fibres of the specific tissue",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "friction"
+        },
+        {
+          "id": "cochrane-dtfm-2014"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c021",
+      "front": "Who popularized deep transverse friction?",
+      "back": "Dr James Cyriax",
+      "sources": [
+        {
+          "id": "cochrane-dtfm-2014"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c022",
+      "front": "Skin rolling works on?",
+      "back": "Superficial fascia; it lifts skin, not muscle",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "skin rolling"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c023",
+      "front": "Why effleurage between specific strokes?",
+      "back": "Lets the client settle; a calming pause after stimulating strokes",
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c024",
+      "front": "One massage session reliably lowers?",
+      "back": "State anxiety, heart rate and blood pressure",
+      "sources": [
+        {
+          "id": "moyer-2004-meta"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c025",
+      "front": "Largest effects of a course of massage?",
+      "back": "Lower trait anxiety and depression",
+      "sources": [
+        {
+          "id": "moyer-2004-meta"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c026",
+      "front": "Does massage meaningfully lower cortisol?",
+      "back": "No: the effect is very small and usually not significant",
+      "sources": [
+        {
+          "id": "moyer-2011-cortisol"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c027",
+      "front": "Does massage clear lactic acid faster?",
+      "back": "No: research shows no change in blood lactate clearance",
+      "sources": [
+        {
+          "id": "dakic-2023-massage-performance"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c028",
+      "front": "Post-exercise massage best supported for?",
+      "back": "Reducing delayed-onset muscle soreness (DOMS)",
+      "sources": [
+        {
+          "id": "guo-2017-doms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c029",
+      "front": "Pre-event massage and maximal strength?",
+      "back": "No evidence it improves strength, sprint or jump",
+      "sources": [
+        {
+          "id": "ijspt-2018-preperformance-massage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c030",
+      "front": "How deep does superficial heat reach?",
+      "back": "Less than about 1 cm",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c031",
+      "front": "Hot pack application time?",
+      "back": "About 15 to 20 minutes, wrapped in towel layers",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "guidelines for superficial heat"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c032",
+      "front": "Cold pack application time?",
+      "back": "About 15 to 20 minutes; no more than 20 at a time",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c033",
+      "front": "Ice massage time?",
+      "back": "About 5 to 10 minutes",
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "cryotherapy recommendations"
+        },
+        {
+          "id": "aapmr-thermal-modalities",
+          "note": "ice massage 7-10 minutes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c034",
+      "front": "Paraffin bath is best for?",
+      "back": "Heating irregular surfaces such as hands and feet",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c035",
+      "front": "Contraindication to both heat and cold?",
+      "back": "Impaired sensation (or a client who can't communicate)",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c036",
+      "front": "Heat is contraindicated with?",
+      "back": "Acute inflammation, impaired sensation, bleeding disorders, malignancy, open wounds, edema",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c037",
+      "front": "Hunting reflex?",
+      "back": "Alternating vasoconstriction and vasodilation during cold application",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c038",
+      "front": "Manual lymphatic drainage pressure?",
+      "back": "Very light skin stretching, about 30 to 45 mmHg",
+      "sources": [
+        {
+          "id": "pdq-lymphedema"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c039",
+      "front": "MLD for a swollen limb starts where?",
+      "back": "Central nodes and unaffected areas first; then the limb, proximal to distal",
+      "sources": [
+        {
+          "id": "tjpmr-2018-lymphedema"
+        },
+        {
+          "id": "pdq-lymphedema"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c040",
+      "front": "Myofascial release?",
+      "back": "Sustained pressure combined with stretching of the fascia",
+      "sources": [
+        {
+          "id": "statpearls-fascia-layers"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c041",
+      "front": "PNF contract-relax?",
+      "back": "Lengthen the muscle, contract it isometrically, relax, then stretch further",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c042",
+      "front": "Autogenic inhibition?",
+      "back": "A muscle relaxes after its own contraction, via the Golgi tendon organ",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        },
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "postisometric relaxation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c043",
+      "front": "How does reciprocal inhibition help a stretch?",
+      "back": "Contracting the opposing muscle relaxes the muscle being stretched",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        },
+        {
+          "id": "statpearls-muscle-energy"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c044",
+      "front": "Muscle energy technique?",
+      "back": "Direct, active: client contracts against the therapist's counterforce at the barrier",
+      "sources": [
+        {
+          "id": "statpearls-met-counterstrain-psoas"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c045",
+      "front": "Strain-counterstrain?",
+      "back": "Indirect: tender point held in a position of ease about 90 seconds",
+      "sources": [
+        {
+          "id": "statpearls-met-counterstrain-psoas"
+        },
+        {
+          "id": "statpearls-counterstrain-fpr"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c046",
+      "front": "Shiatsu?",
+      "back": "Japanese bodywork working along acupuncture meridians",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c047",
+      "front": "Acupressure?",
+      "back": "Pressure on meridian points, without needles",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a"
+        },
+        {
+          "id": "informedhealth-massage-forms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c048",
+      "front": "Thai massage?",
+      "back": "Stretching and pulling the limbs with rhythmic pressure from hands, elbows, knees or feet",
+      "sources": [
+        {
+          "id": "informedhealth-massage-forms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c049",
+      "front": "Reiki?",
+      "back": "Hands lightly on or just above the body to direct energy; not shown effective",
+      "sources": [
+        {
+          "id": "nccih-reiki"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c050",
+      "front": "Craniosacral therapy?",
+      "back": "Light touch to the cranial bones, spine and sacrum",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c051",
+      "front": "Four goals of massage styles?",
+      "back": "Relaxation, clinical, movement re-education, energy work",
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c052",
+      "front": "Pressure for older adults with thin skin?",
+      "back": "Reduce pressure and sliding force; skin tears easily",
+      "sources": [
+        {
+          "id": "amta-aging-body"
+        },
+        {
+          "id": "amta-seniors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c053",
+      "front": "Safest positions for frail elderly clients?",
+      "back": "Supine and seated; limit prone and position changes",
+      "sources": [
+        {
+          "id": "amta-aging-body"
+        },
+        {
+          "id": "amta-medically-fragile"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c054",
+      "front": "Massage near an active tumour?",
+      "back": "Avoid direct firm pressure over the site; lighter pressure on sensitive areas",
+      "sources": [
+        {
+          "id": "wjm-2001-massage-therapies"
+        },
+        {
+          "id": "nccih-cancer-complementary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-c055",
+      "front": "Rare serious harms reported with massage?",
+      "back": "Blood clot, nerve injury, fracture; mostly vigorous work or high-risk clients",
+      "sources": [
+        {
+          "id": "nccih-massage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -498,6 +1332,768 @@
         {
           "id": "hk-common-massage-techniques",
           "note": "effleurage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q009",
+      "stem": "A stressed client wants to relax. Which approach best encourages a parasympathetic response?",
+      "options": [
+        "Slow, superficial effleurage at an even rhythm",
+        "Fast, brisk tapotement over the whole back",
+        "Quick, deep petrissage of the large muscles",
+        "Vigorous jostling of each limb in turn"
+      ],
+      "answer": 0,
+      "explanation": "Slow, superficial strokes calm the nervous system; a fast pace is stimulating whatever the depth.",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage pace"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q010",
+      "stem": "Which stroke is most likely to stimulate the sympathetic nervous system?",
+      "options": [
+        "Tapotement",
+        "Slow effleurage",
+        "Static holding",
+        "Light superficial stroking"
+      ],
+      "answer": 0,
+      "explanation": "Tapotement is percussive and invigorating; therapists follow it with effleurage for a calming pause.",
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017"
+        },
+        {
+          "id": "abmp-chair-swedish-2015",
+          "note": "invigorating"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q011",
+      "stem": "A runner comes straight from finishing a race. Which technique should the therapist avoid?",
+      "options": [
+        "Brisk tapotement on the calves",
+        "Light effleurage toward the heart",
+        "Gentle, broad compression",
+        "Slow, light petrissage"
+      ],
+      "answer": 0,
+      "explanation": "Tapotement stimulates muscle spindles and may cause cramping after athletic activity; post-event work is gentle and flushing.",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015"
+        },
+        {
+          "id": "amta-post-event"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q012",
+      "stem": "During a seated chair massage, where should tapotement be avoided?",
+      "options": [
+        "Over the kidneys and floating ribs",
+        "Over the upper trapezius and shoulders",
+        "Over the deltoids and upper arms",
+        "Over the mid-back muscles beside the spine"
+      ],
+      "answer": 0,
+      "explanation": "The kidneys and floating ribs are not well protected, especially when the client is seated.",
+      "sources": [
+        {
+          "id": "abmp-chair-swedish-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q013",
+      "stem": "Which describes the usual progression of a full-body Swedish session?",
+      "options": [
+        "General to specific, then back to general",
+        "Specific to general, ending with deep work",
+        "Deep pressure first, then lighter strokes",
+        "Tapotement first to wake the tissue"
+      ],
+      "answer": 0,
+      "explanation": "Sessions open with effleurage, move to specific techniques, and close with effleurage.",
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q014",
+      "stem": "Why might a therapist add one or two effleurage strokes right after tapotement?",
+      "options": [
+        "To give a calming pause and a smooth transition",
+        "To remove excess lubricant from the skin",
+        "To test the joint's passive range of motion",
+        "To raise the level of stimulation further"
+      ],
+      "answer": 0,
+      "explanation": "Effleurage between strokes lets the client settle and counters the stimulating effect of tapotement.",
+      "sources": [
+        {
+          "id": "abmp-essential-effleurage-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q015",
+      "stem": "Cross-fiber friction is applied:",
+      "options": [
+        "Across the fibres of the specific tissue",
+        "Along the whole muscle with plenty of oil",
+        "As rhythmic percussive strikes",
+        "As a light skin stretch toward the nodes"
+      ],
+      "answer": 0,
+      "explanation": "Deep transverse friction, popularized by Cyriax, is given transverse to the fibre direction of the affected tissue.",
+      "sources": [
+        {
+          "id": "cochrane-dtfm-2014"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "friction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q016",
+      "stem": "Skin rolling mainly addresses which tissue?",
+      "options": [
+        "Superficial fascia",
+        "The deep muscle belly",
+        "The joint capsule",
+        "The lymph nodes"
+      ],
+      "answer": 0,
+      "explanation": "Skin rolling is a form of petrissage that lifts the skin, not the muscle, to warm and release superficial fascia.",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "skin rolling"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q017",
+      "stem": "Which is a mechanical effect of massage?",
+      "options": [
+        "Pressure physically moving tissue fluid",
+        "A slower heart rate during the session",
+        "Less anxiety after the session",
+        "Pain eased through gate control"
+      ],
+      "answer": 0,
+      "explanation": "Mechanical effects come from pressure acting directly on tissue; the others work through the nervous system.",
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "physiologic vs mechanical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q018",
+      "stem": "Touch signals competing with pain signals at the spinal cord is explained by:",
+      "options": [
+        "Gate control theory",
+        "Reciprocal inhibition",
+        "The hunting reflex",
+        "Autogenic inhibition"
+      ],
+      "answer": 0,
+      "explanation": "Gate control theory describes non-painful input reducing pain transmission at the spinal cord.",
+      "sources": [
+        {
+          "id": "field-2014-massage-review",
+          "note": "Gate Control Theory"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q019",
+      "stem": "Meta-analysis research shows a single massage session reliably reduces which?",
+      "options": [
+        "State anxiety",
+        "Cortisol level",
+        "Blood lactate",
+        "Muscle mass"
+      ],
+      "answer": 0,
+      "explanation": "Single sessions lowered state anxiety, blood pressure and heart rate; cortisol effects were very small and not significant.",
+      "sources": [
+        {
+          "id": "moyer-2004-meta"
+        },
+        {
+          "id": "moyer-2011-cortisol"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q020",
+      "stem": "A client says massage 'flushes out lactic acid.' What is the most accurate response?",
+      "options": [
+        "It doesn't speed lactate clearance, but it can ease soreness",
+        "Yes, clearing lactic acid is its main proven effect",
+        "Only deep tissue massage clears lactic acid",
+        "Lactic acid is the cause of all next-day soreness"
+      ],
+      "answer": 0,
+      "explanation": "Reviews found massage did not change blood lactate clearance, but it did reduce soreness and improve perceived recovery.",
+      "sources": [
+        {
+          "id": "dakic-2023-massage-performance"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q021",
+      "stem": "Which statement about pre-event massage is best supported by research?",
+      "options": [
+        "It hasn't been shown to improve strength or jump performance",
+        "It reliably increases maximal strength before competing",
+        "Deep work just before an event prevents most injuries",
+        "It should last at least an hour to be effective"
+      ],
+      "answer": 0,
+      "explanation": "A systematic review found no evidence that pre-performance massage improves strength, sprint or jump; event-day work stays short and light.",
+      "sources": [
+        {
+          "id": "ijspt-2018-preperformance-massage"
+        },
+        {
+          "id": "amta-event-day"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q022",
+      "stem": "Massage after strenuous exercise is best supported for:",
+      "options": [
+        "Reducing delayed-onset muscle soreness",
+        "Building muscle mass and strength",
+        "Clearing lactate from the blood",
+        "Increasing bone mineral density"
+      ],
+      "answer": 0,
+      "explanation": "A meta-analysis found massage reduced DOMS (delayed-onset muscle soreness) at 24 to 72 hours.",
+      "sources": [
+        {
+          "id": "guo-2017-doms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q023",
+      "stem": "Heat is contraindicated for which client?",
+      "options": [
+        "A client who sprained an ankle this morning",
+        "A client with chronic low back stiffness",
+        "A client with stiff hands from osteoarthritis",
+        "A client with tight neck muscles from desk work"
+      ],
+      "answer": 0,
+      "explanation": "Heat is avoided with acute inflammation or trauma; it suits subacute and chronic problems.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q024",
+      "stem": "A client with diabetic neuropathy in both feet asks for a hot foot soak. What should the therapist do?",
+      "options": [
+        "Skip thermal applications on the feet",
+        "Use extra-hot water so they can feel it",
+        "Use ice instead",
+        "Soak the feet for 45 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Impaired sensation is a contraindication to both heat and cold because the client can't sense a burn or cold injury.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q025",
+      "stem": "How long is a cold pack usually applied?",
+      "options": [
+        "15 to 20 minutes",
+        "45 to 60 minutes",
+        "1 to 2 minutes",
+        "Until the skin blisters"
+      ],
+      "answer": 0,
+      "explanation": "Cold packs are usually applied 15 to 20 minutes, and not more than 20 minutes at a time.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q026",
+      "stem": "Which is the safest way to apply a hot pack?",
+      "options": [
+        "Wrap it in towel layers and check the skin after a few minutes",
+        "Place it directly on bare skin so the heat goes deeper",
+        "Have the client lie on it with no padding underneath",
+        "Leave it in place for a full hour for the best effect"
+      ],
+      "answer": 0,
+      "explanation": "Towel layers prevent burns; check after 2 to 3 minutes and limit to 15 to 20 minutes.",
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "guidelines for superficial heat"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q027",
+      "stem": "A paraffin bath is especially useful for:",
+      "options": [
+        "Hands and feet",
+        "The whole back",
+        "A fresh bruise",
+        "An open wound"
+      ],
+      "answer": 0,
+      "explanation": "Paraffin delivers moist heat to irregular surfaces like the hands and feet; avoid open wounds.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q028",
+      "stem": "When ice is applied, which sensation follows burning?",
+      "options": [
+        "Aching",
+        "Numbness",
+        "Warmth",
+        "Itching"
+      ],
+      "answer": 0,
+      "explanation": "The stages are cold, burning, aching, then numb.",
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "Stages of Cooling"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q029",
+      "stem": "A client has Raynaud's phenomenon. Which application should be avoided?",
+      "options": [
+        "Ice massage",
+        "Slow effleurage",
+        "Gentle petrissage of the forearm",
+        "Passive range of motion"
+      ],
+      "answer": 0,
+      "explanation": "Raynaud's (cold-triggered vasospasm) is a contraindication to cold.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "physiocan-2010-epa-contraindications",
+          "note": "cold: Raynaud's"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q030",
+      "stem": "Which pressure is used in manual lymphatic drainage?",
+      "options": [
+        "Very light, rhythmic skin stretching",
+        "Deep cross-fiber friction",
+        "Brisk percussion",
+        "Firm compression into the muscle"
+      ],
+      "answer": 0,
+      "explanation": "MLD uses very light pressure, about 30 to 45 mmHg, that stretches the skin.",
+      "sources": [
+        {
+          "id": "pdq-lymphedema"
+        },
+        {
+          "id": "buckley-2009-mld-review"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q031",
+      "stem": "In manual lymphatic drainage for a swollen arm, where does treatment begin?",
+      "options": [
+        "Clearing central nodes and unaffected areas first",
+        "At the fingertips, pushing fluid upward",
+        "Only on the most swollen part of the forearm",
+        "With deep kneading in the armpit"
+      ],
+      "answer": 0,
+      "explanation": "MLD clears central and adjacent healthy areas first, then treats the limb from proximal to distal.",
+      "sources": [
+        {
+          "id": "tjpmr-2018-lymphedema"
+        },
+        {
+          "id": "pdq-lymphedema",
+          "note": "begins on unaffected areas"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q032",
+      "stem": "Sustained pressure combined with stretching to restore tissue length describes:",
+      "options": [
+        "Myofascial release",
+        "Tapotement (percussion)",
+        "Reflexology of the feet",
+        "Superficial effleurage"
+      ],
+      "answer": 0,
+      "explanation": "Myofascial release uses sustained pressure with stretching to restore optimal length and reduce pain.",
+      "sources": [
+        {
+          "id": "statpearls-fascia-layers"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q033",
+      "stem": "The therapist takes the hamstrings to a comfortable stretch, the client pushes against resistance without moving, relaxes, and the therapist stretches further. This is:",
+      "options": [
+        "PNF contract-relax",
+        "Strain-counterstrain",
+        "Ballistic stretching",
+        "Ischemic compression"
+      ],
+      "answer": 0,
+      "explanation": "Contract-relax lengthens the target muscle, uses an isometric contraction, then a further passive stretch.",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q034",
+      "stem": "Contracting the quadriceps to help the hamstrings relax uses:",
+      "options": [
+        "Reciprocal inhibition",
+        "Autogenic inhibition",
+        "The hunting reflex",
+        "Gate control"
+      ],
+      "answer": 0,
+      "explanation": "When a muscle contracts, its antagonist is inhibited and relaxes.",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        },
+        {
+          "id": "statpearls-muscle-energy"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q035",
+      "stem": "A muscle relaxing after its own isometric contraction is attributed to:",
+      "options": [
+        "Autogenic inhibition via the Golgi tendon organ",
+        "Reciprocal inhibition via the antagonist",
+        "The stretch reflex via the muscle spindle",
+        "Referred pain"
+      ],
+      "answer": 0,
+      "explanation": "Postisometric relaxation is credited to autogenic inhibition from the Golgi tendon organ.",
+      "sources": [
+        {
+          "id": "hindle-2012-pnf"
+        },
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "PIR uses autogenic inhibition through the GTO"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q036",
+      "stem": "Which describes strain-counterstrain?",
+      "options": [
+        "A tender point held in a position of ease for about 90 seconds",
+        "An isometric contraction against the restrictive barrier",
+        "Brisk percussion over the belly of the muscle",
+        "Deep friction applied across the fibres of a tendon"
+      ],
+      "answer": 0,
+      "explanation": "Counterstrain is an indirect technique: the tissue is placed in a position of comfort until the tender point eases.",
+      "sources": [
+        {
+          "id": "statpearls-met-counterstrain-psoas"
+        },
+        {
+          "id": "statpearls-counterstrain-fpr"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q037",
+      "stem": "Which approach presses meridian points without using needles?",
+      "options": [
+        "Acupressure",
+        "Reiki",
+        "Manual lymphatic drainage",
+        "Swedish massage"
+      ],
+      "answer": 0,
+      "explanation": "Acupressure applies pressure to meridian points, similar to acupuncture but without needles.",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q038",
+      "stem": "Which Japanese form of bodywork works along the acupuncture meridians?",
+      "options": [
+        "Shiatsu",
+        "Thai massage",
+        "Reflexology",
+        "Rolfing"
+      ],
+      "answer": 0,
+      "explanation": "Shiatsu is from Japan and uses the meridians to balance the body's energy (chi).",
+      "sources": [
+        {
+          "id": "nap-cam-appendix-a"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q039",
+      "stem": "Thai massage typically includes:",
+      "options": [
+        "Stretching the limbs with rhythmic pressure from hands, elbows or feet",
+        "Very light skin stretching directed toward the lymph nodes",
+        "Hands held just above the body without touching it",
+        "Deep friction across a single tendon or ligament"
+      ],
+      "answer": 0,
+      "explanation": "Thai massage stretches and pulls the limbs and applies strong rhythmic pressure.",
+      "sources": [
+        {
+          "id": "informedhealth-massage-forms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q040",
+      "stem": "A client asks whether reiki is proven to work. Which statement is accurate?",
+      "options": [
+        "It hasn't been clearly shown to work for any health purpose",
+        "It has been proven in trials to cure chronic pain",
+        "It can replace medical care for most conditions",
+        "It works by deep pressure on myofascial trigger points"
+      ],
+      "answer": 0,
+      "explanation": "NCCIH reports reiki hasn't been clearly shown to be effective; practitioners place hands lightly on or above the body.",
+      "sources": [
+        {
+          "id": "nccih-reiki"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q041",
+      "stem": "An older client has thin, fragile skin. What adjustment is best?",
+      "options": [
+        "Reduce pressure and sliding force",
+        "Use deep cross-fiber friction",
+        "Add brisk tapotement",
+        "Skip lubricant entirely"
+      ],
+      "answer": 0,
+      "explanation": "Aging skin tears easily, so reduce downward pressure and drag; more lubrication and less tissue engagement help.",
+      "sources": [
+        {
+          "id": "amta-aging-body"
+        },
+        {
+          "id": "amta-seniors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q042",
+      "stem": "A frail 88-year-old has trouble turning over. Which plan is best?",
+      "options": [
+        "Work supine or seated and keep position changes few",
+        "Work prone for the whole session to reach the back",
+        "Change positions several times to reach every area",
+        "Have the client stand and lean on the table"
+      ],
+      "answer": 0,
+      "explanation": "Supine and seated positions are safest for frail elders, and fewer position changes are better.",
+      "sources": [
+        {
+          "id": "amta-aging-body"
+        },
+        {
+          "id": "amta-medically-fragile"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q043",
+      "stem": "A client in cancer treatment has physician clearance and a tender area near the treatment site. What is the best approach?",
+      "options": [
+        "Lighter pressure there, with no firm pressure over the tumour",
+        "Deep pressure over the area to boost immunity",
+        "Refuse to massage the client at all, even with clearance",
+        "Vigorous strokes over the area to flush out toxins"
+      ],
+      "answer": 0,
+      "explanation": "With precautions massage can be supportive care; use less pressure on sensitive areas and avoid direct firm pressure over an active tumour.",
+      "sources": [
+        {
+          "id": "nccih-cancer-complementary"
+        },
+        {
+          "id": "wjm-2001-massage-therapies"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q044",
+      "stem": "A client taking warfarin (a blood thinner) asks for deep tissue work. What should the therapist do?",
+      "options": [
+        "Use lighter pressure and avoid forceful, deep work",
+        "Give the deep tissue massage the client requested",
+        "Switch to brisk tapotement over the same areas",
+        "Apply ice to each area before every stroke"
+      ],
+      "answer": 0,
+      "explanation": "Clients on anticoagulants bruise and bleed easily; forceful and deep tissue massage should be avoided.",
+      "sources": [
+        {
+          "id": "nccih-chronic-pain-digest"
+        },
+        {
+          "id": "amta-massage-and-medication"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q045",
+      "stem": "Rare serious adverse events from massage have most often involved:",
+      "options": [
+        "Vigorous techniques, or higher-risk clients such as the elderly",
+        "Light effleurage on healthy adults",
+        "Hand reflexology during a short session",
+        "Seated chair massage given over clothing"
+      ],
+      "answer": 0,
+      "explanation": "Reported cases of clots, nerve injury and fractures mostly involved vigorous massage such as deep tissue, or clients at higher risk.",
+      "sources": [
+        {
+          "id": "nccih-massage"
         }
       ],
       "status": "draft",
