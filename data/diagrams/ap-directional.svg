@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 505" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Anatomical position and directional terms</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="660" height="505" fill="#fff"/>
+<g transform="translate(70,0)"><ellipse cx="200.0" cy="62.0" rx="22.0" ry="26.0" fill="#ead7c5"/>
+<rect x="191.0" y="84.0" width="18.0" height="18.0" fill="#ead7c5"/>
+<path d="M152.0,106.0 Q200.0,94.0 248.0,106.0 L242.0,180.0 Q238.0,210.0 246.0,242.0 L154.0,242.0 Q162.0,210.0 158.0,180.0 Z" fill="#ead7c5"/>
+<polyline points="240.0,114.0 258.0,188.0 266.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="268.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="222.0,236.0 226.0,328.0 228.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="231.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<polyline points="160.0,114.0 142.0,188.0 134.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="132.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
+<polyline points="178.0,236.0 174.0,328.0 172.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="169.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
+<circle cx="192.0" cy="58.0" r="2.0" fill="#8a7563"/><circle cx="208.0" cy="58.0" r="2.0" fill="#8a7563"/>
+<line x1="200" y1="30" x2="200" y2="450" stroke="#888" stroke-dasharray="6 5"/>
+<g class="ac"><line x1="250" y1="120" x2="250" y2="60" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M250.0,60.0 L254.3,69.0 L245.7,69.0 Z"/></g>
+<g class="ac"><line x1="250" y1="360" x2="250" y2="420" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M250.0,420.0 L245.7,411.0 L254.3,411.0 Z"/></g>
+<g class="ac"><line x1="130" y1="330" x2="190" y2="330" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M190.0,330.0 L181.0,334.3 L181.0,325.7 Z"/></g>
+<g class="ac"><line x1="210" y1="330" x2="275" y2="330" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M275.0,330.0 L266.0,334.3 L266.0,325.7 Z"/></g>
+<g class="ac"><line x1="290" y1="178" x2="276" y2="118" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M276.0,118.0 L282.3,125.8 L273.8,127.8 Z"/></g>
+<g class="ac"><line x1="292" y1="192" x2="304" y2="252" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M304.0,252.0 L298.0,244.0 L306.5,242.3 Z"/></g>
+<g class="lbl" data-label="Superior (cranial)"><circle class="dot" cx="250" cy="60" r="6"/><text x="260" y="64" text-anchor="start" font-size="13">Superior (cranial)</text></g>
+<g class="lbl" data-label="Inferior (caudal)"><circle class="dot" cx="250" cy="422" r="6"/><text x="260" y="426" text-anchor="start" font-size="13">Inferior (caudal)</text></g>
+<g class="lbl" data-label="Midline"><circle class="dot" cx="200" cy="30" r="6"/><text x="210" y="34" text-anchor="start" font-size="13">Midline</text></g>
+<g class="lbl" data-label="Medial: toward the midline"><circle class="dot" cx="124" cy="330" r="6"/><text x="114" y="334" text-anchor="end" font-size="13">Medial: toward the midline</text></g>
+<g class="lbl" data-label="Lateral: away from the midline"><circle class="dot" cx="282" cy="330" r="6"/><text x="292" y="334" text-anchor="start" font-size="13">Lateral: away from the midline</text></g>
+<g class="lbl" data-label="Proximal: nearer the trunk"><circle class="dot" cx="278" cy="110" r="6"/><text x="288" y="114" text-anchor="start" font-size="13">Proximal: nearer the trunk</text></g>
+<g class="lbl" data-label="Distal: farther from the trunk"><circle class="dot" cx="306" cy="260" r="6"/><text x="316" y="264" text-anchor="start" font-size="13">Distal: farther from the trunk</text></g>
+<text x="20" y="470" text-anchor="start" font-size="12" font-weight="400" fill="#555">Anatomical position: standing, facing forward, arms at the sides, palms forward.</text>
+<text x="20" y="490" text-anchor="start" font-size="12" font-weight="400" fill="#555">Anterior (ventral) = front. Posterior (dorsal) = back. Superficial = near the surface. Deep = farther in.</text></g>
+</svg>

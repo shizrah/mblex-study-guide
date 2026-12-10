@@ -6,8 +6,17 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ### Added
 - Research agent: `docs/research-agent.md` (the procedure a scheduled or on-demand Claude run follows), `scripts/research_queue.py` (ranks gaps: needs-source items, exam-facts recheck, stale sources, under-target topics) and `research/targets.json` (targets and topic list). The agent only writes research notes and opens PRs; it never edits `data/` or merges.
+- Expansion plan (`docs/expansion-plan.md`): targets of 300 questions, 450 flashcards and 36 diagrams, scaled by exam weight, delivered in five batches.
+- Study notes tab: per-area topics (`topics` in area files) with an embedded diagram each; key facts now sit under the notes.
+- Diagrams tab with a label quiz (labels hidden, tap a marker to reveal; show/hide all). Seven original SVG diagrams: directional terms, body planes, movement terms, endangerment sites, SOAP notes, Swedish strokes, body mechanics (`data/diagrams/`, `data/diagrams.json`, `scripts/make_diagrams.py`).
+- Image questions: cards and questions can show a diagram, and `highlight` marks one label for "which structure is marked?" items. 15 new cited questions (`ap-q007`–`q008`, `asmt-q007`–`q008`, `ben-q007`–`q008`, `kin-q007`–`q010`, `path-q007`–`q009`, `prac-q007`–`q008`) and 7 topics.
+- Weighted full exam: the timed test now draws questions by FSMTB area weight (up to 100), with "every question" still available.
+- Review my misses: wrong answers are saved per question and can be reviewed per area or across all areas; a "Still learning" flashcard filter.
+- Source `openstax-ap2e-9-5` (OpenStax Types of Body Movements).
+- `validate.py` checks topics, the diagram registry, SVG well-formedness, labels, and every `diagram`/`highlight` reference.
 
 ### Changed
+- Flashcard progress is now stored by card id (old position-based progress is migrated once).
 - Sourced all 25 Professional practice (`prac`) items: 16 new sources (CDC, IRS, SBA, AMTA, ABMP, Open RN, NCBI Bookshelf). Draping question now keys "genitals"; table height follows AMTA; disinfection wording follows CDC. Research note: `research/prac/2026-12-10-source-check.md`.
 - Sourced all 26 Pathology (`path`) items: 21 new sources (MedlinePlus, NHLBI, NIAMS, NIDDK, StatPearls, AMTA, ABMP, peer-reviewed reviews). Endangerment sites now framed as "broad, light pressure" rather than no-go; pregnancy positioning uses the 20-week threshold; corticosteroid card no longer claims fragile bones. Research note: `research/path/2026-12-10-source-check.md`.
 - Sourced all 26 Kinesiology (`kin`) items: 16 new sources (OpenStax Anatomy and Physiology, StatPearls, ABMP). Supraspinatus card now notes the first ~15 degrees; passive vs resisted ROM wording follows ABMP. Research note: `research/kin/2026-12-10-source-check.md`.

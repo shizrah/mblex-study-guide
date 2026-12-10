@@ -1,5 +1,31 @@
 {
   "id": "ben",
+  "topics": [
+    {
+      "id": "ben-t01",
+      "title": "The five Swedish strokes",
+      "diagram": "ben-strokes",
+      "body": [
+        "Swedish massage uses five basic strokes: effleurage, petrissage, friction, vibration and percussion (tapotement).",
+        "Effleurage (gliding): introduces touch, spreads lubricant and links one stroke or area to the next. Slow strokes tend to calm; fast strokes tend to stimulate.",
+        "Petrissage (kneading): lifts, squeezes and releases the muscle belly.",
+        "Friction: moves the tissue layers under the skin. Cross-fiber friction is applied across the fibres of a specific area.",
+        "Tapotement (percussion) and vibration: rhythmic striking or shaking of the tissue, generally more stimulating."
+      ],
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy",
+          "note": "five basic strokes"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage, petrissage, friction, percussion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "ben-f01",
@@ -434,6 +460,48 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "ben-q007",
+      "stem": "Which Swedish stroke is shown in the marked row?",
+      "diagram": "ben-strokes",
+      "highlight": "Petrissage",
+      "options": [
+        "Petrissage",
+        "Effleurage",
+        "Tapotement",
+        "Vibration"
+      ],
+      "answer": 0,
+      "explanation": "Petrissage is kneading: lifting, squeezing and releasing the muscle belly, shown as repeated circles.",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "petrissage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q008",
+      "stem": "Which stroke is commonly used to introduce touch and spread lubricant at the start of a session?",
+      "options": [
+        "Effleurage",
+        "Tapotement",
+        "Cross-fiber friction",
+        "Petrissage"
+      ],
+      "answer": 0,
+      "explanation": "Effleurage is a gliding stroke used to introduce touch, transition between areas and apply lubricant.",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }
