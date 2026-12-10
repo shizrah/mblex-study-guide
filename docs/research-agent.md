@@ -21,7 +21,7 @@ There is no separate program running in the background. An agent is a model give
 | Pick the gap | `scripts/research_queue.py` | nothing |
 | Research and verify sources | research agent (Claude + Perplexity connector) | `research/<area>/<date>-<topic>.md` |
 | Review the note | you, after the fact (research PRs merge once checks pass) | comments or a follow-up PR |
-| Apply the note to content | writer agent (`docs/agents/writer.md`) | `data/`, `CHANGELOG.md` |
+| Apply the note to content | writer agent (`docs/agents/writer.md`) | `data/`, a `changes/*.md` fragment |
 | Cross-review items | reviewer agent (`docs/agents/reviewer.md`), then you | `reviewedBy`, `status` |
 
 Keeping the agent to `research/` means it can't collide with content work on `data/` in other branches, and nothing reaches the study guide until a note is applied.

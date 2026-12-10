@@ -67,10 +67,30 @@ def main():
             sys.exit(f"build: marker not found in index.html: {old}")
         html = html.replace(old, new)
 
+    # Build stamp: the commit this page was built from. The nightly site health check
+    # (scripts/site_health.py) reads it from the live page to tell whether the site is behind main.
+    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="mblex-build" content="{build_commit()}">', 1)
+
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
 
+    import changelog  # scripts/changelog.py: CHANGELOG.md plus every changes/*.md fragment
+    (OUT.parent / "CHANGELOG.md").write_text(changelog.combined_text(), encoding="utf-8")
+
+
+
+def build_commit():
+    """The checked-out commit. `git rev-parse HEAD` first: in a workflow_run job GITHUB_SHA can name a newer main."""
+    import os
+    import subprocess
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        if sha:
+            return sha
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return os.environ.get("GITHUB_SHA", "unknown")
 
 
 def inline_atlas(html):

@@ -114,6 +114,7 @@ mblex-study-guide/
 ├── CLAUDE.md                  Claude-specific additions (imports AGENTS.md)
 ├── PERPLEXITY.md              Perplexity Project instructions to paste in
 ├── CONTRIBUTING.md
+├── changes/                   Changelog fragments, one file per PR (folded into CHANGELOG.md at release)
 ├── CHANGELOG.md
 └── LICENSE                    MIT
 ```
@@ -169,7 +170,7 @@ The loop: plan a batch → Perplexity researches and drafts → Claude converts,
 2. Add a source to `data/sources.json` if it's new.
 3. Add items to `data/areas/<id>.json` with the next free id (`path-q007`, …), `status: "draft"`, and `author`.
 4. Run `python3 scripts/validate.py` until it prints `OK`.
-5. Add a line to `CHANGELOG.md` under **Unreleased**.
+5. Add a changelog fragment: a new file in `changes/` (see `changes/README.md`).
 6. Commit, push, open a pull request, and run the [review checklist](docs/content-review-checklist.md).
 
 ## Validating and building

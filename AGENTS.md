@@ -82,5 +82,5 @@ Illustrative example; `werner-pathology-7e` would need adding to `data/sources.j
 
 - `python3 scripts/validate.py` prints `OK`.
 - `python3 scripts/build.py` succeeds and `dist/mblex-study-guide.html` opens and works.
-- `CHANGELOG.md` has a line under `Unreleased`.
+- A new changelog fragment in `changes/` (one file per PR, see `changes/README.md`). Don't edit `CHANGELOG.md` directly; fragments are folded in at release.
 - New sources are in `data/sources.json` with an access date.

@@ -244,6 +244,10 @@ def main():
     import atlas_check  # scripts/atlas_check.py
     atlas = atlas_check.check(ROOT, DATA, source_ids, check_sources, err, warn)
 
+    import changelog  # scripts/changelog.py: changes/*.md fragments
+    for problem in changelog.check():
+        err(f"changelog fragment {problem}")
+
     print(f"Content: {counts['topics']} topics, {counts['facts']} facts, {counts['flashcards']} flashcards, "
           f"{counts['questions']} questions, {len(diagrams)} diagrams, {len(source_ids)} sources; {atlas}")
     return finish(strict)

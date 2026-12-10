@@ -1,0 +1,61 @@
+name: Source links
+
+# Weekly check of every URL in data/sources.json. Keeps one open issue labelled
+# "source-links" listing broken and moved links; closes it when all links are fine.
+# The freshness agent (docs/agents/freshness.md) works from that issue.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check source URLs
+        run: |
+          python3 scripts/check_links.py --json "$RUNNER_TEMP/links.json" > "$RUNNER_TEMP/links.md"
+          cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          broken=$(jq .broken "$RUNNER_TEMP/links.json")
+          moved=$(jq .moved "$RUNNER_TEMP/links.json")
+          gh api -X POST "repos/$REPO/labels" -f name=source-links -f color=d93f0b \
+            -f description="Broken or moved source URLs (weekly check)" > /dev/null 2>&1 || true
+          num=$(gh api "repos/$REPO/issues?state=open&labels=source-links&per_page=1" --jq '.[0].number // empty')
+          { cat "$RUNNER_TEMP/links.md"; echo; echo "<sub>Updated $(date -u +%Y-%m-%d) by [this run]($RUN_URL) of \`.github/workflows/source-links.yml\`.</sub>"; } > "$RUNNER_TEMP/body.md"
+          if [ $((broken + moved)) -gt 0 ]; then
+            title="Source links: $broken broken, $moved moved"
+            jq -Rs --arg t "$title" '{title: $t, body: ., labels: ["source-links"]}' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/issue.json"
+            if [ -n "$num" ]; then
+              gh api -X PATCH "repos/$REPO/issues/$num" --input "$RUNNER_TEMP/issue.json" > /dev/null
+              echo "Updated issue #$num: $title"
+            else
+              gh api -X POST "repos/$REPO/issues" --input "$RUNNER_TEMP/issue.json" --jq '"Opened issue #\(.number)"'
+            fi
+          elif [ -n "$num" ]; then
+            jq -Rs '{body: .}' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/c.json"
+            gh api -X POST "repos/$REPO/issues/$num/comments" --input "$RUNNER_TEMP/c.json" > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed -f state_reason=completed > /dev/null
+            echo "All links fine; closed issue #$num"
+          else
+            echo "All links fine."
+          fi

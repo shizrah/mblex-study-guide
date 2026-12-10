@@ -21,7 +21,7 @@ The owner remains the final reviewer; `reviewed` means "passed the checklist", n
    - **Small fix** (wording, a weak distractor, an unclear explanation, a missing abbreviation expansion): fix it, then pass it. A fix that changes the keyed answer is not small.
    - **Wrong or unsupported:** leave `draft`, or set `needs-source` if the source doesn't support it, and record why. Never change a keyed answer without a source that says so; if you do change it, list it in the PR body under "Answer changes".
 4. Write `research/reviews/<yyyy-mm-dd>-<area>.md`: a table of item id, result (passed / fixed / flagged), and a one-line reason, plus any Perplexity disagreements.
-5. Validate, build, smoke test, `CHANGELOG.md` line, PR titled `review: <area> <n> items`, merge per the shared policy.
+5. Validate, build, smoke test, changelog fragment in `changes/`, PR titled `review: <area> <n> items`, merge per the shared policy.
 
 ## Limits
 
