@@ -41,7 +41,7 @@ async function build() {
   });
   const areas = Object.fromEntries((D?.areas || []).map(a => [a.id, a]));
   (D?.diagrams || []).forEach(g => { const a = areas[g.area] || {};
-    const labels = [...new Set([...String(g.svg || '').matchAll(/data-label="([^"]*)"/g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')))];
+    const labels = [...new Set([...String(g.svg || '').matchAll(/data-label="([^"]*)"/g)].map(m => m[1].replace(/&(amp|#39|quot);/g, (_, e) => ({ amp: '&', '#39': "'", quot: '"' }[e]))))];
     add({ type: 'diagram', id: g.id, area: g.area, an: a.short || a.name || '', c: a.color, title: g.title, text: labels.join(' · '), more: g.alt || '' }); });
   const at = await atlasData();
   (at.systems || []).forEach(s => (s.items || []).filter(live).forEach(x => {
