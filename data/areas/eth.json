@@ -2430,10 +2430,12 @@
           "note": "I(k), I(l)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "eth-scope-flow",
-      "highlight": "No or unsure: don't do it"
+      "highlight": "No or unsure: don't do it",
+      "reviewedBy": "Shizrah23",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q049",
