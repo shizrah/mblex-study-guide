@@ -203,8 +203,8 @@
    "area": "asmt",
    "title": "Active, passive and resisted range of motion",
    "file": "diagrams/asmt-rom.svg",
-   "alt": "Three panels: the client moving a joint alone, the therapist moving it while the client relaxes, and the client pushing against the therapist's still hand.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Three shaded side views of a client's arm resting on a table. Active: the client bends the elbow alone and the biceps darkens as it works. Passive: the therapist's hand lifts the relaxed forearm through the range. Resisted: the client pushes against the therapist's still hand and the elbow does not move. With motion enabled the forearm slowly bends and straightens in the first two panels and the push arrows pulse in the third.",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "abmp-freedom-in-motion-2021",
@@ -214,15 +214,16 @@
      "id": "abmp-assessment-biomechanics-2019",
      "note": "movement reproducing pain"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "eth-boundaries",
    "area": "eth",
    "title": "Types of professional boundaries",
    "file": "diagrams/eth-boundaries.svg",
-   "alt": "The therapeutic relationship in the center, surrounded by physical, emotional, sexual, financial and informational boundaries.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "A treatment room: a client lies face up under a drape on a massage table while the therapist rests a hand on the draped shoulder. Labels mark physical boundaries at the touch, emotional at the conversation, sexual at the secure drape, financial at the fee schedule and card reader, and informational at the locked file cabinet beside the intake form. A soft glow around therapist and client marks the therapeutic relationship.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "ncbtmb-code-of-ethics",
@@ -232,7 +233,8 @@
      "id": "ncbtmb-standards-of-practice",
      "note": "III, IV, V, VI"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "eth-transference",
