@@ -1507,6 +1507,65 @@
    }
   },
   {
+   "id": "nrv-arm-front",
+   "system": "nerves",
+   "title": "Nerves of the arm (front)",
+   "image": "data/images/wikimedia/arm-nerves-front.webp",
+   "width": 524,
+   "height": 1000,
+   "alt": "Front view dissection of the left upper limb showing the musculocutaneous, median, ulnar and radial nerves (yellow) with the brachial artery (red) from shoulder to fingers.",
+   "credit": "Nerves of the left upper extremity (Gray's fig. 816): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-816"
+    }
+   ],
+   "markers": {
+    "nrv-brachial-plexus": [
+     [
+      32,
+      7.5
+     ]
+    ],
+    "nrv-musculocutaneous": [
+     [
+      40.5,
+      15
+     ],
+     [
+      47.5,
+      26
+     ]
+    ],
+    "nrv-median": [
+     [
+      41,
+      22.5
+     ],
+     [
+      45.5,
+      47.5
+     ]
+    ],
+    "nrv-ulnar": [
+     [
+      37.5,
+      34
+     ],
+     [
+      42.5,
+      58
+     ]
+    ],
+    "nrv-radial": [
+     [
+      59,
+      46.5
+     ]
+    ]
+   }
+  },
+  {
    "id": "nrv-lumbar",
    "system": "nerves",
    "title": "Lumbar plexus",
