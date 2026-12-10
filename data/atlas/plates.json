@@ -1102,6 +1102,119 @@
      ]
     ]
    }
+  },
+  {
+   "id": "nrv-body",
+   "system": "nerves",
+   "title": "Whole body",
+   "image": "data/images/wikimedia/nervous-system.webp",
+   "width": 480,
+   "height": 1088,
+   "alt": "Diagram of the human nervous system: brain, spinal cord with numbered spinal levels, sympathetic chain and the nerves of the trunk and limbs.",
+   "credit": "Nervous system: Medium69 and Jmarchn, CC BY-SA 4.0, via Wikimedia Commons (Nervous system diagram unlabeled.svg); cropped, markers added. This image is shared under CC BY-SA 4.0.",
+   "sources": [
+    {
+     "id": "wikimedia-nervous-system"
+    }
+   ],
+   "markers": {
+    "nrv-cerebrum": [
+     [
+      50,
+      4.5
+     ]
+    ],
+    "nrv-cerebellum": [
+     [
+      53,
+      7.6
+     ]
+    ],
+    "nrv-brainstem": [
+     [
+      51,
+      9.5
+     ]
+    ],
+    "nrv-spinal-cord": [
+     [
+      50,
+      22
+     ]
+    ],
+    "nrv-cervical-nerves": [
+     [
+      47.5,
+      13
+     ]
+    ],
+    "nrv-thoracic-nerves": [
+     [
+      47.5,
+      27
+     ]
+    ],
+    "nrv-lumbar-nerves": [
+     [
+      49.5,
+      37.5
+     ]
+    ],
+    "nrv-sacral-nerves": [
+     [
+      49.5,
+      43
+     ]
+    ],
+    "nrv-sympathetic": [
+     [
+      53.3,
+      25
+     ]
+    ],
+    "nrv-cervical-plexus": [
+     [
+      43,
+      12
+     ]
+    ],
+    "nrv-brachial-plexus": [
+     [
+      40,
+      17.5
+     ]
+    ],
+    "nrv-intercostal": [
+     [
+      38,
+      26
+     ]
+    ],
+    "nrv-lumbar-plexus": [
+     [
+      43,
+      39
+     ]
+    ],
+    "nrv-sacral-plexus": [
+     [
+      44,
+      44.5
+     ]
+    ],
+    "nrv-sciatic": [
+     [
+      40.5,
+      62
+     ]
+    ],
+    "nrv-tibial": [
+     [
+      41,
+      82
+     ]
+    ]
+   }
   }
  ]
 }

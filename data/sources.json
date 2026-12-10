@@ -722,6 +722,86 @@
       "accessed": "2026-12-10"
     },
     {
+      "id": "statpearls-cranial-nerves",
+      "title": "Neuroanatomy, Cranial Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470353/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-spinal-nerves",
+      "title": "Neuroanatomy, Spinal Nerves (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542218/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-spinal-cord-physiology",
+      "title": "Physiology, Spinal Cord (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544267/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-ans",
+      "title": "Anatomy, Autonomic Nervous System (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539845/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-cns",
+      "title": "Neuroanatomy, Central Nervous System (CNS) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK442010/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-cns-anatomy",
+      "title": "Anatomy, Central Nervous System (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542179/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-trauma-neuro-exam",
+      "title": "Trauma Neurological Exam (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507915/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-dorsal-scapular",
+      "title": "Anatomy, Shoulder and Upper Limb, Dorsal Scapular Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459343/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-intercostal-nerves",
+      "title": "Anatomy, Thorax, Intercostal Nerves (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538238/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-foot-nerves",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Foot Nerves (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537292/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "statpearls-back-extrinsic",
       "title": "Anatomy, Back, Extrinsic Muscles (StatPearls)",
       "publisher": "StatPearls / NCBI Bookshelf",
@@ -1022,6 +1102,14 @@
       "title": "Muscles posterior.png by Mikael Häggström, after Gray's Anatomy (public domain)",
       "publisher": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Muscles_posterior.png",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-nervous-system",
+      "title": "Nervous system diagram unlabeled.svg by Medium69 and Jmarchn (CC BY-SA 4.0)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram_unlabeled.svg",
       "tier": "image",
       "accessed": "2026-12-10"
     },
