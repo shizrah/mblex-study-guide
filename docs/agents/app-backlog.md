@@ -18,4 +18,4 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Export and import progress as a JSON file, so progress can move between devices.
 - [ ] Keyboard shortcuts for flashcards and quizzes (space to flip, 1 to 4 to answer, arrow keys to move).
 - [ ] Zoom follow-ups: a full-screen view for diagrams and atlas plates on phones, and a "zoom to marker" button in atlas quizzes so the asked structure is framed automatically.
-- [ ] Find-it follow-ups: add `<path class="reg" data-for="Label">` outlines to the realistic body diagrams (illustrator job; the app already uses them as hit areas and outlines them after each answer), have `validate.py` check that each `data-for` names a label, and cover the Find it mode in `scripts/smoke_test.mjs`.
+- [ ] Find-it follow-up: have `validate.py` check that each `reg` `data-for` names a label in the same diagram (outlines themselves are queued for the illustrator as `outline` tasks).

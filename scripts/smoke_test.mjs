@@ -43,6 +43,23 @@ for (let i = 0; i < areas.length; i++) {
   }
 }
 
+// diagrams "Find it" mode: prompt renders and choosing the named spot by keyboard marks it correct
+let found = 0;
+for (let i = 0; i < areas.length && !found; i++) {
+  await page.click(`#nav button[data-i="${i}"]`);
+  await page.click('#panel .tabs button[data-t="diagrams"]');
+  const tap = await page.$('#panel [data-a="dgm"][data-m="tap"]');
+  if (!tap) continue;
+  const g = await tap.getAttribute('data-g'); await tap.click(); found++;
+  const name = await page.$eval(`#panel .tq[data-g="${g}"] strong`, e => e.textContent).catch(() => '');
+  if (!name) { problems.push(`find it ${g}: no prompt`); break; }
+  await page.$eval(`#panel figure.tap[data-dg="${g}"]`, (f, nm) => { const k = [...f.querySelectorAll('.lbl')].findIndex(l => l.dataset.label === nm); f.querySelector(`.tt[data-t="${k}"]`)?.focus(); }, name);
+  await page.keyboard.press('Enter');
+  const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
+  if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
+}
+if (!found) problems.push('find it: no diagram offers the mode');
+
 // anatomy atlas: every system with data, every plate, every mode
 let plates = 0;
 if (await page.$('#atlas')) {
@@ -74,4 +91,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, ${plates} atlas plates, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, no errors`);

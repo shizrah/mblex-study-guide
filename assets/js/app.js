@@ -94,16 +94,20 @@ const tapInit = root => root.querySelectorAll('figure.tap').forEach(f => {
   const sv = f.querySelector(':scope > svg'), vb = (sv.getAttribute('viewBox') || '0 0 100 100').split(/[\s,]+/).map(Number), size = Math.max(vb[2], vb[3]);
   const regs = [...sv.querySelectorAll('.reg[data-for]')], tg = document.createElementNS(SVGNS, 'g'); tg.setAttribute('class', 'tgt');
   const T = [...f.querySelectorAll('.lbl')].map((l, k, all) => {
-    const name = l.dataset.label, d = l.querySelector('.dot'), ln = l.querySelector('line'); let x = +d?.getAttribute('cx') || 0, y = +d?.getAttribute('cy') || 0;
-    if (ln) { const e = [['x1', 'y1'], ['x2', 'y2']].map(([a, b]) => [+ln.getAttribute(a), +ln.getAttribute(b)]); [x, y] = e.sort((p, q) => Math.hypot(q[0] - x, q[1] - y) - Math.hypot(p[0] - x, p[1] - y))[0]; }
-    const pt = tapPt(sv, l, x, y); let el = regs.find(r => r.dataset.for === name);
-    if (!el) { el = document.createElementNS(SVGNS, 'circle'); el.setAttribute('cx', pt.x); el.setAttribute('cy', pt.y); el.setAttribute('r', size * 0.028); tg.appendChild(el); }
-    el.classList.add('tt'); el.dataset.t = k; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Spot ${k + 1} of ${all.length}`);
+    const name = l.dataset.label, d = l.querySelector('.dot'), ln = l.querySelector('line, path, polyline'); let x = +d?.getAttribute('cx') || 0, y = +d?.getAttribute('cy') || 0;
+    if (ln?.getTotalLength) { const e = [0, ln.getTotalLength()].map(t => ln.getPointAtLength(t)); ({ x, y } = e.sort((p, q) => Math.hypot(q.x - x, q.y - y) - Math.hypot(p.x - x, p.y - y))[0]); }
+    let pt = tapPt(sv, l, x, y), el;
+    const reg = regs.find(r => r.dataset.for === name), a = reg?.getScreenCTM(), b = sv.getScreenCTM();
+    if (reg && a && b) { // copy the outline above the art, in root coordinates, so it takes taps and shows the answer on top
+      const m = b.inverse().multiply(a), bb = reg.getBBox(); el = reg.cloneNode(false); el.removeAttribute('class'); el.classList.add('rg');
+      el.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`); pt = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height / 2).matrixTransform(m);
+    } else { el = document.createElementNS(SVGNS, 'circle'); el.setAttribute('cx', pt.x); el.setAttribute('cy', pt.y); el.setAttribute('r', size * 0.028); }
+    tg.appendChild(el); el.classList.add('tt'); el.dataset.t = k; el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', `Spot ${k + 1} of ${all.length}`);
     return { name, l, el, x: pt.x, y: pt.y };
   });
   sv.appendChild(tg);
   const st = TQ[f.dataset.dg] = TQ[f.dataset.dg]?.order.length === T.length ? TQ[f.dataset.dg] : { order: sh(T.map((_, k) => k)), i: 0, right: 0 };
-  f._tq = { st, T, reach: size * 0.09 }; tapShow(f);
+  f._tq = { st, T, reach: size * (regs.length ? 0.04 : 0.09) }; tapShow(f);
 });
 const tapNear = (f, p) => { let best = -1, bd = f._tq.reach; f._tq.T.forEach((t, k) => { const dd = Math.hypot(t.x - p.x, t.y - p.y); if (dd < bd) { bd = dd; best = k; } }); return best; };
 const tapShow = f => {
@@ -172,7 +176,7 @@ document.addEventListener('click', e => {
   const tb = e.target.closest('.tqf [data-tq]');
   if (tb) { const bx = tb.closest('.tqf'), f = bx.parentElement.querySelector(`figure.tap[data-dg="${bx.dataset.g}"]`); if (f?._tq) tapAct(tb, f); return; }
   const tf = e.target.closest('figure.tap');
-  if (tf?._tq && e.target.closest('svg')) { const sv = tf.querySelector(':scope > svg'), r = e.target.closest('.reg.tt'), p = zPt(sv, e.clientX, e.clientY); if (r || p) tapPick(tf, r ? +r.dataset.t : tapNear(tf, p)); return; }
+  if (tf?._tq && e.target.closest('svg')) { const sv = tf.querySelector(':scope > svg'), r = e.target.closest('.tt.rg'), p = zPt(sv, e.clientX, e.clientY); if (r || p) tapPick(tf, r ? +r.dataset.t : tapNear(tf, p)); return; }
   const ab = e.target.closest('figure [data-an]');
   if (ab) { const f = ab.closest('figure'), a = ab.dataset.an, n = DG[f.dataset.dg].steps.length;
     if (a === 'play') { if (f._t) { stopPlay(f); return; } if (+f.dataset.step >= n) setStep(f, 1); ab.textContent = 'Pause';
