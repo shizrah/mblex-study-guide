@@ -72,6 +72,8 @@ def build(today):
     index = load(DATA / "areas.json")
     targets = load(RESEARCH / "targets.json")
     sources = load(DATA / "sources.json")["sources"]
+    on_hold = {s["id"] for s in sources
+               if "openstax" in s["id"] or "openstax.org" in s.get("url", "")}
     all_notes = notes()
     tasks, pending, unreviewed, coverage = [], [], {}, []
 
@@ -84,6 +86,15 @@ def build(today):
             tasks.append({"priority": 1, "kind": "source-items", "area": a["id"],
                           "topic": "source-check", "items": missing,
                           "why": f"{len(missing)} item(s) still need a source"})
+        # OpenStax is on hold (docs/sources-and-citations.md): items citing it need
+        # a permitted replacement source. Batches of 40 per research note.
+        held = [i["id"] for k in ("topics", "facts", "flashcards", "questions")
+                for i in d.get(k, []) if i.get("status") != "retired"
+                and any(s.get("id") in on_hold for s in i.get("sources", []))]
+        if held:
+            tasks.append({"priority": 2, "kind": "replace-sources", "area": a["id"],
+                          "topic": "openstax-replacement", "items": held[:40],
+                          "why": f"{len(held)} item(s) cite OpenStax, which is on hold"})
         live = {k: [i for i in d.get(k, []) if i.get("status") != "retired"]
                 for k in ("facts", "flashcards", "questions")}
         unreviewed[a["id"]] = sum(1 for k in live for i in live[k] if i.get("status") == "draft")

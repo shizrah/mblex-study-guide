@@ -47,6 +47,7 @@ Keeping the agent to `research/` means it can't collide with content work on `da
 7. **Special task kinds.**
    - `depth`: the area is already at its target, so read its existing topics, cards and questions in `data/areas/<area>.json` first and propose only items that add something new (harder scenarios, edge cases, corrections). Fewer, better items beat near-duplicates.
    - `source-items`: find support for the listed item ids; put results in the Corrections table.
+   - `replace-sources`: the listed items cite OpenStax, which is on hold. Without reading OpenStax, find a permitted source (StatPearls / NCBI Bookshelf, NIH, CDC, Gray's Anatomy 1918, a professional body) that supports each item as worded. In the Corrections table give, per item, the source id(s) to add and "drop OpenStax"; flag items no permitted source supports (the writer will mark them `needs-source`). Up to 40 items per note; name the note `<date>-openstax-replacement-<n>.md` so later batches get new names.
    - `exam-facts`: open the current FSMTB candidate handbook and exam-content page; report only what changed (fees, timing, outline weights, policies) with the page and date. Changes to `data/areas.json` weights need your approval.
    - `stale-sources`: reopen each listed URL; list which still work, which moved (with the new URL) and which are gone.
 8. **Check.** Run `python3 scripts/validate.py` (it must still print `OK`; the run shouldn't have touched `data/`).
