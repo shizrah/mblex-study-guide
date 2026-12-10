@@ -18,7 +18,7 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
    - Servier Medical Art (smart.servier.com, CC BY 4.0).
    - Other Wikimedia Commons files only if marked public domain, CC0 or CC BY. Skip CC BY-SA, NC and ND files.
    - Open the file page, confirm the licence there, and add it to `data/sources.json` (tier `textbook` or `professional`, the file page as `url`). Put the author and licence in the diagram's `credit`.
-   - Embed as `<image href="data:image/webp;base64,...">` (or JPEG/PNG) so the single-file build keeps working. Resize to at most 1200 px wide and compress; keep the whole SVG under 400 KB.
+   - Embed as `<image href="data:image/webp;base64,...">` (or JPEG/PNG), or store the image under `data/images/` and reference it as `href="data/images/..."` (build.py inlines it), so the single-file build keeps working. Resize to at most 1200 px wide and compress; keep the whole SVG under 400 KB.
    - Remove any labels baked into the image (crop, or cover them) and add our own `lbl` groups so the label quiz works.
 2. **Detailed hand-built SVG** when no licensed image fits: layered paths with `linearGradient`/`radialGradient` shading, highlights and shadows, anatomically traced outlines (you may trace a licensed or public-domain reference; credit it as the reference). Under 150 KB.
 3. Never use images whose licence you can't confirm, stock photos, or screenshots from prep sites or videos.
@@ -27,7 +27,8 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
 
 1. Sync with `main`; validate must print `OK`. Check open PRs; skip areas another PR is editing.
 2. `python3 scripts/agent_queue.py illustrator --json --skip-area <busy>...` and take the first entry.
-   - `kind: "upgrade"`: redraw that existing diagram realistically. Keep the same `id`, the same file name and **every existing `data-label`** (questions use them as `highlight`); you may add labels.
+   - Also skip any diagram whose SVG or registry entry an open PR changes. Ids listed under `reserved` in `visual-backlog.json` are being upgraded by another thread; the queue already leaves them out.
+   - `kind: "upgrade"`: redraw that existing diagram realistically. Keep the same `id`, the same file name and **every existing `data-label`** (questions use them as `highlight`); you may add labels. For stepped animated diagrams (a `steps` list in `diagrams.json`), keep the SVG root class (`an an-xx`) and the `sN` step classes, since the app toggles `stN` classes on the root to play the steps.
    - `kind: "new"`: draw it from the backlog idea in `visual-backlog.json`. Skip it if a diagram covering the same idea already exists under another id.
 3. **Facts first.** Find and open sources for every label, number and arrow (OpenStax, StatPearls, CDC, NIH, AMTA or ABMP). Add new sources to `data/sources.json`.
 4. **Make the SVG** at `data/diagrams/<id>.svg`:
