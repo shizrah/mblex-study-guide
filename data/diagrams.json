@@ -73,7 +73,7 @@
    "area": "asmt",
    "title": "SOAP note sections",
    "file": "diagrams/asmt-soap.svg",
-   "alt": "Four stacked rows for Subjective, Objective, Assessment and Plan, each with an example entry.",
+   "alt": "A wooden clipboard holding a session note with four sections, Subjective, Objective, Assessment and Plan, each with a colour-coded letter and a handwritten example entry; a pen rests on the corner.",
    "credit": "Original drawing for this project (MIT)",
    "sources": [
     {
@@ -82,7 +82,8 @@
     {
      "id": "abmp-soap-charting"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "ben-strokes",
@@ -125,7 +126,7 @@
    "area": "asmt",
    "title": "How a massage session is organized",
    "file": "diagrams/asmt-session-flow.svg",
-   "alt": "Six boxes in a loop: intake and health history, informed consent, assessment, treatment, reassessment, document and plan.",
+   "alt": "Six illustrated cards in a loop: intake form on a clipboard, signed consent form, therapist's hand palpating the client's upper shoulder, draped client face down on a massage table, a 0 to 10 pain scale moving from 6 before to 3 after (a small arrow slides toward the lower score), and a SOAP note with a calendar for the next visit.",
    "credit": "Original drawing for this project (MIT)",
    "sources": [
     {
@@ -140,7 +141,8 @@
      "id": "fsmtb-content-outline",
      "note": "Client Assessment A-G"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-plumb",
