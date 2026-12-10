@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7d1f2b">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
 <title>MBLEx study guide</title>
 <meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, study notes, labelled diagrams with label quizzes, flashcards, quizzes, a timed practice test, progress tracking and a study plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +26,8 @@
   </div>
   <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"></div>
 </div></header>
+
+<section class="band find" aria-label="Search the guide"><div class="wrap" id="find"></div></section>
 
 <section class="band"><div class="wrap main">
   <nav class="nav" id="nav" aria-label="Content areas"></nav>
@@ -63,16 +67,21 @@
 </div></section>
 
 <footer class="band alt"><div class="wrap">
+  <div id="appbar"></div>
   Exam facts and weightings: <a href="https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf">FSMTB MBLEx Candidate Handbook 2026</a> (effective Sept 17, 2026) and <a href="https://fsmtb.org/mblex-faqs/">FSMTB MBLEx FAQ</a>, checked Dec 10, 2026. Flashcards and questions are original practice material based on standard massage textbook content, not official FSMTB items. Illustrations and diagrams are original drawings unless a credit says otherwise. Check FSMTB for outline changes before your exam.
 </div></footer>
 
 <!-- build:inline-data -->
 <script src="assets/js/art.js"></script>
+<script src="assets/js/stars.js"></script>
 <script src="assets/js/app.js"></script>
 <!-- build:atlas-data -->
 <script src="assets/js/atlas.js"></script>
 <script src="assets/js/bodymap.js"></script>
 <script src="assets/js/sync-config.js"></script>
 <script src="assets/js/sync.js"></script>
+<script src="assets/js/speech.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/pwa.js"></script>
 </body>
 </html>

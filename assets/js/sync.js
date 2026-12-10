@@ -21,7 +21,7 @@ const box = document.getElementById('sync');
 if (!box || !CFG.clientId) return; // not configured: stay hidden, nothing loads from Google
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1' };
+const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1' };
 const MK = 'mblex-sync-v1'; // this device's sync record: file id, folder name, last synced copy
 const FILE = 'mblex-progress.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';

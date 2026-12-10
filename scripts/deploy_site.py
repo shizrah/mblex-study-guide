@@ -10,7 +10,9 @@ Writes, inside the site checkout:
     mblex-study-guide/index.html          the guide, with a noindex robots meta added
     mblex-study-guide/agents/index.html   the agent dashboard
     mblex-study-guide/agents/history.json the dashboard's history (if dist/history.json exists)
-    mblex-study-guide/deploy.json         the deploy record the dashboard reads:
+    mblex-study-guide/sw.js, manifest.webmanifest, icons/
+                                          offline and install support (from dist/, see sw.js)
+    mblex-study-guide/deploy.json         the deploy record the dashboard and the guide's update check read:
         {"commit", "short", "message", "builtAt", "ciRunUrl", "guideKB", "history": [...last 30]}
 Prints "changed" or "unchanged" (site files only, ignoring the record).
 """
@@ -39,7 +41,9 @@ def main():
 
     site = Path(a.site) / "mblex-study-guide"
     guide_out, dash_out, record = site / "index.html", site / "agents" / "index.html", site / "deploy.json"
-    before = digest(guide_out) + digest(dash_out)
+    pwa = [Path("sw.js"), Path("manifest.webmanifest")] + sorted(p.relative_to(ROOT / "dist") for p in (ROOT / "dist" / "icons").glob("*.png"))
+    sums = lambda: digest(guide_out) + digest(dash_out) + "".join(digest(site / f) for f in pwa)
+    before = sums()
 
     guide = (ROOT / "dist" / "mblex-study-guide.html").read_text(encoding="utf-8")
     if 'name="robots"' not in guide:
@@ -52,7 +56,10 @@ def main():
     hist = ROOT / "dist" / "history.json"
     if hist.exists():  # from scripts/build_history.py; the dashboard's History replay reads it
         (dash_out.parent / "history.json").write_text(hist.read_text(encoding="utf-8"), encoding="utf-8")
-    changed = before != digest(guide_out) + digest(dash_out)
+    for f in pwa:  # written by scripts/build.py
+        (site / f).parent.mkdir(parents=True, exist_ok=True)
+        (site / f).write_bytes((ROOT / "dist" / f).read_bytes())
+    changed = before != sums()
 
     old = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
