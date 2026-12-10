@@ -428,6 +428,70 @@
     "The motor (efferent) neuron makes the quadriceps contract against the stretch, and the knee kicks. An interneuron inhibits the opposing hamstrings at the same time."
    ],
    "style": "realistic"
+  },
+  {
+   "id": "prac-hand-hygiene",
+   "area": "prac",
+   "title": "Handwashing: the CDC's five steps (animated)",
+   "file": "diagrams/prac-hand-hygiene.svg",
+   "alt": "Five shaded scenes at a sink: hands under running water, hands lathering beside a soap pump, hands scrubbing in foam with a 20-second timer ring, hands rinsing as foam washes away, and hands drying in a towel.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "cdc-handwashing",
+     "note": "five steps"
+    }
+   ],
+   "steps": [
+    "Wet your hands with clean, running water (warm or cold), turn off the tap, and apply soap.",
+    "Lather by rubbing your hands together with the soap: backs of the hands, between the fingers and under the nails.",
+    "Scrub for at least 20 seconds. Humming Happy Birthday twice is about right.",
+    "Rinse your hands well under clean, running water.",
+    "Dry with a clean towel or air dry."
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ben-lymph-flow",
+   "area": "ben",
+   "title": "Superficial lymph flow toward the terminus (animated)",
+   "file": "diagrams/ben-lymph-flow.svg",
+   "alt": "A faded public-domain muscle plate of the body with green node clusters at the neck, armpits and groin and moving dashed lines carrying lymph from the hands and feet to the nodes and up to two blue points at the base of the neck where lymph returns to the veins.",
+   "credit": "Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; faded, with original nodes, flow lines and labels (MIT).",
+   "sources": [
+    {
+     "id": "statpearls-lymphatic-system",
+     "note": "right lymphatic duct and thoracic duct territories"
+    },
+    {
+     "id": "statpearls-lymph-nodes",
+     "note": "jugulovenous angles; axillary and inguinal drainage"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ap-heart-flow",
+   "area": "ap",
+   "title": "Blood flow through the heart (animated)",
+   "file": "diagrams/ap-heart-flow.svg",
+   "alt": "A shaded front section of the heart between two lungs. Blue vessels and chambers on the viewer's left carry low-oxygen blood from the vena cavae through the right atrium and right ventricle to the pulmonary artery and lungs; red pulmonary veins bring oxygen-rich blood to the left atrium and left ventricle, which pumps it into the aorta. Moving dots show the direction of flow.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-heart-anatomy",
+     "note": "chambers and flow"
+    },
+    {
+     "id": "statpearls-great-vessels",
+     "note": "vena cavae, pulmonary vessels, aorta"
+    }
+   ],
+   "style": "realistic"
   }
  ]
 }

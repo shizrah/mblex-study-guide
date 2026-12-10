@@ -736,7 +736,212 @@ def ap_directional():
     return svg(W, H, "\n".join(o), "Anatomical position and directional terms", defs=str(D))
 
 
-BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality, "path-endangerment": path_endangerment, "ap-directional": ap_directional}
+# ---------------------------------------------------------------- prac-hand-hygiene (animated, CDC five steps)
+def faucet(D, x, y):
+    ch = D.lin([(0, "#7f8891", None), (.45, "#eef1f4", None), (1, "#8d969f", None)], 0, y - 10, 0, y + 12)
+    return (f'<rect x="{x-60}" y="{y-34}" width="24" height="40" rx="4" fill="{ch}" stroke="#6b737b"/>'
+            f'<path d="M{x-40},{y-22} H{x} q14,0 14,14 V{y+4}" fill="none" stroke="#8d969f" stroke-width="15" stroke-linecap="round"/>'
+            f'<path d="M{x-40},{y-22} H{x} q14,0 14,14 V{y+4}" fill="none" stroke="#e6eaee" stroke-width="7" stroke-linecap="round" opacity=".8"/>')
+
+
+def foam(x, y, n, spread, seed):
+    import random
+    r = random.Random(seed); o = []
+    for _ in range(n):
+        bx, by, rr = x + r.uniform(-spread, spread), y + r.uniform(-spread * .7, spread * .7), r.uniform(2.5, 7)
+        o.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{rr:.1f}" fill="#fff" stroke="#c9d6e2" stroke-width=".8" opacity=".92"/>')
+    return "".join(o)
+
+
+def hands_pair(D, cx, cy, s=1.0, gap=16):
+    return (hand(D, (cx - gap, cy + 44 * s), ang=14, s=s, view="dorsal", flip=False)
+            + hand(D, (cx + gap, cy + 44 * s), ang=-14, s=s, view="dorsal", flip=True))
+
+
+def prac_hand_hygiene():
+    D = Defs("hh")
+    W, H = 980, 358
+    PW, PH = 182, 250
+    names = [("Wet", "clean running water, then soap"), ("Lather", "backs, between fingers, nails"),
+             ("Scrub at least 20 seconds", "hum Happy Birthday twice"), ("Rinse", "well, under running water"),
+             ("Dry", "clean towel or air dry")]
+    o = []
+    water = D.lin([(0, "#bfe3f7", .9), (.5, "#e9f6fd", .95), (1, "#9fd0ee", .9)], 0, 0, 14, 0, user=False)
+    for i in range(5):
+        x = 14 + i * 192; y = 16
+        cp, fr = panel_frame(D, x, y, PW, PH)
+        cx = x + PW / 2
+        art = [f'<rect x="{x}" y="{y}" width="{PW}" height="{PH}" fill="#eef1f4"/>']
+        art.append(f'<rect x="{x}" y="{y}" width="{PW}" height="{PH}" fill="url(#hhtile)"/>')
+        sink = D.lin([(0, "#ffffff", None), (1, "#cfd7df", None)], 0, y + 200, 0, y + 250)
+        art.append(f'<path d="M{x-4},{y+206} H{x+PW+4} L{x+PW-14},{y+250} H{x+14} Z" fill="{sink}" stroke="#aeb8c2"/>')
+        if i in (0, 3):
+            art.append(faucet(D, cx - 20, y + 40))
+            art.append(f'<rect class="hh-w" x="{cx-12}" y="{y+46}" width="12" height="150" fill="{water}" opacity=".85"/>')
+        if i == 4:
+            tw = D.lin([(0, "#9fc3d6", None), (.5, "#d9ecf5", None), (1, "#88b0c6", None)], x, 0, x + PW, 0)
+        art.append(hands_pair(D, cx, y + 86, 1.05, gap=30 if i in (0, 3, 4) else 22))
+        if i == 0:
+            art.append("".join(f'<circle cx="{cx+r:.0f}" cy="{y+110+k*9}" r="2.2" fill="#9fd0ee"/>' for k, r in enumerate((-30, 22, -14, 30, 6))))
+        if i == 1:
+            bt = D.lin([(0, "#6aa98f", None), (.5, "#a8dcc6", None), (1, "#5c9480", None)], x + 16, 0, x + 50, 0)
+            art.append(f'<rect x="{x+16}" y="{y+120}" width="34" height="60" rx="8" fill="{bt}" stroke="#3f7a65"/><rect x="{x+28}" y="{y+100}" width="10" height="22" fill="#e6eaee" stroke="#8d969f"/><rect x="{x+28}" y="{y+96}" width="22" height="7" rx="2" fill="#e6eaee" stroke="#8d969f"/>')
+            art.append(foam(cx, y + 130, 22, 30, 1))
+        if i == 2:
+            art.append(foam(cx, y + 124, 34, 38, 2))
+            art.append(f'<g transform="translate({x+PW-38},{y+36})"><circle r="24" fill="#fff" stroke="#d8d1c7" stroke-width="2"/><circle class="hh-t" r="19" fill="none" stroke="#d9772b" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="0" transform="rotate(-90)"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#333">20s</text></g>')
+            art.append(path_arrow([(cx - 40, y + 186), (cx - 10, y + 196), (cx + 30, y + 186)], w=3))
+        if i == 3:
+            art.append(foam(cx, y + 170, 10, 34, 3))
+        if i == 4:
+            art.append(f'<path d="{smooth([(x+20, y+132), (cx, y+118), (x+PW-20, y+132), (x+PW-14, y+204), (cx, y+214), (x+14, y+204)])}" fill="{tw}" stroke="#6e98ae"/>')
+            art.append("".join(f'<path d="M{x+22},{y+150+k*14} Q{cx},{y+140+k*14} {x+PW-22},{y+150+k*14}" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".7"/>' for k in range(4)))
+        cls = f' class="s{i+1}"' if i else ""
+        o.append(f'<g{cls}>{fr}<g clip-path="{cp}">{"".join(art)}</g>')
+        reg(names[i][0], rect_d(x, y, PW, PH))
+        o.append(lbl(names[i][0], cx, y + PH + 6, anchor="middle", size=14, sub=names[i][1]) + "</g>")
+        if i < 4:
+            o.append(f'<g class="s{i+2}">' + path_arrow([(x + PW + 1, y + 130), (x + PW + 10, y + 130)], w=2.5) + "</g>")
+    D.raw('<pattern id="hhtile" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30,0 V30 H0" fill="none" stroke="#dfe4e9" stroke-width="1.5"/></pattern>')
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="12" fill="#555">CDC: follow these five steps every time. No soap and water? Use a hand sanitizer with at least 60% alcohol.</text>')
+    css = RM % (".hh-w{animation:hhw .6s linear infinite}@keyframes hhw{50%{opacity:.7}}"
+                ".hh-t{animation:hht 20s linear infinite}@keyframes hht{from{stroke-dashoffset:119.4}to{stroke-dashoffset:0}}")
+    return svg(W, H, "\n".join(o), "Handwashing: the CDC's five steps", defs=str(D), css=css, steps=5, cls="an-hh")
+
+
+# ---------------------------------------------------------------- ben-lymph-flow (animated) on the PD muscle plate
+def ben_lymph_flow():
+    D = Defs("lf")
+    W, H = 960, 640
+    ix, iy, iw = 300, 16, 330; k = iw / 560
+    P = lambda x, y: (ix + x * k, iy + y * k)
+    o = [f'<rect x="{ix-8}" y="{iy-6}" width="{iw+16}" height="{948*k+12:.0f}" rx="12" fill="#fbf9f6" stroke="#e2dbd0"/>',
+         f'<image href="data/images/wikimedia/muscles-front.webp" x="{ix}" y="{iy}" width="{iw}" height="{948*k:.1f}" opacity=".55"/>']
+    LY = "#1f8a5b"
+    def flow(pts):
+        d = smooth([P(*p) for p in pts], False)
+        return (f'<path d="{d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>'
+                f'<path class="lf-f" d="{d}" fill="none" stroke="{LY}" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>')
+    paths = [[(100, 430), (130, 360), (160, 300), (190, 252)], [(190, 252), (228, 214), (256, 180)],
+             [(460, 430), (430, 360), (400, 300), (370, 252)], [(370, 252), (334, 214), (306, 180)],
+             [(255, 900), (250, 760), (244, 600), (240, 462)], [(320, 900), (316, 760), (316, 600), (320, 462)],
+             [(240, 462), (262, 410), (284, 368)], [(320, 462), (300, 410), (286, 368)],
+             [(284, 368), (282, 300), (288, 230), (306, 180)],
+             [(266, 70), (258, 120), (256, 150), (256, 180)], [(296, 70), (302, 120), (305, 150), (306, 180)]]
+    for pts in paths:
+        o.append(flow(pts))
+    def nodes(x, y, n, sd):
+        import random
+        r = random.Random(sd); g = []
+        for _ in range(n):
+            cx, cy = P(x + r.uniform(-12, 12), y + r.uniform(-12, 12))
+            gr = D.rad([(0, "#bff0d4", None), (.6, "#4fb985", None), (1, "#1f7a50", None)], cx - 1.5, cy - 1.5, 6)
+            g.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{r.uniform(3.5, 5.5):.1f}" ry="{r.uniform(2.8, 4.2):.1f}" fill="{gr}" stroke="#155c3c" stroke-width=".7"/>')
+        return "".join(g)
+    groups = {"Cervical nodes": [(256, 150), (306, 150)], "Axillary nodes": [(190, 252), (370, 252)], "Inguinal nodes": [(240, 462), (320, 462)]}
+    for name, pts in groups.items():
+        for j, (x, y) in enumerate(pts):
+            o.append(nodes(x, y, 6, hash(name) % 97 + j))
+        a = P(*pts[0]); b = P(*pts[1])
+        reg(name, ell_d(a[0], a[1], 14, 14) + " " + ell_d(b[0], b[1], 14, 14))
+    # venous angles (terminus): where the ducts empty into the veins at the base of the neck
+    for x, y in ((256, 182), (306, 182)):
+        c = P(x, y)
+        o.append(f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="9" fill="#2b59c3" opacity=".25"/><circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="5" fill="#2b59c3" stroke="#fff" stroke-width="1.5"/>')
+    a, b = P(256, 182), P(306, 182)
+    reg("Terminus (venous angles)", ell_d(a[0], a[1], 12, 12) + " " + ell_d(b[0], b[1], 12, 12))
+    c = P(284, 368)
+    o.append(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="5" ry="8" fill="#7cc9a0" stroke="#155c3c"/>')
+    a = P(256, 182); b = P(306, 182)
+    o.append(lbl("Terminus (venous angles)", 660, 70, px=b[0], py=b[1], sub="lymph returns to the blood here"))
+    o.append(lbl("Cervical nodes", 280, 110, px=P(256, 150)[0], py=P(256, 150)[1], anchor="end", sub="neck"))
+    o.append(lbl("Axillary nodes", 280, 240, px=P(190, 252)[0], py=P(190, 252)[1], anchor="end", sub="armpit"))
+    o.append(lbl("Inguinal nodes", 280, 330, px=P(240, 462)[0], py=P(240, 462)[1], anchor="end", sub="groin"))
+    tx = P(286, 280)
+    o.append(f'<path d="M{tx[0]:.1f},{tx[1]:.1f} L660,240" stroke="#777" stroke-width="1"/><text x="666" y="244" font-size="12" fill="#444">thoracic duct: legs, abdomen,</text><text x="666" y="260" font-size="12" fill="#444">left arm and left head (most of the body)</text>')
+    rd = P(250, 192)
+    o.append(f'<path d="M{rd[0]:.1f},{rd[1]:.1f} L284,420" stroke="#777" stroke-width="1"/><text x="280" y="432" text-anchor="end" font-size="12" fill="#444">right lymphatic duct: right arm,</text><text x="280" y="448" text-anchor="end" font-size="12" fill="#444">right chest and right side of the head</text>')
+    o.append(f'<text x="{W/2}" y="{H-28}" text-anchor="middle" font-size="12" fill="#555">Superficial lymph moves one way, from the limbs toward node groups and on to the base of the neck.</text>')
+    o.append(f'<text x="{W/2}" y="{H-10}" text-anchor="middle" font-size="10.5" fill="#777">Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons, faded; nodes, flow lines and labels added.</text>')
+    css = RM % ".lf-f{animation:lff 1.4s linear infinite}@keyframes lff{to{stroke-dashoffset:-28}}"
+    return svg(W, H, "\n".join(o), "Superficial lymph flow toward the terminus", defs=str(D), css=css)
+
+
+# ---------------------------------------------------------------- ap-heart-flow (animated), frontal section
+def ap_heart_flow():
+    D = Defs("hf")
+    W, H = 960, 640
+    o = []
+    BL, RD = "#3f63a8", "#c33a3f"
+    # lungs
+    for sg, cx in ((-1, 170), (1, 790)):
+        lg = D.rad([(0, "#f6c9c4", None), (.7, "#e69b95", None), (1, "#c8746f", None)], cx, 300, 150)
+        pts = [(cx - sg * 60, 120), (cx + sg * 40, 140), (cx + sg * 100, 240), (cx + sg * 110, 400), (cx + sg * 80, 470), (cx - sg * 20, 480), (cx - sg * 80, 440), (cx - sg * 90, 300), (cx - sg * 80, 180)]
+        o.append(f'<path d="{smooth(pts)}" fill="{lg}" stroke="#b5655f" stroke-width="1.4"/>')
+        import random
+        r = random.Random(cx)
+        o.append("".join(f'<circle cx="{cx + r.uniform(-70, 80) * (1 if sg > 0 else -1):.0f}" cy="{r.uniform(170, 440):.0f}" r="{r.uniform(3, 7):.1f}" fill="none" stroke="#c97a74" stroke-width=".8" opacity=".6"/>' for _ in range(40)))
+        o.append(f'<path d="M{cx - sg * 70},{300} C{cx},{280} {cx + sg * 40},{240} {cx + sg * 70},{200} M{cx - sg * 70},{310} C{cx},{330} {cx + sg * 40},{380} {cx + sg * 70},{420}" stroke="#b5655f" stroke-width="2" fill="none" opacity=".7"/>')
+    reg("Lungs", rect_d(70, 120, 210, 370) + " " + rect_d(680, 120, 210, 370))
+    # great vessels behind the heart
+    def tube(pts, w, col, cls=""):
+        d = smooth(pts, False)
+        dark = "#24396a" if col == BL else "#8a2026"
+        return (f'<path d="{d}" fill="none" stroke="{dark}" stroke-width="{w+3}" stroke-linecap="round"/>'
+                f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+                f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w*.22:.1f}" stroke-linecap="round" opacity=".25" transform="translate(-{w*.18:.1f},0)"/>'
+                f'<path class="hf-f" d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" opacity=".9"/>')
+    svc = [(400, 110), (400, 200), (405, 268)]
+    ivc = [(395, 535), (398, 480), (405, 420)]
+    o.append(tube(svc, 36, BL)); o.append(tube(ivc, 38, BL))
+    pa = [(450, 380), (462, 300), (470, 220), (440, 200), (330, 260), (260, 300)]
+    pa2 = [(470, 222), (520, 196), (640, 250), (700, 300)]
+    o.append(tube(pa, 30, BL)); o.append(tube(pa2, 26, BL))
+    pv = [(260, 330), (360, 330), (540, 300)]
+    pv2 = [(700, 330), (630, 320), (580, 300)]
+    o.append(tube(pv, 16, RD)); o.append(tube(pv2, 16, RD))
+    ao = [(520, 360), (505, 260), (500, 170), (540, 120), (610, 130), (630, 190), (635, 300)]
+    o.append(tube(ao, 34, RD))
+    # heart muscle
+    hp = [(420, 250), (520, 236), (590, 262), (620, 330), (600, 430), (530, 530), (500, 560), (470, 520), (400, 450), (370, 370), (380, 290)]
+    hg = D.rad([(0, "#c4555a", None), (.6, "#9e2f37", None), (1, "#6e1a22", None)], 470, 330, 230, 430, 310)
+    o.append(f'<path d="{smooth(hp)}" fill="{hg}" stroke="#5a141a" stroke-width="1.6"/>')
+    # chambers (blood)
+    ra = [(395, 290), (450, 280), (470, 330), (450, 372), (405, 376), (388, 340)]
+    rv = [(420, 392), (470, 380), (494, 420), (490, 490), (474, 505), (430, 450)]
+    la = [(520, 276), (580, 280), (594, 320), (570, 350), (522, 346), (508, 312)]
+    lv = [(512, 372), (565, 366), (585, 410), (560, 480), (515, 528), (500, 470)]
+    for pts, col in ((ra, BL), (rv, BL), (la, RD), (lv, RD)):
+        c = D.rad([(0, "#7f9ad6" if col == BL else "#e86a6e", None), (1, col, None)], sum(p[0] for p in pts) / len(pts) - 6, sum(p[1] for p in pts) / len(pts) - 8, 50)
+        o.append(f'<path d="{smooth(pts)}" fill="{c}" stroke="#4a1016" stroke-width="1.4"/>')
+    for x1, y1, x2, y2 in ((420, 378, 462, 382), (518, 356, 562, 360)):
+        o.append(f'<path d="M{x1},{y1} q{(x2-x1)/2},14 {x2-x1},{y2-y1}" stroke="#f4e6d8" stroke-width="3" fill="none"/>')
+    # flow arrows inside the heart
+    o.append(path_arrow([(425, 320), (430, 360), (452, 420), (470, 460), (468, 420), (458, 380)], color="#c9d6f2", w=3))
+    o.append(path_arrow([(548, 300), (545, 350), (540, 420), (520, 480), (530, 420), (520, 372)], color="#ffd2d2", w=3))
+    # labels
+    L = [("Vena cavae", 340, 120, 400, 150, "end", "from the body (low-oxygen)", [svc, ivc]),
+         ("Right atrium", 340, 300, 420, 330, "end", None, None),
+         ("Right ventricle", 340, 470, 450, 460, "end", None, None),
+         ("Pulmonary artery", 300, 230, 380, 240, "end", "to the lungs", None),
+         ("Pulmonary veins", 650, 380, 600, 316, "start", "from the lungs (oxygen-rich)", None),
+         ("Left atrium", 650, 300, 570, 310, "start", None, None),
+         ("Left ventricle", 650, 460, 560, 440, "start", "pumps to the body", None),
+         ("Aorta", 660, 150, 610, 140, "start", "to the body", None)]
+    regs = {"Vena cavae": rect_d(380, 100, 40, 160) + " " + rect_d(376, 420, 40, 120), "Right atrium": smooth(ra), "Right ventricle": smooth(rv),
+            "Pulmonary artery": rect_d(440, 190, 40, 190) + " " + rect_d(260, 200, 200, 90), "Pulmonary veins": rect_d(260, 318, 290, 26) + " " + rect_d(570, 310, 140, 26),
+            "Left atrium": smooth(la), "Left ventricle": smooth(lv), "Aorta": rect_d(480, 110, 170, 60) + " " + rect_d(616, 160, 40, 140)}
+    for name, tx, ty, px, py, an, sub, _ in L:
+        reg(name, regs[name])
+        o.append(lbl(name, tx, ty, px=px, py=py, anchor=an, sub=sub, plate=True))
+    o.append(lbl("Lungs", 170, 520, anchor="middle", sub="blood picks up oxygen"))
+    o.append(f'<text x="{W/2}" y="{H-30}" text-anchor="middle" font-size="12" fill="#555">Body → vena cavae → right atrium → right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium → left ventricle → aorta → body.</text>')
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="11" fill="#777">Front view: the heart\'s right side is on the viewer\'s left. Blue = low-oxygen blood, red = oxygen-rich.</text>')
+    css = RM % ".hf-f{animation:hff 1.2s linear infinite}@keyframes hff{to{stroke-dashoffset:-34}}"
+    return svg(W, H, "\n".join(o), "Blood flow through the heart", defs=str(D), css=css)
+
+
+BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality, "path-endangerment": path_endangerment, "ap-directional": ap_directional, "prac-hand-hygiene": prac_hand_hygiene, "ben-lymph-flow": ben_lymph_flow, "ap-heart-flow": ap_heart_flow}
 
 if __name__ == "__main__":
     want = sys.argv[1:] or list(BUILD)

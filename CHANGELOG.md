@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Three new animated, realistic diagrams from the illustrator backlog: handwashing in the CDC's five steps (shaded hands at a sink, 20-second timer), superficial lymph flow on a faded public-domain muscle plate, and blood flow through a shaded heart section. Four StatPearls sources added for heart and lymph labels.
+
 ### Changed
 - Realism redo, part 2: endangerment sites and directional terms now sit on real public-domain muscle plates (Häggström, after Gray's Anatomy) instead of drawn outlines; endangerment zones pulse gently. Every redrawn diagram carries `reg` hit areas for the Diagrams tab's Find it mode.
 
