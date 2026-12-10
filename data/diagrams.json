@@ -22,7 +22,7 @@
    "title": "Body planes and the movements in each",
    "file": "diagrams/kin-planes.svg",
    "alt": "A standing figure in anatomical position cut by three translucent planes: a vertical sagittal plane through the midline, a vertical frontal plane from side to side, and a horizontal transverse plane at the waist.",
-   "credit": "Figure: OpenStax, Anatomy and Physiology, Planes of the Body (unlabelled version, Wikimedia Commons), CC BY 4.0; labels added",
+   "credit": "Figure: OpenStax College, Anatomy & Physiology (2013 CNX edition), Planes of the Body, unlabelled version via Wikimedia Commons, CC BY 4.0; labels added",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
@@ -73,7 +73,7 @@
    "area": "asmt",
    "title": "SOAP note sections",
    "file": "diagrams/asmt-soap.svg",
-   "alt": "Four stacked rows for Subjective, Objective, Assessment and Plan, each with an example entry.",
+   "alt": "A wooden clipboard holding a session note with four sections, Subjective, Objective, Assessment and Plan, each with a colour-coded letter and a handwritten example entry; a pen rests on the corner.",
    "credit": "Original drawing for this project (MIT)",
    "sources": [
     {
@@ -82,7 +82,8 @@
     {
      "id": "abmp-soap-charting"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "ben-strokes",
@@ -107,8 +108,8 @@
    "area": "prac",
    "title": "Body mechanics: bow and horse stances",
    "file": "diagrams/prac-body-mechanics.svg",
-   "alt": "Side view of a therapist in bow stance at the table and front view in horse stance.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Left: a therapist in a bow (lunge) stance leaning into a stroke along the table, back foot on the floor. Right: a therapist in horse stance facing the table with feet wide and knees soft.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "amta-body-mechanics",
@@ -118,14 +119,15 @@
      "id": "hk-common-massage-techniques",
      "note": "lunge and squat stances"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-session-flow",
    "area": "asmt",
    "title": "How a massage session is organized",
    "file": "diagrams/asmt-session-flow.svg",
-   "alt": "Six boxes in a loop: intake and health history, informed consent, assessment, treatment, reassessment, document and plan.",
+   "alt": "Six illustrated cards in a loop: intake form on a clipboard, signed consent form, therapist's hand palpating the client's upper shoulder, draped client face down on a massage table, a 0 to 10 pain scale moving from 6 before to 3 after (a small arrow slides toward the lower score), and a SOAP note with a calendar for the next visit.",
    "credit": "Original drawing for this project (MIT)",
    "sources": [
     {
@@ -140,21 +142,23 @@
      "id": "fsmtb-content-outline",
      "note": "Client Assessment A-G"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-plumb",
    "area": "asmt",
    "title": "Plumb line landmarks, side view",
    "file": "diagrams/asmt-plumb.svg",
-   "alt": "Side view of a standing figure with a vertical plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Side view of a standing figure facing right with a dashed plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "peterson-1997-jospt",
      "note": "lateral-view plumb line"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-spine-curves",
@@ -184,14 +188,15 @@
    "area": "asmt",
    "title": "The gait cycle",
    "file": "diagrams/asmt-gait.svg",
-   "alt": "A bar split into stance phase, about 60 percent, and swing phase, about 40 percent, with heel strike, foot flat, midstance, toe-off and mid-swing marked.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Five side-view figures walking to the right at heel strike, foot flat, midstance, toe-off and mid-swing, above a bar split into stance (about 60%) and swing (about 40%) phases.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "racgp-2021-gait",
      "note": "stance and swing phases; antalgic and Trendelenburg gait"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-rom",
@@ -291,7 +296,7 @@
    "title": "Sliding filament model (animated)",
    "file": "diagrams/ap-sliding-filament.svg",
    "alt": "One sarcomere: Z lines at each end with thin actin filaments, thick myosin filaments in the middle around the M line. In contraction the Z lines move toward the middle.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-10-3",
@@ -307,7 +312,8 @@
     "A motor neuron signal releases calcium (Ca++) from the sarcoplasmic reticulum into the muscle fiber.",
     "Calcium binds troponin, tropomyosin slides off the binding sites, and myosin heads attach to actin (cross-bridges).",
     "Power stroke: myosin heads pull actin toward the M line. The Z lines move closer, the I band shrinks and the A band stays the same width. ATP lets each head release and grab again."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-planes-motion",
@@ -338,7 +344,7 @@
    "title": "Phases of tissue healing (animated)",
    "file": "diagrams/path-healing-phases.svg",
    "alt": "Cross-section of skin with a wound that fills in over four phases: clot, inflammation, granulation tissue, and a remodelled scar, with a timeline of hemostasis, inflammation, proliferation and remodeling.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "statpearls-wound-healing",
@@ -354,7 +360,8 @@
     "Inflammation: vessels then widen, bringing redness, heat and swelling (edema) as white blood cells clear debris.",
     "Proliferation, starting about 3 to 10 days after injury: new vessels and granulation tissue fill the gap and new skin covers it.",
     "Remodeling, from about day 21 for up to a year: collagen reorganises and type III is replaced by stronger type I. The scar reaches only about 80% of the original strength."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "ap-lymph-flow",
@@ -362,7 +369,7 @@
    "title": "How lymph flows (animated)",
    "file": "diagrams/ap-lymph-flow.svg",
    "alt": "Fluid leaks from a blood capillary into the tissue, enters an open-ended lymphatic capillary, flows through a vessel with one-way valves and a lymph node, and drains through a duct into the subclavian vein.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-21-1",
@@ -374,7 +381,8 @@
     "The fluid enters open-ended lymphatic capillaries between overlapping cells. Once inside, it is called lymph.",
     "Larger lymph vessels have one-way valves that keep lymph moving toward the heart, through lymph nodes that filter it.",
     "Lymph returns to the blood: the right lymphatic duct empties into the right subclavian vein and the thoracic duct into the left."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-reflex-arc",
@@ -382,7 +390,7 @@
    "title": "Stretch reflex arc (animated)",
    "file": "diagrams/kin-reflex-arc.svg",
    "alt": "A tap on the patellar tendon stretches the quadriceps; a sensory neuron runs from the muscle spindle through the dorsal root ganglion to the spinal cord, synapses on a motor neuron, and the motor neuron makes the quadriceps contract.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "statpearls-deep-tendon-reflexes",
@@ -398,7 +406,8 @@
     "A sensory (afferent) neuron carries the signal to the spinal cord through the dorsal root. Its cell body sits in the dorsal root ganglion.",
     "In the spinal cord it synapses directly on an alpha motor neuron in the anterior horn. One synapse, so the reflex is monosynaptic.",
     "The motor (efferent) neuron makes the quadriceps contract against the stretch, and the knee kicks. An interneuron inhibits the opposing hamstrings at the same time."
-   ]
+   ],
+   "style": "realistic"
   }
  ]
 }

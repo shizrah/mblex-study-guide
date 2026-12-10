@@ -116,3 +116,14 @@ footer a{color:inherit}
 .mt:focus-visible,.chip:focus-visible{outline:3px solid var(--c,#2b59c3);outline-offset:2px}
 @media(max-width:560px){.match{gap:6px}.mt{font-size:14px;padding:8px}}
 @media(prefers-reduced-motion:no-preference){.chip.no,.mt.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
+/* zoom and pan (diagrams and atlas plates) */
+.zm{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.zm button{min-width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#16181d;font:700 18px/1 "Source Sans 3",sans-serif;cursor:pointer}
+.zm button:hover:not(:disabled){background:#eef0f4}
+.zm button:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:1px}
+.zm button:disabled{opacity:.35;cursor:default}
+.zm .zl{min-width:44px;text-align:center;font-size:13px;font-weight:600;color:#5a5f6b}
+figure.dg>svg,figure.at-fig>svg{touch-action:pan-x pan-y}
+figure.zoomed>svg{touch-action:none;cursor:grab}
+figure.zoomed.panning>svg{cursor:grabbing}
+figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}

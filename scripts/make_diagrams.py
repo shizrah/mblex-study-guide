@@ -148,7 +148,7 @@ b += [lbl("Sagittal plane: left and right", 620, 560, 406, 608, anchor="start", 
       lbl("Frontal (coronal) plane: front and back", 620, 420, 452, 515, anchor="start", sub="Movements: abduction, adduction, lateral flexion", sdx=10),
       lbl("Transverse plane: upper and lower", 620, 250, 566, 270, anchor="start", sub="Movements: rotation (medial and lateral)", sdx=10)]
 b.append(cap(40, 680, "Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.", anchor="start"))
-b.append(cap(40, 698, "Figure: OpenStax Anatomy and Physiology (CC BY 4.0), labels added.", 11, anchor="start"))
+b.append(cap(40, 698, "Figure: OpenStax College, Anatomy &amp; Physiology (2013 edition), CC BY 4.0, via Wikimedia Commons; labels added.", 11, anchor="start"))
 D["kin-planes"] = svg(930, 710, "\n".join(b), "Body planes and the movements in each")
 
 # 3. Movement terms: 8 panels
@@ -232,33 +232,163 @@ b.append(strip(3, "Tapotement", "Percussion: light, rhythmic striking of the tis
 b.append(strip(4, "Vibration", "Rhythmic trembling or shaking of the tissue.", '<polyline class="acs" fill="none" stroke-width="3" points="' + " ".join(f"{15+k*9},{28 + (10 if k%2 else -10)}" for k in range(21)) + '"/>'))
 D["ben-strokes"] = svg(600, 445, "\n".join(b), "The five Swedish strokes")
 
-# 7. Body mechanics
-b = []
-# table side view for bow stance
-b.append('<rect x="200" y="200" width="230" height="16" rx="4" fill="#bfa58a"/><line x1="215" y1="216" x2="215" y2="320" stroke="#a08870" stroke-width="6"/><line x1="415" y1="216" x2="415" y2="320" stroke="#a08870" stroke-width="6"/>')
-b.append('<ellipse cx="320" cy="190" rx="100" ry="12" fill="#e7d3bf"/>')
-# bow stance figure facing right (side view)
-b.append(f'<circle cx="150" cy="90" r="17" fill="{SKIN}"/>')
-b.append(f'<line x1="140" y1="110" x2="118" y2="205" stroke="{SKIN}" stroke-width="22" stroke-linecap="round"/>')  # trunk leaning forward
-b.append(f'<polyline points="118,205 160,255 175,320" fill="none" stroke="{SKIN}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>')  # front leg
-b.append(f'<polyline points="118,205 80,260 45,320" fill="none" stroke="{SKIN}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>')  # back leg straight
-b.append(f'<polyline points="140,118 175,160 222,186" fill="none" stroke="{SKIN}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>')  # arm to table
-b.append(arrow(240, 175, 330, 175))
+
+# ---------------------------------------------------------------------------
+# Posable shaded side-view figure (faces right). Angles in degrees from straight
+# down; positive swings forward (toward +x). Returns (svg, landmarks).
+import math as _m
+NEAR, FAR, OUTL = "#ecd0b6", "#d4ae8e", "#a07a5f"
+def _pt(p, L, a):
+    return (p[0] + L * _m.sin(_m.radians(a)), p[1] + L * _m.cos(_m.radians(a)))
+def _cap(a, b, wa, wb, fill, extra=0):
+    """Tapered capsule from a to b (filled polygon plus end circles)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]; L = _m.hypot(dx, dy) or 1
+    nx, ny = -dy / L, dx / L
+    ra, rb = wa / 2 + extra, wb / 2 + extra
+    pts = [(a[0] + nx * ra, a[1] + ny * ra), (b[0] + nx * rb, b[1] + ny * rb), (b[0] - nx * rb, b[1] - ny * rb), (a[0] - nx * ra, a[1] - ny * ra)]
+    return (f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}"/>'
+            f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{ra:.1f}" fill="{fill}"/><circle cx="{b[0]:.1f}" cy="{b[1]:.1f}" r="{rb:.1f}" fill="{fill}"/>')
+def _limb(segs, fill, shade=True):
+    """segs: list of (a, b, wa, wb). Outline pass, fill pass, then a soft front highlight."""
+    o = "".join(_cap(a, b, wa, wb, OUTL, 1.2) for a, b, wa, wb in segs)
+    f = "".join(_cap(a, b, wa, wb, fill) for a, b, wa, wb in segs)
+    h = ""
+    if shade:
+        for a, b, wa, wb in segs:
+            dx, dy = b[0] - a[0], b[1] - a[1]; L = _m.hypot(dx, dy) or 1
+            nx, ny = dy / L, -dx / L  # toward the figure's front/top
+            if nx < 0: nx, ny = -nx, -ny
+            off = 0.22
+            h += f'<line x1="{a[0]+nx*wa*off:.1f}" y1="{a[1]+ny*wa*off:.1f}" x2="{b[0]+nx*wb*off:.1f}" y2="{b[1]+ny*wb*off:.1f}" stroke="#fbeee2" stroke-width="{min(wa,wb)*0.28:.1f}" stroke-linecap="round" opacity=".55"/>'
+            h += f'<line x1="{a[0]-nx*wa*0.3:.1f}" y1="{a[1]-ny*wa*0.3:.1f}" x2="{b[0]-nx*wb*0.3:.1f}" y2="{b[1]-ny*wb*0.3:.1f}" stroke="#9c7457" stroke-width="{min(wa,wb)*0.18:.1f}" stroke-linecap="round" opacity=".22"/>'
+    return f"<g>{o}{f}{h}</g>"
+def _foot(ankle, ang, fill):
+    """Foot from the ankle; ang 0 = sole flat, positive = toes up."""
+    c, s_ = _m.cos(_m.radians(-ang)), _m.sin(_m.radians(-ang))
+    loc = [(-9, 2), (-7, 10), (8, 12), (34, 12), (38, 8), (30, 3), (8, -4)]
+    pts = [(ankle[0] + x * c - y * s_, ankle[1] + x * s_ + y * c) for x, y in loc]
+    d = _smooth(pts)
+    return f'<path d="{d}" fill="{fill}" stroke="{OUTL}" stroke-width="1.2"/>'
+def side_figure(pose, hip=(0, 0), s=1.0):
+    P = dict(lean=0, nthigh=0, nshin=0, nfoot=0, fthigh=0, fshin=0, ffoot=0, narm=0, nfore=0, farm=0, ffore=0, head=0)
+    P.update(pose)
+    T, UA, FA, TH, SH = 116 * s, 62 * s, 56 * s, 96 * s, 90 * s
+    H = hip
+    lm = {"hip": H}
+    up = lambda p, L, a: (p[0] + L * _m.sin(_m.radians(a)), p[1] - L * _m.cos(_m.radians(a)))
+    sh = up(H, T * 0.94, P["lean"]); lm["shoulder"] = sh
+    neck = up(H, T * 1.04, P["lean"])
+    def legs(th, sn, ft):
+        k = _pt(H, TH, th); a = _pt(k, SH, sn); return k, a, ft
+    def torso_local(f, u):
+        a = _m.radians(P["lean"]); ux, uy = _m.sin(a), -_m.cos(a); fx, fy = _m.cos(a), _m.sin(a)
+        f = f * 1.25
+        return (H[0] + f * s * fx + u * (T / 120) * ux, H[1] + f * s * fy + u * (T / 120) * uy)
+    out = []
+    # far arm
+    e = _pt(sh, UA, P["farm"]); w = _pt(e, FA, P["ffore"])
+    out.append(_limb([(sh, e, 15 * s, 12 * s), (e, w, 12 * s, 9 * s)], FAR, False) + f'<ellipse cx="{_pt(w, 9*s, P["ffore"])[0]:.1f}" cy="{_pt(w, 9*s, P["ffore"])[1]:.1f}" rx="{6*s:.1f}" ry="{9*s:.1f}" fill="{FAR}" stroke="{OUTL}"/>')
+    # far leg
+    k, a, ft = legs(P["fthigh"], P["fshin"], P["ffoot"])
+    out.append(_foot(a, ft, FAR) + _limb([(H, k, 30 * s, 20 * s), (k, a, 19 * s, 11 * s)], FAR, False))
+    lm["ffoot"] = (a, ft)
+    # torso
+    TP = [(14, -12), (16, 10), (13, 40), (15, 70), (20, 92), (15, 110), (8, 124), (-6, 126), (-14, 112), (-19, 90), (-13, 55), (-20, 22), (-25, 2), (-15, -16), (0, -20)]
+    tp = [torso_local(f, u) for f, u in TP]
+    out.append(f'<path d="{_smooth(tp)}" fill="url(#sf-torso)" stroke="{OUTL}" stroke-width="1.2"/>')
+    # near leg
+    k, a, ft = legs(P["nthigh"], P["nshin"], P["nfoot"])
+    lm["knee"], lm["ankle"] = k, a
+    out.append(_foot(a, ft, NEAR) + _limb([(H, k, 32 * s, 21 * s), (k, a, 20 * s, 11 * s)], NEAR))
+    out.append(f'<circle cx="{k[0]+5*s:.1f}" cy="{k[1]:.1f}" r="{5*s:.1f}" fill="none" stroke="{OUTL}" stroke-width=".9" opacity=".5"/>')
+    lm["nfoot"] = (a, ft)
+    # drape
+    DP = [(15, -10), (16, 16), (-21, 18), (-25, 0), (-15, -15), (0, -19)]
+    dpts = [torso_local(f, u) for f, u in DP] + [_pt(H, 26 * s, P["nthigh"])]
+    out.append(f'<path d="{_smooth(dpts)}" fill="#7f97ad" stroke="#617b92" stroke-width="1"/>')
+    # near arm
+    e = _pt(sh, UA, P["narm"]); w = _pt(e, FA, P["nfore"]); hd = _pt(w, 9 * s, P["nfore"])
+    lm["wrist"] = w; lm["elbow"] = e
+    out.append(_limb([(sh, e, 16 * s, 13 * s), (e, w, 13 * s, 9 * s)], NEAR) + f'<ellipse cx="{hd[0]:.1f}" cy="{hd[1]:.1f}" rx="{6*s:.1f}" ry="{9.5*s:.1f}" fill="{NEAR}" stroke="{OUTL}" transform="rotate({-P["nfore"]:.1f} {hd[0]:.1f} {hd[1]:.1f})"/>')
+    # neck and head
+    hc = up(neck, 22 * s, P["lean"] + P["head"]); hc = (hc[0] + 3 * s, hc[1])
+    out.append(_limb([(neck, up(neck, 10 * s, P["lean"]), 15 * s, 14 * s)], NEAR, False))
+    out.append(f'<ellipse cx="{hc[0]:.1f}" cy="{hc[1]:.1f}" rx="{19*s:.1f}" ry="{22*s:.1f}" fill="url(#sf-head)" stroke="{OUTL}" stroke-width="1.2"/>')
+    out.append(f'<path d="M{hc[0]+17*s:.1f},{hc[1]-2*s:.1f} l{5*s:.1f},{7*s:.1f} l{-5*s:.1f},{2*s:.1f}" fill="{NEAR}" stroke="{OUTL}" stroke-width="1"/>')
+    out.append(f'<path d="M{hc[0]-19*s:.1f},{hc[1]+2*s:.1f} C{hc[0]-22*s:.1f},{hc[1]-22*s:.1f} {hc[0]+6*s:.1f},{hc[1]-32*s:.1f} {hc[0]+17*s:.1f},{hc[1]-12*s:.1f} C{hc[0]+4*s:.1f},{hc[1]-16*s:.1f} {hc[0]-6*s:.1f},{hc[1]-8*s:.1f} {hc[0]-8*s:.1f},{hc[1]+10*s:.1f} Z" fill="#5b4334"/>')
+    ear = (hc[0] - 3 * s, hc[1] + 2 * s)
+    out.append(f'<ellipse cx="{ear[0]:.1f}" cy="{ear[1]:.1f}" rx="{4*s:.1f}" ry="{6.5*s:.1f}" fill="#e3bea0" stroke="{OUTL}" stroke-width=".9"/>')
+    out.append(f'<circle cx="{hc[0]+11*s:.1f}" cy="{hc[1]-3*s:.1f}" r="{1.6*s:.1f}" fill="#4a3829"/>')
+    lm["ear"] = (ear[0], ear[1] + 6 * s)
+    return "\n".join(out), lm
+SF_DEFS = ('<defs><linearGradient id="sf-torso" x1="0" x2="1"><stop offset="0" stop-color="#d6b193"/><stop offset=".55" stop-color="#efd6bf"/><stop offset="1" stop-color="#dcb99c"/></linearGradient>'
+           '<radialGradient id="sf-head" cx=".6" cy=".4" r=".7"><stop offset="0" stop-color="#f4e0cd"/><stop offset="1" stop-color="#d9b597"/></radialGradient></defs>')
+def placed(pose, x, floor, s=1.0):
+    """Side figure with its lowest foot point on the floor line."""
+    svg_, lm = side_figure(pose, (0, 0), s)
+    lows = []
+    for key in ("nfoot", "ffoot"):
+        (ax, ay), ang = lm[key]
+        c, s_ = _m.cos(_m.radians(-ang)), _m.sin(_m.radians(-ang))
+        lows += [ay + px * s_ + py * c for px, py in [(-9, 2), (-7, 10), (8, 12), (34, 12)]]
+    dy = floor - max(lows)
+    move = lambda p: (p[0] + x, p[1] + dy)
+    lm2 = {k: (move(v[0]), v[1]) if k in ("nfoot", "ffoot") else move(v) for k, v in lm.items()}
+    return f'<g transform="translate({x:.1f},{dy:.1f})">{svg_}</g>', lm2
+
+# 7. Body mechanics (shaded posable figures)
+def front_stance(cx, floor, s=1.0):
+    """Front view, horse stance: feet wide, knees soft, hands on the table."""
+    hip_y = floor - 178 * s
+    out = []
+    H = (cx, hip_y)
+    for sg in (-1, 1):
+        hj = (cx + sg * 16 * s, hip_y)
+        k = (cx + sg * 48 * s, hip_y + 88 * s); an = (cx + sg * 58 * s, floor - 14 * s)
+        out.append(_limb([(hj, k, 30 * s, 21 * s), (k, an, 20 * s, 11 * s)], NEAR))
+        out.append(f'<ellipse cx="{an[0] + sg * 6 * s:.1f}" cy="{floor - 6 * s:.1f}" rx="{15*s:.1f}" ry="{7*s:.1f}" fill="{NEAR}" stroke="{OUTL}"/>')
+    tor = [(-34, -112), (-30, -80), (-24, -40), (-28, -6), (-24, 14), (0, 18), (24, 14), (28, -6), (24, -40), (30, -80), (34, -112), (14, -120), (-14, -120)]
+    out.append(f'<path d="{_smooth([(cx + x * s, hip_y + y * s) for x, y in tor])}" fill="url(#sf-torso)" stroke="{OUTL}" stroke-width="1.2"/>')
+    out.append(f'<path d="{_smooth([(cx + x * s, hip_y + y * s) for x, y in [(-27, -8), (27, -8), (25, 12), (10, 22), (0, 26), (-10, 22), (-25, 12)]])}" fill="#7f97ad" stroke="#617b92"/>')
+    for sg in (-1, 1):
+        sh = (cx + sg * 30 * s, hip_y - 108 * s); e = (cx + sg * 40 * s, hip_y - 56 * s); w = (cx + sg * 30 * s, hip_y - 10 * s)
+        out.append(_limb([(sh, e, 15 * s, 12 * s), (e, w, 12 * s, 9 * s)], NEAR))
+        out.append(f'<ellipse cx="{w[0]:.1f}" cy="{w[1] + 8 * s:.1f}" rx="{6*s:.1f}" ry="{9*s:.1f}" fill="{NEAR}" stroke="{OUTL}"/>')
+    hc = (cx, hip_y - 150 * s)
+    out.append(_limb([((cx, hip_y - 118 * s), (cx, hip_y - 130 * s), 15 * s, 14 * s)], NEAR, False))
+    out.append(f'<ellipse cx="{hc[0]:.1f}" cy="{hc[1]:.1f}" rx="{18*s:.1f}" ry="{22*s:.1f}" fill="url(#sf-head)" stroke="{OUTL}" stroke-width="1.2"/>')
+    out.append(f'<path d="{_smooth([(hc[0] + x * s, hc[1] + y * s) for x, y in [(-19, 2), (-17, -16), (0, -24), (17, -16), (19, 2), (12, -10), (-12, -10)]])}" fill="#5b4334"/>')
+    for sg in (-1, 1):
+        out.append(f'<ellipse cx="{hc[0] + sg * 7 * s:.1f}" cy="{hc[1] + 1 * s:.1f}" rx="{2.4*s:.1f}" ry="{1.5*s:.1f}" fill="#4a3829"/>')
+    out.append(f'<path d="M{hc[0] - 5*s:.1f},{hc[1] + 12*s:.1f} q{5*s:.1f},{3*s:.1f} {10*s:.1f},0" fill="none" stroke="{OUTL}" stroke-width="1.2"/>')
+    return "\n".join(out), {"knee": (cx + 48 * s, hip_y + 88 * s), "foot": (cx + 58 * s, floor - 6 * s), "wrist": (cx + 30 * s, hip_y - 10 * s)}
+
+b = [SF_DEFS]
+FLOOR = 330
+bow, blm = placed(dict(lean=26, nthigh=38, nshin=6, nfoot=0, fthigh=-30, fshin=-30, ffoot=0, narm=78, nfore=100, farm=70, ffore=96, head=-10), 140, FLOOR, 0.82)
+wx, wy = blm["wrist"]
+ty = wy + 10
+b.append(f'<rect x="{wx - 20:.0f}" y="{ty:.0f}" width="240" height="14" rx="4" fill="#b89a7b" stroke="#8f7458"/>'
+         f'<rect x="{wx - 6:.0f}" y="{ty + 14:.0f}" width="8" height="{FLOOR - ty - 14:.0f}" fill="#9c8166"/><rect x="{wx + 196:.0f}" y="{ty + 14:.0f}" width="8" height="{FLOOR - ty - 14:.0f}" fill="#9c8166"/>')
+b.append(f'<path d="M{wx - 18:.0f},{ty:.0f} C{wx + 20:.0f},{ty - 30:.0f} {wx + 170:.0f},{ty - 34:.0f} {wx + 218:.0f},{ty:.0f} Z" fill="#eef1f4" stroke="#c5ccd4"/>')
+b.append(bow)
+b.append(arrow(wx + 24, ty - 34, wx + 110, ty - 34))
+b.append(f'<line x1="0" y1="{FLOOR}" x2="460" y2="{FLOOR}" stroke="#cfc6bb" stroke-width="2"/>')
+(fax, fay), _ = blm["ffoot"]
 b += [lbl("Bow (lunge) stance: long strokes along the table", 20, 30, anchor="start", size=14),
-      lbl("Back foot stays on the floor; push from the legs", 45, 320, 45, 320, anchor="start"),
-      lbl("Back straight; lean in from the core", 185, 80, 132, 150, anchor="start"),
-      lbl("Wrists neutral, joints stacked", 222, 186, 222, 186, anchor="start")]
-# horse stance front view at right
-ox = 600
-b.append(f'<circle cx="{ox}" cy="95" r="17" fill="{SKIN}"/><rect x="{ox-22}" y="115" width="44" height="80" rx="12" fill="{SKIN}"/>')
-b.append(f'<polyline points="{ox-14},190 {ox-45},250 {ox-50},320" fill="none" stroke="{SKIN}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>')
-b.append(f'<polyline points="{ox+14},190 {ox+45},250 {ox+50},320" fill="none" stroke="{SKIN}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>')
-b.append(f'<polyline points="{ox-22},125 {ox-36},165 {ox-24},208" fill="none" stroke="{SKIN}" stroke-width="12" stroke-linecap="round"/><polyline points="{ox+22},125 {ox+36},165 {ox+24},208" fill="none" stroke="{SKIN}" stroke-width="12" stroke-linecap="round"/>')
-b.append(f'<rect x="{ox-80}" y="212" width="160" height="16" rx="4" fill="#bfa58a" fill-opacity=".92"/><line x1="{ox-68}" y1="228" x2="{ox-68}" y2="320" stroke="#a08870" stroke-width="6"/><line x1="{ox+68}" y1="228" x2="{ox+68}" y2="320" stroke="#a08870" stroke-width="6"/>')
-b += [lbl("Horse stance: work directly in front", 500, 30, anchor="start", size=14),
-      lbl("Feet wide, knees soft", ox + 62, 300, ox + 50, 316, anchor="start")]
-b.append(cap(20, 365, "Table height: AMTA suggests starting at about half your own height, then adjusting for leg and torso length.", anchor="start", size=13))
-D["prac-body-mechanics"] = svg(840, 380, "\n".join(b), "Body mechanics: bow and horse stances")
+      lbl("Back foot stays on the floor; push from the legs", 20, FLOOR + 30, fax - 4, fay + 8, anchor="start"),
+      lbl("Back straight; lean in from the core", 300, 190, blm["shoulder"][0] + 6, blm["shoulder"][1] + 40, anchor="start"),
+      lbl("Wrists neutral, joints stacked", wx + 40, ty - 60, wx, wy, anchor="start")]
+ox = 640
+horse, hlm = front_stance(ox, FLOOR, 0.82)
+b.append(f'<rect x="{ox - 95}" y="{FLOOR - 162}" width="190" height="14" rx="4" fill="#b89a7b" fill-opacity=".95" stroke="#8f7458"/>'
+         f'<rect x="{ox - 82}" y="{FLOOR - 148}" width="8" height="148" fill="#9c8166"/><rect x="{ox + 74}" y="{FLOOR - 148}" width="8" height="148" fill="#9c8166"/>')
+b.append(horse)
+b.append(f'<line x1="520" y1="{FLOOR}" x2="780" y2="{FLOOR}" stroke="#cfc6bb" stroke-width="2"/>')
+b += [lbl("Horse stance: work directly in front", 520, 30, anchor="start", size=14),
+      lbl("Feet wide, knees soft", ox + 70, FLOOR - 40, hlm["knee"][0] + 6, hlm["knee"][1], anchor="start")]
+b.append(cap(20, FLOOR + 62, "Table height: AMTA suggests starting at about half your own height, then adjusting for leg and torso length.", anchor="start", size=13))
+D["prac-body-mechanics"] = svg(860, 410, "\n".join(b), "Body mechanics: bow and horse stances")
 
 # ---- Batch 2: Assessment ----
 def box(x, y, w, h, title, sub, fill="#f7f5f2"):
@@ -283,21 +413,20 @@ b.append(cap(20, 330, "Next visit starts again at intake: ask what changed since
 D["asmt-session-flow"] = svg(850, 345, "\n".join(b), "How a massage session is organized")
 
 # Plumb line, lateral view (figure faces right)
-b = []
-S = SKIN
-b.append(f'<ellipse cx="200" cy="60" rx="24" ry="28" fill="{S}"/>')
-b.append(f'<path d="M188,84 L206,84 L210,104 L184,104 Z" fill="{S}"/>')
-b.append(f'<path d="M180,100 Q214,96 222,120 Q228,170 214,206 Q206,232 214,256 L178,262 Q172,232 178,206 Q170,160 180,100 Z" fill="{S}"/>')
-b.append(f'<polyline points="196,116 198,190 204,252" fill="none" stroke="#dcc6b2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>')
-b.append(f'<polyline points="196,250 200,350 194,438" fill="none" stroke="{S}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>')
-b.append(f'<path d="M180,440 L232,440 Q240,452 230,456 L180,456 Z" fill="{S}"/>')
-b.append('<line x1="194" y1="20" x2="194" y2="470" stroke="#2b59c3" stroke-width="2" stroke-dasharray="7 5"/>')
-b.append('<path d="M188,470 L200,470 L194,482 Z" fill="#2b59c3"/>')
-for name, y in [("Earlobe", 62), ("Shoulder joint", 118), ("Greater trochanter", 252), ("Slightly in front of the knee joint", 350), ("Slightly in front of the lateral malleolus", 436)]:
-    b.append(f'<circle cx="194" cy="{y}" r="4" fill="#2b59c3"/>')
-    b.append(lbl(name, 330, y, 196, y, anchor="start"))
-b.append(cap(20, 500, "Side view of ideal standing posture: the plumb line falls through these landmarks.", anchor="start"))
-D["asmt-plumb"] = svg(640, 515, "\n".join(b), "Plumb line landmarks, side view")
+b = [SF_DEFS]
+fig_, lm = placed(dict(nthigh=-2, nshin=1, fthigh=1, fshin=0, narm=-3, nfore=4, farm=3, ffore=8), 200, 470, 1.18)
+b.append(f'<line x1="120" y1="470" x2="300" y2="470" stroke="#cfc6bb" stroke-width="2"/>')
+b.append(fig_)
+LX = lm["hip"][0]
+b.append(f'<line x1="{LX:.1f}" y1="14" x2="{LX:.1f}" y2="470" stroke="#2b59c3" stroke-width="2" stroke-dasharray="7 5"/>')
+b.append(f'<path d="M{LX-6:.1f},470 L{LX+6:.1f},470 L{LX:.1f},482 Z" fill="#2b59c3"/>')
+marks = [("Earlobe", lm["ear"][1]), ("Shoulder joint", lm["shoulder"][1]), ("Greater trochanter", lm["hip"][1]),
+         ("Slightly in front of the knee joint", lm["knee"][1]), ("Slightly in front of the lateral malleolus", lm["ankle"][1])]
+for name, y in marks:
+    b.append(f'<circle cx="{LX:.1f}" cy="{y:.1f}" r="4" fill="#2b59c3"/>')
+    b.append(lbl(name, 330, round(y), LX + 2, y, anchor="start"))
+b.append(cap(20, 505, "Side view of ideal standing posture: the plumb line falls through these landmarks.", anchor="start"))
+D["asmt-plumb"] = svg(640, 520, "\n".join(b), "Plumb line landmarks, side view")
 
 # Spinal curves
 def spine(cx, pts, back=False, gid="vb"):
@@ -369,18 +498,29 @@ for i, (t, sub, pts) in enumerate(cols):
 b.append(cap(20, 466, "Normal curves panel: Gray's Anatomy (1918), fig. 111, public domain, mirrored and labels removed. Other panels: original drawings.", 11, anchor="start"))
 D["asmt-spine-curves"] = svg(780, 478, "\n".join(b), "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis")
 
-# Gait cycle
-b = []
-b.append('<rect x="30" y="80" width="420" height="40" rx="6" class="acf" fill-opacity=".85"/>')
-b.append('<rect x="450" y="80" width="280" height="40" rx="6" fill="#c9b29d"/>')
-b.append(lbl("Stance phase (about 60%): foot on the ground", 30, 50, anchor="start", size=14))
-b.append(lbl("Swing phase (about 40%): foot moving forward", 450, 50, anchor="start", size=14))
-for name, x, y in [("Heel strike", 30, 160), ("Foot flat", 150, 200), ("Midstance", 270, 160), ("Toe-off", 450, 200), ("Mid-swing", 590, 160)]:
-    b.append(f'<line x1="{x}" y1="120" x2="{x}" y2="{y-8}" stroke="#555"/>')
-    b.append(lbl(name, x, y, anchor="middle", size=13))
-b.append(cap(30, 250, "Observe from the front, back and side. Antalgic gait (a limp) shortens stance on the painful side.", anchor="start"))
-b.append(cap(30, 270, "Trendelenburg gait: the pelvis drops on the swing side, usually from weak hip abductors (gluteus medius).", anchor="start"))
-D["asmt-gait"] = svg(800, 285, "\n".join(b), "The gait cycle", dx=25)
+# Gait cycle: shaded figures for each event above the timeline (right leg = near leg)
+b = [SF_DEFS]
+GP = [("Heel strike", 0, dict(nthigh=24, nshin=12, nfoot=18, fthigh=-12, fshin=-28, ffoot=-22, narm=-18, nfore=-5, farm=16, ffore=30, lean=3)),
+      ("Foot flat", 120, dict(nthigh=14, nshin=6, fthigh=-16, fshin=-36, ffoot=-40, narm=-12, nfore=0, farm=12, ffore=24, lean=3)),
+      ("Midstance", 240, dict(nthigh=0, nshin=0, fthigh=10, fshin=-28, ffoot=-8, narm=2, nfore=6, farm=-2, ffore=4, lean=3)),
+      ("Toe-off", 420, dict(nthigh=-20, nshin=-36, nfoot=-32, fthigh=22, fshin=16, ffoot=10, narm=16, nfore=30, farm=-18, ffore=-5, lean=3)),
+      ("Mid-swing", 560, dict(nthigh=18, nshin=-24, nfoot=-6, fthigh=-6, fshin=-6, ffoot=0, narm=-14, nfore=0, farm=14, ffore=26, lean=3))]
+FL = 290
+X0, BW = 70, 700
+b.append(f'<line x1="0" y1="{FL}" x2="{X0 + BW + 30}" y2="{FL}" stroke="#cfc6bb" stroke-width="2"/>')
+for i, (name, bx, pose) in enumerate(GP):
+    fx = X0 + bx * BW / 700 + (14 if i == 0 else 0)
+    g, _ = placed(pose, fx, FL, 0.64)
+    b.append(g)
+    b.append(f'<line x1="{fx:.0f}" y1="300" x2="{fx:.0f}" y2="340" stroke="#555"/>')
+    b.append(lbl(name, round(fx), 346, anchor="middle", size=13))
+b.append(f'<rect x="{X0}" y="300" width="{BW * 0.6:.0f}" height="26" rx="6" class="acf" fill-opacity=".85"/>')
+b.append(f'<rect x="{X0 + BW * 0.6:.0f}" y="300" width="{BW * 0.4:.0f}" height="26" rx="6" fill="#c9b29d"/>')
+b.append(lbl("Stance phase (about 60%): foot on the ground", X0, 400, anchor="start", size=14))
+b.append(lbl("Swing phase (about 40%): foot moving forward", X0 + 420, 400, anchor="start", size=14))
+b.append(cap(X0, 440, "Shaded leg = right leg. Observe from the front, back and side. Antalgic gait (a limp) shortens stance on the painful side.", anchor="start"))
+b.append(cap(X0, 460, "Trendelenburg gait: the pelvis drops on the swing side, usually from weak hip abductors (gluteus medius).", anchor="start"))
+D["asmt-gait"] = svg(860, 475, "\n".join(b), "The gait cycle")
 
 # Range of motion types
 b = []
@@ -479,23 +619,40 @@ RM = "@media (prefers-reduced-motion:no-preference){%s}"
 
 # Sliding filament model
 ACT, MYO = "#2b8a8a", "#b5562b"
+def actin(x0, x1, y):
+    """Thin filament: two twisted strands of globular actin."""
+    out = []
+    n = int((x1 - x0) / 5)
+    for i in range(n + 1):
+        x = x0 + i * (x1 - x0) / n
+        import math
+        dy = 2.2 * math.sin(i * 0.9)
+        out.append(f'<circle cx="{x:.1f}" cy="{y + dy:.1f}" r="2.6" fill="url(#sf-ac)"/>')
+        out.append(f'<circle cx="{x + 2.5:.1f}" cy="{y - dy:.1f}" r="2.6" fill="url(#sf-ac2)"/>')
+    return "".join(out)
 def zgroup(cls, zx, x0, x1, lab):
-    g = [f'<g class="{cls}">', f'<rect x="{zx-6}" y="160" width="12" height="130" rx="3" fill="#444"/>']
+    zig = " ".join(f"{zx + (5 if i % 2 else -5)},{160 + i * 10}" for i in range(14))
+    g = [f'<g class="{cls}">', f'<polyline points="{zig}" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linejoin="round"/>']
     for y in (180, 210, 240, 270):
-        g.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{ACT}" stroke-width="5" stroke-linecap="round"/>')
+        g.append(actin(x0, x1, y))
     g.append(lab)
     g.append('</g>')
     return "".join(g)
-b = ['<rect x="100" y="150" width="600" height="150" rx="10" fill="#f7f1ed"/>']
+b = ['<defs><radialGradient id="sf-ac" cx=".35" cy=".35"><stop offset="0" stop-color="#9fe0d8"/><stop offset="1" stop-color="#1f7a73"/></radialGradient>'
+     '<radialGradient id="sf-ac2" cx=".35" cy=".35"><stop offset="0" stop-color="#b9ece5"/><stop offset="1" stop-color="#2b8f86"/></radialGradient>'
+     '<linearGradient id="sf-my" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a72"/><stop offset=".5" stop-color="#b5562b"/><stop offset="1" stop-color="#7d3517"/></linearGradient>'
+     '<radialGradient id="sf-bg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#fbf3ec"/><stop offset="1" stop-color="#ead9ca"/></radialGradient></defs>',
+     '<rect x="100" y="150" width="600" height="150" rx="10" fill="url(#sf-bg)"/>']
 b.append('<line x1="400" y1="168" x2="400" y2="282" stroke="#777" stroke-width="2" stroke-dasharray="4 4"/>')
 for y in (195, 225, 255):
-    b.append(f'<line x1="250" y1="{y}" x2="550" y2="{y}" stroke="{MYO}" stroke-width="10" stroke-linecap="round"/>')
+    b.append(f'<rect x="250" y="{y - 5}" width="300" height="10" rx="5" fill="url(#sf-my)"/>')
 xb = ['<g class="s3 sf-xb">']
 for y in (195, 225, 255):
     for x in list(range(262, 380, 22)) + list(range(428, 545, 22)):
         lean = 7 if x < 400 else -7
-        xb.append(f'<line x1="{x}" y1="{y-5}" x2="{x+lean}" y2="{y-12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
-        xb.append(f'<line x1="{x}" y1="{y+5}" x2="{x+lean}" y2="{y+12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
+        for sgn in (-1, 1):
+            xb.append(f'<g><line x1="{x}" y1="{y+5*sgn}" x2="{x+lean*0.6:.1f}" y2="{y+9*sgn}" stroke="#9c4521" stroke-width="2"/>'
+                      f'<ellipse cx="{x+lean:.1f}" cy="{y+11*sgn}" rx="3.6" ry="2.4" fill="#d9774a" stroke="#7d3517" stroke-width=".8"/></g>')
 xb.append('</g>')
 b.append("".join(xb))
 b.append(zgroup("sf-l", 120, 126, 330, lbl("Z line", 120, 135, anchor="start") + lbl("Actin (thin filament)", 190, 365, 190, 272, anchor="start")))
@@ -509,7 +666,7 @@ b.append(lbl("M line", 400, 320, 400, 282, anchor="start"))
 b.append(lbl("Myosin (thick filament)", 560, 340, 540, 257, anchor="start"))
 b.append(cap(400, 400, "One sarcomere, the unit between two Z lines. In contraction the Z lines move closer and the I band and H zone shrink.", 12))
 css = (".an-sf .sf-l,.an-sf .sf-r{transition:transform 1.6s ease-in-out}.an-sf.st4 .sf-l{transform:translateX(64px)}.an-sf.st4 .sf-r{transform:translateX(-64px)}"
-       + RM % ".an-sf.st3 .sf-xb line{animation:sfx .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes sfx{50%{transform:rotate(25deg)}}")
+       + RM % ".an-sf.st3 .sf-xb g{animation:sfx .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes sfx{50%{transform:rotate(25deg)}}")
 D["ap-sliding-filament"] = svg(800, 420, "\n".join(b), "Sliding filament model of muscle contraction", steps=4, css=css, cls="an-sf")
 
 # Movement in the three planes
@@ -553,7 +710,14 @@ D["kin-planes-motion"] = svg(900, 430, "\n".join(b), "Movements in the three bod
 
 # Tissue healing phases
 b = []
-b.append('<rect x="40" y="60" width="820" height="40" fill="#e9c9b0"/><rect x="40" y="100" width="820" height="110" fill="#f3dfd0"/>')
+b.append('<defs><linearGradient id="hp-ep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ae8e"/><stop offset="1" stop-color="#ecc9ad"/></linearGradient>'
+         '<linearGradient id="hp-de" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d9c8"/><stop offset="1" stop-color="#f7e9dd"/></linearGradient></defs>')
+b.append('<rect x="40" y="60" width="820" height="40" fill="url(#hp-ep)"/><rect x="40" y="100" width="820" height="110" fill="url(#hp-de)"/>')
+b.append('<path d="M40,60 ' + " ".join(f"Q{45+i*20},{56 if i%2 else 64} {50+i*20},60" for i in range(41)) + '" fill="none" stroke="#c28f6d" stroke-width="1.5"/>')
+for hx in (130, 250, 650, 830):
+    b.append(f'<path d="M{hx},64 q-4,50 6,96" fill="none" stroke="#6b4a36" stroke-width="2"/><ellipse cx="{hx+6}" cy="162" rx="7" ry="10" fill="#e8c2a7" stroke="#c28f6d"/>')
+for vx in (200, 340, 560, 720):
+    b.append(f'<path d="M{vx-30},190 q30,-22 60,0" fill="none" stroke="#c0392b" stroke-width="2.5" opacity=".6"/>')
 b.append(cap(52, 85, "Epidermis", 12, anchor="start") + cap(52, 125, "Dermis", 12, anchor="start"))
 GAP = "M400,60 L500,60 L470,170 L430,170 Z"
 b.append(f'<path d="{GAP}" fill="#fff" stroke="#c9a68a"/>')
@@ -585,10 +749,14 @@ D["path-healing-phases"] = svg(900, 395, "\n".join(b), "Phases of tissue healing
 
 # Lymph flow
 LY = "#2e8b57"
-b = ['<defs><linearGradient id="lf-grad" x1="0" x2="1"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#3b5fa8"/></linearGradient></defs>']
-b.append('<path d="M40,110 L390,110" stroke="url(#lf-grad)" stroke-width="26" stroke-linecap="round"/>')
+b = ['<defs><linearGradient id="lf-grad" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#3b5fa8"/></linearGradient>'
+     '<radialGradient id="lf-cell" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbf1e6"/><stop offset="1" stop-color="#e8d3bd"/></radialGradient>'
+     '<linearGradient id="lf-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
+     '<radialGradient id="lf-node" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c8e6c9"/><stop offset="1" stop-color="#6fb27a"/></radialGradient></defs>']
+b.append('<path d="M40,110 L390,110" stroke="url(#lf-grad)" stroke-width="26" stroke-linecap="round"/><rect x="28" y="97" width="374" height="26" rx="13" fill="url(#lf-tube)"/>'
+         + "".join(f'<ellipse cx="{x}" cy="110" rx="6" ry="4" fill="#e57373" stroke="#9a2a2a" stroke-width=".6" opacity=".9"/>' for x in (70, 120, 175, 230, 290, 345)))
 for x in (70, 150, 230, 310):
-    b.append(f'<rect x="{x}" y="160" width="58" height="44" rx="16" fill="#f1e4d6" stroke="#dccab6"/>')
+    b.append(f'<rect x="{x}" y="160" width="58" height="44" rx="16" fill="url(#lf-cell)" stroke="#d2bba3"/><ellipse cx="{x+29}" cy="182" rx="9" ry="7" fill="#b48fb5" opacity=".75"/>')
 b.append('<g class="lf-fl">' + "".join(f'<circle cx="{x}" cy="{136}" r="4" fill="#4aa3df"/>' for x in (95, 140, 185, 250, 295, 345)) + '</g>')
 b.append(lbl("Blood capillary", 215, 60, 215, 98, anchor="start"))
 b.append(lbl("Interstitial fluid", 410, 150, 360, 140, anchor="start"))
@@ -599,10 +767,10 @@ VES = "M390,244 C470,244 470,250 520,250 C560,250 560,250 590,250"
 b.append(f'<g class="s3"><path d="{VES}" fill="none" stroke="{LY}" stroke-width="14" stroke-linecap="round" opacity=".35"/>'
          + "".join(f'<path d="M{x},238 L{x+10},250 L{x},262" fill="none" stroke="{LY}" stroke-width="3"/>' for x in (430, 500))
          + f'<path class="lf-d1" d="{VES}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
-         + f'<ellipse cx="625" cy="250" rx="40" ry="26" fill="#a5d6a7" stroke="{LY}" stroke-width="3"/><path d="M640,232 q-14,18 0,36" fill="none" stroke="{LY}" stroke-width="2"/>'
+         + f'<ellipse cx="625" cy="250" rx="40" ry="26" fill="url(#lf-node)" stroke="{LY}" stroke-width="3"/><path d="M640,232 q-14,18 0,36" fill="none" stroke="{LY}" stroke-width="2"/>'
          + lbl("Valve", 500, 300, 505, 262, anchor="start") + lbl("Lymph node (filters lymph)", 625, 330, 625, 276, anchor="middle") + '</g>')
 DUCT = "M665,250 C720,250 740,200 760,96"
-b.append('<g class="s4"><path d="M600,82 L880,82" stroke="#3b5fa8" stroke-width="26" stroke-linecap="round"/>'
+b.append('<g class="s4"><path d="M600,82 L880,82" stroke="#3b5fa8" stroke-width="26" stroke-linecap="round"/><rect x="587" y="69" width="306" height="26" rx="13" fill="url(#lf-tube)"/>'
          + f'<path d="{DUCT}" fill="none" stroke="{LY}" stroke-width="12" stroke-linecap="round" opacity=".35"/>'
          + f'<path class="lf-d2" d="{DUCT}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
          + lbl("Subclavian vein", 840, 40, 840, 70, anchor="end") + cap(790, 180, "thoracic duct (left) or", 12, anchor="start") + cap(790, 196, "right lymphatic duct", 12, anchor="start") + '</g>')
@@ -615,13 +783,20 @@ D["ap-lymph-flow"] = svg(900, 400, "\n".join(b), "How lymph flows back to the bl
 # Stretch reflex arc
 SEN, MOT = "#2b59c3", "#d9772b"
 b = []
-b.append('<ellipse cx="730" cy="160" rx="115" ry="85" fill="#f3ece4" stroke="#b8aa9a" stroke-width="2"/>')
-b.append('<path d="M730,110 C700,80 660,80 660,110 C660,135 700,140 712,160 C700,180 655,190 660,215 C665,240 705,232 730,205 C755,232 795,240 800,215 C805,190 760,180 748,160 C760,140 800,135 800,110 C800,80 760,80 730,110 Z" fill="#d9cde3" stroke="#a593b8"/>')
+b.append('<defs><radialGradient id="ra-wm" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fbf7f1"/><stop offset="1" stop-color="#e6d9c8"/></radialGradient>'
+         '<radialGradient id="ra-gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#cdbcd9"/><stop offset="1" stop-color="#a893bb"/></radialGradient>'
+         '<linearGradient id="ra-leg" gradientUnits="userSpaceOnUse" x1="0" y1="295" x2="0" y2="365"><stop offset="0" stop-color="#f1dcc8"/><stop offset=".6" stop-color="#e2c3a7"/><stop offset="1" stop-color="#c49a7c"/></linearGradient>'
+         '<linearGradient id="ra-shin" gradientUnits="userSpaceOnUse" x1="370" y1="0" x2="440" y2="0"><stop offset="0" stop-color="#c79f80"/><stop offset=".5" stop-color="#efd8c3"/><stop offset="1" stop-color="#c49a7c"/></linearGradient>'
+         '<radialGradient id="ra-mu" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#d98b78"/><stop offset="1" stop-color="#a24a3a"/></radialGradient>'
+         '<clipPath id="ra-mc"><ellipse cx="225" cy="322" rx="125" ry="30"/></clipPath></defs>')
+b.append('<ellipse cx="730" cy="160" rx="115" ry="85" fill="url(#ra-wm)" stroke="#b8aa9a" stroke-width="2"/>')
+b.append('<path d="M730,110 C700,80 660,80 660,110 C660,135 700,140 712,160 C700,180 655,190 660,215 C665,240 705,232 730,205 C755,232 795,240 800,215 C805,190 760,180 748,160 C760,140 800,135 800,110 C800,80 760,80 730,110 Z" fill="url(#ra-gm)" stroke="#8f78a6"/><circle cx="730" cy="160" r="4" fill="#fff" stroke="#a593b8"/>')
 b.append(cap(730, 62, "Spinal cord (cross-section)", 12) + cap(860, 105, "dorsal", 11) + cap(860, 225, "ventral", 11))
-b.append(f'<path d="M80,330 L380,330" stroke="{SKIN}" stroke-width="70" stroke-linecap="round"/>')
-b.append('<ellipse cx="225" cy="322" rx="125" ry="30" fill="#c97b6b"/>')
+b.append('<path d="M80,330 L380,330" stroke="url(#ra-leg)" stroke-width="70" stroke-linecap="round"/>')
+b.append('<ellipse cx="225" cy="322" rx="125" ry="30" fill="url(#ra-mu)"/>')
+b.append('<g clip-path="url(#ra-mc)" stroke="#8c3a2c" stroke-width=".8" opacity=".55">' + "".join(f'<path d="M95,{300+i*4} Q225,{296+i*4} 355,{300+i*4}" fill="none"/>' for i in range(12)) + '</g>')
 b.append('<ellipse cx="225" cy="322" rx="30" ry="8" fill="#f1d28a" stroke="#8a6d00"/>')
-b.append(f'<g class="ra-leg"><path d="M392,340 L420,450" stroke="{SKIN}" stroke-width="56" stroke-linecap="round"/></g>')
+b.append(f'<g class="ra-leg"><path d="M392,340 L420,450" stroke="url(#ra-shin)" stroke-width="56" stroke-linecap="round"/></g>')
 b.append('<path d="M350,318 L392,330" stroke="#e8e0d6" stroke-width="8" stroke-linecap="round"/>')
 b.append('<g class="ra-ham"><path d="M455,262 L420,300" stroke="#555" stroke-width="6" stroke-linecap="round"/><rect x="402" y="290" width="34" height="18" rx="5" fill="#666" transform="rotate(-42 419 299)"/></g>')
 SP = "M232,316 C300,200 470,90 590,95 C640,97 670,110 690,130"
