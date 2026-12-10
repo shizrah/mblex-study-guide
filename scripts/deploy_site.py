@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Copy the built guide and agent dashboard into a checkout of the live site repo.
+
+Used by .github/workflows/deploy-site.yml after CI passes on main; it can also
+be run by hand. Run scripts/build.py and scripts/build_dashboard.py first.
+
+    python3 scripts/deploy_site.py <site checkout> --commit <sha> [--run-url URL] [--message TEXT]
+
+Writes, inside the site checkout:
+    mblex-study-guide/index.html          the guide, with a noindex robots meta added
+    mblex-study-guide/agents/index.html   the agent dashboard
+    mblex-study-guide/deploy.json         the deploy record the dashboard reads:
+        {"commit", "short", "message", "builtAt", "ciRunUrl", "guideKB", "history": [...last 30]}
+Prints "changed" or "unchanged" (site files only, ignoring the record).
+"""
+import argparse
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ROBOTS = '<meta name="robots" content="noindex, nofollow">'
+
+
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else ""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("site")
+    ap.add_argument("--commit", required=True)
+    ap.add_argument("--message", default="")
+    ap.add_argument("--run-url", default="")
+    a = ap.parse_args()
+
+    site = Path(a.site) / "mblex-study-guide"
+    guide_out, dash_out, record = site / "index.html", site / "agents" / "index.html", site / "deploy.json"
+    before = digest(guide_out) + digest(dash_out)
+
+    guide = (ROOT / "dist" / "mblex-study-guide.html").read_text(encoding="utf-8")
+    if 'name="robots"' not in guide:
+        guide, n = re.subn(r'(<meta name="viewport"[^>]*>)', r"\1\n" + ROBOTS, guide, count=1)
+        if not n:
+            guide = guide.replace("<head>", "<head>\n" + ROBOTS, 1)
+    dash_out.parent.mkdir(parents=True, exist_ok=True)
+    guide_out.write_text(guide, encoding="utf-8")
+    dash_out.write_text((ROOT / "dist" / "agents.html").read_text(encoding="utf-8"), encoding="utf-8")
+    changed = before != digest(guide_out) + digest(dash_out)
+
+    old = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entry = {"commit": a.commit, "short": a.commit[:7], "message": a.message.splitlines()[0][:200] if a.message else "",
+             "builtAt": now, "ciRunUrl": a.run_url, "changed": changed,
+             "guideKB": len(guide.encode("utf-8")) // 1024}
+    history = [entry] + [h for h in old.get("history", []) if h.get("commit") != a.commit]
+    record.write_text(json.dumps({**entry, "history": history[:30]}, indent=1) + "\n", encoding="utf-8")
+    print("changed" if changed else "unchanged")
+
+
+if __name__ == "__main__":
+    main()

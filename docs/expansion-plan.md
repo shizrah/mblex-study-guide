@@ -85,7 +85,7 @@ Data shape: a new optional `topics` array in each area file (`id`, `title`, `bod
 
 ## Batches
 
-Each batch is one PR, validated and built, for review before merge. Nothing is published to `shizrah_dev` without approval.
+Each batch is one PR, validated and built, for review before merge. Since 2026-12-10 the live site deploys itself after CI passes on main (`docs/site-deploy.md`).
 
 1. **App + first diagrams**: topics/diagram support, schema and validator, label-quiz, weighted test, review-misses; diagrams for planes, movement terms, directional terms, endangerment sites, SOAP, Swedish strokes, body mechanics.
 2. **Assessment + Ethics** to targets (heaviest weights first), with their diagrams.
