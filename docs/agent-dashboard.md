@@ -19,9 +19,20 @@ A single page that shows the agents working on this repo in close to real time: 
 
 Claude threads and scheduled runs can't be observed directly. An agent appears once it pushes a branch that triggers a check, or opens a pull request.
 
+## CI checks panel
+
+The page shows the `validate` workflow in more detail:
+
+- **Step pipeline** for the selected run (the running one by default): each step's result and duration, with the running step pulsing. Click a bar in the history to pick another run.
+- **History** of the last 20 runs: bar height is duration, colour is result, with pass count, median and slowest run.
+- **Step matrix**: one row per step, one cell per run, so you can see which step fails and how long each usually takes.
+- **CI summary**: the last workflow step, `scripts/ci_summary.py`, writes a job summary on the run's GitHub page and a `ci-summary` annotation with validation error and warning counts, content counts at that commit and the built guide's size. Annotations on a public repo can be read without signing in, so the dashboard shows them under the pipeline. Runs from before this step have no summary.
+
+Step details come from `GET /repos/{repo}/actions/runs/{id}/jobs` and annotations from `GET /repos/{repo}/check-runs/{job id}/annotations`. Finished runs never change, so the page keeps them in the browser (`localStorage`) and only fetches new ones, a few per check, fewer when the hourly allowance runs low.
+
 ## Rate limit
 
-Anonymous browsers get 60 GitHub API calls an hour per IP address. The page makes one to three calls per check, spaces its checks to stay inside what's left (never more often than every 75 seconds), pauses while the tab is hidden, and shows a "paused until" time if the limit is hit. Content counts use `raw.githubusercontent.com`, which doesn't count against the limit.
+Anonymous browsers get 60 GitHub API calls an hour per IP address. The page makes two to six calls per check (more on the first visit while it fills the CI history), spaces its checks to stay inside what's left (never more often than every 75 seconds), pauses while the tab is hidden, and shows a "paused until" time if the limit is hit. Content counts use `raw.githubusercontent.com`, which doesn't count against the limit.
 
 ## Adding or renaming an agent
 

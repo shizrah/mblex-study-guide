@@ -17,18 +17,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate data
-        run: python3 scripts/validate.py
+        id: validate
+        shell: bash
+        run: python3 scripts/validate.py | tee "$RUNNER_TEMP/validate.log"
       - name: Agent queues still run
+        id: queues
         # Catches schema drift in docs/agents/*.json or research/ that would crash a scheduled agent.
         run: |
           python3 scripts/agent_queue.py status
           python3 scripts/research_queue.py --json > /dev/null
       - name: Build single-file guide
-        run: python3 scripts/build.py
+        id: build
+        run: |
+          python3 scripts/build.py
+          python3 scripts/build_dashboard.py
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Smoke test the built page
+        id: smoke
         run: |
           npm install --no-save --no-package-lock playwright@1.49
           npx playwright install --with-deps chromium
@@ -38,3 +45,13 @@ jobs:
         with:
           name: mblex-study-guide
           path: dist/mblex-study-guide.html
+      - name: CI summary
+        # Job summary for people, plus a ci-summary annotation the agent dashboard reads.
+        if: always()
+        env:
+          STEP_VALIDATE: ${{ steps.validate.outcome }}
+          STEP_AGENT_QUEUES: ${{ steps.queues.outcome }}
+          STEP_BUILD: ${{ steps.build.outcome }}
+          STEP_SMOKE_TEST: ${{ steps.smoke.outcome }}
+          VALIDATE_LOG: ${{ runner.temp }}/validate.log
+        run: python3 scripts/ci_summary.py

@@ -5,7 +5,8 @@ Output: dist/agents.html (dashboard/index.html with dashboard/agents.json inline
 
 With --snapshot it also embeds a snapshot of recent GitHub activity, which the
 page shows when it can't reach GitHub (for example as a Claude artifact, whose
-sandbox blocks outside requests). Set GITHUB_TOKEN to avoid the anonymous
+sandbox blocks outside requests), including per-step CI results for the last
+20 runs. Set GITHUB_TOKEN to avoid the anonymous
 60-requests-an-hour limit while building.
 
 Usage:
@@ -13,6 +14,7 @@ Usage:
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -26,6 +28,20 @@ AREAS = ["asmt", "eth", "ben", "prac", "path", "kin", "ap"]
 PR_KEYS = ["number", "title", "state", "html_url", "created_at", "updated_at", "closed_at", "merged_at"]
 RUN_KEYS = ["id", "name", "status", "conclusion", "head_branch", "event", "display_title",
             "html_url", "created_at", "updated_at", "run_started_at"]
+
+
+SKIP_STEP = re.compile(r"^(Set up job|Complete job|Post )")
+STEP_NAMES = {"Run actions/checkout@v4": "Checkout", "Run actions/setup-python@v5": "Set up Python",
+              "Run actions/setup-node@v4": "Set up Node"}
+
+
+def step_name(n):
+    """Same short names as stepName() in dashboard/index.html."""
+    return STEP_NAMES.get(n) or re.sub(r" (data|the built page|single-file guide|still run)$", "", re.sub(r"^Run ", "", n))
+
+
+def ms(stamp):
+    return int(datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() * 1000) if stamp else 0
 
 
 def gh(path):
@@ -53,8 +69,26 @@ def snapshot(reg):
         for o in live("questions") + live("flashcards"):
             mix[o.get("status")] = mix.get(o.get("status"), 0) + 1
         areas[a] = {"q": len(live("questions")), "c": len(live("flashcards")), "mix": mix}
+    jobs, ann = {}, {}
+    ci = reg.get("ci", {}).get("workflow")
+    for r in [r for r in runs if not ci or r["name"] == ci][:20]:
+        js = gh(f"{reg['repo']}/actions/runs/{r['id']}/jobs").get("jobs", [])
+        if not js:
+            continue
+        j = js[0]
+        jobs[r["id"]] = {"id": j["id"], "status": j["status"], "conclusion": j["conclusion"], "url": j["html_url"],
+                         "s": ms(j.get("started_at")), "e": ms(j.get("completed_at")),
+                         "steps": [{"name": step_name(x["name"]), "st": x["status"], "c": x["conclusion"],
+                                    "s": ms(x.get("started_at")), "e": ms(x.get("completed_at"))}
+                                   for x in j.get("steps", []) if not SKIP_STEP.match(x["name"])]}
+        if r["status"] == "completed" and len(ann) < 5:
+            notes = [a for a in gh(f"{reg['repo']}/check-runs/{j['id']}/annotations") if a.get("title") == "ci-summary"]
+            try:
+                ann[r["id"]] = json.loads(notes[0]["message"]) if notes else False
+            except ValueError:
+                ann[r["id"]] = False
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"taken": now, "pulls": pulls, "runs": runs, "site": site,
+    return {"taken": now, "pulls": pulls, "runs": runs, "site": site, "jobs": jobs, "ann": ann,
             "content": {"at": None, "targets": targets, "diagrams": len(diagrams), "areas": areas}}
 
 
