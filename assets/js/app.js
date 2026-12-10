@@ -29,15 +29,17 @@ catch (e) {
   $('panel').innerHTML = `<p><strong>Couldn't load the study content.</strong></p><p class="mut">Opening index.html straight from disk blocks data files. Run <code>python3 -m http.server</code> in the repo folder and open http://localhost:8000, or open <code>dist/mblex-study-guide.html</code> instead. (${e.message})</p>`;
   return;
 }
+window.MBLEX_DATA = window.MBLEX_DATA || DATA; // search.js reads the same content in dev, where it was fetched
 
 const art = window.MBLEX_ART;
+const star = id => window.MBLEX_STARS ? window.MBLEX_STARS.btn(id) : ''; // assets/js/stars.js
 const live = x => x.status !== 'retired';
 const DG = {}; (DATA.diagrams || []).forEach(d => { DG[d.id] = d; });
 const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.order).map(a => ({
   id: a.id, n: esc(a.name), s: esc(a.short), w: a.weight, c: esc(a.color),
   t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
   f: a.facts.filter(live).map(x => esc(x.text)),
-  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.front })),
+  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.front, tf: x.front, tb: x.back })),
   q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.stem })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
@@ -269,10 +271,10 @@ const quizHTML = (qz, d) => {
   if (qz.i >= qz.qs.length) { const p = Math.round(qz.right / qz.qs.length * 100);
     return `<p class="q">You scored ${qz.right} of ${qz.qs.length} (${p}%).</p>${d && !qz.misses ? `<p class="mut">Best so far: ${S.best[d.id] ?? p}%</p>` : ''}<div class="row"><button class="btn pri" data-a="retry">Try again</button>${missCount(d) ? `<button class="btn" data-a="misses">Review misses (${missCount(d)})</button>` : ''}${d ? '<button class="btn" data-a="tocards">Review flashcards</button>' : ''}</div>`; }
   const q = qz.qs[qz.i], a = qz.ans;
-  return `<p class="mut">${qz.misses ? 'Reviewing misses · ' : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''} ${badge(q)}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${a < 0 ? '' : o.ok ? ' right' : j === a ? ' wrong' : ''}" data-o="${j}"${a < 0 ? '' : ' disabled'}>${o.t}</button>`).join('')}</div>
-  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${flag(q, q.d.id)}<span class="sp"></span><button class="btn pri" data-a="next">${qz.i + 1 < qz.qs.length ? 'Next question' : 'See score'}</button></div>`}`;
+  return `<p class="mut">${qz.misses ? `${qz.label || 'Reviewing misses'} · ` : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''} ${badge(q)}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${a < 0 ? '' : o.ok ? ' right' : j === a ? ' wrong' : ''}" data-o="${j}"${a < 0 ? '' : ' disabled'}>${o.t}</button>`).join('')}</div>
+  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${star(q.id)}${flag(q, q.d.id)}<span class="sp"></span><button class="btn pri" data-a="next">${qz.i + 1 < qz.qs.length ? 'Next question' : 'See score'}</button></div>`}`;
 };
-const newQuiz = (qs, misses) => ({ qs, misses, i: 0, right: 0, ans: -1 });
+const newQuiz = (qs, misses, label, ids) => ({ qs, misses, label, ids, i: 0, right: 0, ans: -1 });
 
 // nav + panel
 let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, onlyLearning = false, MT = null;
@@ -298,7 +300,7 @@ const matchHTML = d => {
 const body = () => {
   const d = D[cur];
   if (tab === 'notes') {
-    const topics = d.t.map(t => `<section class="topic"><h3>${t.title}</h3>${t.diagram ? fig(t.diagram, 'show') : ''}<ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('');
+    const topics = d.t.map(t => `<section class="topic" id="topic-${esc(t.id)}"><h3>${t.title}</h3>${t.diagram ? fig(t.diagram, 'show') : ''}<ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('');
     return `${topics}<section class="topic"><h3>Key facts</h3><ul class="cols">${d.f.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
   }
   if (tab === 'diagrams') {
@@ -315,7 +317,7 @@ const body = () => {
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
     <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} marked known</span>${badge(k)}${flag(k, d.id)}<span class="sp"></span>
-    <button class="btn" data-a="again">Still learning</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="shuffle">Shuffle</button></div>`;
+    <button class="btn" data-a="again">Still learning</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div><div id="au"></div>`;
   }
   const m = missCount(d);
   return (qz.i === 0 && qz.ans < 0 && !qz.misses && m ? `<div class="row" style="margin:0 0 14px"><span class="mut">${m} missed question${m > 1 ? 's' : ''} in this area.</span><button class="btn" data-a="misses">Review misses</button></div>` : '') + quizHTML(qz, d);
@@ -324,8 +326,9 @@ const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
   <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
-  markHL(p); tapInit(p);
+  markHL(p); tapInit(p); onRender.forEach(f => f());
 };
+const onRender = [];
 const pick = i => { cur = i; startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('click', e => {
@@ -381,11 +384,13 @@ const tview = () => {
 };
 const finish = out => { clearInterval(tick); T.done = true; T.out = out; T.score = T.qs.reduce((s, q, i) => { const ok = T.a[i] !== undefined && q.o[T.a[i]].ok; if (T.a[i] !== undefined) record(q, ok); return s + (ok ? 1 : 0); }, 0); const t = today(); S.last = `${T.score}/${T.qs.length} on ${t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; save(); prog(); tview(); };
 const begin = qs => { T = { qs, i: 0, a: [], end: Date.now() + qs.length * PER * 1000 }; tick = setInterval(() => { const s = Math.max(0, T.end - Date.now()) / 1000 | 0; const m = $('tm'); if (m) m.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) finish(true); }, 1000); tview(); };
+const startList = (ids, label) => { MQ = newQuiz(sh(ids.filter(id => byId[id]).map(id => mkQ(...byId[id]))), true, label, ids); tview(); };
 const startMisses = () => { MQ = newQuiz(sh(Object.keys(S.miss).filter(id => byId[id]).map(id => mkQ(...byId[id]))), true); tview(); };
 $('test').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
   if (MQ) {
     if (b.dataset.o !== undefined && MQ.ans < 0) { MQ.ans = +b.dataset.o; const q = MQ.qs[MQ.i], ok = q.o[MQ.ans].ok; if (ok) MQ.right++; record(q, ok); }
     if (a === 'next') { MQ.i++; MQ.ans = -1; if (MQ.i >= MQ.qs.length) prog(); }
+    if (a === 'retry' && MQ.ids) { startList(MQ.ids, MQ.label); return; }
     if (a === 'retry' || a === 'misses') { startMisses(); return; }
     if (a === 'mdone') { MQ = null; prog(); }
     tview(); return;
@@ -402,4 +407,24 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.map(p => { const now = t >= pd(p.start) && t <= pd(p.end); return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
 
 pick(0); prog(); tview(); plan();
+
+// small API for the add-on scripts: search.js (open a result, quiz starred questions) and speech.js (read flashcards aloud)
+window.MBLEX_APP = {
+  onRender: f => { onRender.push(f); f(); },
+  go: ({ area, tab: t, card, topic }) => {
+    const i = D.findIndex(d => d.id === area); if (i < 0) return;
+    if (i !== cur) pick(i);
+    tab = t || 'notes';
+    if (card) { onlyLearning = false; startDeck(); const at = deck.findIndex(j => D[cur].k[j].id === card); if (at >= 0) ci = at; }
+    if (tab === 'quiz' && qz.misses) startQuiz();
+    nav(); panel();
+    const el = (topic && document.getElementById('topic-' + topic)) || $('panel');
+    el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+  },
+  card: () => { if (tab !== 'cards' || !deck.length) return null; const k = D[cur].k[deck[ci]]; return { id: k.id, front: k.tf, back: k.tb, flipped: fl, n: ci + 1, of: deck.length }; },
+  flip: v => { if (tab !== 'cards' || !deck.length) return; fl = v; panel(); },
+  next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
+  quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
+};
+document.dispatchEvent(new Event('mblex:ready'));
 })();

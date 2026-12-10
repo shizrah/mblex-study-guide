@@ -229,6 +229,10 @@ root.addEventListener('dragover', e => { if (e.target.closest?.('g.mk')) e.preve
 root.addEventListener('drop', e => { const g = e.target.closest?.('g.mk'); if (!g || mode !== 'drag') return; e.preventDefault(); place(e.dataTransfer.getData('text/plain') || drag.pick, g.dataset.id); });
 
 // expose a tiny API for other modules (e.g. a future global search)
-window.MBLEX_ATLAS = { systems: SYS.map(s => ({ id: s.id, label: s.label, count: s.items.length })), progress: () => progress() };
+window.MBLEX_ATLAS = { systems: SYS.map(s => ({ id: s.id, label: s.label, count: s.items.length })), progress: () => progress(),
+  // search.js: open one structure in Explore mode on a plate that shows it
+  show: id => { const s = SYS.find(y => y.I[id]); if (!s) return false;
+    sys = s; grp = ''; q = ''; mode = 'explore'; plate = platesFor(sys).find(p => onPlate(p, id)) || platesFor(sys)[0]; go(); sel = id; render();
+    (root.querySelector('.at-stage') || root).scrollIntoView({ block: 'start' }); return true; } };
 go();
 })();
