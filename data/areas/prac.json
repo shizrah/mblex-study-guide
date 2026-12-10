@@ -23,6 +23,222 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "prac-t02",
+      "title": "Hygiene, sanitation and standard precautions",
+      "body": [
+        "Hand washing (CDC): wet, lather the backs of the hands, between the fingers and under the nails, scrub for at least 20 seconds, rinse, dry. If soap and water are not available, use a hand sanitizer with at least 60% alcohol.",
+        "Clean your hands before and after every client, and when moving from a less clean area (such as the feet) to a clean one (such as the face).",
+        "Therapist hygiene: short, smooth, natural nails; no rings, watches or bracelets while working; freshly laundered clothing; reschedule clients while you have a contagious illness such as a cold or flu.",
+        "Standard precautions apply to every client: treat blood, body fluids, non-intact skin and mucous membranes as possibly infectious. Wear gloves for expected contact and wash your hands after taking them off.",
+        "Between clients: fresh linens, then disinfect the table, face cradle, bolster, lubricant bottle, door handles and any tools. End of day: wash linens in hot water and clean the bathroom. Weekly: deep clean the whole space.",
+        "Cleaning removes visible soil; disinfection kills many or all pathogens on surfaces but not bacterial spores; sterilization destroys all microbial life."
+      ],
+      "sources": [
+        {
+          "id": "cdc-handwashing",
+          "note": "five steps; 60% alcohol sanitizer"
+        },
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "hand washing procedure; hygiene checklist items 8-25"
+        },
+        {
+          "id": "cdc-standard-precautions",
+          "note": "Standard Precautions"
+        },
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "between clients, end of day, weekly"
+        },
+        {
+          "id": "cdc-disinfection-terms",
+          "note": "Definition of Terms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-t03",
+      "title": "Draping",
+      "body": [
+        "The client undresses and dresses in private, and decides how much to undress. Give clear instructions (for example, face down under the top sheet) before you leave the room.",
+        "Drape securely and uncover only the area you are working on. Never work under the drape.",
+        "Always covered: genitals, women's breasts and the gluteal cleft. The buttocks are undraped only with explicit permission, one side at a time. Keep the upper inner thigh covered.",
+        "Supine, the drape usually comes up to the armpits. Prone, it may be lowered to the base of the sacrum.",
+        "Side-lying: an L-shaped back drape tucked under the hip; a pillow under the head, one in front of the chest and one or more between the knees and ankles.",
+        "Get explicit permission before working near sensitive areas such as the upper chest or buttocks, and explain before you undrape."
+      ],
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Disrobing; Draping; Sensitive Regions"
+        },
+        {
+          "id": "amta-appropriate-guidelines",
+          "note": "Nudity and Draping"
+        },
+        {
+          "id": "abmp-keeping-clients-safe-2021",
+          "note": "Drape Securely; Working Sensitive Areas"
+        },
+        {
+          "id": "amta-side-lying",
+          "note": "Side-lying Fundamentals: Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-t04",
+      "title": "Therapist self-care and injury prevention",
+      "body": [
+        "Common overuse injuries in massage therapists: the saddle (carpometacarpal) joint of the thumb, de Quervain's tenosynovitis and carpal tunnel syndrome (median nerve compression at the wrist).",
+        "Protect the thumb: stack it in line with the forearm, brace it with the other thumb for deep work, or swap in knuckles, forearms or a tool.",
+        "Protect the wrist: avoid working with the wrist extended and the fingers flexed, and don't rely only on heavy palm pressure.",
+        "Move your feet instead of reaching across the client; use a split stance and a table at the right height so you don't stoop.",
+        "Pace the day: breaks between clients, fewer back-to-back deep sessions, warm up and stretch the hands, and receive bodywork yourself."
+      ],
+      "sources": [
+        {
+          "id": "amta-self-care-sidelined",
+          "note": "thumb saddle joint; carpal tunnel"
+        },
+        {
+          "id": "amta-hand-self-care",
+          "note": "common hand and wrist complaints; smart self-care"
+        },
+        {
+          "id": "pmc-2024-mt-ergonomics",
+          "note": "risk factors and recommendations"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-t05",
+      "title": "Client safety and emergencies",
+      "body": [
+        "Feeling dizzy right after getting off the table is usually brief postural hypotension. Have clients sit up slowly and stay with them as they come to sitting.",
+        "If a client feels faint, stop the massage and have them lie down. In a massage chair, help them to the floor first rather than leaving them seated.",
+        "If a client becomes unresponsive, call 911, check breathing, and start CPR if needed. A breathing person with no suspected spinal injury goes in the recovery position (on their side).",
+        "Call 911 for chest pain or pressure, trouble speaking or moving a limb, a seizure, no breathing, or a person who does not wake within about a minute.",
+        "Hot stones: heat them only in water in a professional heater checked with a thermometer, and always put a sheet or towel between placed stones and bare skin. If a stone is too hot for you to hold for 5 seconds, it is too hot for the client.",
+        "Keep current CPR and first aid training so you can act until emergency help arrives."
+      ],
+      "sources": [
+        {
+          "id": "abmp-fainting-mystery-2014",
+          "note": "postural hypotension; Protocol 101"
+        },
+        {
+          "id": "abmp-why-people-faint-2025",
+          "note": "What to Do; feeling faint with table massage"
+        },
+        {
+          "id": "medlineplus-unconsciousness",
+          "note": "First Aid; When to Contact"
+        },
+        {
+          "id": "medlineplus-first-aid",
+          "note": "CPR, AED, first aid class"
+        },
+        {
+          "id": "amta-hot-stone",
+          "note": "Heat stones properly; Why clients get burned"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-t06",
+      "title": "Business structures, taxes and insurance",
+      "body": [
+        "Sole proprietorship: one owner, easy to form, but no separate entity, so the owner is personally liable for business debts. Partnership: two or more owners. LLC and corporation: owners are generally not personally liable.",
+        "Employee or independent contractor depends on the right to control: behavioral control, financial control and the relationship of the parties (IRS). Employees get a W-2; contractors get a 1099-NEC.",
+        "Self-employment tax is 15.3% (12.4% Social Security plus 2.9% Medicare). You owe it, on Schedule SE, when net self-employment earnings are $400 or more. A sole proprietor reports business income on Schedule C.",
+        "Keep tax records at least 3 years in most cases, 6 years if you left out more than 25% of gross income, and employment tax records at least 4 years (IRS).",
+        "Insurance: professional liability covers malpractice claims from your massage work; general liability covers accidents such as a slip and fall on the premises; products liability covers reactions to products such as lotion."
+      ],
+      "sources": [
+        {
+          "id": "sba-business-structure",
+          "note": "Compare business structures"
+        },
+        {
+          "id": "irs-contractor-or-employee",
+          "note": "common law rules"
+        },
+        {
+          "id": "irs-1099-nec-faq"
+        },
+        {
+          "id": "irs-self-employment-tax",
+          "note": "rate; who must pay"
+        },
+        {
+          "id": "irs-record-retention",
+          "note": "period of limitations list"
+        },
+        {
+          "id": "amta-liability-coverage",
+          "note": "Professional vs General Liability"
+        },
+        {
+          "id": "abmp-insurance-faq",
+          "note": "what does my liability insurance cover"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-t07",
+      "title": "Business planning, marketing, hiring and policies",
+      "body": [
+        "A traditional business plan (SBA) has an executive summary, company description, market analysis, organization and management, marketing and sales, a funding request if needed, and financial projections.",
+        "Competitive analysis looks at competitors' market share, strengths and weaknesses, barriers to entry and your window of opportunity.",
+        "Advertising must be truthful and not deceptive, and you must have evidence for your claims (FTC). This includes websites and social media.",
+        "When hiring, ask only about what the job needs. Questions about race, religion, national origin, age, sex, marital status or children should be avoided, and disability questions are not allowed before a job offer (EEOC).",
+        "Write down your cancellation, late-arrival and no-show policies, give them to clients at intake (with a signature), and post them online. Then apply them consistently.",
+        "HIPAA applies to a health care provider only if it sends health information electronically for standard transactions such as insurance billing. Keep client records confidential either way."
+      ],
+      "sources": [
+        {
+          "id": "sba-business-plan",
+          "note": "traditional business plan sections"
+        },
+        {
+          "id": "sba-market-research",
+          "note": "competitive analysis"
+        },
+        {
+          "id": "ftc-advertising-faq",
+          "note": "truth-in-advertising rules"
+        },
+        {
+          "id": "eeoc-prohibited-practices",
+          "note": "Pre-Employment Inquiries"
+        },
+        {
+          "id": "abmp-prevention-policy-2022"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "business policies in informed consent"
+        },
+        {
+          "id": "hhs-hipaa-covered-entities",
+          "note": "health care provider definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -331,6 +547,261 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "prac-c012",
+      "front": "Five CDC hand-washing steps?",
+      "back": "Wet, lather, scrub (at least 20 seconds), rinse, dry",
+      "sources": [
+        {
+          "id": "cdc-handwashing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c013",
+      "front": "Minimum alcohol content for hand sanitizer?",
+      "back": "At least 60% alcohol, used when soap and water aren't available",
+      "sources": [
+        {
+          "id": "cdc-handwashing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c014",
+      "front": "When must a therapist wear gloves?",
+      "back": "For expected contact with blood, body fluids, non-intact skin or mucous membranes",
+      "sources": [
+        {
+          "id": "cdc-standard-precautions"
+        },
+        {
+          "id": "abmp-healthy-practice-toolkit"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c015",
+      "front": "Therapist nails and jewelry?",
+      "back": "Short, smooth, natural nails; remove rings, watches and bracelets",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist items 8 and 12"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c016",
+      "front": "What to clean between clients besides linens?",
+      "back": "Table, face cradle, bolster, lubricant bottle, door handles and tools",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c017",
+      "front": "Therapist has a cold or flu?",
+      "back": "Reschedule clients until no longer contagious",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist item 16"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c018",
+      "front": "Who decides how much a client undresses?",
+      "back": "The client; they undress and dress in private",
+      "sources": [
+        {
+          "id": "amta-appropriate-guidelines"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c019",
+      "front": "Rule for the therapist's hands and the drape?",
+      "back": "Never work under the drape",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-2021"
+        },
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c020",
+      "front": "How are the buttocks undraped?",
+      "back": "Only with explicit permission, one side at a time, gluteal cleft covered",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c021",
+      "front": "Side-lying bolsters?",
+      "back": "Pillow under the head, one in front of the chest, one or more between the knees and ankles",
+      "sources": [
+        {
+          "id": "amta-side-lying",
+          "note": "Side-lying Fundamentals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c022",
+      "front": "Thumb joint massage therapists most often injure?",
+      "back": "The saddle (carpometacarpal) joint at the base of the thumb",
+      "sources": [
+        {
+          "id": "amta-self-care-sidelined"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c023",
+      "front": "Wrist posture that raises carpal tunnel risk?",
+      "back": "Wrist extension with finger flexion, especially with heavy palm pressure",
+      "sources": [
+        {
+          "id": "amta-self-care-sidelined"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c024",
+      "front": "Client dizzy right after getting off the table?",
+      "back": "Usually brief postural hypotension; have them sit up slowly and stay with them",
+      "sources": [
+        {
+          "id": "abmp-fainting-mystery-2014"
+        },
+        {
+          "id": "abmp-why-people-faint-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c025",
+      "front": "Client feels faint in a massage chair?",
+      "back": "Stop and help them to the floor; don't leave them in the chair",
+      "sources": [
+        {
+          "id": "abmp-fainting-mystery-2014"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c026",
+      "front": "Placed hot stones and skin?",
+      "back": "Always a sheet, towel or clothing between the stone and bare skin",
+      "sources": [
+        {
+          "id": "amta-hot-stone"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c027",
+      "front": "Sole proprietor's liability?",
+      "back": "Unlimited personal liability for business debts",
+      "sources": [
+        {
+          "id": "sba-business-structure"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c028",
+      "front": "Self-employment tax rate?",
+      "back": "15.3% (12.4% Social Security + 2.9% Medicare)",
+      "sources": [
+        {
+          "id": "irs-self-employment-tax"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c029",
+      "front": "When is self-employment tax owed?",
+      "back": "Net self-employment earnings of $400 or more",
+      "sources": [
+        {
+          "id": "irs-self-employment-tax"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c030",
+      "front": "Professional vs general liability insurance?",
+      "back": "Professional covers malpractice claims from the massage; general covers accidents like a slip and fall",
+      "sources": [
+        {
+          "id": "amta-liability-coverage"
+        },
+        {
+          "id": "abmp-insurance-faq"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c031",
+      "front": "FTC's three advertising rules?",
+      "back": "Truthful and not deceptive, backed by evidence, not unfair",
+      "sources": [
+        {
+          "id": "ftc-advertising-faq"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -503,6 +974,419 @@
         {
           "id": "amta-body-mechanics",
           "note": "table height"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q009",
+      "stem": "During a session the therapist finishes the client's feet and plans to massage the face next. What should the therapist do first?",
+      "options": [
+        "Clean their hands",
+        "Apply more lubricant",
+        "Turn the client supine",
+        "Ask the client to rate the pressure"
+      ],
+      "answer": 0,
+      "explanation": "Clean hands when moving from a less clean area such as the feet to a clean one such as the face.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "hand rub before moving from feet to face"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q010",
+      "stem": "Soap and water are not available at an outreach event. What should the therapist use to clean their hands between clients?",
+      "options": [
+        "Sanitizer with at least 60% alcohol",
+        "A damp towel",
+        "Massage oil wiped off with a towel",
+        "A non-alcohol sanitizer"
+      ],
+      "answer": 0,
+      "explanation": "The CDC recommends an alcohol-based hand sanitizer with at least 60% alcohol when soap and water aren't available.",
+      "sources": [
+        {
+          "id": "cdc-handwashing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q011",
+      "stem": "A client has a small scab that reopens and bleeds during the massage. What should the therapist do?",
+      "options": [
+        "Stop, put on gloves, cover the area and avoid it",
+        "Keep working over it with light pressure",
+        "Wipe it with oil and continue",
+        "End the session and refund the client"
+      ],
+      "answer": 0,
+      "explanation": "Standard precautions: treat blood as possibly infectious and use gloves for contact with it. Avoid the area for the rest of the session.",
+      "sources": [
+        {
+          "id": "cdc-standard-precautions"
+        },
+        {
+          "id": "abmp-healthy-practice-toolkit"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q012",
+      "stem": "Which item must be disinfected between every client?",
+      "options": [
+        "The face cradle",
+        "The ceiling fan",
+        "The window blinds",
+        "The waiting-room magazines"
+      ],
+      "answer": 0,
+      "explanation": "Wipe down any part of the table the client touched, including the face cradle and bolster, between clients. Blinds are a weekly job.",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "Between Clients"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q013",
+      "stem": "A therapist wakes up with a fever and a cough on a fully booked day. What is the best action?",
+      "options": [
+        "Reschedule clients until no longer contagious",
+        "Wear a mask and see clients as usual",
+        "Shorten each session",
+        "Only see clients who don't mind"
+      ],
+      "answer": 0,
+      "explanation": "Cancel appointments while you may be contagious, such as with a cold or flu.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist item 16"
+        },
+        {
+          "id": "cdc-standard-precautions",
+          "note": "respiratory hygiene; avoid direct patient contact"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q014",
+      "stem": "Which therapist practice best supports hygiene?",
+      "options": [
+        "Short, unpolished natural nails",
+        "Acrylic nails kept clean",
+        "A wedding ring worn during sessions",
+        "Long nails filed smooth"
+      ],
+      "answer": 0,
+      "explanation": "ABMP's hygiene standards call for short, smooth, natural nails and no jewelry while working.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist items 8 and 12"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q015",
+      "stem": "Before a first massage, a client asks whether they must undress completely. What should the therapist say?",
+      "options": [
+        "Undress to your comfort level; you'll be covered by a sheet",
+        "You must undress fully for the massage to work",
+        "Keep everything on; we never use drapes",
+        "Whatever I decide is best for the technique"
+      ],
+      "answer": 0,
+      "explanation": "The client decides how much to undress, and is draped with a secure sheet or towel.",
+      "sources": [
+        {
+          "id": "amta-appropriate-guidelines"
+        },
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Disrobing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q016",
+      "stem": "While working the client's hamstrings, the therapist wants to reach the upper thigh. What is correct?",
+      "options": [
+        "Adjust the drape to expose only the area being worked on",
+        "Slide the hands under the drape",
+        "Ask the client to remove the drape",
+        "Work quickly over the upper inner thigh"
+      ],
+      "answer": 0,
+      "explanation": "The drape defines the working area. Never work under it, and keep the upper inner thigh covered.",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-2021"
+        },
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q017",
+      "stem": "A client with low-back pain might benefit from gluteal work. What must the therapist do before undraping the buttock?",
+      "options": [
+        "Get the client's explicit permission",
+        "Nothing; it's part of a back massage",
+        "Tell the client after the session",
+        "Ask the front desk to note it"
+      ],
+      "answer": 0,
+      "explanation": "Get explicit permission first, then undrape one side at a time and keep the gluteal cleft covered.",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q018",
+      "stem": "A pregnant client is positioned side-lying. Where should support be added?",
+      "options": [
+        "Under the head, in front of the chest and between the knees",
+        "Only under the ankles",
+        "Under the low back only",
+        "No support is needed side-lying"
+      ],
+      "answer": 0,
+      "explanation": "Side-lying uses a head pillow, a pillow in front of the chest and abdomen, and pillows between the knees and ankles to keep joints aligned.",
+      "sources": [
+        {
+          "id": "amta-side-lying",
+          "note": "Side-lying Fundamentals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q019",
+      "stem": "A therapist notices aching at the base of the thumb after deep work. Which change helps most?",
+      "options": [
+        "Use knuckles, forearms or a braced thumb instead",
+        "Press harder so sessions end sooner",
+        "Hyperextend the thumb for more leverage",
+        "Work with the wrist bent back"
+      ],
+      "answer": 0,
+      "explanation": "Stack or brace the thumb, or substitute other contacts, to protect the saddle joint.",
+      "sources": [
+        {
+          "id": "amta-self-care-sidelined"
+        },
+        {
+          "id": "pmc-2024-mt-ergonomics",
+          "note": "brace digits"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q020",
+      "stem": "Which working posture most increases a therapist's risk of carpal tunnel syndrome?",
+      "options": [
+        "Wrist extended with fingers flexed",
+        "Neutral wrist using a soft fist",
+        "Forearm contact on the back",
+        "Stacked joints behind the stroke"
+      ],
+      "answer": 0,
+      "explanation": "Full wrist extension with finger flexion compresses the carpal tunnel.",
+      "sources": [
+        {
+          "id": "amta-self-care-sidelined"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q021",
+      "stem": "To reach the far side of the client's back, the therapist should:",
+      "options": [
+        "Move around the table to that side",
+        "Lean across the client",
+        "Stand on tiptoe",
+        "Pull the client toward them"
+      ],
+      "answer": 0,
+      "explanation": "Move your feet instead of reaching across the client.",
+      "sources": [
+        {
+          "id": "pmc-2024-mt-ergonomics",
+          "note": "avoid reaching across the client"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q022",
+      "stem": "During a chair massage, a client says they feel light-headed and hot. What should the therapist do first?",
+      "options": [
+        "Stop and help the client to the floor",
+        "Fetch a glass of water",
+        "Switch to lighter pressure",
+        "Tell them to breathe deeply and continue"
+      ],
+      "answer": 0,
+      "explanation": "End the massage and get the client lying down. Don't leave them in the chair while you fetch water.",
+      "sources": [
+        {
+          "id": "abmp-fainting-mystery-2014"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q023",
+      "stem": "A client faints and does not wake up after about a minute. What should the therapist do?",
+      "options": [
+        "Call 911 and check breathing",
+        "Splash water on the client's face",
+        "Give the client juice",
+        "Wait 10 more minutes"
+      ],
+      "answer": 0,
+      "explanation": "Unconsciousness that doesn't resolve quickly is an emergency: call 911, check breathing, and start CPR if needed.",
+      "sources": [
+        {
+          "id": "medlineplus-unconsciousness"
+        },
+        {
+          "id": "abmp-fainting-mystery-2014"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q024",
+      "stem": "How should massage stones be heated?",
+      "options": [
+        "In water in a professional stone heater checked with a thermometer",
+        "In a microwave",
+        "In a slow cooker",
+        "On a hot plate"
+      ],
+      "answer": 0,
+      "explanation": "Heat stones only in water in a professional heater, and check the water with a calibrated thermometer.",
+      "sources": [
+        {
+          "id": "amta-hot-stone",
+          "note": "Heat stones properly"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q025",
+      "stem": "Which business structure leaves the owner personally liable for business debts?",
+      "options": [
+        "Sole proprietorship",
+        "Limited liability company",
+        "C corporation",
+        "S corporation"
+      ],
+      "answer": 0,
+      "explanation": "A sole proprietorship is not a separate entity, so the owner has unlimited personal liability.",
+      "sources": [
+        {
+          "id": "sba-business-structure",
+          "note": "Compare business structures"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q026",
+      "stem": "A self-employed therapist's net earnings for the year are $18,000. What extra federal tax applies?",
+      "options": [
+        "Self-employment tax for Social Security and Medicare",
+        "No federal tax under $20,000",
+        "Only state sales tax",
+        "Unemployment tax paid by clients"
+      ],
+      "answer": 0,
+      "explanation": "Self-employment tax (15.3%) is due when net self-employment earnings are $400 or more.",
+      "sources": [
+        {
+          "id": "irs-self-employment-tax"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q027",
+      "stem": "A client slips on a wet floor in the therapist's waiting room. Which insurance is designed for this claim?",
+      "options": [
+        "General liability",
+        "Professional liability",
+        "Products liability",
+        "Disability insurance"
+      ],
+      "answer": 0,
+      "explanation": "General liability covers accidents such as a slip and fall; professional liability covers claims about the massage itself.",
+      "sources": [
+        {
+          "id": "amta-liability-coverage"
+        },
+        {
+          "id": "abmp-insurance-faq"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q028",
+      "stem": "Which website claim follows FTC advertising rules?",
+      "options": [
+        "A claim the therapist can back up with evidence",
+        "\"Massage cures arthritis\"",
+        "A competitor's review posted as your own",
+        "\"Guaranteed weight loss\""
+      ],
+      "answer": 0,
+      "explanation": "Ads must be truthful, not deceptive, and backed by evidence.",
+      "sources": [
+        {
+          "id": "ftc-advertising-faq"
         }
       ],
       "status": "draft",

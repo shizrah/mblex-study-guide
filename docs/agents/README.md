@@ -16,6 +16,8 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 
 See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 
+**Paused areas.** Areas listed under `pauseAreas` in [`focus.json`](focus.json) are off limits to every agent (the queues drop them).
+
 **Weak spots.** When the owner names areas or topics they keep missing, Claude lists them in [`focus.json`](focus.json); the researcher, reviewer and illustrator queues then put those first.
 
 ## Rules every agent follows

@@ -1098,6 +1098,158 @@
       "accessed": "2026-12-10"
     },
     {
+      "id": "abmp-keeping-clients-safe-2021",
+      "title": "Keeping Clients Safe: Part Two (Massage & Bodywork, Jul/Aug 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2021/keeping-clients-safe-part-two-how-avoid-violating-client-boundaries",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-side-lying",
+      "title": "The Benefits of Using Side-Lying Positioning (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/side-lying-position/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-hand-self-care",
+      "title": "Self-Care: Your Massage Therapy Career is in Your Hands (Massage Therapy Journal, 2017)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/self-care-for-your-hands/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-self-care-sidelined",
+      "title": "Don't Get Sidelined: Self-Care for Massage Therapists (Massage Therapy Journal, 2012)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/self-care-for-massage-therapists/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "pmc-2024-mt-ergonomics",
+      "title": "Ergonomic Considerations for Practicing Massage Therapists (2024)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11329285/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-fainting-mystery-2014",
+      "title": "The Fainting Mystery (Massage & Bodywork, Jan/Feb 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2014/fainting-mystery",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-why-people-faint-2025",
+      "title": "Why People Faint (Massage & Bodywork, Autumn 2025)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2025/why-people-faint",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-unconsciousness",
+      "title": "Unconsciousness - first aid (MedlinePlus Medical Encyclopedia)",
+      "publisher": "MedlinePlus (NLM)",
+      "url": "https://www.medlineplus.gov/ency/article/000022.htm",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-first-aid",
+      "title": "First Aid (MedlinePlus health topic)",
+      "publisher": "MedlinePlus (NLM)",
+      "url": "https://medlineplus.gov/firstaid.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-hot-stone",
+      "title": "(Don't) Feel the Burn: Hot Stone Massage (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/hot-stone-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-liability-coverage",
+      "title": "What Does AMTA Liability Insurance Cover?",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/massage-insurance/what-does-amta-liability-insurance-cover/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-insurance-faq",
+      "title": "ABMP Membership & Insurance FAQs",
+      "publisher": "ABMP",
+      "url": "https://seven.abmp.com/application-faqs",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-prevention-policy-2022",
+      "title": "Prevention Is the Best Policy (Massage & Bodywork, Mar/Apr 2022)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2022/prevention-best-policy",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-record-retention",
+      "title": "How long should I keep records?",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-self-employment-tax",
+      "title": "Self-employment tax (Social Security and Medicare taxes)",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-business-plan",
+      "title": "Write your business plan",
+      "publisher": "SBA",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-market-research",
+      "title": "Market research and competitive analysis",
+      "publisher": "SBA",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "eeoc-prohibited-practices",
+      "title": "Prohibited Employment Policies/Practices",
+      "publisher": "EEOC",
+      "url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ftc-advertising-faq",
+      "title": "Advertising FAQ's: A Guide for Small Business",
+      "publisher": "FTC",
+      "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "commons-planes-of-body-unlabeled",
       "title": "Planes of Body (unlabeled), from OpenStax Anatomy and Physiology (Wikimedia Commons file page, CC BY 4.0)",
       "publisher": "OpenStax / Wikimedia Commons",

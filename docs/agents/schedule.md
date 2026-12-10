@@ -2,7 +2,7 @@
 
 ## Sprint, Dec 10 to Dec 20, 2026
 
-The owner approved a 10-day sprint to finish content: separate area threads are bringing ap, kin, path, ben and prac to target in parallel. During the sprint the **researcher, writer and builder tasks are switched off** so they don't collide; the reviewer, illustrator (diagrams no other thread is editing), digest and freshness tasks keep running. On Dec 21 a one-time task wakes the agent-team thread to recreate the paused tasks and shift the team toward review and polish. The 6-runs-a-day cap doesn't cover the sprint threads.
+The owner approved a 10-day sprint to finish content: separate area threads are bringing ap, kin, path, ben and prac to target in parallel. Those areas are listed under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. On Dec 21 a one-time task wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish. The 6-runs-a-day cap doesn't cover the sprint threads.
 
 ## Run budget
 
