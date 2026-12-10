@@ -6,10 +6,10 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 
 | Agent | Runbook | Does each run | Writes | Default schedule (UTC) |
 |---|---|---|---|---|
-| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon 03:38 |
-| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue 03:44 |
+| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon, Wed, Fri 03:38 |
+| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue, Thu, Sat 03:44 |
 | Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | Wed 03:47 |
-| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Thu 03:41 |
+| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Mon, Thu, Sat 03:41 |
 | Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | Fri 03:52 |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 

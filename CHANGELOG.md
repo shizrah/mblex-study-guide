@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Researcher, writer and illustrator agents now run three times a week; the agent dashboard understands multi-day schedules (`weekdaysUTC`).
 - Realism: the illustrator agent now upgrades every existing diagram to a realistic style (licensed OpenStax, Gray's Anatomy or Servier art with our own labels, or detailed shaded SVG) before drawing new ones; diagrams marked `"style": "realistic"` are skipped by `make_diagrams.py`. The builder agent's runbook and backlog now favour realistic interactions (body map, zoom and pan, tap-a-structure quiz).
 - Live agent dashboard (`dashboard/`, `docs/agent-dashboard.md`, `scripts/build_dashboard.py`): animated view of each agent's pull requests, checks and deploys polled from the GitHub API, a timeline, an activity feed and progress toward the content targets. Agents are defined in `dashboard/agents.json`.
 - Agent team (`docs/agents/`): writer, reviewer, illustrator, builder and freshness runbooks alongside the researcher, with shared rules (no collisions, verified sources only, merge after checks pass), a visual backlog of 16 diagrams (11 animated) and an app backlog of 12 interactive features. `scripts/agent_queue.py` picks each agent's next job; `scripts/smoke_test.mjs` checks the built page in headless Chromium.
