@@ -5,6 +5,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Realism redo, part 1: the Swedish strokes, movement terms, planes-of-motion animation and three ethics diagrams (transference, scope decision, confidentiality) are redrawn as shaded scenes with people, hands and a draped client, from a new shared drawing kit (`scripts/art_kit.py`, `scripts/draw_realistic.py`). Strokes animate gently when motion is allowed.
+
+### Changed
 - Every diagram and the remaining illustrator backlog are reserved for a full realism redo, so the illustrator agent skips them for now.
 
 ### Fixed
