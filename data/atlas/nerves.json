@@ -1,5 +1,1692 @@
 {
- "_comment": "Coming in a later batch.",
- "groups": [],
- "items": []
+ "_comment": "Atlas: nervous system for MBLEx A&P and kinesiology: CNS parts, PNS divisions, the 12 cranial nerves, spinal nerves, plexuses and the major peripheral nerves. Plain words; marker positions are in plates.json.",
+ "groups": [
+  {
+   "id": "cns",
+   "name": "Central nervous system"
+  },
+  {
+   "id": "divisions",
+   "name": "Divisions of the peripheral nervous system"
+  },
+  {
+   "id": "cranial",
+   "name": "Cranial nerves"
+  },
+  {
+   "id": "spinal",
+   "name": "Spinal nerves"
+  },
+  {
+   "id": "plexus",
+   "name": "Nerve plexuses"
+  },
+  {
+   "id": "upper",
+   "name": "Nerves of the shoulder and upper limb"
+  },
+  {
+   "id": "trunk",
+   "name": "Nerves of the trunk"
+  },
+  {
+   "id": "lower",
+   "name": "Nerves of the hip and lower limb"
+  }
+ ],
+ "filters": [
+  {
+   "id": "in-cns",
+   "name": "All of the central nervous system"
+  },
+  {
+   "id": "in-pns",
+   "name": "All of the peripheral nervous system"
+  },
+  {
+   "id": "autonomic",
+   "name": "Autonomic nervous system"
+  },
+  {
+   "id": "sensory",
+   "name": "Sensory only"
+  },
+  {
+   "id": "motor",
+   "name": "Motor only"
+  },
+  {
+   "id": "mixed",
+   "name": "Mixed (sensory and motor)"
+  }
+ ],
+ "items": [
+  {
+   "id": "nrv-brain",
+   "name": "Brain",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Organ",
+   "roots": "Inside the skull",
+   "supplies": "Whole body, through the spinal cord and cranial nerves",
+   "function": "Sensation, movement, emotion, communication, thinking and memory",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cerebrum",
+   "name": "Cerebrum (cerebral hemispheres)",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brain region",
+   "roots": "Largest part of the brain: cerebral cortex, basal ganglia, white matter, hippocampi and amygdalae",
+   "function": "Higher functions: conscious sensation, voluntary movement, language, learning and memory",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-diencephalon",
+   "name": "Diencephalon (thalamus and hypothalamus)",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brain region",
+   "roots": "Between the cerebrum and the brainstem",
+   "supplies": "Pituitary gland (via the hypothalamus)",
+   "function": "Thalamus: main relay for sensory information. Hypothalamus: links the nervous and endocrine systems; regulates heart rate, blood pressure, appetite, thirst, temperature and sleep-wake cycles",
+   "aka": [
+    "thalamus",
+    "hypothalamus"
+   ],
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cerebellum",
+   "name": "Cerebellum",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brain region",
+   "roots": "Back of the skull (posterior fossa), below the cerebrum",
+   "function": "Coordinates smooth voluntary movement, balance, posture and motor learning",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-brainstem",
+   "name": "Brainstem",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brain region",
+   "roots": "Midbrain, pons and medulla oblongata; continuous with the spinal cord",
+   "supplies": "Cranial nerves III to XII arise here",
+   "function": "Connects the brain and spinal cord; houses vital centres",
+   "aka": [
+    "brain stem"
+   ],
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-midbrain",
+   "name": "Midbrain",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brainstem part",
+   "roots": "Top of the brainstem",
+   "function": "Eye movement and relay pathways for vision and hearing",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-pons",
+   "name": "Pons",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brainstem part",
+   "roots": "Between the midbrain and the medulla",
+   "function": "Relays signals between the cerebrum, cerebellum and spinal cord; helps with posture, balance and breathing",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-medulla",
+   "name": "Medulla oblongata",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Brainstem part",
+   "roots": "Lowest part of the brainstem, continuous with the spinal cord at the foramen magnum",
+   "function": "Vital centres for breathing, heart rate and blood pressure; reflexes such as swallowing, coughing, sneezing and vomiting",
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-spinal-cord",
+   "name": "Spinal cord",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Organ",
+   "roots": "From the foramen magnum to about the L1 or L2 vertebra, ending at the conus medullaris; the cauda equina continues below",
+   "supplies": "31 pairs of spinal nerves",
+   "function": "Two-way pathway between the brain and the body; reflexes",
+   "aka": [
+    "conus medullaris",
+    "cauda equina"
+   ],
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-cns-anatomy"
+    },
+    {
+     "id": "statpearls-trauma-neuro-exam"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-meninges",
+   "name": "Meninges",
+   "group": "cns",
+   "division": "Central nervous system",
+   "kind": "Protective layers",
+   "roots": "Dura mater, arachnoid mater and pia mater, around the brain and spinal cord",
+   "function": "Protect the brain and spinal cord",
+   "aka": [
+    "dura mater",
+    "arachnoid",
+    "pia mater"
+   ],
+   "tags": [
+    "in-cns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-trauma-neuro-exam"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-pns",
+   "name": "Peripheral nervous system (PNS)",
+   "group": "divisions",
+   "division": "Peripheral nervous system",
+   "kind": "Division",
+   "roots": "All nerves and ganglia outside the brain and spinal cord, including cranial and spinal nerves",
+   "supplies": "Whole body",
+   "function": "Carries signals between the CNS and the rest of the body",
+   "tags": [
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cns-anatomy"
+    },
+    {
+     "id": "statpearls-trauma-neuro-exam"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-somatic",
+   "name": "Somatic nervous system",
+   "group": "divisions",
+   "division": "Peripheral nervous system",
+   "kind": "Division",
+   "roots": "Sensory and motor nerves outside the viscera",
+   "supplies": "Skin, skeletal muscles and joints",
+   "function": "Voluntary movement and body sensation",
+   "tags": [
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-trauma-neuro-exam"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-autonomic",
+   "name": "Autonomic nervous system (ANS)",
+   "group": "divisions",
+   "division": "Peripheral nervous system (autonomic)",
+   "kind": "Division",
+   "roots": "Sympathetic, parasympathetic and enteric divisions",
+   "supplies": "Smooth muscle, cardiac muscle and glands",
+   "function": "Controls involuntary functions: heart rate, blood pressure, breathing, digestion, sexual arousal",
+   "tags": [
+    "autonomic",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-ans"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-sympathetic",
+   "name": "Sympathetic division",
+   "group": "divisions",
+   "division": "Peripheral nervous system (autonomic)",
+   "kind": "Division",
+   "roots": "Thoracolumbar: spinal cord levels T1 to L2; sympathetic trunks beside the spine",
+   "supplies": "Most organs and tissues, including blood vessels",
+   "function": "Fight or flight: raises heart rate and blood pressure, slows digestion",
+   "aka": [
+    "fight or flight"
+   ],
+   "tags": [
+    "autonomic",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-ans"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-parasympathetic",
+   "name": "Parasympathetic division",
+   "group": "divisions",
+   "division": "Peripheral nervous system (autonomic)",
+   "kind": "Division",
+   "roots": "Craniosacral: cranial nerves III, VII, IX and X, and spinal levels S2 to S4",
+   "supplies": "Head, viscera and external genitalia",
+   "function": "Rest and digest: slows the heart, restarts digestion",
+   "aka": [
+    "rest and digest"
+   ],
+   "tags": [
+    "autonomic",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-ans"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-enteric",
+   "name": "Enteric nervous system",
+   "group": "divisions",
+   "division": "Peripheral nervous system (autonomic)",
+   "kind": "Division",
+   "roots": "A network of more than 100 million neurons in the wall of the digestive tract",
+   "supplies": "Digestive tract",
+   "function": "Controls digestion (muscle contraction, secretion, absorption, local blood flow); can work on its own",
+   "tags": [
+    "autonomic",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-ans"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-olfactory",
+   "name": "Olfactory nerve (CN I)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Sensory",
+   "roots": "Olfactory area of the nose, to the brain",
+   "supplies": "Nose (olfactory area in the roof of the nasal cavity)",
+   "function": "Smell",
+   "aka": [
+    "cranial nerve I",
+    "CN I"
+   ],
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-optic",
+   "name": "Optic nerve (CN II)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Sensory",
+   "roots": "Retina, to the thalamus",
+   "supplies": "Retina of the eye",
+   "function": "Vision",
+   "aka": [
+    "cranial nerve II",
+    "CN II"
+   ],
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-oculomotor",
+   "name": "Oculomotor nerve (CN III)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brainstem",
+   "supplies": "Most muscles that move the eye; parasympathetic fibres to the eye",
+   "function": "Eye movement",
+   "aka": [
+    "cranial nerve III",
+    "CN III"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-ans"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-trochlear",
+   "name": "Trochlear nerve (CN IV)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brainstem",
+   "supplies": "One muscle that moves the eye",
+   "function": "Eye movement",
+   "aka": [
+    "cranial nerve IV",
+    "CN IV"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-trigeminal",
+   "name": "Trigeminal nerve (CN V)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brainstem",
+   "supplies": "Skin of the face (branches V1 ophthalmic, V2 maxillary, V3 mandibular); muscles of mastication (V3)",
+   "function": "Facial sensation and chewing",
+   "aka": [
+    "cranial nerve V",
+    "CN V"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-mastication"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-abducens",
+   "name": "Abducens nerve (CN VI)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brainstem",
+   "supplies": "One muscle that moves the eye",
+   "function": "Eye movement",
+   "aka": [
+    "cranial nerve VI",
+    "CN VI"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-facial",
+   "name": "Facial nerve (CN VII)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brainstem",
+   "supplies": "Muscles of facial expression; parasympathetic fibres",
+   "function": "Facial expression",
+   "aka": [
+    "cranial nerve VII",
+    "CN VII"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-facial-muscles"
+    },
+    {
+     "id": "statpearls-ans"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-vestibulocochlear",
+   "name": "Vestibulocochlear nerve (CN VIII)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Sensory",
+   "roots": "Brainstem",
+   "supplies": "Inner ear",
+   "function": "Hearing and balance",
+   "aka": [
+    "cranial nerve VIII",
+    "CN VIII"
+   ],
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-glossopharyngeal",
+   "name": "Glossopharyngeal nerve (CN IX)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brainstem",
+   "supplies": "Throat (pharynx) region; parasympathetic fibres",
+   "function": "Mixed sensory and motor nerve of the throat region",
+   "aka": [
+    "cranial nerve IX",
+    "CN IX"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-ans"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-vagus",
+   "name": "Vagus nerve (CN X)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brainstem",
+   "supplies": "Most organs of the chest and abdomen (about 75% of all parasympathetic fibres)",
+   "function": "Rest and digest: slows the heart, aids digestion",
+   "aka": [
+    "cranial nerve X",
+    "CN X"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-ans"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-accessory",
+   "name": "Accessory nerve (CN XI)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brainstem",
+   "supplies": "Trapezius and sternocleidomastoid",
+   "function": "Shrugs the shoulders and turns the head",
+   "aka": [
+    "cranial nerve XI",
+    "CN XI"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-back-extrinsic"
+    },
+    {
+     "id": "statpearls-scm"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cn-hypoglossal",
+   "name": "Hypoglossal nerve (CN XII)",
+   "group": "cranial",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brainstem",
+   "supplies": "Muscles of the tongue",
+   "function": "Tongue movement",
+   "aka": [
+    "cranial nerve XII",
+    "CN XII"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-cns"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-spinal-nerves",
+   "name": "Spinal nerves (31 pairs)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Dorsal (sensory) and ventral (motor) roots of the spinal cord join; each exits through an intervertebral foramen",
+   "supplies": "Skin, muscles and organs of the neck, trunk and limbs",
+   "function": "Carry sensation in and motor commands out",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cervical-nerves",
+   "name": "Cervical nerves (C1 to C8)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "8 pairs from the cervical spinal cord. C1 to C7 exit above the vertebra of the same number; C8 exits between C7 and T1; the rest exit below their vertebra.",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-thoracic-nerves",
+   "name": "Thoracic nerves (T1 to T12)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "12 pairs from the thoracic spinal cord",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-lumbar-nerves",
+   "name": "Lumbar nerves (L1 to L5)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "5 pairs from the lumbar spinal cord",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-sacral-nerves",
+   "name": "Sacral nerves (S1 to S5)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "5 pairs from the sacral spinal cord",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-coccygeal-nerves",
+   "name": "Coccygeal nerve (Co1)",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "1 pair from the coccygeal spinal cord",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-dorsal-rami",
+   "name": "Dorsal (posterior) rami",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Smaller branch of each spinal nerve",
+   "supplies": "Deep (intrinsic) back muscles and the skin of the back",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-back-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-ventral-rami",
+   "name": "Ventral (anterior) rami",
+   "group": "spinal",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Larger branch of each spinal nerve",
+   "supplies": "Form the cervical, brachial, lumbar and sacral plexuses and the intercostal nerves",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-cervical-plexus",
+   "name": "Cervical plexus",
+   "group": "plexus",
+   "division": "Peripheral nervous system",
+   "kind": "Plexus",
+   "roots": "Ventral rami of C1 to C4 (some sources include C5)",
+   "supplies": "Skin of the neck, head and upper chest; neck muscles; the phrenic nerve to the diaphragm",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-brachial-plexus",
+   "name": "Brachial plexus",
+   "group": "plexus",
+   "division": "Peripheral nervous system",
+   "kind": "Plexus",
+   "roots": "Ventral rami of C5 to T1; forms roots, trunks, divisions, cords and branches",
+   "supplies": "About 50 muscles and the skin of the upper limb and chest",
+   "function": "Movement and sensation of the upper limb",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-lumbar-plexus",
+   "name": "Lumbar plexus",
+   "group": "plexus",
+   "division": "Peripheral nervous system",
+   "kind": "Plexus",
+   "roots": "Ventral rami of L1 to L4",
+   "supplies": "Abdominal wall, thigh and external genitals",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-posterior-abdominal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-sacral-plexus",
+   "name": "Sacral plexus",
+   "group": "plexus",
+   "division": "Peripheral nervous system",
+   "kind": "Plexus",
+   "roots": "L4, L5 and S1 to S4",
+   "supplies": "Buttock, thigh, leg and foot (gives rise to the sciatic nerve)",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-thigh-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-coccygeal-plexus",
+   "name": "Coccygeal plexus",
+   "group": "plexus",
+   "division": "Peripheral nervous system",
+   "kind": "Plexus",
+   "roots": "S4, S5 and Co1",
+   "supplies": "Skin around the tailbone",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-spinal-cord-physiology"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-phrenic",
+   "name": "Phrenic nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Cervical plexus, C3 to C5",
+   "supplies": "Diaphragm",
+   "function": "Breathing",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-diaphragm"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-dorsal-scapular",
+   "name": "Dorsal scapular nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brachial plexus, C5 (C4 to C5); pierces the middle scalene",
+   "supplies": "Levator scapulae, rhomboid major and minor",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-dorsal-scapular"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-long-thoracic",
+   "name": "Long thoracic nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brachial plexus, C5 to C7",
+   "supplies": "Serratus anterior",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-upper-limb-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-suprascapular",
+   "name": "Suprascapular nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brachial plexus",
+   "supplies": "Supraspinatus and infraspinatus",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-rotator-cuff"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-subscapular",
+   "name": "Subscapular nerves (upper and lower)",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Posterior cord of the brachial plexus, C5 to C7",
+   "supplies": "Subscapularis; teres major (lower subscapular nerve)",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-rotator-cuff"
+    },
+    {
+     "id": "statpearls-upper-limb-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-thoracodorsal",
+   "name": "Thoracodorsal nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Posterior cord of the brachial plexus, C5 to C7",
+   "supplies": "Latissimus dorsi",
+   "aka": [
+    "middle subscapular nerve"
+   ],
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-upper-limb-muscles"
+    },
+    {
+     "id": "statpearls-back-extrinsic"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-pectoral",
+   "name": "Medial and lateral pectoral nerves",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Brachial plexus (medial C8, T1; lateral C5 to C7)",
+   "supplies": "Pectoralis major; pectoralis minor (medial pectoral nerve)",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-upper-limb-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-axillary",
+   "name": "Axillary nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Posterior cord of the brachial plexus, C5 and C6; passes through the quadrangular space",
+   "supplies": "Deltoid, teres minor; skin over the lower deltoid",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hand-compartments"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-rotator-cuff"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-musculocutaneous",
+   "name": "Musculocutaneous nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brachial plexus, C5 and C6",
+   "supplies": "Biceps brachii, brachialis and coracobrachialis",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-arm-muscles"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-radial",
+   "name": "Radial nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brachial plexus, C6 to C8 (posterior cord)",
+   "supplies": "Triceps, anconeus, brachioradialis and the forearm extensors (via its posterior interosseous branch); skin of the back of the arm, forearm and part of the hand",
+   "function": "Extends the elbow, wrist and fingers",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hand-compartments"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-arm-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-median",
+   "name": "Median nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brachial plexus, C5 to T1",
+   "supplies": "Most forearm flexors (all except flexor carpi ulnaris and the ulnar half of flexor digitorum profundus), the thenar muscles and lumbricals 1 and 2",
+   "function": "Flexes the wrist and fingers; moves the thumb",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hand-compartments"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-ulnar",
+   "name": "Ulnar nerve",
+   "group": "upper",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Brachial plexus, C8 and T1",
+   "supplies": "Flexor carpi ulnaris, ulnar half of flexor digitorum profundus, hypothenar muscles, all interossei, lumbricals 3 and 4, adductor pollicis; skin of the little finger and half the ring finger",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hand-compartments"
+    },
+    {
+     "id": "statpearls-spinal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-intercostal",
+   "name": "Intercostal nerves",
+   "group": "trunk",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Ventral rami of T1 to T11, running between the ribs",
+   "supplies": "Intercostal muscles, skin of the chest wall; T7 to T11 continue into the abdominal wall",
+   "function": "Breathing muscles; chest and abdominal skin",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-intercostal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-subcostal",
+   "name": "Subcostal nerve",
+   "group": "trunk",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Ventral ramus of T12, below the 12th rib",
+   "supplies": "Abdominal wall muscles and skin",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-intercostal-nerves"
+    },
+    {
+     "id": "statpearls-abdominal-wall-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-thoracoabdominal",
+   "name": "Thoracoabdominal nerves",
+   "group": "trunk",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Intercostal nerves T7 to T11 after they leave the rib spaces",
+   "supplies": "Rectus abdominis, external and internal obliques, transversus abdominis; skin of the abdomen (T10 at the umbilicus)",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-abdominal-wall-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-iliohypogastric",
+   "name": "Iliohypogastric nerve",
+   "group": "trunk",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Lumbar plexus, T12 to L1",
+   "supplies": "Internal oblique and transversus abdominis; skin above the pubis",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-posterior-abdominal-nerves"
+    },
+    {
+     "id": "statpearls-abdominal-wall-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-ilioinguinal",
+   "name": "Ilioinguinal nerve",
+   "group": "trunk",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Lumbar plexus, L1",
+   "supplies": "Lower internal oblique and transversus abdominis; skin of the groin and upper medial thigh",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-posterior-abdominal-nerves"
+    },
+    {
+     "id": "statpearls-abdominal-wall-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-femoral",
+   "name": "Femoral nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Lumbar plexus, L2 to L4; passes between the psoas major and iliacus, under the inguinal ligament",
+   "supplies": "Quadriceps, sartorius, pectineus and iliacus; skin of the front of the thigh",
+   "function": "Flexes the hip and extends the knee",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hip"
+    },
+    {
+     "id": "statpearls-thigh-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-obturator",
+   "name": "Obturator nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Lumbar plexus, L2 to L4; passes through the obturator canal",
+   "supplies": "Adductor longus, brevis and magnus (adductor part), gracilis, obturator externus; skin of the medial thigh",
+   "function": "Adducts the thigh",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hip"
+    },
+    {
+     "id": "statpearls-thigh-muscles"
+    },
+    {
+     "id": "statpearls-posterior-abdominal-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-superior-gluteal",
+   "name": "Superior gluteal nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Sacral plexus, L4 to S1; leaves the pelvis above the piriformis",
+   "supplies": "Gluteus medius, gluteus minimus and tensor fasciae latae",
+   "function": "Abducts the hip",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-lumbosacral-trunk"
+    },
+    {
+     "id": "statpearls-gluteus-maximus"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-inferior-gluteal",
+   "name": "Inferior gluteal nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Motor",
+   "roots": "Sacral plexus, L5 to S2; leaves the pelvis below the piriformis",
+   "supplies": "Gluteus maximus (its only muscle)",
+   "function": "Extends the hip",
+   "tags": [
+    "motor",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-gluteus-maximus"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-sciatic",
+   "name": "Sciatic nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Sacral plexus, L4 to S3; leaves the pelvis through the greater sciatic foramen, usually beneath the piriformis. In some people part of the nerve passes through or above the piriformis.",
+   "supplies": "Hamstrings and the hamstring part of adductor magnus; divides into the tibial and common fibular nerves",
+   "function": "Flexes the knee; via its branches, all muscles below the knee",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hip"
+    },
+    {
+     "id": "statpearls-thigh-muscles"
+    },
+    {
+     "id": "statpearls-sciatic-nerve"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-tibial",
+   "name": "Tibial nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Sciatic nerve, dividing at the back of the knee (popliteal fossa)",
+   "supplies": "Gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, flexor digitorum longus, flexor hallucis longus; continues into the sole as the plantar nerves",
+   "function": "Plantar flexes the ankle and flexes the toes",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-sciatic-nerve"
+    },
+    {
+     "id": "statpearls-foot-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-common-fibular",
+   "name": "Common fibular (peroneal) nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Sciatic nerve, at the back of the knee",
+   "supplies": "Short head of biceps femoris; divides into the superficial and deep fibular nerves",
+   "aka": [
+    "common peroneal nerve"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-sciatic-nerve"
+    },
+    {
+     "id": "statpearls-thigh-muscles"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-superficial-fibular",
+   "name": "Superficial fibular (peroneal) nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Common fibular nerve",
+   "supplies": "Fibularis longus and brevis (lateral compartment)",
+   "function": "Everts the foot",
+   "aka": [
+    "superficial peroneal nerve"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-sciatic-nerve"
+    },
+    {
+     "id": "statpearls-foot-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-deep-fibular",
+   "name": "Deep fibular (peroneal) nerve",
+   "group": "lower",
+   "division": "Peripheral nervous system",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Common fibular nerve",
+   "supplies": "Tibialis anterior, extensor digitorum longus, extensor hallucis longus (anterior compartment); short toe extensors",
+   "function": "Dorsiflexes the ankle and extends the toes",
+   "aka": [
+    "deep peroneal nerve"
+   ],
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-sciatic-nerve"
+    },
+    {
+     "id": "statpearls-foot-nerves"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  }
+ ]
 }
