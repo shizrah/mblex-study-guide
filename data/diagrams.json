@@ -7,21 +7,22 @@
    "title": "Anatomical position and directional terms",
    "file": "diagrams/ap-directional.svg",
    "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
-   "credit": "Original drawing for this project (MIT)",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
      "note": "directional terms, anatomical position"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-planes",
    "area": "kin",
    "title": "Body planes and the movements in each",
    "file": "diagrams/kin-planes.svg",
-   "alt": "Figure crossed by the sagittal, frontal and transverse planes, each labelled with its typical movements.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "A standing figure in anatomical position cut by three translucent planes: a vertical sagittal plane through the midline, a vertical frontal plane from side to side, and a horizontal transverse plane at the waist.",
+   "credit": "Figure: OpenStax, Anatomy and Physiology, Planes of the Body (unlabelled version, Wikimedia Commons), CC BY 4.0; labels added",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
@@ -30,8 +31,13 @@
     {
      "id": "openstax-ap2e-9-5",
      "note": "planes of movement"
+    },
+    {
+     "id": "commons-planes-of-body-unlabeled",
+     "note": "figure (CC BY 4.0)"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-movements",
@@ -53,13 +59,14 @@
    "title": "Endangerment sites, front and back",
    "file": "diagrams/path-endangerment.svg",
    "alt": "Front and back body outlines with red markers on common endangerment sites.",
-   "credit": "Original drawing for this project (MIT)",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "abmp-endangerment-sites-2020",
      "note": "sites by location"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-soap",
@@ -155,7 +162,7 @@
    "title": "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis",
    "file": "diagrams/asmt-spine-curves.svg",
    "alt": "Four spines: a normal S-shaped side view, an exaggerated thoracic curve, an exaggerated lumbar curve, and a back view with a sideways curve.",
-   "credit": "Original drawing for this project (MIT)",
+   "credit": "Normal panel: Gray's Anatomy (1918) fig. 111 by Henry Vandyke Carter, public domain, mirrored with labels removed. Other panels: original drawings for this project (MIT)",
    "sources": [
     {
      "id": "statpearls-vertebral-column",
@@ -164,8 +171,13 @@
     {
      "id": "statpearls-kyphosis",
      "note": "sagittal vs frontal plane"
+    },
+    {
+     "id": "commons-gray-111",
+     "note": "normal curves plate (public domain)"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-gait",
