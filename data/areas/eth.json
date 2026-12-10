@@ -25,8 +25,10 @@
           "note": "do no harm; inherent worth"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t02",
@@ -54,8 +56,10 @@
           "note": "avoid psychoanalyzing clients"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t03",
@@ -81,8 +85,10 @@
           "note": "responsibility for the relationship"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t04",
@@ -102,8 +108,10 @@
           "note": "XV"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t05",
@@ -127,8 +135,10 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t06",
@@ -154,8 +164,10 @@
           "note": "therapists do not diagnose"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t07",
@@ -181,8 +193,10 @@
           "id": "hhs-hipaa-covered-entities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t08",
@@ -199,8 +213,10 @@
           "note": "legislative declaration; Sections 201, 210, 304-305; grounds for discipline"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-t09",
@@ -225,8 +241,10 @@
           "id": "abmp-right-of-refusal-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "facts": [
@@ -247,7 +265,7 @@
           "note": "2: state scope, fully trained"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -265,7 +283,7 @@
           "note": "V(d): power differential"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -282,7 +300,7 @@
           "note": "definitions"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -304,7 +322,7 @@
           "note": "dual relationships"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -326,7 +344,7 @@
           "note": "client sexual comments protocol; documentation"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -348,7 +366,7 @@
           "note": "460.11(2)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -370,7 +388,7 @@
           "note": "460.11(1)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -384,7 +402,7 @@
           "note": "purpose: protect the health, safety and welfare of the public"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -397,8 +415,10 @@
           "id": "abmp-power-differential-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-f10",
@@ -408,8 +428,10 @@
           "id": "abmp-setting-boundaries-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -427,7 +449,7 @@
           "note": "IV: refer to appropriate health professionals"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -446,7 +468,7 @@
           "note": "1"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -460,7 +482,7 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -474,7 +496,7 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -493,7 +515,7 @@
           "note": "dual relationships"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -512,15 +534,15 @@
           "note": "client sexual comments protocol"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c007",
-      "front": "Exceptions to confidentiality?",
-      "back": "The client's written consent, medical necessity, or when the law requires disclosure",
+      "front": "Exceptions to confidentiality under NCBTMB standards?",
+      "back": "The client requests disclosure in writing, it is medically necessary, or the law requires it",
       "sources": [
         {
           "id": "ncbtmb-code-of-ethics",
@@ -531,7 +553,7 @@
           "note": "7"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -546,7 +568,7 @@
           "note": "purpose: protect the health, safety and welfare of the public"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -569,7 +591,7 @@
           "note": "460.11(1)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -592,7 +614,7 @@
           "note": "2: only techniques you are trained and credentialed for"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -607,8 +629,10 @@
           "note": "four principles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c012",
@@ -620,8 +644,10 @@
           "note": "four principles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c013",
@@ -636,8 +662,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c014",
@@ -649,8 +677,10 @@
           "note": "four principles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c015",
@@ -661,8 +691,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c016",
@@ -673,8 +705,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c017",
@@ -685,8 +719,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c018",
@@ -700,8 +736,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c019",
@@ -713,8 +751,10 @@
           "note": "V(b); glossary: sexual misconduct (power differential)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c020",
@@ -725,8 +765,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c021",
@@ -737,8 +779,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c022",
@@ -749,8 +793,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c023",
@@ -762,8 +808,10 @@
           "note": "V(c)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c024",
@@ -775,8 +823,10 @@
           "note": "glossary: dual relationships"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c025",
@@ -790,13 +840,15 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c026",
       "front": "Is consensual sexual contact with a client allowed?",
-      "back": "No, never",
+      "back": "No. NCBTMB prohibits it even if consensual",
       "sources": [
         {
           "id": "ncbtmb-standards-of-practice"
@@ -805,8 +857,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c027",
@@ -818,8 +872,10 @@
           "note": "glossary: sexual activity"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c028",
@@ -831,8 +887,10 @@
           "note": "VI(b)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c029",
@@ -844,8 +902,10 @@
           "note": "glossary: scope of practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c030",
@@ -859,8 +919,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c031",
@@ -871,8 +933,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c032",
@@ -884,8 +948,10 @@
           "note": "III(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c033",
@@ -897,8 +963,10 @@
           "note": "III(b)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c034",
@@ -909,8 +977,10 @@
           "id": "hhs-hipaa-covered-entities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c035",
@@ -922,8 +992,10 @@
           "note": "IX"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c036",
@@ -934,8 +1006,10 @@
           "id": "fsmtb-model-practice-act"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c037",
@@ -946,8 +1020,10 @@
           "id": "fsmtb-model-practice-act"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c038",
@@ -958,8 +1034,10 @@
           "id": "fsmtb-model-practice-act"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c039",
@@ -971,8 +1049,10 @@
           "note": "IV(k)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c040",
@@ -991,8 +1071,10 @@
           "id": "abmp-right-of-refusal-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c041",
@@ -1004,8 +1086,10 @@
           "note": "IV(g), IV(h)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c042",
@@ -1019,8 +1103,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c043",
@@ -1032,8 +1118,10 @@
           "note": "V(g)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c044",
@@ -1045,8 +1133,10 @@
           "note": "II(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c045",
@@ -1060,8 +1150,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c046",
@@ -1073,8 +1165,10 @@
           "note": "I(g)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c047",
@@ -1086,8 +1180,10 @@
           "note": "I(o)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c048",
@@ -1099,8 +1195,10 @@
           "note": "III(c)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c049",
@@ -1114,8 +1212,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c050",
@@ -1126,8 +1226,10 @@
           "id": "fsmtb-model-practice-act"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c051",
@@ -1141,20 +1243,24 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c052",
       "front": "Why is selling products to clients a boundary issue?",
-      "back": "It creates a dual relationship and can exploit the power differential.",
+      "back": "It can create a dual relationship and a conflict of interest, and the power differential can make clients feel pressured to buy.",
       "sources": [
         {
           "id": "abmp-power-differential-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c053",
@@ -1165,8 +1271,10 @@
           "id": "abmp-setting-boundaries-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c054",
@@ -1177,8 +1285,10 @@
           "id": "abmp-setting-boundaries-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c055",
@@ -1192,8 +1302,10 @@
           "id": "abmp-power-differential-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-c056",
@@ -1204,8 +1316,10 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -2156,8 +2270,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q042",
@@ -2175,8 +2291,10 @@
           "id": "abmp-right-of-refusal-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q043",
@@ -2195,8 +2313,10 @@
           "note": "II(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q044",
@@ -2215,8 +2335,10 @@
           "note": "I(d), I(o)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q045",
@@ -2238,8 +2360,10 @@
           "id": "abmp-right-of-refusal-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q046",
@@ -2262,8 +2386,10 @@
           "note": "grounds for discipline (8)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q047",
@@ -2282,8 +2408,10 @@
           "note": "III(c)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q048",
@@ -2326,8 +2454,10 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q050",
@@ -2345,8 +2475,10 @@
           "id": "abmp-power-differential-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q051",
@@ -2364,8 +2496,10 @@
           "id": "abmp-setting-boundaries-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q052",
@@ -2383,8 +2517,10 @@
           "id": "abmp-setting-boundaries-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q053",
@@ -2405,8 +2541,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q054",
@@ -2427,8 +2565,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }
