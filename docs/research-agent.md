@@ -1,6 +1,6 @@
 # Research agent
 
-The research agent is a Claude Code run that finds the next gap in the study guide, researches it with cited sources, and opens a pull request with a research note for you to review. It never edits `data/` and never merges.
+The research agent is a Claude Code run that finds the next gap in the study guide, researches it with cited sources, and opens a pull request with a research note, then merges it once checks pass (you chose this on 2026-12-10). It never edits `data/`, so a merged note changes nothing in the study guide until someone applies it.
 
 It can run three ways, all following this file:
 
@@ -20,11 +20,11 @@ There is no separate program running in the background. An agent is a model give
 |---|---|---|
 | Pick the gap | `scripts/research_queue.py` | nothing |
 | Research and verify sources | research agent (Claude + Perplexity connector) | `research/<area>/<date>-<topic>.md` |
-| Review the note | you | PR approval |
+| Review the note | you, after the fact (research PRs merge once checks pass) | comments or a follow-up PR |
 | Apply the note to content | Claude, on request ("apply research note X") | `data/`, `CHANGELOG.md` |
 | Cross-review items | the model that didn't draft them, then you | `reviewedBy`, `status` |
 
-Keeping the agent to `research/` means it can't collide with content work on `data/` in other branches, and nothing reaches the study guide without your review.
+Keeping the agent to `research/` means it can't collide with content work on `data/` in other branches, and nothing reaches the study guide until a note is applied.
 
 ## One run
 
@@ -48,7 +48,7 @@ Keeping the agent to `research/` means it can't collide with content work on `da
    - `exam-facts`: open the current FSMTB candidate handbook and exam-content page; report only what changed (fees, timing, outline weights, policies) with the page and date. Changes to `data/areas.json` weights need your approval.
    - `stale-sources`: reopen each listed URL; list which still work, which moved (with the new URL) and which are gone.
 8. **Check.** Run `python3 scripts/validate.py` (it must still print `OK`; the run shouldn't have touched `data/`).
-9. **Open a PR.** Branch `research/<yyyy-mm-dd>-<area>-<topic-slug>`, commit `research: <area> <topic>`, push, and open a PR against `main` titled `research: <area> - <topic title>`. The PR body lists the sources (verified/dropped counts), the number of proposed items, anything disputed or state-specific, and the cross-check result. Assign `shizrah`. Never merge, approve, or push to `main`.
+9. **Open a PR.** Branch `research/<yyyy-mm-dd>-<area>-<topic-slug>`, commit `research: <area> <topic>`, push, and open a PR against `main` titled `research: <area> - <topic title>`. The PR body lists the sources (verified/dropped counts), the number of proposed items, anything disputed or state-specific, and the cross-check result. Assign `shizrah`. Wait for the `validate` check to pass, then merge the PR (`gh api -X PUT repos/shizrah/mblex-study-guide/pulls/<n>/merge -f merge_method=squash`). Merge only a PR whose changes are all under `research/`; if anything else changed, or the check fails, leave it open and report why. Never push to `main` directly.
 10. **Report.** End with a three-line summary: topic, PR link, and anything that needs your judgement.
 
 ## Limits and safety
