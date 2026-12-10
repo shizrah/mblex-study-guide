@@ -95,7 +95,7 @@ const stopPlay = f => { clearInterval(f._t); f._t = null; const b = f.querySelec
 
 // drag-and-drop labelling
 let sel = null, drag = null;
-const nearLbl = (f, x, y) => { let best = null, bd = 44; f.querySelectorAll('.lbl:not(.show) .dot').forEach(d => { const r = d.getBoundingClientRect(), dd = Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y); if (dd < bd) { bd = dd; best = d.closest('.lbl'); } }); return best; };
+const nearLbl = (f, x, y) => { let best = null, bd = 44; const sr = f.querySelector('svg').getBoundingClientRect(); if (x < sr.left || x > sr.right || y < sr.top || y > sr.bottom) return null; f.querySelectorAll('.lbl:not(.show) .dot').forEach(d => { const r = d.getBoundingClientRect(), dd = Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y); if (dd < bd) { bd = dd; best = d.closest('.lbl'); } }); return best; };
 const dragStatus = f => { const ls = f.querySelectorAll('.lbl'), k = f.querySelectorAll('.lbl.show').length, m = +f.dataset.miss || 0, r = f.querySelector('.rv');
   if (r) r.textContent = k === ls.length ? `All ${ls.length} placed with ${pl(m, 'wrong try')}` : `${k} of ${ls.length} placed${m ? ` · ${pl(m, 'wrong try')}` : ''}`; };
 const place = (chip, l) => {
@@ -125,6 +125,67 @@ document.addEventListener('click', e => {
   if (df) { if (!sel || figOf(sel) !== df) return; const l = e.target.closest('.lbl') || nearLbl(df, e.clientX, e.clientY); if (l) place(sel, l); return; }
   const l = e.target.closest('figure.quiz .lbl'); if (l) { l.classList.toggle('show'); reveal(l.closest('figure')); }
 });
+
+// zoom and pan for diagrams and atlas plates: buttons, Ctrl/pinch + wheel, two-finger pinch,
+// drag to pan when zoomed, keyboard (+ - 0 and arrows while focus is in the figure).
+// Works on the SVG viewBox, so labels stay crisp and hit areas keep following the art.
+const ZM = new Map(), ZMAX = 6, ZSEL = 'figure.dg, figure.at-fig';
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const zKey = f => f.dataset.dg || f.querySelector(':scope > svg')?.getAttribute('aria-label') || '';
+const zSvg = f => f.querySelector(':scope > svg');
+const zApply = f => { const z = f._z, sv = zSvg(f), b = z.vb, w = b[2] / z.s, h = b[3] / z.s;
+  z.x = Math.min(Math.max(z.x, b[0]), b[0] + b[2] - w); z.y = Math.min(Math.max(z.y, b[1]), b[1] + b[3] - h);
+  sv.setAttribute('viewBox', `${z.x} ${z.y} ${w} ${h}`);
+  f.classList.toggle('zoomed', z.s > 1.001); if (z.s > 1.001) sv.setAttribute('tabindex', '0'); else sv.removeAttribute('tabindex');
+  f.querySelector('.zl').textContent = `${Math.round(z.s * 100)}%`;
+  f.querySelector('[data-zm=out]').disabled = z.s <= 1.001; f.querySelector('[data-zm=in]').disabled = z.s >= ZMAX - .001; f.querySelector('[data-zm=reset]').disabled = z.s <= 1.001;
+  ZM.set(zKey(f), { s: z.s, x: z.x, y: z.y }); };
+// zoom to scale s, keeping svg point (px, py) fixed on screen (defaults to the view centre)
+const zTo = (f, s, px, py, animate) => { const z = f._z, b = z.vb; s = Math.min(ZMAX, Math.max(1, s));
+  const w0 = b[2] / z.s, h0 = b[3] / z.s; if (px === undefined) { px = z.x + w0 / 2; py = z.y + h0 / 2; }
+  const k = z.s / s, tx = px - (px - z.x) * k, ty = py - (py - z.y) * k;
+  cancelAnimationFrame(f._za);
+  if (!animate || calm()) { z.s = s; z.x = tx; z.y = ty; zApply(f); return; }
+  const a = { s: z.s, x: z.x, y: z.y }, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+  const step = now => { const t = Math.min(1, (now - t0) / 220), e = ease(t); z.s = a.s + (s - a.s) * e; z.x = a.x + (tx - a.x) * e; z.y = a.y + (ty - a.y) * e; zApply(f); if (t < 1) f._za = requestAnimationFrame(step); };
+  f._za = requestAnimationFrame(step); };
+const zPt = (sv, x, y) => { const m = sv.getScreenCTM(); return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null; };
+const zPan = (f, dx, dy) => { const m = zSvg(f).getScreenCTM(); if (!m) return; f._z.x -= dx / m.a; f._z.y -= dy / m.d; zApply(f); };
+const zInit = f => { const sv = zSvg(f); if (!sv || f._z) return; const vb = (sv.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number); if (vb.length !== 4 || vb.some(isNaN)) return;
+  f._z = { vb, s: 1, x: vb[0], y: vb[1] }; f.style.position = 'relative';
+  const nm = esc(f.querySelector('figcaption strong')?.textContent || sv.getAttribute('aria-label') || 'diagram');
+  f.insertAdjacentHTML('afterbegin', `<div class="zm" role="group" aria-label="Zoom ${nm}" title="Pinch or Ctrl + scroll to zoom, drag to pan, + − 0 and arrow keys"><button type="button" data-zm="out" aria-label="Zoom out">&minus;</button><span class="zl" aria-live="polite">100%</span><button type="button" data-zm="in" aria-label="Zoom in">+</button><button type="button" data-zm="reset" aria-label="Reset zoom">&#x21BA;</button></div>`);
+  const was = ZM.get(zKey(f)); if (was) Object.assign(f._z, was); zApply(f); };
+const zScan = root => (root.matches?.(ZSEL) ? [root] : []).concat([...(root.querySelectorAll?.(ZSEL) || [])]).forEach(zInit);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) zScan(n); }))).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('click', e => { const b = e.target.closest('[data-zm]'); if (!b) return; e.stopPropagation(); const f = b.closest(ZSEL);
+  const a = b.dataset.zm; zTo(f, a === 'reset' ? 1 : f._z.s * (a === 'in' ? 1.6 : 1 / 1.6), undefined, undefined, true); }, true);
+document.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; const sv = e.target.closest?.('figure > svg'), f = sv?.parentElement; if (!f?._z) return;
+  e.preventDefault(); const p = zPt(sv, e.clientX, e.clientY); zTo(f, f._z.s * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), p?.x, p?.y); }, { passive: false });
+// pointers: one pointer pans when zoomed, two pointers pinch
+const zp = new Map(); let zg = null;
+const zMid = () => { const [a, b] = [...zp.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
+document.addEventListener('pointerdown', e => { const sv = e.target.closest?.('figure > svg'), f = sv?.parentElement; if (!f?._z || (e.pointerType === 'mouse' && e.button)) return;
+  if (zg && zg.f !== f) return; zp.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (zp.size === 2) { const m = zMid(); zg = { f, pinch: true, d: m.d, s: f._z.s, moved: true }; [...zp.keys()].forEach(id => { try { sv.setPointerCapture(id); } catch (_) {} }); }
+  else if (zp.size === 1) zg = { f, x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }; });
+document.addEventListener('pointermove', e => { if (!zg || !zp.has(e.pointerId)) return; const f = zg.f, sv = zSvg(f), last = zp.get(e.pointerId); zp.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (zg.pinch && zp.size === 2) { const m = zMid(), p = zPt(sv, m.x, m.y); if (zg.d > 0) zTo(f, zg.s * m.d / zg.d, p?.x, p?.y); return; }
+  if (f._z.s <= 1.001) return;
+  if (!zg.moved && Math.hypot(e.clientX - zg.x, e.clientY - zg.y) > 6) { zg.moved = true; try { sv.setPointerCapture(e.pointerId); } catch (_) {} f.classList.add('panning'); }
+  if (zg.moved) zPan(f, e.clientX - last.x, e.clientY - last.y); });
+const zUp = e => { if (!zp.delete(e.pointerId) || !zg) return; const g = zg;
+  if (zp.size === 1 && g.pinch) { const [[id, p]] = [...zp]; zg = { f: g.f, x: p.x, y: p.y, moved: true, id }; return; }
+  if (!zp.size) { g.f.classList.remove('panning'); zg = null; if (g.moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 0); } } };
+document.addEventListener('pointerup', zUp); document.addEventListener('pointercancel', zUp);
+document.addEventListener('keydown', e => { const f = e.target.closest?.(ZSEL); if (!f?._z || !(e.target.closest('.zm') || e.target === zSvg(f)) || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key, st = 40; let done = true;
+  if (k === '+' || k === '=') zTo(f, f._z.s * 1.6, undefined, undefined, true);
+  else if (k === '-' || k === '_') zTo(f, f._z.s / 1.6, undefined, undefined, true);
+  else if (k === '0') zTo(f, 1, undefined, undefined, true);
+  else if (f._z.s > 1.001 && k.startsWith('Arrow')) zPan(f, k === 'ArrowLeft' ? st : k === 'ArrowRight' ? -st : 0, k === 'ArrowUp' ? st : k === 'ArrowDown' ? -st : 0);
+  else done = false;
+  if (done) { e.preventDefault(); e.stopImmediatePropagation(); } });
 
 // countdown
 const ex = $('exam'); ex.value = S.exam || '';

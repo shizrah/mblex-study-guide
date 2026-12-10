@@ -114,5 +114,13 @@
       "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."
     }
   ],
-  "reserved": []
+  "reserved": {
+    "_comment": "Diagram ids another thread is upgrading right now. The illustrator skips these; remove an id once its realistic version has merged (or the claim is dropped).",
+    "ids": [
+      "asmt-plumb",
+      "asmt-gait",
+      "prac-body-mechanics"
+    ],
+    "by": "Expand interactive MBLEx study guide thread, 2026-12-10"
+  }
 }
