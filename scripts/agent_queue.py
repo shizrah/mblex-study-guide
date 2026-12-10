@@ -121,6 +121,7 @@ def main(argv):
         print(__doc__)
         sys.exit(2)
     skip = {argv[i + 1] for i, a in enumerate(argv) if a == "--skip-area" and i + 1 < len(argv)}
+    skip |= rq.paused()
     if argv[0] == "status":
         for name, fn in AGENT_FUNCS.items():
             print(f"{name:12} {summary(name, fn(skip))}")
