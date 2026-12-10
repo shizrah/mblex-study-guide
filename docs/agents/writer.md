@@ -6,7 +6,7 @@ Turns one merged research note into study content. Follows the shared rules in [
 
 1. Sync with `main`; `python3 scripts/validate.py` must print `OK`.
 2. Check open PRs and collect busy areas (shared rule 3).
-3. `python3 scripts/agent_queue.py writer --json --skip-area <busy>...` and take the first note. If none, report "nothing to apply" and stop.
+3. `python3 scripts/agent_queue.py writer --json --skip-area <busy>...`. **If the list is empty, report "nothing to apply" and stop at once** (don't read further; empty runs should cost almost nothing). Otherwise apply **every** waiting note in this run, oldest first, up to 60 new items in total; one PR for all of them.
 4. Read the note. For each source in its table: if the id isn't in `data/sources.json`, open the URL, confirm it supports the finding, and add it (`id`, `title`, `publisher`, `url`, `tier`, `accessed` = today). Drop any source that no longer opens, and any item that relied only on it.
 5. Add the proposed items to `data/areas/<area>.json`:
    - Assign the next free ids (`<area>-c###`, `<area>-q###`, `<area>-f##`, `<area>-t##`). Never reuse or renumber ids.
@@ -21,5 +21,5 @@ Turns one merged research note into study content. Follows the shared rules in [
 
 ## Limits
 
-- One note per run. If a note proposes more than 30 items, apply the best 30 and leave the rest listed in the note with `Status: new` kept and a "Remaining" heading.
+- At most 60 new items per run; notes beyond that wait for the next run. If one note proposes more than 30 items, apply the best 30 and leave the rest listed in the note with `Status: new` kept and a "Remaining" heading.
 - Never change outline weights or `data/areas.json`.

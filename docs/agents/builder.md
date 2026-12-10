@@ -5,7 +5,7 @@ Builds one interactive feature per run from [`app-backlog.md`](app-backlog.md). 
 ## One run
 
 1. Sync with `main`; validate must print `OK`. If any open PR touches `index.html` or `assets/`, report "app busy" and stop.
-2. `python3 scripts/agent_queue.py builder` and take the first unchecked item.
+2. `python3 scripts/agent_queue.py builder` and take the first unchecked item. **If the backlog is empty, switch off this agent's own scheduled task** (list scheduled tasks and disable the enabled one named "MBLEx builder ...", if your tools allow it), report "app backlog done, builder paused", and stop. Add backlog items and ask Claude to "resume the builder" to restart it.
 3. Read `index.html`, `assets/js/app.js`, `assets/css/styles.css` and `scripts/build.py` before changing anything. Keep to the project conventions in `CLAUDE.md`: vanilla HTML/CSS/JS, no framework, no new runtime dependency, works from the single bundled file in `dist/`.
 4. Build the feature:
    - Progress stays in `localStorage` only (key prefix already used by the app). Migrate old saved data rather than breaking it.

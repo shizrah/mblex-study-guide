@@ -18,7 +18,7 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
    - Servier Medical Art (smart.servier.com, CC BY 4.0).
    - Other Wikimedia Commons files only if marked public domain, CC0 or CC BY. Skip CC BY-SA, NC and ND files.
    - Open the file page, confirm the licence there, and add it to `data/sources.json` (tier `textbook` or `professional`, the file page as `url`). Put the author and licence in the diagram's `credit`.
-   - Embed as `<image href="data:image/webp;base64,...">` (or JPEG/PNG) so the single-file build keeps working. Resize to at most 1200 px wide and compress; keep the whole SVG under 400 KB.
+   - Embed as `<image href="data:image/webp;base64,...">` (or JPEG/PNG), or store the image under `data/images/` and reference it as `href="data/images/..."` (build.py inlines it), so the single-file build keeps working. Resize to at most 1200 px wide and compress; keep the whole SVG under 400 KB.
    - Remove any labels baked into the image (crop, or cover them) and add our own `lbl` groups so the label quiz works.
 2. **Detailed hand-built SVG** when no licensed image fits: layered paths with `linearGradient`/`radialGradient` shading, highlights and shadows, anatomically traced outlines (you may trace a licensed or public-domain reference; credit it as the reference). Under 150 KB.
 3. Never use images whose licence you can't confirm, stock photos, or screenshots from prep sites or videos.
@@ -26,8 +26,9 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
 ## One run
 
 1. Sync with `main`; validate must print `OK`. Check open PRs; skip areas another PR is editing.
-2. `python3 scripts/agent_queue.py illustrator --json --skip-area <busy>...` and take the first entry.
-   - `kind: "upgrade"`: redraw that existing diagram realistically. Keep the same `id`, the same file name and **every existing `data-label`** (questions use them as `highlight`); you may add labels.
+2. `python3 scripts/agent_queue.py illustrator --json --skip-area <busy>...` and take the **first two** entries; do steps 3 to 7 for each, then open one PR for both.
+   - Also skip any diagram whose SVG or registry entry an open PR changes. Ids listed under `reserved` in `visual-backlog.json` are being upgraded by another thread; the queue already leaves them out.
+   - `kind: "upgrade"`: redraw that existing diagram realistically. Keep the same `id`, the same file name and **every existing `data-label`** (questions use them as `highlight`); you may add labels. For stepped animated diagrams (a `steps` list in `diagrams.json`), keep the SVG root class (`an an-xx`) and the `sN` step classes, since the app toggles `stN` classes on the root to play the steps.
    - `kind: "new"`: draw it from the backlog idea in `visual-backlog.json`. Skip it if a diagram covering the same idea already exists under another id.
 3. **Facts first.** Find and open sources for every label, number and arrow (OpenStax, StatPearls, CDC, NIH, AMTA or ABMP). Add new sources to `data/sources.json`.
 4. **Make the SVG** at `data/diagrams/<id>.svg`:
@@ -38,10 +39,10 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
 5. Register or update it in `data/diagrams.json`: `id`, `area`, `title`, `file`, `alt` (describe what is shown and any motion), `credit`, `sources`, and **`"style": "realistic"`**. `scripts/make_diagrams.py` skips diagrams marked realistic, so the redraw isn't overwritten.
 6. Put it to work: attach it to the matching study-note topic (`diagram`) if there is one, and add 2 to 4 cited image questions or flashcards using `diagram` and `highlight` (ids per `AGENTS.md`, `author: "claude"`, `status: "draft"`). For upgrades, only add items if the new art shows structures the old one didn't.
 7. **Look at it.** Validate, build, smoke test, then render the built page with Playwright, open the area's Diagrams tab and screenshot the diagram at 1280 px and 390 px. Check that labels point at the right structure (compare with the source figure), don't overlap, and are readable on a phone. Fix and re-check before opening the PR.
-8. `CHANGELOG.md` line, PR titled `diagram: <title>` (upgrades: `diagram: realistic <title>`), merge per the shared policy.
+8. `CHANGELOG.md` line, PR titled `diagram: <title>; <title>` (prefix `realistic` for upgrades, e.g. `diagram: realistic Swedish strokes; realistic SOAP note`), merge per the shared policy.
 
 ## Limits
 
-- One diagram per run. Don't edit other diagrams.
+- Two diagrams per run. Don't edit other diagrams.
 - For upgrades, leave the old generator code in `scripts/make_diagrams.py`; the `style` flag is enough.
 - Never draw anything that implies diagnosis, or depict identifiable real people. Draped figures only; no nudity beyond what an anatomy plate needs.

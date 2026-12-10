@@ -1,22 +1,26 @@
 # The agent team
 
-Six agents keep the study guide growing. Each one is a Claude run that follows its own runbook in this folder, does one small job, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks) or on demand ("run the reviewer agent").
+Six agents keep the study guide growing, and a seventh sends a daily digest. Each one is a Claude run that follows its own runbook in this folder, does one batch of work, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks; see [`schedule.md`](schedule.md) for the run budget and how to pause or resume them all) or on demand ("run the reviewer agent").
 
 There is no separate software. An agent is Claude plus a runbook plus tools (Perplexity, web fetch, git, GitHub, a headless browser). Change an agent's behaviour by editing its runbook; every run reads it fresh from `main`.
 
 | Agent | Runbook | Does each run | Writes | Default schedule (UTC) |
 |---|---|---|---|---|
-| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon, Wed, Fri 03:38 |
-| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue, Thu, Sat 03:44 |
-| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | Wed 03:47 |
-| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Mon, Thu, Sat 03:41 |
-| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | Fri 03:52 |
+| Researcher | [`../research-agent.md`](../research-agent.md) | Researches 2 to 3 topics with verified sources, one research note each | `research/` | daily 00:08 |
+| Writer | [`writer.md`](writer.md) | Turns every waiting research note into flashcards, questions, facts and study notes (exits at once if none) | `data/areas/`, `data/sources.json`, the note's status | daily 02:14 |
+| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 40 draft items against the checklist and fixes or promotes them (exits at once if none) | `data/areas/`, `research/reviews/` | daily 04:17 |
+| Illustrator | [`illustrator.md`](illustrator.md) | Redraws two existing diagrams realistically, or draws new realistic (often animated) ones | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | daily 06:23 |
+| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | even days 08:29 (pauses itself when its backlog is empty) |
+| Digest | [`digest.md`](digest.md) | Sends one summary of the last 24 hours (the only agent that notifies) | nothing | daily 11:37 |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 
 See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 
+**Weak spots.** When the owner names areas or topics they keep missing, Claude lists them in [`focus.json`](focus.json); the researcher, reviewer and illustrator queues then put those first.
+
 ## Rules every agent follows
 
+0. **Run budget and one run at a time.** The owner capped the team at **6 runs a day** in total (2026-12-10); the schedule in [`schedule.md`](schedule.md) stays within it, so never start extra runs on your own. Before starting new work, look for this agent's own unfinished work: an open PR whose branch starts with `agent/<agent>/` (the researcher's also `research/`) or whose title has this agent's prefix. If one exists, spend this run finishing it (fix checks, merge `main` in, merge per the policy below), or report what blocks it, and do **not** start a new job.
 1. **Read first.** `AGENTS.md` (hard rules), then the agent's runbook. The hard rules always win.
 2. **One job per run, one PR per run.** Start from the latest `main`. Branch `agent/<agent>/<yyyy-mm-dd>-<slug>`, or the branch the session is required to use.
 3. **Don't collide.** List open PRs first (`gh api 'repos/shizrah/mblex-study-guide/pulls?state=open'` plus each PR's `/files`). Skip any area whose `data/areas/<id>.json` an open PR changes (pass `--skip-area <id>` to `scripts/agent_queue.py`). The builder stops if an open PR touches `index.html` or `assets/`. Never edit another agent's open branch.

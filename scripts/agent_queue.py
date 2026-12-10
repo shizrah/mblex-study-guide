@@ -26,7 +26,7 @@ import research_queue as rq  # noqa: E402
 
 ROOT = rq.ROOT
 DATA, RESEARCH, AGENTS = ROOT / "data", ROOT / "research", ROOT / "docs" / "agents"
-BATCH = 20
+BATCH = 40
 
 
 def areas():
@@ -51,7 +51,7 @@ def reviewer(skip):
         items = [{"kind": k, "id": i["id"], "author": i.get("author", "?")}
                  for k in ("questions", "flashcards", "facts", "topics")
                  for i in d.get(k, []) if i.get("status") == "draft"]
-        score = len(items) * a["weight"]
+        score = len(items) * a["weight"] + (10**6 if a["id"] in rq.focus()[0] else 0)
         if items and (best is None or score > best["score"]):
             best = {"area": a["id"], "score": score, "remaining": len(items), "batch": items[:BATCH]}
     return best
@@ -64,14 +64,18 @@ REALISM_ORDER = ["ap", "kin", "path", "ben", "asmt", "prac", "eth"]
 def illustrator(skip):
     """Realism upgrades of existing diagrams first, then new backlog diagrams."""
     reg = rq.load(DATA / "diagrams.json").get("diagrams", [])
+    backlog = rq.load(AGENTS / "visual-backlog.json")
+    reserved = set(backlog.get("reserved", {}).get("ids", []))
     upgrades = sorted(
         ({"kind": "upgrade", "id": d["id"], "area": d["area"], "title": d["title"]}
-         for d in reg if d.get("style") != "realistic" and d["area"] not in skip),
-        key=lambda d: REALISM_ORDER.index(d["area"]) if d["area"] in REALISM_ORDER else 99)
+         for d in reg if d.get("style") != "realistic" and d["area"] not in skip
+         and d["id"] not in reserved),
+        key=lambda d: (d["area"] not in rq.focus()[0],
+                       REALISM_ORDER.index(d["area"]) if d["area"] in REALISM_ORDER else 99))
     have = {d["id"] for d in reg}
     titles = {d.get("title", "").lower() for d in reg}
-    new = [{"kind": "new", **i} for i in rq.load(AGENTS / "visual-backlog.json")["items"]
-           if i["id"] not in have and i["title"].lower() not in titles and i["area"] not in skip]
+    new = [{"kind": "new", **i} for i in backlog["items"]
+           if i["id"] not in have and i["id"] not in reserved and i["title"].lower() not in titles and i["area"] not in skip]
     return upgrades + new
 
 

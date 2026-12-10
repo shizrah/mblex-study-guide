@@ -1,5 +1,5 @@
 {
-  "_comment": "Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches' or the regex's first capture group. 'schedule' is the default start time in UTC: weekdayUTC (0 = Sunday; with weekdaysUTC listing every run day, weekdayUTC is the first, kept for older copies of the page) or monthDayUTC, plus hourUTC and minuteUTC. Keep it in step with docs/agents/README.md.",
+  "_comment": "Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches' or the regex's first capture group. 'schedule' is the default start time in UTC: hourUTC (or an hoursUTC list for several runs a day) and minuteUTC, plus optionally weekdayUTC / weekdaysUTC (0 = Sunday) or monthDayUTC, or dayParity 'odd'/'even' (day of month); no day field means every day. Keep it in step with docs/agents/README.md.",
   "repo": "shizrah/mblex-study-guide",
   "liveUrl": "https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/",
   "site": {
@@ -17,12 +17,10 @@
       "match": "^research/|^agent/research(er)?/",
       "title": "^research: ",
       "color": "#2f9e44",
-      "does": "Researches one topic with verified sources and writes a research note.",
+      "does": "Researches 2 to 3 topics with verified sources, one research note each.",
       "schedule": {
-        "weekdayUTC": 1,
-        "weekdaysUTC": [1, 3, 5],
-        "hourUTC": 3,
-        "minuteUTC": 38
+        "hourUTC": 0,
+        "minuteUTC": 8
       },
       "runbook": "docs/research-agent.md"
     },
@@ -32,12 +30,10 @@
       "match": "^agent/writer/",
       "title": "^content: \\S+ .+\\(\\d+ items\\)$",
       "color": "#0ca678",
-      "does": "Turns one merged research note into flashcards, questions, facts and study notes.",
+      "does": "Turns every waiting research note into flashcards, questions, facts and study notes.",
       "schedule": {
-        "weekdayUTC": 2,
-        "weekdaysUTC": [2, 4, 6],
-        "hourUTC": 3,
-        "minuteUTC": 44
+        "hourUTC": 2,
+        "minuteUTC": 14
       },
       "runbook": "docs/agents/writer.md"
     },
@@ -47,11 +43,10 @@
       "match": "^agent/reviewer/",
       "title": "^review: ",
       "color": "#7048e8",
-      "does": "Reviews up to 20 draft items against the checklist and fixes or promotes them.",
+      "does": "Reviews up to 40 draft items against the checklist and fixes or promotes them.",
       "schedule": {
-        "weekdayUTC": 3,
-        "hourUTC": 3,
-        "minuteUTC": 47
+        "hourUTC": 4,
+        "minuteUTC": 17
       },
       "runbook": "docs/agents/reviewer.md"
     },
@@ -61,12 +56,10 @@
       "match": "^agent/illustrator/",
       "title": "^diagram: ",
       "color": "#d6336c",
-      "does": "Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram.",
+      "does": "Redraws two diagrams realistically per run, or draws new realistic ones.",
       "schedule": {
-        "weekdayUTC": 1,
-        "weekdaysUTC": [1, 4, 6],
-        "hourUTC": 3,
-        "minuteUTC": 41
+        "hourUTC": 6,
+        "minuteUTC": 23
       },
       "runbook": "docs/agents/illustrator.md"
     },
@@ -78,9 +71,9 @@
       "color": "#1098ad",
       "does": "Builds one interactive feature from the app backlog.",
       "schedule": {
-        "weekdayUTC": 5,
-        "hourUTC": 3,
-        "minuteUTC": 52
+        "hourUTC": 8,
+        "minuteUTC": 29,
+        "dayParity": "even"
       },
       "runbook": "docs/agents/builder.md"
     },
@@ -140,6 +133,19 @@
       "repo": "site",
       "color": "#f08c00",
       "does": "Copies each new build to the live site repo."
+    },
+    {
+      "id": "digest",
+      "name": "Digest",
+      "match": "^agent/digest/",
+      "title": "^digest: ",
+      "color": "#868e96",
+      "does": "Sends one summary a day of what the agents merged; opens no PRs.",
+      "schedule": {
+        "hourUTC": 11,
+        "minuteUTC": 37
+      },
+      "runbook": "docs/agents/digest.md"
     }
   ]
 }
