@@ -1736,6 +1736,238 @@
       "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-for-elderly/",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-1-2",
+      "title": "Anatomy and Physiology 2e, 1.2 Structural Organization of the Human Body (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-1-5",
+      "title": "Anatomy and Physiology 2e, 1.5 Homeostasis (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-3-2",
+      "title": "Anatomy and Physiology 2e, 3.2 The Cytoplasm and Cellular Organelles (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-4-2",
+      "title": "Anatomy and Physiology 2e, 4.2 Epithelial Tissue (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-2-epithelial-tissue",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-4-3",
+      "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-4-4",
+      "title": "Anatomy and Physiology 2e, 4.4 Muscle Tissue and Motion (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-4-muscle-tissue-and-motion",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-5-2",
+      "title": "Anatomy and Physiology 2e, 5.2 Accessory Structures of the Skin (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-5-3",
+      "title": "Anatomy and Physiology 2e, 5.3 Functions of the Integumentary System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-6-1",
+      "title": "Anatomy and Physiology 2e, 6.1 The Functions of the Skeletal System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-1-the-functions-of-the-skeletal-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-6-3",
+      "title": "Anatomy and Physiology 2e, 6.3 Bone Structure (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-10-7",
+      "title": "Anatomy and Physiology 2e, 10.7 Cardiac Muscle Tissue (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-7-cardiac-muscle-tissue",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-10-8",
+      "title": "Anatomy and Physiology 2e, 10.8 Smooth Muscle (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-8-smooth-muscle",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-12-1",
+      "title": "Anatomy and Physiology 2e, 12.1 Basic Structure and Function of the Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-1-basic-structure-and-function-of-the-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-12-2",
+      "title": "Anatomy and Physiology 2e, 12.2 Nervous Tissue (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-13-2",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-13-3",
+      "title": "Anatomy and Physiology 2e, 13.3 Circulation and the Central Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-3-circulation-and-the-central-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-13-4",
+      "title": "Anatomy and Physiology 2e, 13.4 The Peripheral Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-17-1",
+      "title": "Anatomy and Physiology 2e, 17.1 An Overview of the Endocrine System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-17-6",
+      "title": "Anatomy and Physiology 2e, 17.6 The Adrenal Glands (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-18-1",
+      "title": "Anatomy and Physiology 2e, 18.1 An Overview of Blood (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-19-1",
+      "title": "Anatomy and Physiology 2e, 19.1 Heart Anatomy (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-20-2",
+      "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-22-1",
+      "title": "Anatomy and Physiology 2e, 22.1 Organs and Structures of the Respiratory System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-22-3",
+      "title": "Anatomy and Physiology 2e, 22.3 The Process of Breathing (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-23-1",
+      "title": "Anatomy and Physiology 2e, 23.1 Overview of the Digestive System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-23-3",
+      "title": "Anatomy and Physiology 2e, 23.3 The Mouth, Pharynx, and Esophagus (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-25-3",
+      "title": "Anatomy and Physiology 2e, 25.3 Gross Anatomy of the Kidney (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "score-swot-questions",
+      "title": "Important Questions to Ask in Your SWOT Analysis",
+      "publisher": "SCORE",
+      "url": "https://www.score.org/resource/checklist/important-questions-ask-your-swot-analysis",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "score-growing-business-workbook",
+      "title": "Simple Steps for Growing Your Business Workbook (strategic planning, SMART goals)",
+      "publisher": "SCORE",
+      "url": "https://media.score.org/wp-content/uploads/2020/06/05064621/SCORE-Simple-Steps-Growing-Business-Workbook_0.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }
