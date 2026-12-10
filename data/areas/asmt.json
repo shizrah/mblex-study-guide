@@ -20,8 +20,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t02",
@@ -48,8 +50,10 @@
           "note": "Client Assessment A"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t03",
@@ -58,7 +62,7 @@
         "The health history form and verbal interview gather conditions, medications, injuries, surgeries, symptoms and the client's goals.",
         "For each symptom, ask about location, onset, duration, frequency and intensity. Record pain on a 0 to 10 scale, where 0 is no pain and 10 is the worst pain imaginable.",
         "Ask how the problem limits daily activities such as sleeping, working, cooking or exercise. These functional limitations make good goals.",
-        "If you're unsure massage is safe, you can ask for a note from the client's physician. Massage therapists do not diagnose."
+        "If you're unsure massage is safe, ask the client's physician for guidance, such as a note, and decline or refer if still in doubt. Massage therapists do not diagnose."
       ],
       "sources": [
         {
@@ -74,8 +78,10 @@
           "note": "sample form: physician note; therapists do not diagnose"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t04",
@@ -105,8 +111,10 @@
           "note": "lower crossed"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t05",
@@ -137,8 +145,10 @@
           "note": "scoliosis: uneven shoulders and hips"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t06",
@@ -157,8 +167,10 @@
           "note": "gait cycle; antalgic; Trendelenburg; systematic observation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t07",
@@ -183,8 +195,10 @@
           "note": "local contraindications"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t08",
@@ -193,7 +207,7 @@
       "body": [
         "Active range of motion: the client moves the joint. It shows their functional range.",
         "Passive range of motion: the therapist moves the joint while the client relaxes. It shows inert tissue such as ligaments and joint capsule, and lets you feel the end feel.",
-        "Resisted range of motion: the client pushes against the therapist's hand without moving the joint. It shows contractile tissue (muscle and tendon) and strength.",
+        "Resisted range of motion: the client pushes against the therapist's hand without moving the joint. It shows contractile tissue (muscle and tendon): strength, and whether the effort is painful.",
         "If a movement reproduces the client's main pain, the tissues that movement loads are likely involved.",
         "Normal end feels: hard (bone to bone, as in elbow extension), soft tissue approximation (as in knee flexion) and firm tissue stretch. An empty end feel means pain stops the movement before any resistance is felt.",
         "If you feel resistance or the client reports pain, stop and check in."
@@ -212,8 +226,10 @@
           "note": "normal and abnormal end feels"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t09",
@@ -242,8 +258,10 @@
           "note": "therapists do not diagnose"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-t10",
@@ -274,8 +292,10 @@
           "note": "draping and sensitive areas"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "facts": [
@@ -291,7 +311,7 @@
           "note": "Assessment Data: functional goals and treatment effectiveness"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -309,7 +329,7 @@
           "note": "Obtaining Consent; sample form"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -323,7 +343,7 @@
           "note": "Introduction, lateral-view plumb line (citing Kendall & McCreary)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -337,7 +357,7 @@
           "note": "Introduction; table of hypertonic/hypotonic muscles"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -351,7 +371,7 @@
           "note": "Introduction"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -368,7 +388,7 @@
           "note": "Objective Data: postural asymmetry, movement patterns"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -382,7 +402,7 @@
           "note": "Objective Data: palpation"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -400,7 +420,7 @@
           "note": "5.02(5) referral beyond scope"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -416,8 +436,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f10",
@@ -430,8 +452,10 @@
           "id": "amta-appropriate-guidelines"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f11",
@@ -444,8 +468,10 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f12",
@@ -455,8 +481,10 @@
           "id": "abmp-health-intake-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f13",
@@ -469,8 +497,10 @@
           "id": "abmp-keeping-clients-safe-p1-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f14",
@@ -480,8 +510,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -494,7 +526,7 @@
           "id": "amta-soap-notes"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -509,7 +541,7 @@
           "note": "Subjective Data"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -517,14 +549,14 @@
     {
       "id": "asmt-c003",
       "front": "What goes in the O section?",
-      "back": "What you observe and measure: posture, palpation findings, ROM, techniques used",
+      "back": "What you observe and measure: posture, palpation findings, ROM (many forms also record the techniques used here)",
       "sources": [
         {
           "id": "abmp-soap-charting",
           "note": "Objective Data; where treatment details go varies by form"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -539,7 +571,7 @@
           "note": "lateral-view plumb line"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -554,7 +586,7 @@
           "note": "table of hypertonic/hypotonic muscles"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -569,7 +601,7 @@
           "note": "Introduction"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -583,14 +615,14 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c008",
-      "front": "What four tissue qualities does palpation assess?",
+      "front": "Four tissue qualities commonly noted on palpation?",
       "back": "Texture, tone, temperature, hydration",
       "sources": [
         {
@@ -598,22 +630,22 @@
           "note": "Objective Data: palpation"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c009",
-      "front": "First step of clinical reasoning?",
-      "back": "Rule out contraindications",
+      "front": "In clinical reasoning, what comes before choosing techniques?",
+      "back": "Ruling out contraindications",
       "sources": [
         {
           "id": "fsmtb-content-outline",
           "note": "Clinical reasoning lists ruling out contraindications first"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -628,7 +660,7 @@
           "note": "Evaluation of response to previous treatment"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -647,32 +679,38 @@
           "note": "sample form"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c012",
-      "front": "Two conditions for valid informed consent?",
-      "back": "The client is competent to decide, and consent is voluntary",
+      "front": "Three conditions for valid informed consent?",
+      "back": "The client is informed, competent to decide, and agrees voluntarily",
       "sources": [
         {
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c013",
       "front": "Who consents for a minor?",
-      "back": "A parent or legal guardian",
+      "back": "A parent or legal guardian (exceptions vary by state)",
       "sources": [
         {
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c014",
@@ -683,8 +721,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c015",
@@ -695,32 +735,38 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c016",
       "front": "Therapist unsure massage is safe for a condition?",
-      "back": "Ask for a note from the client's physician; don't diagnose",
+      "back": "Ask the client's physician for guidance, such as a note; still decline or refer if in doubt, and don't diagnose",
       "sources": [
         {
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c017",
-      "front": "Five things to ask about any symptom?",
+      "front": "Five basic things to ask about any symptom?",
       "back": "Location, onset, duration, frequency, intensity",
       "sources": [
         {
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c018",
@@ -731,8 +777,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c019",
@@ -744,8 +792,10 @@
           "note": "numeric rating scale"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c020",
@@ -757,20 +807,24 @@
           "note": "numeric rating scale"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c021",
       "front": "What goes in the A section of a SOAP note?",
-      "back": "Progress toward measurable functional goals and how well treatment worked",
+      "back": "Your interpretation: how the client responded and progress toward measurable functional goals",
       "sources": [
         {
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c022",
@@ -781,8 +835,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c023",
@@ -793,8 +849,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c024",
@@ -805,8 +863,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c025",
@@ -817,8 +877,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c026",
@@ -830,8 +892,10 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c027",
@@ -843,8 +907,10 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c028",
@@ -856,8 +922,10 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c029",
@@ -869,8 +937,10 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c030",
@@ -886,8 +956,10 @@
           "note": "Introduction: kyphosis is a sagittal-plane curve"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c031",
@@ -899,8 +971,10 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c032",
@@ -916,8 +990,10 @@
           "note": "scoliosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c033",
@@ -929,8 +1005,10 @@
           "note": "Introduction: kyphosis sagittal, scoliosis coronal (frontal)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c034",
@@ -946,8 +1024,10 @@
           "note": "Etiology: functional curves are reversible"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c035",
@@ -959,8 +1039,10 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c036",
@@ -971,8 +1053,10 @@
           "id": "chang-2023-ucs-review"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c037",
@@ -983,8 +1067,10 @@
           "id": "ghaffari-2026-lcs-rct"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c038",
@@ -995,8 +1081,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c039",
@@ -1007,8 +1095,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c040",
@@ -1019,8 +1109,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c041",
@@ -1031,8 +1123,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c042",
@@ -1043,8 +1137,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c043",
@@ -1055,8 +1151,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c044",
@@ -1067,8 +1165,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c045",
@@ -1080,8 +1180,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c046",
@@ -1093,8 +1195,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c047",
@@ -1106,8 +1210,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c048",
@@ -1119,8 +1225,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c049",
@@ -1131,8 +1239,10 @@
           "id": "abmp-assessment-biomechanics-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c050",
@@ -1143,8 +1253,10 @@
           "id": "physiopedia-end-feel"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c051",
@@ -1155,8 +1267,10 @@
           "id": "physiopedia-end-feel"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c052",
@@ -1167,8 +1281,10 @@
           "id": "physiopedia-end-feel"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c053",
@@ -1179,8 +1295,10 @@
           "id": "abmp-assessment-biomechanics-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c054",
@@ -1196,8 +1314,10 @@
           "note": "clinical reasoning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c055",
@@ -1213,8 +1333,10 @@
           "note": "discuss your goals"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c056",
@@ -1225,8 +1347,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c057",
@@ -1237,8 +1361,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c058",
@@ -1249,8 +1375,10 @@
           "id": "abmp-sexual-misconduct-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c059",
@@ -1261,8 +1389,10 @@
           "id": "abmp-sexual-misconduct-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c060",
@@ -1273,8 +1403,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c061",
@@ -1285,8 +1417,10 @@
           "id": "abmp-health-intake-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c062",
@@ -1297,8 +1431,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c063",
@@ -1309,8 +1445,10 @@
           "id": "abmp-risky-business-2020"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c064",
@@ -1321,8 +1459,10 @@
           "id": "abmp-risky-business-2020"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c065",
@@ -1333,8 +1473,10 @@
           "id": "abmp-keeping-clients-safe-p1-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c066",
@@ -1348,8 +1490,10 @@
           "id": "abmp-health-intake-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -1954,8 +2098,10 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q028",
@@ -2285,8 +2431,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q043",
@@ -2304,8 +2452,10 @@
           "id": "physiopedia-end-feel"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q044",
@@ -2323,17 +2473,19 @@
           "id": "physiopedia-end-feel"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q045",
       "stem": "Active shoulder abduction reproduces the client's main pain. What does this suggest?",
       "options": [
         "Tissues loaded by that movement are likely involved",
-        "The client has a fracture",
-        "Massage is contraindicated everywhere",
-        "The pain is imaginary"
+        "The pain must be coming from the joint surfaces",
+        "Massage to the shoulder is contraindicated",
+        "Passive testing of the shoulder is no longer needed"
       ],
       "answer": 0,
       "explanation": "If a movement reproduces the primary complaint, tissues it stresses are likely involved; cross-check with other movements.",
@@ -2342,8 +2494,10 @@
           "id": "abmp-assessment-biomechanics-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q046",
@@ -2366,8 +2520,10 @@
           "note": "referral"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q047",
@@ -2390,8 +2546,10 @@
           "note": "reveals progress"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q048",
@@ -2414,8 +2572,10 @@
           "note": "discuss your goals"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q049",
@@ -2438,8 +2598,10 @@
           "note": "immediate treatment response"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q050",
@@ -2458,8 +2620,10 @@
           "note": "numeric rating scale"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q051",
@@ -2477,8 +2641,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q052",
@@ -2499,8 +2665,10 @@
           "id": "abmp-sexual-misconduct-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q053",
@@ -2521,8 +2689,10 @@
           "id": "amta-appropriate-guidelines"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q054",
@@ -2543,8 +2713,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q055",
@@ -2565,8 +2737,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q056",
@@ -2587,8 +2761,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q057",
@@ -2609,8 +2785,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q058",
@@ -2628,8 +2806,10 @@
           "id": "abmp-health-intake-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q059",
@@ -2647,8 +2827,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q060",
@@ -2669,8 +2851,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q061",
@@ -2688,8 +2872,10 @@
           "id": "abmp-health-intake-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q062",
@@ -2707,8 +2893,10 @@
           "id": "abmp-keeping-clients-safe-p1-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q063",
@@ -2726,8 +2914,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q064",
@@ -2745,8 +2935,10 @@
           "id": "amta-appropriate-guidelines"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }
