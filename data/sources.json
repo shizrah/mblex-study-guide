@@ -1339,6 +1339,14 @@
       "flag": "Reviewer (PR #36): StatPearls Kyphosis chapter is archived; replace with a current source and update the asmt items that cite it."
     },
     {
+      "id": "statpearls-kyphoscoliosis",
+      "title": "Kyphoscoliosis (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK562183/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "openrn-nursing-skills-msk",
       "title": "Nursing Skills, Chapter 13 Musculoskeletal Assessment (Open RN, CC BY 4.0)",
       "publisher": "Open RN via NCBI Bookshelf",
