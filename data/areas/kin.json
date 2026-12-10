@@ -46,6 +46,243 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "kin-t03",
+      "title": "Synovial joint types",
+      "body": [
+        "Joints are classed by tissue (fibrous, cartilaginous, synovial) or by movement. Synarthroses (immovable) are fibrous, amphiarthroses (slightly movable) are cartilaginous, and diarthroses (freely movable) are synovial.",
+        "Hinge: one axis, flexion and extension. Elbow, knee, ankle and the finger joints (interphalangeal).",
+        "Pivot: one axis, rotation inside a ligament ring. Atlantoaxial joint (C1 on C2) for turning the head; proximal radioulnar joint for pronation and supination.",
+        "Condyloid (ellipsoid): two axes, flexion, extension, abduction and adduction. The knuckles (metacarpophalangeal joints of the fingers).",
+        "Saddle: two axes. The thumb's carpometacarpal joint (trapezium and first metacarpal) makes the thumb opposable.",
+        "Plane (gliding): flat surfaces that slide, limited by ligaments. Acromioclavicular, intercarpal and intertarsal joints.",
+        "Ball-and-socket: many axes, including rotation. Only the hip and the shoulder (glenohumeral) joints. The shallow glenoid gives the shoulder the most range and the least stability."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "classification; six synovial types with examples"
+        },
+        {
+          "id": "statpearls-shoulder",
+          "note": "glenohumeral mobility vs stability"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t04",
+      "title": "Muscle structure and contraction",
+      "diagram": "ap-sliding-filament",
+      "body": [
+        "Each muscle fiber holds myofibrils made of repeating sarcomeres. Thick filaments are myosin; thin filaments are actin with tropomyosin and troponin.",
+        "Calcium released from the sarcoplasmic reticulum binds troponin, which shifts tropomyosin so myosin heads can grab actin (cross-bridges) and slide the filaments together.",
+        "ATP lets myosin let go of actin. With no ATP the bridges stay locked, which is rigor mortis.",
+        "Isometric: tension rises but length does not change (pushing against a wall, holding a heavy weight still).",
+        "Concentric: the muscle shortens because its force beats the load (lifting in a biceps curl, standing up from a squat).",
+        "Eccentric: the muscle lengthens under load and acts as a brake (lowering into a squat, walking downhill).",
+        "Isotonic: tension stays about the same while length changes (walking, running, squatting)."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "thin filament proteins, calcium and troponin C, four contraction types with examples"
+        },
+        {
+          "id": "statpearls-skeletal-muscle-contraction",
+          "note": "cross-bridge cycle, ATP and rigor; concentric vs eccentric"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t05",
+      "title": "Muscle roles and proprioceptors",
+      "diagram": "kin-reflex-arc",
+      "body": [
+        "Agonist (prime mover): the main muscle making a movement. Antagonist: opposes it and must relax or lengthen. Synergist: helps the agonist. Fixator: steadies the bone the agonist pulls from.",
+        "Muscle spindles sense length and speed of stretch; a quick stretch triggers the stretch reflex (the knee-jerk test).",
+        "Golgi tendon organs sense tension; high tension relaxes the same muscle (autogenic inhibition).",
+        "Reciprocal inhibition: contracting the agonist relaxes its antagonist. Muscle energy techniques use both reflexes."
+      ],
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-1",
+          "note": "prime mover, synergist, fixator, antagonist"
+        },
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "spindles, GTOs, autogenic and reciprocal inhibition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t06",
+      "title": "Shoulder girdle and rotator cuff",
+      "body": [
+        "Rotator cuff (SITS): supraspinatus, infraspinatus and teres minor insert on the greater tubercle; subscapularis on the lesser tubercle. Together they hold the humeral head in the glenoid.",
+        "Supraspinatus starts abduction (first 15 degrees); the deltoid then takes over. Infraspinatus and teres minor laterally rotate; subscapularis medially rotates.",
+        "Deltoid (lateral clavicle, acromion, scapular spine to deltoid tuberosity): anterior fibers flex and medially rotate, middle fibers abduct, posterior fibers extend and laterally rotate.",
+        "Trapezius (occiput, nuchal ligament, C7 to T12 spinous processes to lateral clavicle, acromion and scapular spine): upper fibers elevate the scapula and rotate it during overhead reaching, middle fibers retract, lower fibers depress.",
+        "Rhomboid minor (C7 to T1) and major (T2 to T5) retract the scapula toward the spine. Levator scapulae (C1 to C4 transverse processes to the medial border) elevates it.",
+        "Serratus anterior (upper eight ribs to the medial border) protracts and rotates the scapula and holds it to the chest wall. Pectoralis minor (ribs 3 to 5 to the coracoid process) depresses the shoulder and protracts the scapula.",
+        "Pectoralis major adducts and medially rotates the humerus; its clavicular head also flexes it. Latissimus dorsi (lower thoracic spine, thoracolumbar fascia, iliac crest, lower ribs to the intertubercular groove) extends, adducts and medially rotates; teres major also adducts and medially rotates."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "SITS insertions; supraspinatus 0-15 degrees then deltoid; rotators"
+        },
+        {
+          "id": "statpearls-shoulder",
+          "note": "deltoid, trapezius, rhomboids, levator, serratus, pectorals, latissimus, teres major"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "axioappendicular and scapulohumeral muscle tables"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t07",
+      "title": "Hip and thigh muscles",
+      "body": [
+        "Iliopsoas is the main hip flexor: psoas major (T12 to L5) and iliacus (iliac fossa) both insert on the lesser trochanter.",
+        "Gluteus maximus (ilium, dorsal sacrum to the iliotibial band and gluteal tuberosity) extends and laterally rotates the hip.",
+        "Gluteus medius and minimus (outer ilium to the greater trochanter) are the main hip abductors; tensor fasciae latae (iliac crest and ASIS, the anterior superior iliac spine, to the iliotibial band) helps.",
+        "Adductors (magnus, longus, brevis, gracilis, pectineus) start on the pubis; adductor magnus also starts on the ischial tuberosity. Most insert on the linea aspera of the femur.",
+        "Sartorius, the longest muscle, runs from the ASIS to the medial tibia (pes anserinus). It flexes, abducts and laterally rotates the hip and flexes the knee.",
+        "Quadriceps (rectus femoris, vastus lateralis, vastus medialis, vastus intermedius) extend the knee through the quadriceps tendon, patella and patellar ligament to the tibial tuberosity. Rectus femoris (from the AIIS, the anterior inferior iliac spine) also flexes the hip. Vastus lateralis is the largest.",
+        "Hamstrings (biceps femoris, semitendinosus, semimembranosus) start on the ischial tuberosity (except the short head of biceps femoris), flex the knee and extend the hip."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "origins, insertions of iliopsoas, gluteals, TFL, adductors"
+        },
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "sartorius, quadriceps, hamstrings, adductors"
+        },
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "hip flexors, quadriceps insertion, hamstring actions"
+        },
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "gluteus medius primary abductor"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t08",
+      "title": "Leg and foot muscles",
+      "body": [
+        "Anterior leg (tibialis anterior, extensor digitorum longus, extensor hallucis longus) dorsiflexes the foot. Tibialis anterior also inverts it.",
+        "Lateral leg (fibularis, also called peroneus, longus and brevis) everts and plantarflexes the foot.",
+        "Superficial calf: gastrocnemius (two heads from the femoral condyles) and soleus (posterior tibia and fibula) form the triceps surae and join in the calcaneal (Achilles) tendon on the calcaneus. They plantarflex the ankle. Gastrocnemius crosses the knee, so it also helps flex it.",
+        "Deep calf: tibialis posterior inverts and plantarflexes and supports the medial arch; flexor digitorum longus and flexor hallucis longus flex the toes.",
+        "Popliteus, behind the knee, medially rotates the tibia on the femur and so starts knee flexion."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "compartments and actions; tibialis anterior, fibularis, tibialis posterior"
+        },
+        {
+          "id": "statpearls-calf",
+          "note": "calf compartments, popliteus, tibialis posterior"
+        },
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "gastrocnemius origin, insertion, triceps surae, knee flexion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t09",
+      "title": "Trunk, neck and jaw muscles",
+      "body": [
+        "Rectus abdominis (pubic symphysis and crest to costal cartilages 5 to 7) is a strong flexor of the spine. External oblique (most superficial), internal oblique and transversus abdominis (deepest) flex and rotate the trunk.",
+        "Erector spinae (iliocostalis lateral, longissimus in the middle, spinalis medial) extend the spine and hold its curves. Quadratus lumborum, in the posterior abdominal wall, helps side-bend the lumbar spine.",
+        "Diaphragm is the main muscle of breathing in. Scalenes lift ribs 1 and 2 in forced breathing and side-bend the neck; the brachial plexus passes between the anterior and middle scalenes.",
+        "Sternocleidomastoid (manubrium and medial clavicle to the mastoid process): one side turns the head to the opposite side and tilts it to the same side.",
+        "Jaw: masseter (zygomatic arch to the angle and ramus of the mandible) and temporalis (temporal fossa to the coronoid process) close the jaw; posterior temporalis retracts it. Medial pterygoid helps close and protrude; lateral pterygoid is the muscle of chewing that opens (depresses) it."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "rectus abdominis attachments, flexor of spine; posterior wall muscles"
+        },
+        {
+          "id": "statpearls-anterolateral-abdominal-muscles",
+          "note": "flat muscles flex and rotate trunk; layers"
+        },
+        {
+          "id": "statpearls-back",
+          "note": "erector spinae subgroups"
+        },
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "erector spinae extend spine"
+        },
+        {
+          "id": "statpearls-lumbar-spine",
+          "note": "quadratus lumborum lateral flexion"
+        },
+        {
+          "id": "statpearls-diaphragm",
+          "note": "primary muscle of inspiration"
+        },
+        {
+          "id": "statpearls-scalenes",
+          "note": "scalenes ribs 1-2, brachial plexus gap"
+        },
+        {
+          "id": "statpearls-scm",
+          "note": "origin, insertion, unilateral action"
+        },
+        {
+          "id": "statpearls-mastication",
+          "note": "four muscles of mastication"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-t10",
+      "title": "Arm and forearm muscles",
+      "body": [
+        "Biceps brachii (long head from the supraglenoid tubercle, short head from the coracoid process, to the radial tuberosity) flexes the elbow and is a strong supinator.",
+        "Brachialis (front of the lower humerus to the coronoid process of the ulna) is a strong elbow flexor. Brachioradialis also helps flex the elbow.",
+        "Triceps brachii (long head from the infraglenoid tubercle, lateral and medial heads from the humerus) inserts on the olecranon and extends the elbow.",
+        "Most superficial forearm flexors (wrist and finger flexors, pronator teres) start at the medial epicondyle, the common flexor origin. Most superficial extensors start at the lateral epicondyle, the common extensor origin.",
+        "Pronator teres and pronator quadratus pronate the forearm; supinator and biceps supinate it."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "biceps, brachialis, triceps attachments and actions"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "common flexor and extensor origins, pronator quadratus, supinator, brachioradialis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -290,6 +527,1060 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "kin-c013",
+      "front": "Anterior deltoid action?",
+      "back": "Flexes and medially rotates the arm",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "deltoid function"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c014",
+      "front": "Middle deltoid action?",
+      "back": "Abducts the arm",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "deltoid function"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c015",
+      "front": "Posterior deltoid action?",
+      "back": "Extends and laterally rotates the arm",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "deltoid function"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c016",
+      "front": "Deltoid insertion?",
+      "back": "Deltoid tuberosity of the humerus",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "deltoid insertion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c017",
+      "front": "Which rotator cuff muscles laterally rotate the arm?",
+      "back": "Infraspinatus and teres minor",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "lateral rotators"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c018",
+      "front": "Subscapularis action and insertion?",
+      "back": "Medial rotation; lesser tubercle of the humerus",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "subscapularis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c019",
+      "front": "Rotator cuff muscles that insert on the greater tubercle?",
+      "back": "Supraspinatus, infraspinatus, teres minor",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "insertions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c020",
+      "front": "Trapezius actions by part?",
+      "back": "Upper elevates, middle retracts, lower depresses the scapula",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "trapezius fibers"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c021",
+      "front": "Trapezius origin?",
+      "back": "Occipital bone, nuchal ligament, spinous processes C7 to T12",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "trapezius origin"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c022",
+      "front": "Latissimus dorsi actions?",
+      "back": "Extends, adducts and medially rotates the humerus",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "latissimus dorsi"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "latissimus dorsi"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c023",
+      "front": "Latissimus dorsi insertion?",
+      "back": "Intertubercular groove of the humerus",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "latissimus dorsi insertion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c024",
+      "front": "Rhomboids action?",
+      "back": "Retract the scapula (pull it toward the spine)",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "rhomboid major and minor"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c025",
+      "front": "Rhomboid origins?",
+      "back": "Spinous processes: minor C7 to T1, major T2 to T5",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "rhomboid origins"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c026",
+      "front": "Levator scapulae attachments?",
+      "back": "Transverse processes of C1 to C4 to the medial border of the scapula",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "levator scapulae"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c027",
+      "front": "Pectoralis major actions?",
+      "back": "Adducts and medially rotates the humerus; clavicular head also flexes it",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "pectoralis major"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "pectoralis major"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c028",
+      "front": "Pectoralis minor attachments?",
+      "back": "Ribs 3 to 5 to the coracoid process",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "pectoralis minor"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c029",
+      "front": "Teres major action?",
+      "back": "Adducts and medially rotates the arm",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "teres major"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c030",
+      "front": "Serratus anterior origin?",
+      "back": "Outer surfaces of the upper eight ribs",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "serratus anterior origin"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c031",
+      "front": "Biceps brachii actions?",
+      "back": "Flexes the elbow and supinates the forearm",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "biceps brachii"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c032",
+      "front": "Biceps brachii origins?",
+      "back": "Long head: supraglenoid tubercle. Short head: coracoid process",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "biceps origins"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c033",
+      "front": "Brachialis attachments and action?",
+      "back": "Front of the lower humerus to the coronoid process of the ulna; strong elbow flexor",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "brachialis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c034",
+      "front": "Triceps brachii insertion and action?",
+      "back": "Olecranon of the ulna; extends the elbow",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "triceps"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c035",
+      "front": "Triceps long head origin?",
+      "back": "Infraglenoid tubercle of the scapula",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "triceps long head"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c036",
+      "front": "Common flexor origin of the forearm?",
+      "back": "Medial epicondyle of the humerus",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "common flexor origin"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c037",
+      "front": "Common extensor origin of the forearm?",
+      "back": "Lateral epicondyle of the humerus",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "common extensor origin"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c038",
+      "front": "Muscles that pronate the forearm?",
+      "back": "Pronator teres and pronator quadratus",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "pronator teres (flexor group), pronator quadratus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c039",
+      "front": "Psoas major attachments?",
+      "back": "T12 to L5 vertebrae to the lesser trochanter",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "psoas major"
+        },
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "psoas major"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c040",
+      "front": "Iliacus origin?",
+      "back": "Iliac fossa (joins psoas at the lesser trochanter)",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "iliacus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c041",
+      "front": "Gluteus maximus attachments?",
+      "back": "Ilium and dorsal sacrum to the iliotibial band and gluteal tuberosity",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "gluteus maximus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c042",
+      "front": "Gluteus maximus actions?",
+      "back": "Extends and laterally rotates the hip",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "hip extensors and external rotators"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c043",
+      "front": "Primary hip abductor?",
+      "back": "Gluteus medius (helped by gluteus minimus and tensor fasciae latae)",
+      "sources": [
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "primary hip abductor"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c044",
+      "front": "Gluteus medius and minimus insertion?",
+      "back": "Greater trochanter",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "gluteus medius, minimus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c045",
+      "front": "Tensor fasciae latae attachments?",
+      "back": "Iliac crest and ASIS (anterior superior iliac spine) to the iliotibial band",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "tensor fascia latae"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c046",
+      "front": "Where do the hip adductors start?",
+      "back": "Pubis (adductor magnus also from the ischial tuberosity)",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "adductor origins"
+        },
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "adductor origins"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c047",
+      "front": "Sartorius actions?",
+      "back": "Flexes, abducts and laterally rotates the hip; flexes the knee",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "sartorius"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c048",
+      "front": "The four quadriceps?",
+      "back": "Rectus femoris, vastus lateralis, vastus medialis, vastus intermedius",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "quadriceps femoris"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c049",
+      "front": "Quadriceps insertion?",
+      "back": "Patella via the quadriceps tendon, then the patellar ligament to the tibial tuberosity",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "quadriceps tendon, patellar ligament"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c050",
+      "front": "Largest quadriceps muscle?",
+      "back": "Vastus lateralis",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "vastus lateralis largest"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c051",
+      "front": "The three hamstrings?",
+      "back": "Biceps femoris, semitendinosus, semimembranosus",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "posterior compartment"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c052",
+      "front": "Hamstring actions?",
+      "back": "Flex the knee and extend the hip",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "prime hip extensors and knee flexors"
+        },
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "hamstrings"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c053",
+      "front": "Tibialis anterior actions?",
+      "back": "Dorsiflexes and inverts the foot",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "tibialis anterior"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c054",
+      "front": "Tibialis anterior insertion?",
+      "back": "Medial cuneiform and base of the first metatarsal",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "tibialis anterior insertion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c055",
+      "front": "Fibularis (peroneus) longus and brevis actions?",
+      "back": "Evert and plantarflex the foot",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "lateral compartment"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c056",
+      "front": "Fibularis brevis insertion?",
+      "back": "Styloid process (base) of the fifth metatarsal",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "fibularis brevis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c057",
+      "front": "Gastrocnemius origin?",
+      "back": "Medial and lateral femoral condyles",
+      "sources": [
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "origin"
+        },
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "gastrocnemius"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c058",
+      "front": "Which muscles form the calcaneal (Achilles) tendon?",
+      "back": "Gastrocnemius and soleus; it inserts on the calcaneus",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "Achilles tendon"
+        },
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "calcaneal tendon"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c059",
+      "front": "Triceps surae?",
+      "back": "Gastrocnemius plus soleus",
+      "sources": [
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "triceps surae"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c060",
+      "front": "Why does gastrocnemius help flex the knee?",
+      "back": "It crosses the knee from the femoral condyles (a two-joint muscle)",
+      "sources": [
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "biarticular; assists knee flexion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c061",
+      "front": "Tibialis posterior actions?",
+      "back": "Inverts and plantarflexes the foot; supports the medial arch",
+      "sources": [
+        {
+          "id": "statpearls-calf",
+          "note": "tibialis posterior"
+        },
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "tibialis posterior"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c062",
+      "front": "Popliteus action?",
+      "back": "Medially rotates the tibia on the femur, starting knee flexion",
+      "sources": [
+        {
+          "id": "statpearls-calf",
+          "note": "popliteus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c063",
+      "front": "Rectus abdominis attachments?",
+      "back": "Pubic symphysis and crest to costal cartilages 5 to 7",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "rectus abdominis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c064",
+      "front": "Rectus abdominis action?",
+      "back": "Flexes the vertebral column",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "powerful flexor of the vertebral column"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c065",
+      "front": "Deepest flat abdominal muscle?",
+      "back": "Transversus abdominis",
+      "sources": [
+        {
+          "id": "statpearls-anterolateral-abdominal-muscles",
+          "note": "transversus abdominis deepest"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c066",
+      "front": "Most superficial flat abdominal muscle?",
+      "back": "External oblique",
+      "sources": [
+        {
+          "id": "statpearls-anterolateral-abdominal-muscles",
+          "note": "external oblique most superficial"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c067",
+      "front": "Erector spinae columns, lateral to medial?",
+      "back": "Iliocostalis, longissimus, spinalis",
+      "sources": [
+        {
+          "id": "statpearls-back",
+          "note": "erector spinae group"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c068",
+      "front": "Main job of the erector spinae?",
+      "back": "Extend the spine and maintain its curves",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "erector spinae extend spine"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c069",
+      "front": "Quadratus lumborum action?",
+      "back": "Helps side-bend (laterally flex) the lumbar spine",
+      "sources": [
+        {
+          "id": "statpearls-lumbar-spine",
+          "note": "lateral flexion"
+        },
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "posterior abdominal wall"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c070",
+      "front": "Main muscle of inspiration?",
+      "back": "Diaphragm",
+      "sources": [
+        {
+          "id": "statpearls-diaphragm",
+          "note": "primary muscle of inspiration"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c071",
+      "front": "Sternocleidomastoid attachments?",
+      "back": "Manubrium and medial clavicle to the mastoid process",
+      "sources": [
+        {
+          "id": "statpearls-scm",
+          "note": "origin and insertion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c072",
+      "front": "Scalenes actions?",
+      "back": "Lift ribs 1 and 2 in forced breathing; side-bend the neck",
+      "sources": [
+        {
+          "id": "statpearls-scalenes",
+          "note": "accessory breathing, lateral inclination"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c073",
+      "front": "What passes between the anterior and middle scalenes?",
+      "back": "The brachial plexus",
+      "sources": [
+        {
+          "id": "statpearls-scalenes",
+          "note": "interscalene gap"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c074",
+      "front": "Four muscles of mastication?",
+      "back": "Masseter, temporalis, medial pterygoid, lateral pterygoid",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "primary muscles of mastication"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c075",
+      "front": "Masseter attachments and action?",
+      "back": "Zygomatic arch to the angle and ramus of the mandible; closes (elevates) the jaw",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "masseter"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c076",
+      "front": "Temporalis insertion and action?",
+      "back": "Coronoid process of the mandible; elevates the jaw, posterior fibers retract it",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "temporalis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c077",
+      "front": "Which muscle of mastication opens the jaw?",
+      "back": "Lateral pterygoid",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "sole depressor among muscles of mastication"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c078",
+      "front": "Fibrous, cartilaginous and synovial joints by movement?",
+      "back": "Synarthrosis (immovable), amphiarthrosis (slight), diarthrosis (free)",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "functional vs histological classes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c079",
+      "front": "Hinge joint examples?",
+      "back": "Elbow, knee, ankle, interphalangeal joints",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "hinge"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c080",
+      "front": "Pivot joint examples?",
+      "back": "Atlantoaxial joint (C1 and C2); proximal radioulnar joint",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "pivot"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c081",
+      "front": "Condyloid joint example?",
+      "back": "Knuckles (metacarpophalangeal joints of the fingers)",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "condyloid"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c082",
+      "front": "Plane (gliding) joint examples?",
+      "back": "Acromioclavicular, intercarpal and intertarsal joints",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "planar"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c083",
+      "front": "The body's only ball-and-socket joints?",
+      "back": "Hip and shoulder (glenohumeral)",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "ball-and-socket"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c084",
+      "front": "How many axes does a hinge joint move in?",
+      "back": "One (uniaxial): flexion and extension",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "hinge uniaxial"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c085",
+      "front": "Isometric contraction?",
+      "back": "Tension changes but muscle length does not",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "isometric"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c086",
+      "front": "Concentric contraction?",
+      "back": "The muscle shortens because its force exceeds the load",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "concentric"
+        },
+        {
+          "id": "statpearls-skeletal-muscle-contraction",
+          "note": "concentric"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c087",
+      "front": "Proteins of the thin filament?",
+      "back": "Actin, tropomyosin, troponin",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "thin filaments"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c088",
+      "front": "What does calcium bind to start contraction?",
+      "back": "Troponin, which moves tropomyosin so myosin can bind actin",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "calcium binds troponin C"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c089",
+      "front": "Why does rigor mortis happen?",
+      "back": "Without ATP, myosin stays bound to actin",
+      "sources": [
+        {
+          "id": "statpearls-skeletal-muscle-contraction",
+          "note": "rigor and ATP"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-c090",
+      "front": "Isotonic contraction?",
+      "back": "Muscle tension stays constant while its length changes",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "isotonic"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -492,6 +1783,556 @@
         {
           "id": "openstax-ap2e-9-5",
           "note": "pronation and supination"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q011",
+      "stem": "Which rotator cuff muscle inserts on the lesser tubercle of the humerus?",
+      "options": [
+        "Subscapularis",
+        "Infraspinatus",
+        "Teres minor",
+        "Supraspinatus"
+      ],
+      "answer": 0,
+      "explanation": "Subscapularis, on the front of the scapula, inserts on the lesser tubercle and medially rotates the arm. The other three insert on the greater tubercle.",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "insertions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q012",
+      "stem": "After the first 15 degrees of shoulder abduction, which muscle becomes the main abductor?",
+      "options": [
+        "Deltoid",
+        "Supraspinatus",
+        "Pectoralis major",
+        "Latissimus dorsi"
+      ],
+      "answer": 0,
+      "explanation": "Supraspinatus starts abduction; the deltoid then does most of the work. Pectoralis major and latissimus dorsi adduct.",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "0-15 degrees then deltoid"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q013",
+      "stem": "Which pair of muscles retracts the scapula (pulls it toward the spine)?",
+      "options": [
+        "Rhomboids and middle trapezius",
+        "Serratus anterior and pectoralis minor",
+        "Latissimus dorsi and teres major",
+        "Levator scapulae and upper trapezius"
+      ],
+      "answer": 0,
+      "explanation": "Rhomboids and the middle fibers of trapezius retract. Serratus anterior and pectoralis minor protract; levator scapulae and upper trapezius elevate.",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "trapezius, rhomboids, serratus, pectoralis minor, levator"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q014",
+      "stem": "Which muscle extends, adducts and medially rotates the humerus and inserts in the intertubercular groove?",
+      "options": [
+        "Latissimus dorsi",
+        "Infraspinatus",
+        "Deltoid",
+        "Supraspinatus"
+      ],
+      "answer": 0,
+      "explanation": "Latissimus dorsi runs from the lower back and pelvis to the intertubercular groove. Infraspinatus laterally rotates; supraspinatus starts abduction.",
+      "sources": [
+        {
+          "id": "statpearls-shoulder",
+          "note": "latissimus dorsi"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "latissimus dorsi"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q015",
+      "stem": "While working the back of the arm, the therapist reaches the olecranon. Which muscle's tendon attaches there?",
+      "options": [
+        "Triceps brachii",
+        "Biceps brachii",
+        "Brachialis",
+        "Brachioradialis"
+      ],
+      "answer": 0,
+      "explanation": "All three heads of triceps join in one tendon on the olecranon of the ulna. Biceps inserts on the radial tuberosity, brachialis on the coronoid process, brachioradialis near the radial styloid.",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "triceps, biceps, brachialis insertions"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "brachioradialis insertion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q016",
+      "stem": "Which muscle both flexes the elbow and supinates the forearm?",
+      "options": [
+        "Biceps brachii",
+        "Brachialis",
+        "Triceps brachii",
+        "Pronator teres"
+      ],
+      "answer": 0,
+      "explanation": "Biceps brachii is a strong supinator as well as an elbow flexor. Brachialis flexes only; triceps extends; pronator teres pronates.",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "biceps, brachialis, triceps"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "pronator teres"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q017",
+      "stem": "Most superficial wrist and finger flexors share a common origin on the:",
+      "options": [
+        "Medial epicondyle of the humerus",
+        "Lateral epicondyle of the humerus",
+        "Olecranon",
+        "Radial styloid process"
+      ],
+      "answer": 0,
+      "explanation": "The medial epicondyle is the common flexor origin. The lateral epicondyle is the common extensor origin.",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "common flexor and extensor origins"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q018",
+      "stem": "Which muscle is the primary abductor of the hip?",
+      "options": [
+        "Gluteus medius",
+        "Gluteus maximus",
+        "Adductor longus",
+        "Iliacus"
+      ],
+      "answer": 0,
+      "explanation": "Gluteus medius, helped by gluteus minimus and tensor fasciae latae, abducts the hip. Gluteus maximus mainly extends it; iliacus flexes it.",
+      "sources": [
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "primary hip abductor"
+        },
+        {
+          "id": "statpearls-hip",
+          "note": "hip extensors, flexors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q019",
+      "stem": "Psoas major inserts on the:",
+      "options": [
+        "Lesser trochanter",
+        "Greater trochanter",
+        "Anterior superior iliac spine",
+        "Ischial tuberosity"
+      ],
+      "answer": 0,
+      "explanation": "Psoas major and iliacus share an insertion on the lesser trochanter. The greater trochanter takes gluteus medius and minimus.",
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "psoas major, gluteus medius insertions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q020",
+      "stem": "Which muscle flexes, abducts and laterally rotates the hip and also flexes the knee?",
+      "options": [
+        "Sartorius",
+        "Gracilis",
+        "Rectus femoris",
+        "Semitendinosus"
+      ],
+      "answer": 0,
+      "explanation": "Sartorius crosses the front of the thigh from the ASIS (anterior superior iliac spine) to the medial tibia. Rectus femoris extends the knee; gracilis adducts; semitendinosus extends the hip.",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "sartorius, rectus femoris, semitendinosus actions"
+        },
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "adductors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q021",
+      "stem": "As a client stands up from a chair, the quadriceps straighten the knee. This is which type of contraction?",
+      "options": [
+        "Concentric",
+        "Eccentric",
+        "Isometric"
+      ],
+      "answer": 0,
+      "explanation": "The muscle shortens because its force exceeds the load. Sitting back down would be eccentric (lengthening under load).",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "concentric: standing up from a squat; eccentric braking"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q022",
+      "stem": "Through which structure do the quadriceps finally attach to the tibia?",
+      "options": [
+        "Patellar ligament to the tibial tuberosity",
+        "Pes anserinus on the medial tibia",
+        "Iliotibial band to the lateral tibia",
+        "Calcaneal tendon"
+      ],
+      "answer": 0,
+      "explanation": "The quadriceps tendon attaches to the patella, and the patellar ligament runs from the patella to the tibial tuberosity. The pes anserinus takes sartorius, gracilis and semitendinosus.",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "quadriceps tendon, patellar ligament, pes anserinus"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q023",
+      "stem": "Which muscle group extends the hip and flexes the knee?",
+      "options": [
+        "Hamstrings",
+        "Quadriceps",
+        "Hip adductors",
+        "Gluteus medius and minimus"
+      ],
+      "answer": 0,
+      "explanation": "The hamstrings cross the back of both joints. The quadriceps extend the knee; gluteus medius and minimus abduct the hip.",
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "hamstrings, quadriceps"
+        },
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "abductors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q024",
+      "stem": "Which muscle dorsiflexes and inverts the foot?",
+      "options": [
+        "Tibialis anterior",
+        "Fibularis longus",
+        "Soleus",
+        "Tibialis posterior"
+      ],
+      "answer": 0,
+      "explanation": "Tibialis anterior lifts the front of the foot and turns the sole inward. Fibularis longus everts; soleus and tibialis posterior plantarflex.",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "tibialis anterior, fibularis, soleus, tibialis posterior"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q025",
+      "stem": "Which muscles evert the foot?",
+      "options": [
+        "Fibularis longus and brevis",
+        "Tibialis anterior and tibialis posterior",
+        "Gastrocnemius and soleus",
+        "Flexor digitorum longus and flexor hallucis longus"
+      ],
+      "answer": 0,
+      "explanation": "The lateral compartment (fibularis, or peroneus, longus and brevis) everts and plantarflexes. Both tibialis muscles invert.",
+      "sources": [
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "lateral compartment; tibialis anterior and posterior invert"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q026",
+      "stem": "The calcaneal (Achilles) tendon is formed by which muscles?",
+      "options": [
+        "Gastrocnemius and soleus",
+        "Tibialis anterior and tibialis posterior",
+        "Fibularis longus and brevis",
+        "Popliteus and flexor digitorum longus"
+      ],
+      "answer": 0,
+      "explanation": "Gastrocnemius and soleus (the triceps surae) join in the calcaneal tendon on the calcaneus and plantarflex the ankle.",
+      "sources": [
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "triceps surae, calcaneal tendon"
+        },
+        {
+          "id": "statpearls-foot-muscles",
+          "note": "Achilles tendon"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q027",
+      "stem": "Gastrocnemius can help flex the knee because it:",
+      "options": [
+        "Crosses the knee from the femoral condyles",
+        "Inserts on the tibial tuberosity",
+        "Starts on the ischial tuberosity",
+        "Attaches to the patella"
+      ],
+      "answer": 0,
+      "explanation": "Gastrocnemius is a two-joint muscle: its heads start on the femoral condyles above the knee and it ends on the calcaneus.",
+      "sources": [
+        {
+          "id": "statpearls-gastrocnemius",
+          "note": "origin, biarticular, assists knee flexion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q028",
+      "stem": "Which posterior abdominal wall muscle helps side-bend the lumbar spine?",
+      "options": [
+        "Quadratus lumborum",
+        "Rectus abdominis",
+        "Latissimus dorsi",
+        "Gluteus medius"
+      ],
+      "answer": 0,
+      "explanation": "Quadratus lumborum sits in the posterior abdominal wall and helps laterally flex the lumbar spine. Rectus abdominis flexes the spine.",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "posterior wall: psoas major and quadratus lumborum; rectus abdominis flexor"
+        },
+        {
+          "id": "statpearls-lumbar-spine",
+          "note": "lateral flexion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q029",
+      "stem": "Which is the deepest of the flat abdominal muscles?",
+      "options": [
+        "Transversus abdominis",
+        "External oblique",
+        "Internal oblique",
+        "Rectus abdominis"
+      ],
+      "answer": 0,
+      "explanation": "From superficial to deep: external oblique, internal oblique, transversus abdominis. Rectus abdominis is a vertical muscle, not one of the flat layers.",
+      "sources": [
+        {
+          "id": "statpearls-anterolateral-abdominal-muscles",
+          "note": "flat and vertical muscles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q030",
+      "stem": "From lateral to medial, the erector spinae columns are:",
+      "options": [
+        "Iliocostalis, longissimus, spinalis",
+        "Spinalis, longissimus, iliocostalis",
+        "Longissimus, iliocostalis, spinalis",
+        "Iliocostalis, spinalis, longissimus"
+      ],
+      "answer": 0,
+      "explanation": "Iliocostalis is most lateral, longissimus is in the middle and largest, and spinalis is most medial.",
+      "sources": [
+        {
+          "id": "statpearls-back",
+          "note": "erector spinae group"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q031",
+      "stem": "A client's head is turned to the left and tilted toward the right shoulder. Which muscle, contracting alone, produces this position?",
+      "options": [
+        "Right sternocleidomastoid",
+        "Left sternocleidomastoid",
+        "Right levator scapulae",
+        "Left scalenes"
+      ],
+      "answer": 0,
+      "explanation": "One sternocleidomastoid turns the head to the opposite side and tilts it to the same side. The right one turns the face left and tilts the head right.",
+      "sources": [
+        {
+          "id": "statpearls-scm",
+          "note": "unilateral contraction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q032",
+      "stem": "Which structure passes between the anterior and middle scalenes?",
+      "options": [
+        "Brachial plexus",
+        "Sciatic nerve",
+        "Carotid artery",
+        "Vagus nerve"
+      ],
+      "answer": 0,
+      "explanation": "The brachial plexus runs through the gap between the anterior and middle scalenes, so tight scalenes can affect the arm.",
+      "sources": [
+        {
+          "id": "statpearls-scalenes",
+          "note": "interscalene gap"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q033",
+      "stem": "Which muscle of mastication opens (depresses) the jaw?",
+      "options": [
+        "Lateral pterygoid",
+        "Masseter",
+        "Temporalis",
+        "Medial pterygoid"
+      ],
+      "answer": 0,
+      "explanation": "Masseter, temporalis and medial pterygoid close the jaw. Lateral pterygoid is the muscle of mastication that opens it.",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "actions of the four muscles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q034",
+      "stem": "Which joint is a pivot joint?",
+      "options": [
+        "Atlantoaxial joint",
+        "Knee",
+        "Hip",
+        "Acromioclavicular joint"
+      ],
+      "answer": 0,
+      "explanation": "The atlas turns around the dens of the axis inside a ligament ring. The knee is a hinge, the hip a ball-and-socket, the acromioclavicular a plane joint.",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "pivot, hinge, ball-and-socket, planar"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q035",
+      "stem": "The body's only ball-and-socket joints are the:",
+      "options": [
+        "Hip and shoulder",
+        "Knee and elbow",
+        "Hip and knee",
+        "Shoulder and elbow"
+      ],
+      "answer": 0,
+      "explanation": "Ball-and-socket joints allow movement in many axes, including rotation. Elbow and knee are hinge joints.",
+      "sources": [
+        {
+          "id": "statpearls-joints",
+          "note": "ball-and-socket, hinge"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "kin-q036",
+      "stem": "A client pushes against the therapist's hand without the joint moving. The muscle contraction is:",
+      "options": [
+        "Isometric",
+        "Concentric",
+        "Eccentric"
+      ],
+      "answer": 0,
+      "explanation": "Pushing against resistance that does not move builds tension with no change in length, which is isometric.",
+      "sources": [
+        {
+          "id": "statpearls-muscle-contraction",
+          "note": "isometric: pushing against an immovable object"
         }
       ],
       "status": "draft",
