@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- Every diagram and the remaining illustrator backlog are reserved for a full realism redo, so the illustrator agent skips them for now.
+
 ### Fixed
 - `agent_queue.py` crashed for the illustrator when `visual-backlog.json` holds `reserved` as a plain list; it now accepts a list or `{"ids": [...]}`. `build.py` had two MIME maps (the second dropped GIF); now one. CI runs the Playwright smoke test and both agent queue scripts on every PR.
 - Diagram label quizzes work from the keyboard: markers are focusable, Enter reveals a label or places the selected name, and focus moves between the name bank and the markers. Flashcard arrow keys no longer fire while typing in the atlas search or answering the timed test.
