@@ -44,7 +44,7 @@ const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
 // saved state (this browser only)
 const K = 'mblex-guide-v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
-S.best = S.best || {}; S.kc = S.kc || {}; S.miss = S.miss || {};
+S.best = S.best || {}; S.kc = S.kc || {}; S.miss = S.miss || {}; S.mt = S.mt || {};
 if (S.known && !S.kcMigrated) { // v1 stored known cards by position; convert to card ids once
   D.forEach(d => (S.known[d.id] || []).forEach(i => { if (d.k[i]) S.kc[d.k[i].id] = 1; }));
   S.kcMigrated = 1;
@@ -52,7 +52,7 @@ if (S.known && !S.kcMigrated) { // v1 stored known cards by position; convert to
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
 save();
 
-const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : /(s|sh|ch|x)$/.test(w) ? 'es' : 's'}`;
 const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const svg = (d, cls) => `<svg viewBox="0 0 200 150" role="img" aria-label="${d.s} illustration"${cls ? ` class="${cls}"` : ''}>${art[d.id] ? art[d.id](d.c) : ''}</svg>`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -61,17 +61,68 @@ const mkQ = (d, q) => ({ d, id: q.id, text: q.stem, dg: q.dg, hl: q.hl, o: sh(q.
 const missCount = d => d ? d.q.filter(q => S.miss[q.id]).length : Object.keys(S.miss).filter(id => byId[id]).length;
 const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); if (!T && !MQ) tview(); };
 
-// diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'hl' (one label marked, all text hidden)
+// diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
+// 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
-  const raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="img" aria-label="${g.alt.replace(/"/g, '&quot;')}" `);
+  const an = g.steps && (mode === 'show' || mode === 'anim');
+  let raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="img" aria-label="${esc(g.alt)}" `);
+  if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
-  return `<figure class="dg ${mode === 'quiz' ? 'quiz' : mode === 'hl' ? 'hlm' : ''}" data-dg="${id}"${hl ? ` data-hl="${hl.replace(/"/g, '&quot;')}"` : ''}>${raw}
-  <figcaption>${mode === 'hl' ? '' : `<strong>${g.title}</strong>`}${mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it` : ''}${mode === 'show' ? ` · <span class="mut">${g.credit}</span>` : ''}</figcaption></figure>`;
+  const cls = { quiz: 'quiz', drag: 'quiz drag', hl: 'hlm' }[mode] || '';
+  const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${g.steps[0]}</p>` : '';
+  const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
+    : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
+  return `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
+  <figcaption>${mode === 'hl' ? '' : `<strong>${g.title}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${g.credit}</span>` : ''}</figcaption></figure>`
+    + (mode === 'drag' ? `<div class="bank" data-g="${id}">${sh([...raw.matchAll(/data-label="([^"]*)"/g)].map(m => m[1])).map(l => `<button class="chip" data-lab="${l}">${l}</button>`).join('')}</div>` : '');
 };
 const markHL = root => root.querySelectorAll('figure.hlm[data-hl]').forEach(f => f.querySelectorAll('.lbl').forEach(l => l.classList.toggle('hl', l.dataset.label === f.dataset.hl)));
 const reveal = (f, all) => { const ls = f.querySelectorAll('.lbl'); if (all !== undefined) ls.forEach(l => l.classList.toggle('show', all)); const n = f.querySelectorAll('.lbl.show').length; const r = f.querySelector('.rv'); if (r) r.textContent = `${n} of ${ls.length} labels shown`; };
+
+// animated diagrams: step through with Back / Next, or Play to advance automatically
+const setStep = (f, k) => {
+  const g = DG[f.dataset.dg], n = g.steps.length; k = Math.max(1, Math.min(n, k)); f.dataset.step = k;
+  const sv = f.querySelector('svg'), base = sv.getAttribute('class').split(' ').filter(c => !/^st\d+$/.test(c));
+  for (let i = 1; i <= k; i++) base.push('st' + i);
+  sv.setAttribute('class', base.join(' '));
+  f.querySelector('.stc').textContent = g.steps[k - 1];
+  f.querySelector('.stp').textContent = `Step ${k} of ${n}`;
+  f.querySelector('[data-an=prev]').disabled = k === 1; f.querySelector('[data-an=next]').disabled = k === n;
+};
+const stopPlay = f => { clearInterval(f._t); f._t = null; const b = f.querySelector('[data-an=play]'); if (b) b.textContent = 'Play'; };
+
+// drag-and-drop labelling
+let sel = null, drag = null;
+const nearLbl = (f, x, y) => { let best = null, bd = 44; f.querySelectorAll('.lbl:not(.show) .dot').forEach(d => { const r = d.getBoundingClientRect(), dd = Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y); if (dd < bd) { bd = dd; best = d.closest('.lbl'); } }); return best; };
+const dragStatus = f => { const ls = f.querySelectorAll('.lbl'), k = f.querySelectorAll('.lbl.show').length, m = +f.dataset.miss || 0, r = f.querySelector('.rv');
+  if (r) r.textContent = k === ls.length ? `All ${ls.length} placed with ${pl(m, 'wrong try')}` : `${k} of ${ls.length} placed${m ? ` · ${pl(m, 'wrong try')}` : ''}`; };
+const place = (chip, l) => {
+  const f = l.closest('figure'); if (l.classList.contains('show')) return;
+  if (chip.dataset.lab === l.dataset.label) { l.classList.add('show'); chip.remove(); sel = null; }
+  else { f.dataset.miss = (+f.dataset.miss || 0) + 1; [l, chip].forEach(x => { x.classList.add('no'); setTimeout(() => x.classList.remove('no'), 650); }); }
+  dragStatus(f);
+};
+const figOf = chip => document.querySelector(`figure.drag[data-dg="${chip.closest('.bank').dataset.g}"]`);
+document.addEventListener('pointerdown', e => { const c = e.target.closest('.chip'); if (!c) return; drag = { c, x: e.clientX, y: e.clientY, moved: false }; c.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove', e => { if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) { drag.moved = true; drag.g = drag.c.cloneNode(true); drag.g.classList.add('ghost'); document.body.appendChild(drag.g); }
+  if (drag.moved) { drag.g.style.left = e.clientX + 'px'; drag.g.style.top = e.clientY + 'px'; if (e.clientY > innerHeight - 50) scrollBy(0, 14); else if (e.clientY < 50) scrollBy(0, -14); } });
+document.addEventListener('pointerup', e => { if (!drag) return; const { c, moved, g } = drag; drag = null;
+  if (moved) { g.remove(); const f = figOf(c), l = f && nearLbl(f, e.clientX, e.clientY); if (l) place(c, l); return; }
+  const on = sel !== c; document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = on ? c : null; if (on) c.setAttribute('aria-pressed', 'true'); });
+document.addEventListener('pointercancel', () => { if (drag?.g) drag.g.remove(); drag = null; });
+document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); } });
+
 document.addEventListener('click', e => {
+  const ab = e.target.closest('figure [data-an]');
+  if (ab) { const f = ab.closest('figure'), a = ab.dataset.an, n = DG[f.dataset.dg].steps.length;
+    if (a === 'play') { if (f._t) { stopPlay(f); return; } if (+f.dataset.step >= n) setStep(f, 1); ab.textContent = 'Pause';
+      f._t = setInterval(() => { if (!f.isConnected || +f.dataset.step >= n) return stopPlay(f); setStep(f, +f.dataset.step + 1); }, 3800); return; }
+    stopPlay(f); setStep(f, +f.dataset.step + (a === 'next' ? 1 : -1)); return; }
+  const df = e.target.closest('figure.drag');
+  if (df) { if (!sel || figOf(sel) !== df) return; const l = e.target.closest('.lbl') || nearLbl(df, e.clientX, e.clientY); if (l) place(sel, l); return; }
   const l = e.target.closest('figure.quiz .lbl'); if (l) { l.classList.toggle('show'); reveal(l.closest('figure')); }
 });
 
@@ -93,11 +144,26 @@ const quizHTML = (qz, d) => {
 const newQuiz = (qs, misses) => ({ qs, misses, i: 0, right: 0, ans: -1 });
 
 // nav + panel
-let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, onlyLearning = false;
+let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, onlyLearning = false, MT = null;
+const dgMode = {};
 const nav = () => { $('nav').innerHTML = D.map((d, i) => `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`).join(''); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => !onlyLearning || !S.kc[d.k[i].id])); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
-const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['quiz', 'Quiz']];
+const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
+// matching game: pair 6 flashcard fronts with their backs
+const mm = t => `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}`;
+const startMatch = () => { const d = D[cur], seen = new Set();
+  let pool = sh(d.k.filter(k => !k.dg && k.b.length <= 110 && k.f.length <= 110)); if (pool.length < 4) pool = sh(d.k);
+  const p = pool.filter(k => !seen.has(k.b) && seen.add(k.b)).slice(0, 6);
+  MT = { p, L: sh(p.map((_, i) => i)), R: sh(p.map((_, i) => i)), ok: new Set(), miss: 0, sl: null, sr: null, bad: null, t0: Date.now(), end: null }; };
+const matchHTML = d => {
+  if (!MT || MT.p.length < 2) return '<p class="mut">Not enough flashcards in this area for a matching round yet.</p>';
+  const best = S.mt[d.id], n = MT.p.length, tile = (side, i) => { const k = MT.p[i], on = MT.ok.has(i), pick = side === 'l' ? MT.sl === i : MT.sr === i, bad = MT.bad && MT.bad[side === 'l' ? 0 : 1] === i;
+    return `<button class="mt${on ? ' ok' : ''}${bad ? ' bad' : ''}" data-m${side}="${i}" aria-pressed="${pick}"${on ? ' disabled' : ''}>${side === 'l' ? k.f : k.b}</button>`; };
+  return `<p class="mut">Tap a prompt on the left, then its answer on the right. Matched pairs lock in.${best ? ` Best time here: ${mm(best)}.` : ''}</p>
+  <div class="match"><div class="mcol">${MT.L.map(i => tile('l', i)).join('')}</div><div class="mcol">${MT.R.map(i => tile('r', i)).join('')}</div></div>
+  <div class="row"><span class="mut" aria-live="polite">${MT.end ? `<strong>All ${n} matched in ${mm(MT.end)} with ${pl(MT.miss, 'miss')}.</strong>` : `${MT.ok.size} of ${n} matched${MT.miss ? ` · ${pl(MT.miss, 'miss')}` : ''}`}</span><span class="sp"></span><button class="btn${MT.end ? ' pri' : ''}" data-a="mnew">New round</button></div>`;
+};
 const body = () => {
   const d = D[cur];
   if (tab === 'notes') {
@@ -106,8 +172,11 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    return `<p class="mut">Labels start hidden. Name each marker in your head, then tap it to check. Use the buttons to show or hide all labels.</p>${d.g.map(g => `${fig(g.id, 'quiz')}<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>`).join('<hr>')}`;
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']]);
+    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check) or <em>Drag labels</em> (drop each name on its marker).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
+      return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }
+  if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
     const filt = `<div class="row" style="margin:0 0 14px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Still learning (${d.k.length - known})</button></div>`;
@@ -126,14 +195,27 @@ const panel = () => {
   <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
   markHL(p);
 };
-const pick = i => { cur = i; startDeck(); startQuiz(); nav(); panel(); };
+const pick = i => { cur = i; startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('click', e => {
   const d = D[cur], b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { tab = b.dataset.t; if (tab === 'quiz' && qz.misses) startQuiz(); panel(); return; }
+  if (b.closest('figure') || b.classList.contains('chip')) return;
+  if (b.dataset.ml !== undefined || b.dataset.mr !== undefined) {
+    if (MT.end || MT.bad) return;
+    if (b.dataset.ml !== undefined) MT.sl = +b.dataset.ml; else MT.sr = +b.dataset.mr;
+    if (MT.sl !== null && MT.sr !== null) {
+      if (MT.sl === MT.sr) { MT.ok.add(MT.sl); if (MT.ok.size === MT.p.length) { MT.end = Math.max(1, Math.round((Date.now() - MT.t0) / 1000)); if (!S.mt[d.id] || MT.end < S.mt[d.id]) { S.mt[d.id] = MT.end; save(); } } }
+      else { MT.miss++; MT.bad = [MT.sl, MT.sr]; const m = MT; setTimeout(() => { m.bad = null; if (MT === m && tab === 'match') panel(); }, 700); }
+      MT.sl = MT.sr = null;
+    }
+    panel(); return;
+  }
   if (b.id === 'flip') { fl = !fl; panel(); $('flip').focus(); return; }
   if (b.dataset.o !== undefined && qz.ans < 0) { qz.ans = +b.dataset.o; const q = qz.qs[qz.i], ok = q.o[qz.ans].ok; if (ok) qz.right++; record(q, ok); panel(); return; }
   const a = b.dataset.a;
+  if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
+  if (a === 'mnew') startMatch();
   if (a === 'showall' || a === 'hideall') { const f = $('panel').querySelector(`figure[data-dg="${b.dataset.g}"]`); if (f) reveal(f, a === 'showall'); return; }
   if (a === 'got' || a === 'again') { const id = d.k[deck[ci]].id; if (a === 'got') S.kc[id] = 1; else delete S.kc[id]; save(); ci = (ci + 1) % deck.length; fl = false; prog(); }
   if (a === 'all' || a === 'learning') { onlyLearning = a === 'learning'; startDeck(); }

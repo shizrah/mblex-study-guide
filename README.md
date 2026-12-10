@@ -1,6 +1,6 @@
 # MBLEx Study Guide
 
-An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with study notes, labelled diagrams with label quizzes, key facts, flashcards, quizzes, a timed practice test weighted like the exam, a "review my misses" mode, progress tracking and a week-by-week study plan.
+An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with study notes, labelled and animated diagrams with tap-to-reveal and drag-and-drop label quizzes, a matching game, key facts, flashcards, quizzes, a timed practice test weighted like the exam, a "review my misses" mode, progress tracking and a week-by-week study plan.
 
 Content is kept in plain JSON so it can grow over time, and the project is set up for a **dual-model workflow**: Perplexity for sourced research, Claude for building and editing.
 
@@ -33,7 +33,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study plan** from December 2026 to April 2027 with the current phase highlighted.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content: 24 study-note topics, 16 diagrams, 56 key facts, 163 flashcards, 142 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
+Current content: 24 study-note topics, 21 diagrams (5 animated), 56 key facts, 163 flashcards, 142 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 

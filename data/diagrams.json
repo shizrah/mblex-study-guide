@@ -1,277 +1,392 @@
 {
-  "_comment": "Diagram registry. Each entry points to an original SVG in data/diagrams/ (or a licensed image with credit). Labels are <g class=\"lbl\" data-label=\"...\"> groups inside the SVG; the app hides their text for label quizzes and question highlights.",
-  "diagrams": [
+ "_comment": "Diagram registry. Each entry points to an original SVG in data/diagrams/ (or a licensed image with credit). Labels are <g class=\"lbl\" data-label=\"...\"> groups inside the SVG; the app hides their text for label quizzes and question highlights.",
+ "diagrams": [
+  {
+   "id": "ap-directional",
+   "area": "ap",
+   "title": "Anatomical position and directional terms",
+   "file": "diagrams/ap-directional.svg",
+   "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
     {
-      "id": "ap-directional",
-      "area": "ap",
-      "title": "Anatomical position and directional terms",
-      "file": "diagrams/ap-directional.svg",
-      "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "openstax-ap2e-1-6",
-          "note": "directional terms, anatomical position"
-        }
-      ]
-    },
-    {
-      "id": "kin-planes",
-      "area": "kin",
-      "title": "Body planes and the movements in each",
-      "file": "diagrams/kin-planes.svg",
-      "alt": "Figure crossed by the sagittal, frontal and transverse planes, each labelled with its typical movements.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "openstax-ap2e-1-6",
-          "note": "body planes"
-        },
-        {
-          "id": "openstax-ap2e-9-5",
-          "note": "planes of movement"
-        }
-      ]
-    },
-    {
-      "id": "kin-movements",
-      "area": "kin",
-      "title": "Movement terms at synovial joints",
-      "file": "diagrams/kin-movements.svg",
-      "alt": "Eight small panels showing flexion and extension, abduction and adduction, rotation, circumduction, dorsiflexion and plantar flexion, inversion and eversion, pronation and supination, and lateral flexion.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "openstax-ap2e-9-5",
-          "note": "figures 9.12 and 9.13"
-        }
-      ]
-    },
-    {
-      "id": "path-endangerment",
-      "area": "path",
-      "title": "Endangerment sites, front and back",
-      "file": "diagrams/path-endangerment.svg",
-      "alt": "Front and back body outlines with red markers on common endangerment sites.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "abmp-endangerment-sites-2020",
-          "note": "sites by location"
-        }
-      ]
-    },
-    {
-      "id": "asmt-soap",
-      "area": "asmt",
-      "title": "SOAP note sections",
-      "file": "diagrams/asmt-soap.svg",
-      "alt": "Four stacked rows for Subjective, Objective, Assessment and Plan, each with an example entry.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "amta-soap-notes"
-        },
-        {
-          "id": "abmp-soap-charting"
-        }
-      ]
-    },
-    {
-      "id": "ben-strokes",
-      "area": "ben",
-      "title": "The five Swedish strokes",
-      "file": "diagrams/ben-strokes.svg",
-      "alt": "Five strips showing the motion pattern of effleurage, petrissage, friction, tapotement and vibration over muscle fibres.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "sherman-2006-massage-taxonomy",
-          "note": "five basic Swedish strokes"
-        },
-        {
-          "id": "hk-common-massage-techniques",
-          "note": "stroke descriptions"
-        }
-      ]
-    },
-    {
-      "id": "prac-body-mechanics",
-      "area": "prac",
-      "title": "Body mechanics: bow and horse stances",
-      "file": "diagrams/prac-body-mechanics.svg",
-      "alt": "Side view of a therapist in bow stance at the table and front view in horse stance.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "amta-body-mechanics",
-          "note": "stance and table height"
-        },
-        {
-          "id": "hk-common-massage-techniques",
-          "note": "lunge and squat stances"
-        }
-      ]
-    },
-    {
-      "id": "asmt-session-flow",
-      "area": "asmt",
-      "title": "How a massage session is organized",
-      "file": "diagrams/asmt-session-flow.svg",
-      "alt": "Six boxes in a loop: intake and health history, informed consent, assessment, treatment, reassessment, document and plan.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "abmp-informed-consent",
-          "note": "obtaining consent; sample form session description"
-        },
-        {
-          "id": "abmp-soap-charting",
-          "note": "subsequent sessions record changes"
-        },
-        {
-          "id": "fsmtb-content-outline",
-          "note": "Client Assessment A-G"
-        }
-      ]
-    },
-    {
-      "id": "asmt-plumb",
-      "area": "asmt",
-      "title": "Plumb line landmarks, side view",
-      "file": "diagrams/asmt-plumb.svg",
-      "alt": "Side view of a standing figure with a vertical plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "peterson-1997-jospt",
-          "note": "lateral-view plumb line"
-        }
-      ]
-    },
-    {
-      "id": "asmt-spine-curves",
-      "area": "asmt",
-      "title": "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis",
-      "file": "diagrams/asmt-spine-curves.svg",
-      "alt": "Four spines: a normal S-shaped side view, an exaggerated thoracic curve, an exaggerated lumbar curve, and a back view with a sideways curve.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "statpearls-vertebral-column",
-          "note": "normal curves; kyphosis, lordosis, scoliosis"
-        },
-        {
-          "id": "statpearls-kyphosis",
-          "note": "sagittal vs frontal plane"
-        }
-      ]
-    },
-    {
-      "id": "asmt-gait",
-      "area": "asmt",
-      "title": "The gait cycle",
-      "file": "diagrams/asmt-gait.svg",
-      "alt": "A bar split into stance phase, about 60 percent, and swing phase, about 40 percent, with heel strike, foot flat, midstance, toe-off and mid-swing marked.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "racgp-2021-gait",
-          "note": "stance and swing phases; antalgic and Trendelenburg gait"
-        }
-      ]
-    },
-    {
-      "id": "asmt-rom",
-      "area": "asmt",
-      "title": "Active, passive and resisted range of motion",
-      "file": "diagrams/asmt-rom.svg",
-      "alt": "Three panels: the client moving a joint alone, the therapist moving it while the client relaxes, and the client pushing against the therapist's still hand.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "abmp-freedom-in-motion-2021",
-          "note": "passive, active, resisted"
-        },
-        {
-          "id": "abmp-assessment-biomechanics-2019",
-          "note": "movement reproducing pain"
-        }
-      ]
-    },
-    {
-      "id": "eth-boundaries",
-      "area": "eth",
-      "title": "Types of professional boundaries",
-      "file": "diagrams/eth-boundaries.svg",
-      "alt": "The therapeutic relationship in the center, surrounded by physical, emotional, sexual, financial and informational boundaries.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "ncbtmb-code-of-ethics",
-          "note": "XII, XIV, XVI, XVII"
-        },
-        {
-          "id": "ncbtmb-standards-of-practice",
-          "note": "III, IV, V, VI"
-        }
-      ]
-    },
-    {
-      "id": "eth-transference",
-      "area": "eth",
-      "title": "Power differential, transference and countertransference",
-      "file": "diagrams/eth-transference.svg",
-      "alt": "A therapist standing higher than a client, with an arrow from client to therapist for transference and from therapist to client for countertransference.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "abmp-transference"
-        },
-        {
-          "id": "ncbtmb-standards-of-practice",
-          "note": "V(b), V(c); glossary"
-        }
-      ]
-    },
-    {
-      "id": "eth-scope-flow",
-      "area": "eth",
-      "title": "Scope of practice decision",
-      "file": "diagrams/eth-scope-flow.svg",
-      "alt": "Flowchart: a client request or finding leads to the question whether it is within scope, training and state law; yes leads to proceed with consent, no or unsure leads to refer.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "ncbtmb-standards-of-practice",
-          "note": "I(k), I(l), V(a)"
-        },
-        {
-          "id": "ncbtmb-code-of-ethics",
-          "note": "II, IV"
-        },
-        {
-          "id": "abmp-code-of-ethics",
-          "note": "refer when indicated"
-        }
-      ]
-    },
-    {
-      "id": "eth-confidentiality",
-      "area": "eth",
-      "title": "Confidentiality and its exceptions",
-      "file": "diagrams/eth-confidentiality.svg",
-      "alt": "Client information kept private unless the client asks in writing, it is medically necessary, or the law requires it; notes on record keeping and HIPAA.",
-      "credit": "Original drawing for this project (MIT)",
-      "sources": [
-        {
-          "id": "ncbtmb-standards-of-practice",
-          "note": "III(a), III(d), III(e)"
-        },
-        {
-          "id": "hhs-hipaa-covered-entities"
-        }
-      ]
+     "id": "openstax-ap2e-1-6",
+     "note": "directional terms, anatomical position"
     }
-  ]
+   ]
+  },
+  {
+   "id": "kin-planes",
+   "area": "kin",
+   "title": "Body planes and the movements in each",
+   "file": "diagrams/kin-planes.svg",
+   "alt": "Figure crossed by the sagittal, frontal and transverse planes, each labelled with its typical movements.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openstax-ap2e-1-6",
+     "note": "body planes"
+    },
+    {
+     "id": "openstax-ap2e-9-5",
+     "note": "planes of movement"
+    }
+   ]
+  },
+  {
+   "id": "kin-movements",
+   "area": "kin",
+   "title": "Movement terms at synovial joints",
+   "file": "diagrams/kin-movements.svg",
+   "alt": "Eight small panels showing flexion and extension, abduction and adduction, rotation, circumduction, dorsiflexion and plantar flexion, inversion and eversion, pronation and supination, and lateral flexion.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openstax-ap2e-9-5",
+     "note": "figures 9.12 and 9.13"
+    }
+   ]
+  },
+  {
+   "id": "path-endangerment",
+   "area": "path",
+   "title": "Endangerment sites, front and back",
+   "file": "diagrams/path-endangerment.svg",
+   "alt": "Front and back body outlines with red markers on common endangerment sites.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ]
+  },
+  {
+   "id": "asmt-soap",
+   "area": "asmt",
+   "title": "SOAP note sections",
+   "file": "diagrams/asmt-soap.svg",
+   "alt": "Four stacked rows for Subjective, Objective, Assessment and Plan, each with an example entry.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "amta-soap-notes"
+    },
+    {
+     "id": "abmp-soap-charting"
+    }
+   ]
+  },
+  {
+   "id": "ben-strokes",
+   "area": "ben",
+   "title": "The five Swedish strokes",
+   "file": "diagrams/ben-strokes.svg",
+   "alt": "Five strips showing the motion pattern of effleurage, petrissage, friction, tapotement and vibration over muscle fibres.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "sherman-2006-massage-taxonomy",
+     "note": "five basic Swedish strokes"
+    },
+    {
+     "id": "hk-common-massage-techniques",
+     "note": "stroke descriptions"
+    }
+   ]
+  },
+  {
+   "id": "prac-body-mechanics",
+   "area": "prac",
+   "title": "Body mechanics: bow and horse stances",
+   "file": "diagrams/prac-body-mechanics.svg",
+   "alt": "Side view of a therapist in bow stance at the table and front view in horse stance.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "amta-body-mechanics",
+     "note": "stance and table height"
+    },
+    {
+     "id": "hk-common-massage-techniques",
+     "note": "lunge and squat stances"
+    }
+   ]
+  },
+  {
+   "id": "asmt-session-flow",
+   "area": "asmt",
+   "title": "How a massage session is organized",
+   "file": "diagrams/asmt-session-flow.svg",
+   "alt": "Six boxes in a loop: intake and health history, informed consent, assessment, treatment, reassessment, document and plan.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-informed-consent",
+     "note": "obtaining consent; sample form session description"
+    },
+    {
+     "id": "abmp-soap-charting",
+     "note": "subsequent sessions record changes"
+    },
+    {
+     "id": "fsmtb-content-outline",
+     "note": "Client Assessment A-G"
+    }
+   ]
+  },
+  {
+   "id": "asmt-plumb",
+   "area": "asmt",
+   "title": "Plumb line landmarks, side view",
+   "file": "diagrams/asmt-plumb.svg",
+   "alt": "Side view of a standing figure with a vertical plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "peterson-1997-jospt",
+     "note": "lateral-view plumb line"
+    }
+   ]
+  },
+  {
+   "id": "asmt-spine-curves",
+   "area": "asmt",
+   "title": "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis",
+   "file": "diagrams/asmt-spine-curves.svg",
+   "alt": "Four spines: a normal S-shaped side view, an exaggerated thoracic curve, an exaggerated lumbar curve, and a back view with a sideways curve.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-vertebral-column",
+     "note": "normal curves; kyphosis, lordosis, scoliosis"
+    },
+    {
+     "id": "statpearls-kyphosis",
+     "note": "sagittal vs frontal plane"
+    }
+   ]
+  },
+  {
+   "id": "asmt-gait",
+   "area": "asmt",
+   "title": "The gait cycle",
+   "file": "diagrams/asmt-gait.svg",
+   "alt": "A bar split into stance phase, about 60 percent, and swing phase, about 40 percent, with heel strike, foot flat, midstance, toe-off and mid-swing marked.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "racgp-2021-gait",
+     "note": "stance and swing phases; antalgic and Trendelenburg gait"
+    }
+   ]
+  },
+  {
+   "id": "asmt-rom",
+   "area": "asmt",
+   "title": "Active, passive and resisted range of motion",
+   "file": "diagrams/asmt-rom.svg",
+   "alt": "Three panels: the client moving a joint alone, the therapist moving it while the client relaxes, and the client pushing against the therapist's still hand.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-freedom-in-motion-2021",
+     "note": "passive, active, resisted"
+    },
+    {
+     "id": "abmp-assessment-biomechanics-2019",
+     "note": "movement reproducing pain"
+    }
+   ]
+  },
+  {
+   "id": "eth-boundaries",
+   "area": "eth",
+   "title": "Types of professional boundaries",
+   "file": "diagrams/eth-boundaries.svg",
+   "alt": "The therapeutic relationship in the center, surrounded by physical, emotional, sexual, financial and informational boundaries.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "ncbtmb-code-of-ethics",
+     "note": "XII, XIV, XVI, XVII"
+    },
+    {
+     "id": "ncbtmb-standards-of-practice",
+     "note": "III, IV, V, VI"
+    }
+   ]
+  },
+  {
+   "id": "eth-transference",
+   "area": "eth",
+   "title": "Power differential, transference and countertransference",
+   "file": "diagrams/eth-transference.svg",
+   "alt": "A therapist standing higher than a client, with an arrow from client to therapist for transference and from therapist to client for countertransference.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-transference"
+    },
+    {
+     "id": "ncbtmb-standards-of-practice",
+     "note": "V(b), V(c); glossary"
+    }
+   ]
+  },
+  {
+   "id": "eth-scope-flow",
+   "area": "eth",
+   "title": "Scope of practice decision",
+   "file": "diagrams/eth-scope-flow.svg",
+   "alt": "Flowchart: a client request or finding leads to the question whether it is within scope, training and state law; yes leads to proceed with consent, no or unsure leads to refer.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "ncbtmb-standards-of-practice",
+     "note": "I(k), I(l), V(a)"
+    },
+    {
+     "id": "ncbtmb-code-of-ethics",
+     "note": "II, IV"
+    },
+    {
+     "id": "abmp-code-of-ethics",
+     "note": "refer when indicated"
+    }
+   ]
+  },
+  {
+   "id": "eth-confidentiality",
+   "area": "eth",
+   "title": "Confidentiality and its exceptions",
+   "file": "diagrams/eth-confidentiality.svg",
+   "alt": "Client information kept private unless the client asks in writing, it is medically necessary, or the law requires it; notes on record keeping and HIPAA.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "ncbtmb-standards-of-practice",
+     "note": "III(a), III(d), III(e)"
+    },
+    {
+     "id": "hhs-hipaa-covered-entities"
+    }
+   ]
+  },
+  {
+   "id": "ap-sliding-filament",
+   "area": "ap",
+   "title": "Sliding filament model (animated)",
+   "file": "diagrams/ap-sliding-filament.svg",
+   "alt": "One sarcomere: Z lines at each end with thin actin filaments, thick myosin filaments in the middle around the M line. In contraction the Z lines move toward the middle.",
+   "credit": "Original animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openstax-ap2e-10-3",
+     "note": "sliding filament model, cross-bridge cycle, A band unchanged"
+    },
+    {
+     "id": "openstax-ap2e-10-2",
+     "note": "sarcomere structure"
+    }
+   ],
+   "steps": [
+    "Relaxed: thin actin filaments, anchored to the Z lines, overlap the thick myosin filaments only a little.",
+    "A motor neuron signal releases calcium (Ca++) from the sarcoplasmic reticulum into the muscle fiber.",
+    "Calcium binds troponin, tropomyosin slides off the binding sites, and myosin heads attach to actin (cross-bridges).",
+    "Power stroke: myosin heads pull actin toward the M line. The Z lines move closer, the I band shrinks and the A band stays the same width. ATP lets each head release and grab again."
+   ]
+  },
+  {
+   "id": "kin-planes-motion",
+   "area": "kin",
+   "title": "Movement in the three planes (animated)",
+   "file": "diagrams/kin-planes-motion.svg",
+   "alt": "Three panels: a side view with the arm flexing forward in the sagittal plane, a front view with the arm abducting in the frontal plane, and a top view of the head and shoulders rotating in the transverse plane.",
+   "credit": "Original animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openstax-ap2e-1-6",
+     "note": "body planes"
+    },
+    {
+     "id": "openstax-ap2e-9-5",
+     "note": "movements in each plane"
+    }
+   ],
+   "steps": [
+    "Sagittal plane divides left from right. Flexion and extension happen here, like raising the arm forward.",
+    "Frontal (coronal) plane divides front from back. Abduction and adduction happen here, like raising the arm out to the side.",
+    "Transverse plane divides top from bottom. Rotation happens here, like turning the head to look over a shoulder."
+   ]
+  },
+  {
+   "id": "path-healing-phases",
+   "area": "path",
+   "title": "Phases of tissue healing (animated)",
+   "file": "diagrams/path-healing-phases.svg",
+   "alt": "Cross-section of skin with a wound that fills in over four phases: clot, inflammation, granulation tissue, and a remodelled scar, with a timeline of hemostasis, inflammation, proliferation and remodeling.",
+   "credit": "Original animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-wound-healing",
+     "note": "four overlapping phases, timelines, 80% strength"
+    },
+    {
+     "id": "informedhealth-inflammation",
+     "note": "signs of inflammation"
+    }
+   ],
+   "steps": [
+    "Hemostasis: right after injury, vessels narrow for a few minutes and a fibrin clot plugs the wound.",
+    "Inflammation: vessels then widen, bringing redness, heat and swelling (edema) as white blood cells clear debris.",
+    "Proliferation, starting about 3 to 10 days after injury: new vessels and granulation tissue fill the gap and new skin covers it.",
+    "Remodeling, from about day 21 for up to a year: collagen reorganises and type III is replaced by stronger type I. The scar reaches only about 80% of the original strength."
+   ]
+  },
+  {
+   "id": "ap-lymph-flow",
+   "area": "ap",
+   "title": "How lymph flows (animated)",
+   "file": "diagrams/ap-lymph-flow.svg",
+   "alt": "Fluid leaks from a blood capillary into the tissue, enters an open-ended lymphatic capillary, flows through a vessel with one-way valves and a lymph node, and drains through a duct into the subclavian vein.",
+   "credit": "Original animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openstax-ap2e-21-1",
+     "note": "lymph formation, valves, nodes, ducts and subclavian veins"
+    }
+   ],
+   "steps": [
+    "Blood pressure pushes fluid out of blood capillaries into the spaces between cells (interstitial fluid).",
+    "The fluid enters open-ended lymphatic capillaries between overlapping cells. Once inside, it is called lymph.",
+    "Larger lymph vessels have one-way valves that keep lymph moving toward the heart, through lymph nodes that filter it.",
+    "Lymph returns to the blood: the right lymphatic duct empties into the right subclavian vein and the thoracic duct into the left."
+   ]
+  },
+  {
+   "id": "kin-reflex-arc",
+   "area": "kin",
+   "title": "Stretch reflex arc (animated)",
+   "file": "diagrams/kin-reflex-arc.svg",
+   "alt": "A tap on the patellar tendon stretches the quadriceps; a sensory neuron runs from the muscle spindle through the dorsal root ganglion to the spinal cord, synapses on a motor neuron, and the motor neuron makes the quadriceps contract.",
+   "credit": "Original animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-deep-tendon-reflexes",
+     "note": "monosynaptic reflex arc, spindle, Ia afferent, alpha motor neuron, antagonist inhibition"
+    },
+    {
+     "id": "statpearls-muscle-energy",
+     "note": "muscle spindles"
+    }
+   ],
+   "steps": [
+    "A tap on the patellar tendon stretches the quadriceps, and the muscle spindles inside it sense the stretch.",
+    "A sensory (afferent) neuron carries the signal to the spinal cord through the dorsal root. Its cell body sits in the dorsal root ganglion.",
+    "In the spinal cord it synapses directly on an alpha motor neuron in the anterior horn. One synapse, so the reflex is monosynaptic.",
+    "The motor (efferent) neuron makes the quadriceps contract against the stretch, and the knee kicks. An interneuron inhibits the opposing hamstrings at the same time."
+   ]
+  }
+ ]
 }
