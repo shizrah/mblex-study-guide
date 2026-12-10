@@ -183,6 +183,8 @@ python3 scripts/build.py               # writes dist/mblex-study-guide.html
 
 The validator checks JSON structure, id format and uniqueness, answer indexes, option counts, unknown source ids, status rules, duplicate text, and that weights total 100. GitHub Actions runs it plus the build on every push and pull request (`.github/workflows/validate.yml`).
 
+More automated checks (accessibility scan, image size budgets, a content summary comment on each PR, weekly source link check, nightly live-site health check, CodeQL and Dependabot) are listed in [`docs/quality-checks.md`](docs/quality-checks.md).
+
 ## Publishing the guide
 
 - **Claude artifact:** the existing artifact (https://claude.ai/artifact/THUg1b31wS4D4rCUSrB5Mx) was the v0.1.0 source. To update it, run the build and ask Claude to publish `dist/mblex-study-guide.html` as a new version.
