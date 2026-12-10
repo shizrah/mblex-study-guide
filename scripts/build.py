@@ -8,6 +8,7 @@ and can be published as a Claude artifact or shared as a single file.
 Usage:
     python3 scripts/build.py
 """
+import base64
 import json
 import sys
 from pathlib import Path
@@ -48,6 +49,7 @@ def main():
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = inline_atlas(html)
     css = (ROOT / "assets/css/styles.css").read_text(encoding="utf-8")
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
@@ -66,6 +68,39 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+
+
+MIME = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml"}
+
+
+def inline_atlas(html):
+    """Inline the anatomy atlas (data/atlas, assets/js/atlas.js, assets/css/atlas.css) if index.html uses it."""
+    marker = "<!-- build:atlas-data -->"
+    if marker not in html:
+        return html
+    atlas = DATA / "atlas"
+    index = json.loads((atlas / "index.json").read_text(encoding="utf-8"))
+    systems = [{**s, **json.loads((atlas / s["file"]).read_text(encoding="utf-8"))} for s in index["systems"]]
+    plates = json.loads((atlas / "plates.json").read_text(encoding="utf-8"))["plates"]
+    for p in plates:
+        img = ROOT / p["image"]
+        p["image"] = f"data:{MIME[img.suffix.lower()]};base64," + base64.b64encode(img.read_bytes()).decode()
+    cited = {s["id"] for sy in systems for x in sy.get("items", []) for s in x.get("sources", [])}
+    cited |= {s["id"] for p in plates for s in p.get("sources", [])}
+    sources = [s for s in json.loads((DATA / "sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] in cited]
+    payload = json.dumps({"systems": systems, "plates": plates, "sources": sources}, ensure_ascii=False, separators=(",", ":"))
+    payload = payload.replace("</", "<\\/")
+    css = (ROOT / "assets/css/atlas.css").read_text(encoding="utf-8")
+    js = (ROOT / "assets/js/atlas.js").read_text(encoding="utf-8")
+    for old, new in {
+        marker: f"<script>window.MBLEX_ATLAS_DATA={payload};</script>",
+        '<link rel="stylesheet" href="assets/css/atlas.css">': f"<style>\n{css}</style>",
+        '<script src="assets/js/atlas.js"></script>': f"<script>\n{js}</script>",
+    }.items():
+        if old not in html:
+            sys.exit(f"build: marker not found in index.html: {old}")
+        html = html.replace(old, new)
+    return html
 
 
 if __name__ == "__main__":
