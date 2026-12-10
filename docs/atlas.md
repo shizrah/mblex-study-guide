@@ -30,6 +30,6 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 
 ## Licences
 
-The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the foot plate (`foot-bones.webp`, from Ospied-en.svg) is CC BY-SA 3.0 and the nervous-system plate (`nervous-system.webp`) is CC BY-SA 4.0; our edited versions are shared under the same licences. The other plates are public domain.
+The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the foot plate (`foot-bones.webp`, from Ospied-en.svg) is CC BY-SA 3.0 and the nervous-system plate (`nervous-system.webp`) is CC BY-SA 4.0; our edited versions are shared under the same licences. The two brain plates (Patrick J. Lynch) are CC BY 2.5. The other plates are public domain, including the Gray's Anatomy nerve plates.
 
 Plates use only public-domain or CC BY / CC BY-SA art from Wikimedia Commons. Do not use OpenStax figures: OpenStax A&P 2e is now CC BY-NC-SA 4.0 and its terms forbid feeding the content into AI tools without permission. Existing OpenStax citations in `bones.json` stay as references; verify new atlas facts against StatPearls or other sources.

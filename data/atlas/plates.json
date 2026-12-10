@@ -1215,6 +1215,437 @@
      ]
     ]
    }
+  },
+  {
+   "id": "nrv-brain-base",
+   "system": "nerves",
+   "title": "Brain (underside)",
+   "image": "data/images/wikimedia/brain-inferior.webp",
+   "width": 560,
+   "height": 668,
+   "alt": "Underside of the brain showing the 12 cranial nerves in colour, the pons, medulla and cerebellum.",
+   "credit": "Brain, inferior view: Patrick J. Lynch, medical illustrator; C. Carl Jaffe, MD (Yale University Center for Advanced Instructional Media), CC BY 2.5, via Wikimedia Commons; markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-brain-inferior"
+    }
+   ],
+   "markers": {
+    "nrv-cn-olfactory": [
+     [
+      45,
+      20
+     ]
+    ],
+    "nrv-cn-optic": [
+     [
+      44.5,
+      36
+     ]
+    ],
+    "nrv-cn-oculomotor": [
+     [
+      43.5,
+      43.5
+     ]
+    ],
+    "nrv-cn-trochlear": [
+     [
+      40.5,
+      47.5
+     ]
+    ],
+    "nrv-cn-trigeminal": [
+     [
+      31,
+      46
+     ]
+    ],
+    "nrv-cn-abducens": [
+     [
+      40.5,
+      57
+     ]
+    ],
+    "nrv-cn-facial": [
+     [
+      35,
+      59
+     ]
+    ],
+    "nrv-cn-vestibulocochlear": [
+     [
+      32.5,
+      61.6
+     ]
+    ],
+    "nrv-cn-glossopharyngeal": [
+     [
+      31.5,
+      64.2
+     ]
+    ],
+    "nrv-cn-vagus": [
+     [
+      32.5,
+      66.8
+     ]
+    ],
+    "nrv-cn-accessory": [
+     [
+      37,
+      73
+     ]
+    ],
+    "nrv-cn-hypoglossal": [
+     [
+      40,
+      65.6
+     ]
+    ],
+    "nrv-pons": [
+     [
+      50,
+      53
+     ]
+    ],
+    "nrv-medulla": [
+     [
+      50,
+      70
+     ]
+    ],
+    "nrv-cerebellum": [
+     [
+      24,
+      82
+     ]
+    ],
+    "nrv-cerebrum": [
+     [
+      24,
+      22
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-brain-mid",
+   "system": "nerves",
+   "title": "Brain (midline section)",
+   "image": "data/images/wikimedia/brain-sagittal.webp",
+   "width": 560,
+   "height": 619,
+   "alt": "The brain cut down the middle, showing the cerebrum, thalamus, brainstem, cerebellum and the top of the spinal cord.",
+   "credit": "Brain, sagittal section: Patrick J. Lynch, medical illustrator; C. Carl Jaffe, MD (Yale University Center for Advanced Instructional Media), CC BY 2.5, via Wikimedia Commons; markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-brain-sagittal"
+    }
+   ],
+   "markers": {
+    "nrv-cerebrum": [
+     [
+      30,
+      22
+     ]
+    ],
+    "nrv-diencephalon": [
+     [
+      53,
+      33
+     ]
+    ],
+    "nrv-midbrain": [
+     [
+      55.5,
+      40.5
+     ]
+    ],
+    "nrv-pons": [
+     [
+      49,
+      51
+     ]
+    ],
+    "nrv-medulla": [
+     [
+      53,
+      65
+     ]
+    ],
+    "nrv-brainstem": [
+     [
+      51,
+      58
+     ]
+    ],
+    "nrv-cerebellum": [
+     [
+      76,
+      52
+     ]
+    ],
+    "nrv-spinal-cord": [
+     [
+      53,
+      88
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-sympathetic",
+   "system": "nerves",
+   "title": "Sympathetic chain and plexuses",
+   "image": "data/images/wikimedia/sympathetic-chain.webp",
+   "width": 503,
+   "height": 800,
+   "alt": "Side view of the trunk showing the sympathetic chain beside the spine, the cervical, brachial, lumbar and sacral plexuses, and the nerve plexuses of the organs.",
+   "credit": "Sympathetic chain (Gray's fig. 838): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-838"
+    }
+   ],
+   "markers": {
+    "nrv-sympathetic": [
+     [
+      45.5,
+      45
+     ]
+    ],
+    "nrv-cervical-plexus": [
+     [
+      36,
+      20
+     ]
+    ],
+    "nrv-brachial-plexus": [
+     [
+      38,
+      29
+     ]
+    ],
+    "nrv-intercostal": [
+     [
+      30,
+      45
+     ]
+    ],
+    "nrv-lumbar-plexus": [
+     [
+      37,
+      77
+     ]
+    ],
+    "nrv-sacral-plexus": [
+     [
+      33,
+      88
+     ]
+    ],
+    "nrv-autonomic": [
+     [
+      55,
+      62
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-brachial",
+   "system": "nerves",
+   "title": "Brachial plexus",
+   "image": "data/images/wikimedia/brachial-plexus.webp",
+   "width": 592,
+   "height": 500,
+   "alt": "Dissection of the right side of the neck and shoulder showing the brachial plexus (yellow) passing under the clavicle toward the arm.",
+   "credit": "Brachial plexus (Gray's fig. 808): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-808"
+    }
+   ],
+   "markers": {
+    "nrv-brachial-plexus": [
+     [
+      50.7,
+      46
+     ]
+    ],
+    "nrv-long-thoracic": [
+     [
+      47.5,
+      32
+     ]
+    ],
+    "nrv-dorsal-scapular": [
+     [
+      59,
+      12
+     ]
+    ],
+    "nrv-phrenic": [
+     [
+      69,
+      27
+     ]
+    ],
+    "nrv-suprascapular": [
+     [
+      41.4,
+      54
+     ]
+    ],
+    "nrv-pectoral": [
+     [
+      62.5,
+      78
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-arm-front",
+   "system": "nerves",
+   "title": "Nerves of the arm (front)",
+   "image": "data/images/wikimedia/arm-nerves-front.webp",
+   "width": 524,
+   "height": 1000,
+   "alt": "Front view dissection of the left upper limb showing the musculocutaneous, median, ulnar and radial nerves (yellow) with the brachial artery (red) from shoulder to fingers.",
+   "credit": "Nerves of the left upper extremity (Gray's fig. 816): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-816"
+    }
+   ],
+   "markers": {
+    "nrv-brachial-plexus": [
+     [
+      32,
+      7.5
+     ]
+    ],
+    "nrv-musculocutaneous": [
+     [
+      40.5,
+      15
+     ],
+     [
+      47.5,
+      26
+     ]
+    ],
+    "nrv-median": [
+     [
+      41,
+      22.5
+     ],
+     [
+      45.5,
+      47.5
+     ]
+    ],
+    "nrv-ulnar": [
+     [
+      37.5,
+      34
+     ],
+     [
+      42.5,
+      58
+     ]
+    ],
+    "nrv-radial": [
+     [
+      59,
+      46.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-lumbar",
+   "system": "nerves",
+   "title": "Lumbar plexus",
+   "image": "data/images/wikimedia/lumbar-plexus.webp",
+   "width": 400,
+   "height": 672,
+   "alt": "The back wall of the abdomen with organs removed, showing the lumbar plexus nerves (yellow) coming from the lumbar spine.",
+   "credit": "Lumbar plexus (Gray's fig. 824): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, cropped, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-824"
+    }
+   ],
+   "markers": {
+    "nrv-lumbar-plexus": [
+     [
+      49.3,
+      22.9
+     ]
+    ],
+    "nrv-femoral": [
+     [
+      32.8,
+      58.3
+     ]
+    ],
+    "nrv-sacral-plexus": [
+     [
+      44.0,
+      62.5
+     ]
+    ],
+    "nrv-iliohypogastric": [
+     [
+      92.5,
+      21.6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "nrv-leg-back",
+   "system": "nerves",
+   "title": "Back of the leg",
+   "image": "data/images/wikimedia/leg-nerves-back.webp",
+   "width": 344,
+   "height": 1000,
+   "alt": "Back of the right hip and leg showing the sciatic nerve and its tibial and common fibular branches (yellow).",
+   "credit": "Nerves of the lower limb, back view (Gray's fig. 832): Henry Vandyke Carter, Gray's Anatomy (1918), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-gray-832"
+    }
+   ],
+   "markers": {
+    "nrv-sciatic": [
+     [
+      61,
+      22
+     ]
+    ],
+    "nrv-tibial": [
+     [
+      54,
+      62
+     ]
+    ],
+    "nrv-common-fibular": [
+     [
+      67,
+      52
+     ]
+    ],
+    "nrv-superior-gluteal": [
+     [
+      66,
+      5
+     ]
+    ]
+   }
   }
  ]
 }
