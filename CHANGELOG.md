@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Research agent: `docs/research-agent.md` (the procedure a scheduled or on-demand Claude run follows), `scripts/research_queue.py` (ranks gaps: needs-source items, exam-facts recheck, stale sources, under-target topics) and `research/targets.json` (targets and topic list). The agent only writes research notes and opens PRs; it never edits `data/` or merges.
 - Expansion plan (`docs/expansion-plan.md`): targets of 300 questions, 450 flashcards and 36 diagrams, scaled by exam weight, delivered in five batches.
 - Study notes tab: per-area topics (`topics` in area files) with an embedded diagram each; key facts now sit under the notes.
 - Diagrams tab with a label quiz (labels hidden, tap a marker to reveal; show/hide all). Seven original SVG diagrams: directional terms, body planes, movement terms, endangerment sites, SOAP notes, Swedish strokes, body mechanics (`data/diagrams/`, `data/diagrams.json`, `scripts/make_diagrams.py`).

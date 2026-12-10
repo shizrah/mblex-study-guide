@@ -1,0 +1,66 @@
+# Research agent
+
+The research agent is a Claude Code run that finds the next gap in the study guide, researches it with cited sources, and opens a pull request with a research note for you to review. It never edits `data/` and never merges.
+
+It can run three ways, all following this file:
+
+- **On demand:** in any Claude session on this repo, say "run the research agent" (or use the `mblex-research-agent` skill if you saved it).
+- **On a schedule:** a Claude Code scheduled task that starts a fresh cloud session with the prompt "Follow docs/research-agent.md for one run."
+- **For a specific topic:** "run the research agent on path / cancer-and-oncology".
+
+Change how the agent behaves by editing this file in a PR. The schedule reads it fresh on every run.
+
+## What "agent" means here
+
+There is no separate program running in the background. An agent is a model given a goal, tools and a written procedure, deciding its own next step until the procedure is done. Here the model is Claude, the tools are the Perplexity connector (web search with citations), a page reader, git and the GitHub API, and the procedure is the "One run" section below. `scripts/research_queue.py` is ordinary code that picks the work, so the agent's choice of topic is predictable and you can check it yourself.
+
+## Division of labour
+
+| Step | Who | Writes |
+|---|---|---|
+| Pick the gap | `scripts/research_queue.py` | nothing |
+| Research and verify sources | research agent (Claude + Perplexity connector) | `research/<area>/<date>-<topic>.md` |
+| Review the note | you | PR approval |
+| Apply the note to content | Claude, on request ("apply research note X") | `data/`, `CHANGELOG.md` |
+| Cross-review items | the model that didn't draft them, then you | `reviewedBy`, `status` |
+
+Keeping the agent to `research/` means it can't collide with content work on `data/` in other branches, and nothing reaches the study guide without your review.
+
+## One run
+
+1. **Sync.** Start from the latest `main`. Run `python3 scripts/validate.py`; if it doesn't print `OK`, stop and report that instead of researching.
+2. **Check what's in flight.** List open PRs (`gh api repos/shizrah/mblex-study-guide/pulls?state=open`). Treat any topic slug that appears in an open PR's branch name or changed `research/` files as taken.
+3. **Pick the task.** Run `python3 scripts/research_queue.py --json`. Take the first task that isn't taken. If the run was given a specific area/topic, use that instead. Don't re-research anything listed under `pendingNotes`.
+4. **Research.** Aim for 10 to 20 proposed items on one topic.
+   - Prefer `perplexity_search` restricted to good domains (for example `openstax.org`, `ncbi.nlm.nih.gov`, `medlineplus.gov`, `niams.nih.gov`, `cdc.gov`, `nccih.nih.gov`, `amtamassage.org`, `abmp.com`, `ncbtmb.org`, `fsmtb.org`, state board sites). Use `perplexity_reason` only to summarise what the verified sources say.
+   - Source tiers are in `docs/sources-and-citations.md`. Third-party prep sites are leads only.
+   - Exam logistics (fees, timing, outline, policies) must come from `fsmtb.org`.
+5. **Verify every source.** Open each URL with `perplexity_context` (or a direct fetch) and confirm the page exists and says what the note claims. Drop any source that fails, redirects to something else, or doesn't support the claim. Record the access date as today. Never record a Perplexity answer link as a source.
+6. **Write the note.** Copy `research/_template.md` to `research/<area>/<yyyy-mm-dd>-<topic-slug>.md` (use `exam/` for exam facts). Fill in:
+   - `Researcher: claude (Perplexity connector, research agent)`, `Status: new`, and the queries used.
+   - The Sources table, with ids shaped like those in `data/sources.json`. Reuse an existing id when it's the same page.
+   - Findings in your own words, each with a source id.
+   - Proposed items as JSON with `"id": "NEW"`, `"author": "claude"` and `"status": "draft"` (or `"needs-source"` where support is thin). Follow the writing style in `AGENTS.md`: scenario stems for asmt/eth/ben/prac, 3 or 4 plausible options, a correct answer that stays in scope and is the most conservative safe action.
+   - Corrections to existing items, if the research shows one is wrong.
+   - A short **Cross-check** line: ask `perplexity_ask` to answer each proposed question cold and note any disagreement with the keyed answer.
+7. **Special task kinds.**
+   - `source-items`: find support for the listed item ids; put results in the Corrections table.
+   - `exam-facts`: open the current FSMTB candidate handbook and exam-content page; report only what changed (fees, timing, outline weights, policies) with the page and date. Changes to `data/areas.json` weights need your approval.
+   - `stale-sources`: reopen each listed URL; list which still work, which moved (with the new URL) and which are gone.
+8. **Check.** Run `python3 scripts/validate.py` (it must still print `OK`; the run shouldn't have touched `data/`).
+9. **Open a PR.** Branch `research/<yyyy-mm-dd>-<area>-<topic-slug>`, commit `research: <area> <topic>`, push, and open a PR against `main` titled `research: <area> - <topic title>`. The PR body lists the sources (verified/dropped counts), the number of proposed items, anything disputed or state-specific, and the cross-check result. Assign `shizrah`. Never merge, approve, or push to `main`.
+10. **Report.** End with a three-line summary: topic, PR link, and anything that needs your judgement.
+
+## Limits and safety
+
+- One topic per run. If research turns up more than 20 good items, keep the best 20 and list the rest as follow-up topics in the note.
+- If the Perplexity connector isn't available, stop and say so; don't research from memory.
+- If fewer than two sources verify, still open the PR but mark every proposed item `needs-source` and say so at the top of the PR.
+- Follow the hard rules in `AGENTS.md`: no real or "recalled" MBLEx questions, no textbook passages, no items whose answer has the therapist diagnose, prescribe or manipulate joints.
+- The agent can't spend money, can't sign in to anything, and has no access beyond this repository and the Perplexity connector.
+
+## Tuning
+
+- Targets and the topic list live in `research/targets.json`. Add a topic by adding a `[slug, title]` pair; a topic is "covered" once a research note's filename contains its slug.
+- Stale-source ages and the exam-facts recheck interval are also in `research/targets.json`.
+- `python3 scripts/research_queue.py` with no flags prints the current queue as a table, so you can see what the agent will pick next.
