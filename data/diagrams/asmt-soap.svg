@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>SOAP note sections</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="600" height="400" fill="#fff"/>
+<rect x="15" y="15" width="570" height="82" rx="10" fill="#f7f5f2" stroke="#e3ddd5"/>
+<rect x="15" y="15" width="70" height="82" rx="10" class="acf"/><text x="50" y="67" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">S</text>
+<g class="lbl" data-label="Subjective: what the client reports"><circle class="dot" cx="105" cy="43" r="6"/><text x="115" y="47" text-anchor="start" font-size="15">Subjective: what the client reports</text></g>
+<text x="115" y="75" text-anchor="start" font-size="13" font-weight="400" fill="#555">Example: Client states right shoulder pain is 6/10 when reaching.</text>
+<rect x="15" y="110" width="570" height="82" rx="10" fill="#f7f5f2" stroke="#e3ddd5"/>
+<rect x="15" y="110" width="70" height="82" rx="10" class="acf"/><text x="50" y="162" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">O</text>
+<g class="lbl" data-label="Objective: what you observe, palpate and do"><circle class="dot" cx="105" cy="138" r="6"/><text x="115" y="142" text-anchor="start" font-size="15">Objective: what you observe, palpate and do</text></g>
+<text x="115" y="170" text-anchor="start" font-size="13" font-weight="400" fill="#555">Example: Elevated right shoulder; taut upper trapezius; 50 min Swedish.</text>
+<rect x="15" y="205" width="570" height="82" rx="10" fill="#f7f5f2" stroke="#e3ddd5"/>
+<rect x="15" y="205" width="70" height="82" rx="10" class="acf"/><text x="50" y="257" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">A</text>
+<g class="lbl" data-label="Assessment: changes and response to treatment"><circle class="dot" cx="105" cy="233" r="6"/><text x="115" y="237" text-anchor="start" font-size="15">Assessment: changes and response to treatment</text></g>
+<text x="115" y="265" text-anchor="start" font-size="13" font-weight="400" fill="#555">Example: Pain 3/10 after session; reaching range improved.</text>
+<rect x="15" y="300" width="570" height="82" rx="10" fill="#f7f5f2" stroke="#e3ddd5"/>
+<rect x="15" y="300" width="70" height="82" rx="10" class="acf"/><text x="50" y="352" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">P</text>
+<g class="lbl" data-label="Plan: next steps and self-care"><circle class="dot" cx="105" cy="328" r="6"/><text x="115" y="332" text-anchor="start" font-size="15">Plan: next steps and self-care</text></g>
+<text x="115" y="360" text-anchor="start" font-size="13" font-weight="400" fill="#555">Example: Rebook in 1 week; gentle neck stretches twice daily.</text>
+</svg>

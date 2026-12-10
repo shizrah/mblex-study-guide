@@ -4,7 +4,8 @@
 Standard library only, so it runs anywhere Python 3.9+ is installed.
 
 Errors (exit 1): broken structure, duplicate ids, bad answer index,
-unknown source ids, weights not totalling 100.
+unknown source ids, weights not totalling 100, missing or malformed
+diagrams, diagram references or highlights that don't exist.
 Warnings (exit 0): items still marked needs-source, near-duplicate text.
 
 Usage:
@@ -14,6 +15,7 @@ Usage:
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +63,64 @@ def check_sources(where, item, source_ids):
         warn(f"{where}: needs a source")
 
 
+def check_diagrams(source_ids):
+    """Check data/diagrams.json and each SVG it names. Returns {id: set(labels)}."""
+    path = DATA / "diagrams.json"
+    if not path.exists():
+        return {}
+    reg = load(path) or {"diagrams": []}
+    out = {}
+    for d in reg.get("diagrams", []):
+        did = d.get("id", "?")
+        where = f"diagrams.json {did}"
+        for k in ("id", "area", "title", "file", "alt", "credit", "sources"):
+            if k not in d:
+                err(f"{where}: missing '{k}'")
+        if did in out:
+            err(f"{where}: duplicate diagram id")
+        if not re.fullmatch(r"[a-z]+-[a-z0-9-]+", str(did)) or not str(did).startswith(f"{d.get('area')}-"):
+            err(f"{where}: id should start with its area, e.g. kin-planes")
+        for s in d.get("sources", []):
+            if s.get("id") not in source_ids:
+                err(f"{where}: unknown source id '{s.get('id')}'")
+        f = DATA / d.get("file", "")
+        labels = set()
+        if not f.is_file():
+            err(f"{where}: file {d.get('file')} not found")
+        elif f.suffix == ".svg":
+            try:
+                root = ET.parse(f).getroot()
+            except ET.ParseError as e:
+                err(f"{where}: SVG is not well-formed ({e})")
+            else:
+                if not root.get("viewBox"):
+                    err(f"{where}: SVG needs a viewBox")
+                for g in root.iter("{http://www.w3.org/2000/svg}g"):
+                    if "lbl" in (g.get("class") or "").split():
+                        lab = g.get("data-label")
+                        if not lab:
+                            err(f"{where}: label group without data-label")
+                        elif lab in labels:
+                            err(f"{where}: duplicate label '{lab}'")
+                        labels.add(lab)
+                if not labels:
+                    warn(f"{where}: no labels, so it can't be used for a label quiz")
+        out[did] = labels
+    return out
+
+
+def check_diagram_ref(where, item, diagrams):
+    ref, hl = item.get("diagram"), item.get("highlight")
+    if ref is None:
+        if hl is not None:
+            err(f"{where}: 'highlight' needs a 'diagram'")
+        return
+    if ref not in diagrams:
+        err(f"{where}: unknown diagram '{ref}' (add it to data/diagrams.json)")
+    elif hl is not None and hl not in diagrams[ref]:
+        err(f"{where}: highlight '{hl}' is not a label in diagram '{ref}'")
+
+
 def main():
     strict = "--strict" in sys.argv
     sources = load(DATA / "sources.json") or {"sources": []}
@@ -73,6 +133,8 @@ def main():
             err(f"sources.json: duplicate source id {s['id']}")
         source_ids.add(s.get("id"))
 
+    diagrams = check_diagrams(source_ids)
+
     index = load(DATA / "areas.json")
     if not index:
         return finish(strict)
@@ -81,7 +143,7 @@ def main():
         err(f"areas.json: weights total {total}, expected 100")
 
     seen_ids, seen_text = set(), {}
-    counts = {"facts": 0, "flashcards": 0, "questions": 0}
+    counts = {"topics": 0, "facts": 0, "flashcards": 0, "questions": 0}
     for area in index["areas"]:
         path = DATA / area["file"]
         if not path.exists():
@@ -93,10 +155,10 @@ def main():
         rel = path.relative_to(ROOT)
         if d.get("id") != area["id"]:
             err(f"{rel}: id '{d.get('id')}' does not match areas.json '{area['id']}'")
-        extra = set(d) - {"id", "facts", "flashcards", "questions"}
+        extra = set(d) - {"id", "topics", "facts", "flashcards", "questions"}
         if extra:
             err(f"{rel}: unexpected keys {sorted(extra)}")
-        prefixes = {"facts": "f", "flashcards": "c", "questions": "q"}
+        prefixes = {"topics": "t", "facts": "f", "flashcards": "c", "questions": "q"}
         for kind, letter in prefixes.items():
             for i, item in enumerate(d.get(kind, [])):
                 iid = item.get("id", f"#{i}")
@@ -109,7 +171,13 @@ def main():
                 check_sources(where, item, source_ids)
                 if item.get("status") != "retired":
                     counts[kind] += 1
-                if kind == "facts":
+                check_diagram_ref(where, item, diagrams)
+                if kind == "topics":
+                    text = item.get("title", "")
+                    body = item.get("body")
+                    if not item.get("title") or not isinstance(body, list) or not body or not all(isinstance(b, str) and b.strip() for b in body):
+                        err(f"{where}: topics need a title and a non-empty body list of strings")
+                elif kind == "facts":
                     text = item.get("text", "")
                 elif kind == "flashcards":
                     text = item.get("front", "")
@@ -141,8 +209,8 @@ def main():
                 if k not in p:
                     err(f"study-plan.json: phase missing '{k}'")
 
-    print(f"Content: {counts['facts']} facts, {counts['flashcards']} flashcards, "
-          f"{counts['questions']} questions, {len(source_ids)} sources")
+    print(f"Content: {counts['topics']} topics, {counts['facts']} facts, {counts['flashcards']} flashcards, "
+          f"{counts['questions']} questions, {len(diagrams)} diagrams, {len(source_ids)} sources")
     return finish(strict)
 
 

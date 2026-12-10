@@ -1,0 +1,117 @@
+{
+  "_comment": "Diagram registry. Each entry points to an original SVG in data/diagrams/ (or a licensed image with credit). Labels are <g class=\"lbl\" data-label=\"...\"> groups inside the SVG; the app hides their text for label quizzes and question highlights.",
+  "diagrams": [
+    {
+      "id": "ap-directional",
+      "area": "ap",
+      "title": "Anatomical position and directional terms",
+      "file": "diagrams/ap-directional.svg",
+      "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "directional terms, anatomical position"
+        }
+      ]
+    },
+    {
+      "id": "kin-planes",
+      "area": "kin",
+      "title": "Body planes and the movements in each",
+      "file": "diagrams/kin-planes.svg",
+      "alt": "Figure crossed by the sagittal, frontal and transverse planes, each labelled with its typical movements.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-1-6",
+          "note": "body planes"
+        },
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "planes of movement"
+        }
+      ]
+    },
+    {
+      "id": "kin-movements",
+      "area": "kin",
+      "title": "Movement terms at synovial joints",
+      "file": "diagrams/kin-movements.svg",
+      "alt": "Eight small panels showing flexion and extension, abduction and adduction, rotation, circumduction, dorsiflexion and plantar flexion, inversion and eversion, pronation and supination, and lateral flexion.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-5",
+          "note": "figures 9.12 and 9.13"
+        }
+      ]
+    },
+    {
+      "id": "path-endangerment",
+      "area": "path",
+      "title": "Endangerment sites, front and back",
+      "file": "diagrams/path-endangerment.svg",
+      "alt": "Front and back body outlines with red markers on common endangerment sites.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "sites by location"
+        }
+      ]
+    },
+    {
+      "id": "asmt-soap",
+      "area": "asmt",
+      "title": "SOAP note sections",
+      "file": "diagrams/asmt-soap.svg",
+      "alt": "Four stacked rows for Subjective, Objective, Assessment and Plan, each with an example entry.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        },
+        {
+          "id": "abmp-soap-charting"
+        }
+      ]
+    },
+    {
+      "id": "ben-strokes",
+      "area": "ben",
+      "title": "The five Swedish strokes",
+      "file": "diagrams/ben-strokes.svg",
+      "alt": "Five strips showing the motion pattern of effleurage, petrissage, friction, tapotement and vibration over muscle fibres.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy",
+          "note": "five basic Swedish strokes"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "stroke descriptions"
+        }
+      ]
+    },
+    {
+      "id": "prac-body-mechanics",
+      "area": "prac",
+      "title": "Body mechanics: bow and horse stances",
+      "file": "diagrams/prac-body-mechanics.svg",
+      "alt": "Side view of a therapist in bow stance at the table and front view in horse stance.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "amta-body-mechanics",
+          "note": "stance and table height"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "lunge and squat stances"
+        }
+      ]
+    }
+  ]
+}

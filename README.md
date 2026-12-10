@@ -1,6 +1,6 @@
 # MBLEx Study Guide
 
-An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with key facts, flashcards, quizzes, a timed practice test, progress tracking and a week-by-week study plan.
+An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with study notes, labelled diagrams with label quizzes, key facts, flashcards, quizzes, a timed practice test weighted like the exam, a "review my misses" mode, progress tracking and a week-by-week study plan.
 
 Content is kept in plain JSON so it can grow over time, and the project is set up for a **dual-model workflow**: Perplexity for sourced research, Claude for building and editing.
 
@@ -33,7 +33,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study plan** from December 2026 to April 2027 with the current phase highlighted.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content (v0.1.0): 56 key facts, 78 flashcards, 42 quiz questions across 7 areas.
+Current content: 7 study-note topics, 7 diagrams, 56 key facts, 78 flashcards, 57 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 
@@ -91,7 +91,9 @@ mblex-study-guide/
 │       └── app.js             All app logic; renders whatever is in data/
 ├── data/
 │   ├── areas.json             The 7 areas: name, weight, colour, file
-│   ├── areas/<id>.json        Facts, flashcards, questions per area
+│   ├── areas/<id>.json        Topics, facts, flashcards, questions per area
+│   ├── diagrams.json          Diagram registry (title, alt text, credit, sources)
+│   ├── diagrams/<id>.svg      Original labelled SVG diagrams
 │   ├── sources.json           Citable source registry
 │   ├── study-plan.json        Study plan phases
 │   └── schema/area.schema.json JSON Schema for area files
@@ -136,7 +138,8 @@ Each area file holds three lists. A question looks like this:
 - `answer` is the index of the correct option; the app shuffles options every time.
 - `sources` cites ids from `data/sources.json`.
 - `status` tracks the item's life: `needs-source` → `draft` (cited) → `reviewed` (passed the [review checklist](docs/content-review-checklist.md)). `retired` hides an item without deleting it.
-- Ids are permanent. Your flashcard progress is stored by position for now, so retiring is better than deleting.
+- Ids are permanent. Flashcard progress and missed questions are stored by id, so retire items rather than deleting or renumbering them.
+- Optional `diagram` (an id from `data/diagrams.json`) shows a diagram with a card or question. Add `highlight` (a label's `data-label`) to hide all label text and mark one label, for "which structure is marked?" items.
 
 All 176 items migrated from the original guide start as `needs-source`. Sourcing them is the first job for the dual-model workflow.
 

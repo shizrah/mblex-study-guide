@@ -24,7 +24,13 @@ def main():
         body = json.loads((DATA / a["file"]).read_text(encoding="utf-8"))
         areas.append({**a, **body})
     plan = json.loads((DATA / "study-plan.json").read_text(encoding="utf-8"))
-    payload = json.dumps({"areas": areas, "plan": plan}, ensure_ascii=False, separators=(",", ":"))
+    diagrams = []
+    reg = DATA / "diagrams.json"
+    if reg.exists():
+        for d in json.loads(reg.read_text(encoding="utf-8"))["diagrams"]:
+            svg = (DATA / d["file"]).read_text(encoding="utf-8")
+            diagrams.append({**d, "svg": svg})
+    payload = json.dumps({"areas": areas, "plan": plan, "diagrams": diagrams}, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")

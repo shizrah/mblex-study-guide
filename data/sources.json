@@ -896,6 +896,14 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK83796/",
       "tier": "official",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-9-5",
+      "title": "Anatomy and Physiology 2e, 9.5 Types of Body Movements (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
     }
   ]
 }

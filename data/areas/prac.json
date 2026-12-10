@@ -1,5 +1,30 @@
 {
   "id": "prac",
+  "topics": [
+    {
+      "id": "prac-t01",
+      "title": "Body mechanics",
+      "diagram": "prac-body-mechanics",
+      "body": [
+        "Bow (lunge) stance: one foot forward, one back, facing the direction of the stroke. Use it for long strokes along the table.",
+        "Horse stance: feet wide, knees soft, facing the table. Use it for work directly in front of you, such as petrissage.",
+        "Move from the legs and torso, keep the back straight, keep wrists neutral and lean in with body weight rather than pushing with the arms.",
+        "Table height: AMTA suggests starting at about half your own height, a little higher if you have long legs and lower if you have a long torso. A table that is too low makes you bend and strains the back and wrists."
+      ],
+      "sources": [
+        {
+          "id": "amta-body-mechanics",
+          "note": "table height and stance"
+        },
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "lunge and squat stances, neutral wrists"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "prac-f01",
@@ -437,6 +462,51 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "prac-q007",
+      "stem": "The marked therapist is using which stance?",
+      "diagram": "prac-body-mechanics",
+      "highlight": "Horse stance: work directly in front",
+      "options": [
+        "Horse stance",
+        "Bow (lunge) stance",
+        "Single-leg stance",
+        "Seated stance"
+      ],
+      "answer": 0,
+      "explanation": "In horse stance the feet are wide and the knees soft while facing the table, for work directly in front of the therapist.",
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "squat position facing the table"
+        },
+        {
+          "id": "amta-body-mechanics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q008",
+      "stem": "AMTA suggests what starting point for massage table height?",
+      "options": [
+        "About half the therapist's height",
+        "Level with the therapist's elbows",
+        "As low as it goes",
+        "Level with the therapist's hips"
+      ],
+      "answer": 0,
+      "explanation": "Start at about half your height, then adjust up for longer legs or down for a longer torso. Too low a table increases back bending and wrist extension.",
+      "sources": [
+        {
+          "id": "amta-body-mechanics",
+          "note": "table height"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }
