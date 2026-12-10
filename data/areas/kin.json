@@ -4,50 +4,94 @@
     {
       "id": "kin-f01",
       "text": "Muscle structure outside in: epimysium, fascicle (perimysium), fiber (endomysium), myofibril, sarcomere (actin and myosin).",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-10-2",
+          "note": "mysia, fascicle, sarcomere"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f02",
       "text": "Contractions: isometric (no length change), concentric (shortening), eccentric (lengthening under load).",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap-10-4",
+          "note": "isotonic concentric/eccentric, isometric"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f03",
       "text": "Roles: agonist, antagonist, synergist, fixator.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-1",
+          "note": "prime mover, synergist, fixator, antagonist"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f04",
       "text": "Muscle spindles sense stretch (stretch reflex). Golgi tendon organs sense tension (autogenic inhibition).",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "spindles sense stretch; GTOs sense force; autogenic reflex"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f05",
       "text": "Reciprocal inhibition: contracting the agonist relaxes the antagonist.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "reciprocal inhibition"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f06",
-      "text": "Passive ROM stresses inert tissue (ligament, capsule). Resisted ROM tests contractile tissue (muscle, tendon).",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Passive ROM (client relaxed) shows inert tissue such as ligament and joint capsule. Resisted ROM loads contractile tissue (muscle and tendon).",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive vs resisted ROM"
+        },
+        {
+          "id": "abmp-assessment-biomechanics-2019",
+          "note": "manual resistance loads the muscle"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f07",
       "text": "Synovial joints: hinge, pivot, ball-and-socket, saddle, condyloid, plane.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-4",
+          "note": "six types of synovial joints"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-f08",
       "text": "Rotator cuff (SITS): supraspinatus, infraspinatus, teres minor, subscapularis.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-5",
+          "note": "rotator cuff muscles"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "flashcards": [
@@ -55,85 +99,149 @@
       "id": "kin-c001",
       "front": "Rotator cuff muscles?",
       "back": "SITS: supraspinatus, infraspinatus, teres minor, subscapularis",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-5",
+          "note": "rotator cuff"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c002",
       "front": "Which rotator cuff muscle starts abduction?",
-      "back": "Supraspinatus",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Supraspinatus (first ~15 degrees, then deltoid takes over)",
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "supraspinatus initiates abduction"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c003",
       "front": "Muscle spindle detects?",
       "back": "Change in length and speed of stretch",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "muscle spindles"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c004",
       "front": "Golgi tendon organ detects?",
       "back": "Tension; triggers autogenic inhibition",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "GTO, autogenic reflex"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c005",
       "front": "Reciprocal inhibition?",
       "back": "Contracting the agonist relaxes the antagonist",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "reciprocal inhibition"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c006",
       "front": "Eccentric contraction?",
       "back": "The muscle lengthens while under tension",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap-10-4",
+          "note": "eccentric contraction"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c007",
       "front": "Only quadriceps muscle crossing the hip?",
-      "back": "Rectus femoris",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Rectus femoris (it also helps flex the hip)",
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "rectus femoris accessory hip flexor"
+        },
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "origin AIIS"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c008",
       "front": "Common hamstring origin?",
       "back": "Ischial tuberosity",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "hamstrings arise from ischial tuberosity"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c009",
       "front": "Pes anserinus muscles?",
       "back": "Sartorius, gracilis, semitendinosus",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-femoral-muscles",
+          "note": "pes anserine tendons"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c010",
       "front": "One SCM contracting does what?",
       "back": "Rotates the head to the opposite side and side-bends to the same side",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-scm",
+          "note": "unilateral contraction"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c011",
       "front": "Serratus anterior action?",
       "back": "Protracts the scapula",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-5",
+          "note": "Table 11.8 serratus anterior"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-c012",
       "front": "Example of a saddle joint?",
       "back": "Thumb carpometacarpal joint",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-9-4",
+          "note": "first carpometacarpal is a saddle joint"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "questions": [
@@ -148,8 +256,17 @@
       ],
       "answer": 0,
       "explanation": "The sciatic nerve runs under or through piriformis.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap2e-11-6",
+          "note": "piriformis laterally rotates femur"
+        },
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve exits below or through piriformis"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-q002",
@@ -161,8 +278,13 @@
       ],
       "answer": 0,
       "explanation": "They lengthen under load to control the descent.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openstax-ap-10-4",
+          "note": "eccentric contraction lengthens under load"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-q003",
@@ -175,8 +297,13 @@
       ],
       "answer": 0,
       "explanation": "GTOs sense tension and relax the same muscle.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-muscle-energy",
+          "note": "GTO autogenic reflex"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-q004",
@@ -188,8 +315,13 @@
       ],
       "answer": 0,
       "explanation": "Passive movement loads inert tissue without muscle contraction.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive ROM assesses inert tissue"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-q005",
@@ -202,8 +334,13 @@
       ],
       "answer": 0,
       "explanation": "Iliopsoas is the strongest hip flexor.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-femur",
+          "note": "iliopsoas most powerful hip flexor"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "kin-q006",
@@ -216,8 +353,13 @@
       ],
       "answer": 0,
       "explanation": "Its name says it: it lifts the scapula.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-sc-joint",
+          "note": "elevators: levator scapulae, upper trapezius, rhomboids"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }

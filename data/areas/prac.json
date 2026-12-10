@@ -3,51 +3,138 @@
   "facts": [
     {
       "id": "prac-f01",
-      "text": "Body mechanics: lunge (bow) and horse stances, straight back, stacked joints, power from body weight. Table near knuckle height with arms hanging.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Body mechanics: bow (lunge) stance for long strokes along the table, horse stance for work directly in front of you. Keep joints stacked and lean in with body weight from the core. AMTA suggests starting table height at about half your own height, then adjusting.",
+      "sources": [
+        {
+          "id": "abmp-seated-body-mechanics",
+          "note": "horse vs bow stance"
+        },
+        {
+          "id": "abmp-pour-dont-push",
+          "note": "lunge for long strokes"
+        },
+        {
+          "id": "amta-body-mechanics",
+          "note": "table height; stacked joints; lean from the core"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f02",
       "text": "Wash hands at least 20 seconds before and after each client.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "cdc-handwashing",
+          "note": "scrub for at least 20 seconds"
+        },
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "wash hands before touching a client"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f03",
       "text": "Fresh linens per client; disinfect table and face cradle between clients.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "between clients: table, face cradle, bolster"
+        },
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "item 25: wash all linens between clients"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f04",
-      "text": "Use pump or squeeze dispensers so lubricant isn't contaminated.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Never take lubricant out of its container with your hands; use a dispenser and sanitize it between clients.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "item 26"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f05",
-      "text": "Cleaning removes dirt, disinfection kills most pathogens on surfaces, sterilization kills all microbial life.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Cleaning removes visible soil. Disinfection kills many or all pathogens on surfaces, but not bacterial spores. Sterilization destroys all microbial life.",
+      "sources": [
+        {
+          "id": "cdc-disinfection-terms",
+          "note": "Definition of Terms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f06",
-      "text": "Genitals, gluteal cleft and women's breasts are always draped. Client undresses in private.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Genitals and women's breasts are always draped. Buttocks are uncovered only with the client's permission, one side at a time. The client undresses and dresses in private.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping; Disrobing"
+        },
+        {
+          "id": "amta-appropriate-guidelines",
+          "note": "Nudity and Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f07",
-      "text": "Business forms: sole proprietor, partnership, LLC, corporation. Employee (W-2) vs independent contractor (1099).",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Business forms: sole proprietorship, partnership, LLC, corporation. Employee vs independent contractor depends on behavioral control, financial control and the type of relationship (IRS).",
+      "sources": [
+        {
+          "id": "sba-business-structure"
+        },
+        {
+          "id": "irs-contractor-or-employee",
+          "note": "common law rules"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-f08",
-      "text": "Word parts: -itis inflammation, -algia pain, -osis condition, brady- slow, tachy- fast.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Word parts: -itis inflammation, -algia pain, -osis abnormal condition, brady- slow, tachy- fast.",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology",
+          "note": "1.3 Common Prefixes; 1.5 Common Suffixes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -55,78 +142,170 @@
       "id": "prac-c001",
       "front": "Minimum hand-washing time?",
       "back": "At least 20 seconds with soap and water",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "cdc-handwashing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c002",
       "front": "Disinfection vs sterilization?",
-      "back": "Disinfection kills most pathogens on surfaces; sterilization kills all microbial life",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Disinfection kills many or all pathogens on surfaces but not bacterial spores; sterilization destroys all microbial life",
+      "sources": [
+        {
+          "id": "cdc-disinfection-terms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c003",
       "front": "Why use a pump bottle for lubricant?",
-      "back": "To prevent cross-contamination",
-      "sources": [],
-      "status": "needs-source"
+      "back": "So hands never touch the supply, which prevents cross-contamination",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "item 26"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c004",
       "front": "Areas always draped?",
-      "back": "Genitals, gluteal cleft, women's breasts",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Genitals and women's breasts (buttocks only with permission)",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping; The Breasts"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c005",
       "front": "Table height guideline?",
-      "back": "About knuckle level with arms hanging, adjusted for technique",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Start at about half your own height, then adjust for leg and torso length",
+      "sources": [
+        {
+          "id": "amta-body-mechanics",
+          "note": "Table height"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c006",
       "front": "Lunge (bow) stance is for?",
       "back": "Long strokes along the length of the table",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-pour-dont-push",
+          "note": "The Lunge"
+        },
+        {
+          "id": "abmp-dance-body-mechanics",
+          "note": "The Chassé"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c007",
       "front": "Horse stance is for?",
-      "back": "Strokes across the body, side to side",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Work directly in front of you, including side-to-side strokes",
+      "sources": [
+        {
+          "id": "abmp-dance-body-mechanics",
+          "note": "The Step Touch"
+        },
+        {
+          "id": "abmp-seated-body-mechanics",
+          "note": "horse stance for work directly in front"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c008",
       "front": "Employee vs contractor tax forms?",
-      "back": "Employee W-2; independent contractor 1099",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Employee gets a W-2; independent contractor gets a 1099-NEC",
+      "sources": [
+        {
+          "id": "irs-1099-nec-faq",
+          "note": "W-2 vs 1099-NEC FAQ"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "prac-c009",
       "front": "Standard precautions?",
-      "back": "Treat all blood and body fluids as potentially infectious",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Treat all blood, body fluids, secretions, excretions (except sweat), non-intact skin and mucous membranes as possibly infectious",
+      "sources": [
+        {
+          "id": "cdc-standard-precautions",
+          "note": "III.A Standard Precautions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c010",
       "front": "Suffix -itis? -algia?",
       "back": "-itis inflammation; -algia pain",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openrn-medical-terminology",
+          "note": "1.5 Common Suffixes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-c011",
       "front": "Prefix brady-? tachy-?",
       "back": "brady- slow; tachy- fast",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "openrn-medical-terminology",
+          "note": "1.3 Common Prefixes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -140,8 +319,20 @@
       ],
       "answer": 0,
       "explanation": "The lunge lets you shift weight along the stroke.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-pour-dont-push",
+          "note": "The Lunge"
+        },
+        {
+          "id": "abmp-dance-body-mechanics",
+          "note": "The Chassé"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-q002",
@@ -153,22 +344,38 @@
       ],
       "answer": 0,
       "explanation": "Fingers never touch the supply.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "item 26"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-q003",
       "stem": "Which area must always stay draped?",
       "options": [
-        "The gluteal cleft",
+        "The genitals",
         "The back",
         "The feet",
         "The forearms"
       ],
       "answer": 0,
-      "explanation": "Gluteal cleft, genitals and women's breasts stay covered.",
-      "sources": [],
-      "status": "needs-source"
+      "explanation": "Genitals and women's breasts stay covered; buttocks are uncovered only with permission.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-q004",
@@ -180,8 +387,16 @@
       ],
       "answer": 0,
       "explanation": "Control over how and when you work points to contractor status.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "irs-contractor-or-employee",
+          "note": "behavioral and financial control"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "prac-q005",
@@ -194,21 +409,34 @@
       ],
       "answer": 0,
       "explanation": "Hx = history, Dx = diagnosis, Tx = treatment.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ncbi-nbk36548-abbrev",
+          "note": "hx, dx, tx entries"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "prac-q006",
       "stem": "Disinfecting a massage table:",
       "options": [
-        "Kills most pathogens on the surface",
+        "Kills many pathogens on the surface, but not bacterial spores",
         "Kills all microbial life including spores",
         "Only removes visible dirt"
       ],
       "answer": 0,
-      "explanation": "Killing all microbial life is sterilization.",
-      "sources": [],
-      "status": "needs-source"
+      "explanation": "Killing all microbial life is sterilization; removing visible soil is cleaning.",
+      "sources": [
+        {
+          "id": "cdc-disinfection-terms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }

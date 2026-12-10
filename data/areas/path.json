@@ -3,137 +3,301 @@
   "facts": [
     {
       "id": "path-f01",
-      "text": "General contraindications: fever, contagious illness, suspected DVT, severe uncontrolled hypertension, intoxication, medical emergency.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "General (whole-body) contraindications: fever, acute contagious illness, suspected DVT (deep vein thrombosis), severe uncontrolled hypertension, and a client who appears intoxicated. Many other conditions call for adapting the session rather than refusing it.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: DVT, fever, contagious condition, hypertension"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "acute contagious systemic infection; weigh risks vs benefits"
+        },
+        {
+          "id": "abmp-ethics-iq-3-2017",
+          "note": "refuse a client under the influence of drugs or alcohol"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f02",
-      "text": "Local contraindications: open wounds, burns, acute injury, local infection, rashes, varicose veins, recent surgery sites, undiagnosed lumps.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Local contraindications (avoid the area, massage the rest): open wounds, burns, acute injury, local infection or rash, varicose veins, recent surgery sites, tumor sites.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: open wounds, rash, recent surgery or injury, varicose veins, tumors"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "burns; firm pressure over tumors"
+        },
+        {
+          "id": "abmp-moms-to-be-2015",
+          "note": "avoid local massage to skin irritations"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f03",
-      "text": "DVT red flags: calf pain, heat, redness, swelling. Do not massage; refer right away.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "DVT warning signs: leg pain or tenderness, warmth, redness, swelling, usually on one side. Do not massage the area; refer the client to a healthcare provider right away.",
+      "sources": [
+        {
+          "id": "medlineplus-dvt",
+          "note": "common symptoms"
+        },
+        {
+          "id": "nhlbi-dvt",
+          "note": "symptoms; call a provider right away"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "avoid massage in a limb with DVT"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f04",
-      "text": "Endangerment sites include the neck triangles, axilla, cubital fossa, femoral triangle, popliteal fossa, upper abdomen, kidney area, sciatic notch.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Endangerment sites include the anterior and posterior triangles of the neck, axilla, inner elbow (cubital area), abdomen, kidney area, femoral triangle and popliteal fossa. They are not no-go zones: use broad, flat, light pressure there.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "sites, structures, broad flat light pressure"
+        },
+        {
+          "id": "abmp-endangerment-course",
+          "note": "course outline and objectives"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f05",
       "text": "Sprain = ligament. Strain = muscle or tendon.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "medlineplus-sprains-strains",
+          "note": "definitions"
+        },
+        {
+          "id": "niams-sports-injuries",
+          "note": "sprain, strain"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f06",
-      "text": "Pregnancy: side-lying or semi-reclined in the second half; lying flat can compress the vena cava.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Pregnancy: after about 20 weeks, use side-lying (left side preferred) or a tilted, semi-reclined position. Lying flat on the back can compress the inferior vena cava.",
+      "sources": [
+        {
+          "id": "statpearls-supine-hypotension",
+          "note": "avoid supine after 20 weeks; left lateral or 30-degree tilt"
+        },
+        {
+          "id": "abmp-moms-to-be-2015",
+          "note": "left side-lying"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f07",
-      "text": "Anticoagulants and pain relievers: lighter pressure. Blood pressure meds: sit up and stand slowly.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Anticoagulants: lighter pressure (bruising). Pain relievers: lighter pressure and more check-ins (altered pain feedback). Blood pressure meds: sit up and stand slowly (dizziness).",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "anticoagulants, pain relievers, orthostatic hypotension"
+        },
+        {
+          "id": "abmp-medications-matter-2014",
+          "note": "anticoagulants; position changes with BP meds"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-f08",
       "text": "Spinal cord injury at T6 or above: risk of autonomic dysreflexia.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-autonomic-dysreflexia",
+          "note": "injury at or above T6"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "flashcards": [
     {
       "id": "path-c001",
       "front": "Signs of deep vein thrombosis?",
-      "back": "Calf pain, heat, redness, swelling. No massage; refer immediately",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Leg pain or tenderness, warmth, redness, swelling. Don't massage; refer right away",
+      "sources": [
+        {
+          "id": "medlineplus-dvt",
+          "note": "symptoms"
+        },
+        {
+          "id": "nhlbi-dvt",
+          "note": "symptoms; seek care right away"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c002",
       "front": "Sprain vs strain?",
       "back": "Sprain: ligament. Strain: muscle or tendon",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "medlineplus-sprains-strains",
+          "note": "definitions"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c003",
       "front": "Client on anticoagulants?",
       "back": "Lighter pressure because of bruising risk",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "warfarin, bruising"
+        },
+        {
+          "id": "abmp-medications-matter-2014",
+          "note": "decrease pressure"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c004",
       "front": "Client on blood pressure medication?",
       "back": "Risk of dizziness on standing; sit up and stand slowly",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-medications-matter-2014",
+          "note": "extra care changing positions"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025",
+          "note": "may need help getting off the table"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c005",
       "front": "Client on pain relievers or muscle relaxants?",
       "back": "Reduced pain feedback; lighter pressure and more check-ins",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "altered pain perception, risk of overtreatment"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c006",
       "front": "Client on corticosteroids?",
-      "back": "Thin skin and fragile bones; gentle pressure, avoid injection sites",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Thin skin and easy bruising; gentle pressure, avoid injection sites",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "corticosteroids"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c007",
       "front": "Carpal tunnel syndrome compresses which nerve?",
       "back": "Median nerve",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "niams-carpal-tunnel",
+          "note": "median nerve"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c008",
       "front": "Rheumatoid vs osteoarthritis?",
-      "back": "RA is autoimmune with flare-ups; OA is degenerative wear",
-      "sources": [],
-      "status": "needs-source"
+      "back": "RA is autoimmune and can flare; OA is cartilage breaking down with wear or injury",
+      "sources": [
+        {
+          "id": "niams-rheumatoid-arthritis",
+          "note": "autoimmune; flares"
+        },
+        {
+          "id": "niams-healthy-joints",
+          "note": "OA cartilage breaks down"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c009",
       "front": "Positioning later in pregnancy?",
-      "back": "Side-lying or semi-reclined; avoid lying flat on the back",
-      "sources": [],
-      "status": "needs-source"
+      "back": "After about 20 weeks: side-lying (left preferred) or tilted semi-reclined; avoid lying flat on the back",
+      "sources": [
+        {
+          "id": "statpearls-supine-hypotension",
+          "note": "positioning"
+        },
+        {
+          "id": "abmp-moms-to-be-2015",
+          "note": "left side-lying"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c010",
       "front": "Autonomic dysreflexia risk?",
       "back": "Spinal cord injury at T6 or above",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-autonomic-dysreflexia",
+          "note": "T6 or above"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c011",
       "front": "Endangerment site behind the knee?",
       "back": "Popliteal fossa",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "popliteal fossa"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-c012",
       "front": "Absolute vs local contraindication?",
-      "back": "Absolute: no massage. Local: avoid that area only",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Absolute (general): no massage this session. Local: avoid that area and adapt",
+      "sources": [
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "decisions guided by location"
+        },
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "contraindications vs precautions"
+        }
+      ],
+      "status": "draft"
     }
   ],
   "questions": [
@@ -148,8 +312,21 @@
       ],
       "answer": 0,
       "explanation": "These are DVT red flags; massage could dislodge a clot.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "nhlbi-dvt",
+          "note": "symptoms; seek care right away"
+        },
+        {
+          "id": "medlineplus-dvt",
+          "note": "sitting still for a long time raises risk"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "avoid limb with DVT"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-q002",
@@ -162,8 +339,13 @@
       ],
       "answer": 0,
       "explanation": "Warfarin is an anticoagulant.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "warfarin"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-q003",
@@ -175,9 +357,14 @@
         "Side of the neck"
       ],
       "answer": 0,
-      "explanation": "Femoral artery, vein and nerve pass through it.",
-      "sources": [],
-      "status": "needs-source"
+      "explanation": "Bordered by the inguinal ligament, sartorius and adductor longus; the femoral artery, vein and nerve pass through it.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "femoral triangle"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-q004",
@@ -190,8 +377,17 @@
       ],
       "answer": 0,
       "explanation": "Avoid the area; the rest of the body can be massaged.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "direct pressure over varicose veins"
+        },
+        {
+          "id": "abmp-moms-to-be-2015",
+          "note": "never massage directly on varicose veins"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-q005",
@@ -204,8 +400,13 @@
       ],
       "answer": 0,
       "explanation": "Impetigo is bacterial and contagious.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "medlineplus-impetigo",
+          "note": "bacterial; spreads by contact"
+        }
+      ],
+      "status": "draft"
     },
     {
       "id": "path-q006",
@@ -217,8 +418,17 @@
       ],
       "answer": 0,
       "explanation": "Reduced sensation means the client can't report overwork.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "niddk-peripheral-neuropathy",
+          "note": "loss of feeling; check feet daily"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "diabetic feet; impaired sensation"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }

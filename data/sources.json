@@ -1,15 +1,901 @@
 {
   "_comment": "Source registry. Content items cite sources by id. Add new sources here first. tier: official = FSMTB or a state board; professional = AMTA, ABMP, peer-reviewed or government health sources; textbook = a named massage textbook (give edition and page in the item's citation note); third-party = prep companies, blogs (use only to find leads, never as the sole source for a fact).",
   "sources": [
-    {"id": "fsmtb-handbook-2026", "title": "MBLEx Candidate Handbook 2026 (effective Sept 17, 2026)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-handbook-2025", "title": "MBLEx Handbook 2025 (effective July 2025)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/01/MBLEx_Handbook_2025.pdf", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-faq", "title": "MBLEx FAQs", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-faqs/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-study-tools", "title": "MBLEx Study Tools", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-study-tools/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "fsmtb-exam-content", "title": "Exam Content (job task analysis history)", "publisher": "FSMTB", "url": "https://fsmtb.org/exam-content/", "tier": "official", "accessed": "2026-12-10"},
-    {"id": "abmp-2018-outline-change", "title": "FSMTB Announces Upcoming Changes to MBLEx Content", "publisher": "ABMP", "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "amta-mblex-guide", "title": "Prepare for the MBLEx", "publisher": "AMTA", "url": "https://www.amtamassage.org/mblex-study-guide", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "abmp-exam-coach", "title": "ABMP Exam Coach", "publisher": "ABMP", "url": "https://seven.abmp.com/students/abmp-exam-coach", "tier": "professional", "accessed": "2026-12-10"},
-    {"id": "mea-mblex-2027", "title": "Tips for Passing the 2027 MBLEx", "publisher": "Massage Exam Academy", "url": "https://www.massageexamacademy.com/mblex-2026/", "tier": "third-party", "accessed": "2026-12-10"},
-    {"id": "oep-pass-rate-2026", "title": "MBLEx Pass Rate 2026", "publisher": "Open Exam Prep", "url": "https://open-exam-prep.com/blog/mblex-pass-rate-cat-scoring-2026", "tier": "third-party", "accessed": "2026-12-10"}
+    {
+      "id": "fsmtb-handbook-2026",
+      "title": "MBLEx Candidate Handbook 2026 (effective Sept 17, 2026)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-handbook-2025",
+      "title": "MBLEx Handbook 2025 (effective July 2025)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2026/01/MBLEx_Handbook_2025.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-faq",
+      "title": "MBLEx FAQs",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/mblex-faqs/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-study-tools",
+      "title": "MBLEx Study Tools",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/mblex-study-tools/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-exam-content",
+      "title": "Exam Content (job task analysis history)",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/exam-content/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-2018-outline-change",
+      "title": "FSMTB Announces Upcoming Changes to MBLEx Content",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-mblex-guide",
+      "title": "Prepare for the MBLEx",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/mblex-study-guide",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-exam-coach",
+      "title": "ABMP Exam Coach",
+      "publisher": "ABMP",
+      "url": "https://seven.abmp.com/students/abmp-exam-coach",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "mea-mblex-2027",
+      "title": "Tips for Passing the 2027 MBLEx",
+      "publisher": "Massage Exam Academy",
+      "url": "https://www.massageexamacademy.com/mblex-2026/",
+      "tier": "third-party",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "oep-pass-rate-2026",
+      "title": "MBLEx Pass Rate 2026",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/blog/mblex-pass-rate-cat-scoring-2026",
+      "tier": "third-party",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-content-outline",
+      "title": "MBLEx Content Outline",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2025/12/MBLEx-Content-Outline.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-soap-notes",
+      "title": "Massage Therapy SOAP Notes",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/resources/forms-templates/soap-notes/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-soap-charting",
+      "title": "SOAP Charting (Massage & Bodywork, Jan/Feb 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2021/soap-charting",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-informed-consent",
+      "title": "Informed Consent (Massage & Bodywork, Jan/Feb 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2014/informed-consent",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ma-269-cmr-5",
+      "title": "269 CMR 5.00: Code of Professional Ethics and Standards of Professional Practice",
+      "publisher": "Massachusetts Board of Registration of Massage Therapy",
+      "url": "https://www.mass.gov/doc/269-cmr-5-code-of-professional-ethics-and-standards-of-ethical-practice/download",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "peterson-1997-jospt",
+      "title": "Investigation of the Validity and Reliability of Four Objective Techniques for Measuring Forward Shoulder Posture (JOSPT 1997;25(1):34)",
+      "publisher": "Journal of Orthopaedic & Sports Physical Therapy",
+      "url": "https://www.jospt.org/doi/pdf/10.2519/jospt.1997.25.1.34",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "chang-2023-ucs-review",
+      "title": "Treatment of Upper Crossed Syndrome: A Narrative Systematic Review (Healthcare 2023;11:2328)",
+      "publisher": "MDPI Healthcare via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10454745/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ghaffari-2026-lcs-rct",
+      "title": "NASM-based corrective exercises in women with lower cross syndrome: a randomized clinical trial (PLOS ONE 2026)",
+      "publisher": "PLOS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0337804",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "racgp-2021-gait",
+      "title": "Gait assessment in general practice (Aust J Gen Pract, Nov 2021)",
+      "publisher": "Royal Australian College of General Practitioners",
+      "url": "https://www1.racgp.org.au/ajgp/2021/november/gait-assessment-in-general-practice",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbtmb-code-of-ethics",
+      "title": "Code of Ethics",
+      "publisher": "NCBTMB",
+      "url": "https://ncbtmb.org/code-of-ethics/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbtmb-standards-of-practice",
+      "title": "Standards of Practice",
+      "publisher": "NCBTMB",
+      "url": "https://ncbtmb.org/standards-of-practice/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-code-of-ethics",
+      "title": "ABMP's Code of Ethics for Massage Therapists",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/abmp-s-code-of-ethics-for-massage-therapists",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-transference",
+      "title": "Transference and Countertransference (Massage & Bodywork, Nov/Dec 2018)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2018/transference-and-countertransference",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-sexual-assault-2026",
+      "title": "How Therapists Can Protect Themselves from Sexual Assault (Massage & Bodywork, Autumn 2026)",
+      "publisher": "ABMP / Massage Ethics Council",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2026/how-therapists-can-protect-themselves-from-sexual-assault",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "fsmtb-model-practice-act",
+      "title": "Model Massage Therapy Practice Act",
+      "publisher": "FSMTB",
+      "url": "https://fsmtb.org/wp-content/uploads/2024/03/model_massage_therapy_practice_act.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wi-stat-460",
+      "title": "Wisconsin Statutes ch. 460, Massage Therapy and Bodywork Therapy (460.11-460.12)",
+      "publisher": "Wisconsin Legislature",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/460/12",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "field-2014-massage-review",
+      "title": "Massage Therapy Research Review (Complement Ther Clin Pract 2014;20(4):224)",
+      "publisher": "Tiffany Field, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5467308/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sherman-2006-massage-taxonomy",
+      "title": "Development of a taxonomy to describe massage treatments for musculoskeletal pain (BMC Complement Altern Med 2006)",
+      "publisher": "BMC via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1544351/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hk-common-massage-techniques",
+      "title": "Common massage techniques (book excerpt)",
+      "publisher": "Human Kinetics",
+      "url": "https://us.humankinetics.com/blogs/excerpt/common-massage-techniques",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "aapmr-thermal-modalities",
+      "title": "Therapeutic Modalities - Thermal (PM&R KnowledgeNow)",
+      "publisher": "American Academy of Physical Medicine and Rehabilitation",
+      "url": "https://now.aapmr.org/therapeutic-modalities-thermal/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-ankle-sprain",
+      "title": "Ankle sprain - aftercare",
+      "publisher": "MedlinePlus, U.S. National Library of Medicine",
+      "url": "https://www.medlineplus.gov/ency/patientinstructions/000574.htm",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "physiocan-2010-epa-contraindications",
+      "title": "Electrophysical Agents: Contraindications and Precautions (Physiotherapy Canada 2010)",
+      "publisher": "Physiotherapy Canada via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3031347/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "uw-physical-agents",
+      "title": "Physical Agents (Therapeutic Modalities) Used in Rehabilitation (CME slides, Gilbertson)",
+      "publisher": "University of Washington CME",
+      "url": "https://uw.cloud-cme.com/assets/uw/pdf/6.%20Gilbertson.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "buckley-2009-mld-review",
+      "title": "Systematic Review of Efficacy for Manual Lymphatic Drainage Techniques in Sports Medicine and Rehabilitation (J Man Manip Ther 2009)",
+      "publisher": "JMMT via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2755111/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-myofascial-pain",
+      "title": "Myofascial Pain Syndrome (StatPearls, updated 2025-04-13)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499882/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "brummitt-2008-sports-massage",
+      "title": "The Role of Massage in Sports Performance and Rehabilitation (N Am J Sports Phys Ther 2008)",
+      "publisher": "NAJSPT via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953308/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-post-event",
+      "title": "Finish Strong: Post-Event Sports Massage (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/post-event-sports-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-event-day",
+      "title": "Game Plan: Sports Massage for Athletes on Event Day (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/the-game-plan/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-reflexology",
+      "title": "Reflexology",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/reflexology",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cleveland-reflexology",
+      "title": "Reflexology: What It Is, and Does It Work?",
+      "publisher": "Cleveland Clinic",
+      "url": "https://health.clevelandclinic.org/reflexology",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-handwashing",
+      "title": "About Handwashing (Clean Hands)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/index.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-disinfection-terms",
+      "title": "Guideline for Disinfection and Sterilization in Healthcare Facilities (2008): Definition of Terms",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/introduction-methods-definition-of-terms.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-standard-precautions",
+      "title": "Isolation Precautions, III. Precautions to Prevent Transmission of Infectious Agents",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/precautions.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-body-mechanics",
+      "title": "Work Smarter, Not Harder: Body Mechanics for Massage Therapists (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/work-smarter-not-harder/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-seated-body-mechanics",
+      "title": "Seated Body Mechanics (Massage & Bodywork, Mar/Apr 2022)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2022/seated-body-mechanics-applying-core-principles-movement-when-youre-not-your-feet",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-pour-dont-push",
+      "title": "Pour, Don't Push (Massage & Bodywork, Nov/Dec 2016)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2016/pour-dont-push",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-dance-body-mechanics",
+      "title": "The Dance: Four Steps to Put Your Body Mechanics in Motion (Massage & Bodywork, Jul/Aug 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2019/dance-four-steps-put-your-body-mechanics-motion",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-good-housekeeping",
+      "title": "Good Housekeeping (Massage & Bodywork, Mar/Apr 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2019/good-housekeeping",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-healthy-practice-toolkit",
+      "title": "Toolkit #9: Your Healthy Practice (Standards for Hygiene and Sanitation Checklist)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/members/biz_fit/your_healthy_practice.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-sexual-misconduct-2017",
+      "title": "Massage Therapy and Sexual Misconduct (Massage & Bodywork, Sep/Oct 2017)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2017/massage-therapy-and-sexual-misconduct",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-appropriate-guidelines",
+      "title": "Educating Massage Clients: What's Appropriate and What's Not",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-today/appropriate-guidelines-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-business-structure",
+      "title": "Choose a business structure",
+      "publisher": "U.S. Small Business Administration",
+      "url": "https://legacy.sba.gov/business-guide/launch-your-business/choose-business-structure",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-contractor-or-employee",
+      "title": "Independent contractor (self-employed) or employee?",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openrn-medical-terminology",
+      "title": "Medical Terminology, 2nd ed., Ch. 1 Identifying Word Parts (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607453/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-1099-nec-faq",
+      "title": "Form 1099-NEC and independent contractors (FAQ: W-2 vs 1099-NEC)",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/faqs/small-business-self-employed-other-business/form-1099-nec-and-independent-contractors",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ncbi-nbk36548-abbrev",
+      "title": "Glossary for Evidence Tables (abbreviations: hx, dx, tx)",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK36548/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-endangerment-sites-2020",
+      "title": "Take the Danger Out of Endangerment Sites (Massage & Bodywork, May/June 2020)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2020/take-the-danger-out-of-endangerment-sites",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-endangerment-course",
+      "title": "Taking the Danger Out of Endangerment Sites (CE course outline)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/learn/course/taking-danger-out-endangerment-sites",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-massage-and-medication",
+      "title": "Massage and Medication (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-and-medication/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-medications-matter-2014",
+      "title": "Medications Matter (Massage & Bodywork, July/August 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2014/medications-matter",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-indications-contraindications-2018",
+      "title": "Understanding Indications and Contraindications (Massage & Bodywork, May/June 2018)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2018/understanding-indications-and-contraindications",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-ethics-iq-3-2017",
+      "title": "What's Your Ethics IQ? Part 3 (Massage & Bodywork, March/April 2017)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2017/whats-your-ethics-iq-part-3",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-right-of-refusal-2025",
+      "title": "Right of Refusal: Just Say No (Massage & Bodywork, Autumn 2025)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2025/right-refusal-just-say-no",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-moms-to-be-2015",
+      "title": "Massage for Moms-to-Be (Massage & Bodywork, November/December 2015)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2015/massage-moms-be-0",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ijspt-2018-roller-massage",
+      "title": "Roller Massage: A Commentary on Clinical Standards and Survey of Physical Therapy Professionals, Part 1 (Int J Sports Phys Ther 2018), Tables 1-2",
+      "publisher": "IJSPT via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6088127/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wjm-2001-massage-therapies",
+      "title": "Massage therapies (West J Med 2001;175(3):202), safety section",
+      "publisher": "Vickers, Zollman, Reinish via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1071543/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-dvt",
+      "title": "Deep Vein Thrombosis (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/deepveinthrombosis.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nhlbi-dvt",
+      "title": "Venous Thromboembolism: Deep Vein Thrombosis (DVT)",
+      "publisher": "NHLBI",
+      "url": "https://www.nhlbi.nih.gov/health/deep-vein-thrombosis",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-sprains-strains",
+      "title": "Sprains and Strains (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/sprainsandstrains.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-sports-injuries",
+      "title": "Sports Injuries: types (sprain, strain)",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/sports-injuries",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-supine-hypotension",
+      "title": "Supine Hypotensive Syndrome (Aortocaval Compression in Pregnancy) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430759/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-autonomic-dysreflexia",
+      "title": "Autonomic Dysreflexia (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482434/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-carpal-tunnel",
+      "title": "Carpal Tunnel Syndrome",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/carpal-tunnel-syndrome",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-rheumatoid-arthritis",
+      "title": "Rheumatoid Arthritis",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/rheumatoid-arthritis",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-healthy-joints",
+      "title": "Healthy Joints Matter (osteoarthritis and rheumatoid arthritis)",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/sites/default/files/catalog/files/HealthyJoints.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-impetigo",
+      "title": "Impetigo (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/impetigo.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niddk-peripheral-neuropathy",
+      "title": "Peripheral Neuropathy (diabetic neuropathies)",
+      "publisher": "NIDDK",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies/peripheral-neuropathy",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-10-2",
+      "title": "Anatomy and Physiology 2e, 10.2 Skeletal Muscle (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap-10-4",
+      "title": "Anatomy and Physiology, 10.4 Nervous System Control of Muscle Tension (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/10-4-nervous-system-control-of-muscle-tension",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-1",
+      "title": "Anatomy and Physiology 2e, 11.1 Interactions of Skeletal Muscles (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-9-4",
+      "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-5",
+      "title": "Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-6",
+      "title": "Anatomy and Physiology 2e, 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-rotator-cuff",
+      "title": "Anatomy, Rotator Cuff (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-muscle-energy",
+      "title": "Physiology, Muscle Energy (StatPearls): muscle spindles, Golgi tendon organs, reciprocal inhibition",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559029/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-femoral-muscles",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Femoral Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500008/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-femur",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Femur (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532982/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-thigh-muscles",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482445/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-sciatic-nerve",
+      "title": "Anatomy, Sciatic Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scm",
+      "title": "Anatomy, Head and Neck: Sternocleidomastoid Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532881/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-sc-joint",
+      "title": "Anatomy, Shoulder and Upper Limb, Sternoclavicular Joint (StatPearls): scapular elevators",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537258/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-freedom-in-motion-2021",
+      "title": "Freedom in Motion: Reviving the Use of Joint Movement Techniques (Massage & Bodywork, Nov/Dec 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2021/freedom-motion-reviving-use-joint-movement-techniques",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-assessment-biomechanics-2019",
+      "title": "Understanding Assessment Biomechanics (Massage & Bodywork, Nov/Dec 2019)",
+      "publisher": "Whitney Lowe, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2019/understanding-assessment-biomechanics",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-7-1",
+      "title": "Anatomy and Physiology 2e, 7.1 Divisions of the Skeletal System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-4-1",
+      "title": "Anatomy and Physiology 2e, 4.1 Types of Tissues (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-15-1",
+      "title": "Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-21-1",
+      "title": "Anatomy and Physiology 2e, 21.1 Anatomy of the Lymphatic and Immune Systems (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-1-6",
+      "title": "Anatomy and Physiology 2e, 1.6 Anatomical Terminology (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-5-1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap-20-1",
+      "title": "Anatomy and Physiology, 20.1 Structure and Function of Blood Vessels (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/20-1-structure-and-function-of-blood-vessels",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-pharm-6-4",
+      "title": "Pharmacology, 6.4 Introduction to the Inflammatory Response (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/pharmacology/pages/6-4-introduction-to-the-inflammatory-response-and-anti-inflammatory-drugs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-diaphragm",
+      "title": "Anatomy, Thorax: Diaphragm (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519558/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-wound-healing",
+      "title": "Physiology, Wound Healing (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-wound-assessment",
+      "title": "Wound Assessment (StatPearls): phase timelines",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482198/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "informedhealth-inflammation",
+      "title": "In brief: What is an inflammation? (InformedHealth.org, IQWiG)",
+      "publisher": "IQWiG via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK279298/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "diego-field-moderate-pressure",
+      "title": "Moderate pressure massage elicits a parasympathetic nervous system response (PubMed abstract)",
+      "publisher": "Diego and Field, via PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19283590/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "meier-2020-massage-relaxation",
+      "title": "Standardized massage interventions as protocols for the induction of psychophysiological relaxation (Sci Rep 2020)",
+      "publisher": "Meier et al., via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7479151/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "pmc-2025-abdominal-massage-protocol",
+      "title": "A Primary Care Program Based on Behavioral Reeducation and Abdominal Massage for Chronic Constipation: RCT protocol (2025)",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12677732/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amber-2017-abdominal-massage",
+      "title": "Abdominal massage for neurogenic bowel dysfunction in MS (AMBER trial protocol, Trials 2017)",
+      "publisher": "via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5372315/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "tcm-clin-pharm-2020",
+      "title": "Traditional Chinese Medicine and Clinical Pharmacology (2020), acupuncture section",
+      "publisher": "via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7356495/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-alternative-medicine",
+      "title": "Alternative Medicine (StatPearls): acupuncture, Ayurveda doshas",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538520/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nap-cam-appendix-a",
+      "title": "Complementary and Alternative Medicine in the United States, Appendix A: CAM Therapies, Practices, and Systems (IOM 2005)",
+      "publisher": "National Academies Press via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK83796/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    }
   ]
 }

@@ -3,51 +3,129 @@
   "facts": [
     {
       "id": "asmt-f01",
-      "text": "SOAP notes: Subjective (client report), Objective (your observations and tests), Assessment (results, changes), Plan (next steps, self-care).",
-      "sources": [],
-      "status": "needs-source"
+      "text": "SOAP notes: Subjective (what the client reports), Objective (what you observe, palpate and do), Assessment (progress toward goals, treatment effectiveness), Plan (next steps, self-care).",
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "Assessment Data: functional goals and treatment effectiveness"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f02",
       "text": "Intake covers health history, medications, goals, contraindication screening and informed consent before touch.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ma-269-cmr-5",
+          "note": "5.02(1)-(2), 5.03(4)(a)"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "Obtaining Consent; sample form"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f03",
-      "text": "Ideal plumb line: earlobe, shoulder, greater trochanter, just in front of the knee, in front of the lateral malleolus.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Ideal plumb line (side view): earlobe, shoulder joint, greater trochanter, slightly in front of the knee midline, slightly in front of the lateral malleolus.",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "Introduction, lateral-view plumb line (citing Kendall & McCreary)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f04",
       "text": "Upper crossed: tight pecs, upper traps, levator scapulae; weak deep neck flexors, lower traps, rhomboids.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "chang-2023-ucs-review",
+          "note": "Introduction; table of hypertonic/hypotonic muscles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f05",
       "text": "Lower crossed: tight hip flexors and lumbar erectors; weak abdominals and glutes.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ghaffari-2026-lcs-rct",
+          "note": "Introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f06",
       "text": "Gait has a stance phase and a swing phase; look for asymmetry.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective Data: postural asymmetry, movement patterns"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f07",
-      "text": "Palpation assesses temperature, texture, tone and tenderness.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Palpation assesses tissue texture, tone, temperature and hydration.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective Data: palpation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-f08",
       "text": "Clinical reasoning: rule out contraindications, set goals with the client, choose techniques, reassess, refer out when outside scope.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Client Assessment G. Clinical reasoning"
+        },
+        {
+          "id": "ma-269-cmr-5",
+          "note": "5.02(5) referral beyond scope"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -55,71 +133,149 @@
       "id": "asmt-c001",
       "front": "What does SOAP stand for?",
       "back": "Subjective, Objective, Assessment, Plan",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "amta-soap-notes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c002",
       "front": "What goes in the S section?",
-      "back": "What the client reports: pain level, history, goals",
-      "sources": [],
-      "status": "needs-source"
+      "back": "What the client reports: symptoms, pain level, health history and changes since last session",
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Subjective Data"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c003",
       "front": "What goes in the O section?",
       "back": "What you observe and measure: posture, palpation findings, ROM, techniques used",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective Data; where treatment details go varies by form"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c004",
       "front": "Plumb line landmarks in ideal posture?",
-      "back": "Earlobe, shoulder, greater trochanter, just anterior to the knee, anterior to the lateral malleolus",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Earlobe, shoulder joint, greater trochanter, slightly anterior to the knee, slightly anterior to the lateral malleolus",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral-view plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c005",
       "front": "Upper crossed syndrome?",
       "back": "Tight pecs, upper traps, levator scapulae; weak deep neck flexors, lower traps, rhomboids",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "chang-2023-ucs-review",
+          "note": "table of hypertonic/hypotonic muscles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c006",
       "front": "Lower crossed syndrome?",
       "back": "Tight hip flexors and lumbar erectors; weak abdominals and glutes",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ghaffari-2026-lcs-rct",
+          "note": "Introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c007",
       "front": "Two phases of gait?",
       "back": "Stance and swing",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c008",
-      "front": "Four things palpation assesses?",
-      "back": "Temperature, texture, tone, tenderness",
-      "sources": [],
-      "status": "needs-source"
+      "front": "What four tissue qualities does palpation assess?",
+      "back": "Texture, tone, temperature, hydration",
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective Data: palpation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c009",
       "front": "First step of clinical reasoning?",
       "back": "Rule out contraindications",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Clinical reasoning lists ruling out contraindications first"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-c010",
       "front": "Why reassess after treatment?",
       "back": "To evaluate the response and adjust the treatment plan",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Evaluation of response to previous treatment"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -134,8 +290,16 @@
       ],
       "answer": 0,
       "explanation": "It is the client's own report.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Subjective Data; pain-scale example"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q002",
@@ -147,8 +311,16 @@
       ],
       "answer": 0,
       "explanation": "These are the therapist's observations and findings.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective Data: visual and palpation assessments"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q003",
@@ -161,8 +333,16 @@
       ],
       "answer": 0,
       "explanation": "Upper crossed pattern: tight pecs and upper traps, weak deep neck flexors.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "chang-2023-ucs-review",
+          "note": "postural abnormalities associated with UCS"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q004",
@@ -175,8 +355,20 @@
       ],
       "answer": 0,
       "explanation": "Safety comes before planning.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Clinical reasoning"
+        },
+        {
+          "id": "ma-269-cmr-5",
+          "note": "5.02(1)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q005",
@@ -188,8 +380,16 @@
       ],
       "answer": 0,
       "explanation": "Lower crossed: tight hip flexors and erectors, weak abs and glutes.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "ghaffari-2026-lcs-rct",
+          "note": "Introduction: anterior pelvic tilt"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q006",
@@ -201,8 +401,20 @@
       ],
       "answer": 0,
       "explanation": "Health status and medications change between visits.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Subjective Data: later sessions record changes"
+        },
+        {
+          "id": "ma-269-cmr-5",
+          "note": "5.03(4)(a)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }
