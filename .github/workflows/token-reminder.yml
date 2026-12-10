@@ -26,5 +26,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          HAS_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
+          DEPLOY_CONFIGURED: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
         run: python3 scripts/token_reminder.py

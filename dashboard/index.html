@@ -538,6 +538,7 @@ new IntersectionObserver((es,ob)=>{for(const e of es)if(e.isIntersecting&&firstD
 /* ---------- owner controls (agent-control issues), run log, usage, coverage, deploy token ---------- */
 const DJ={};let CS={pause:[],resume:[],run:[]};
 try{Object.assign(DJ,JSON.parse(localStorage.getItem('agdash-token-v1')||'{}'))}catch(e){}
+const safeRepo=()=>/^[\w.-]+\/[\w.-]+$/.test(REG.repo)?REG.repo:'shizrah/mblex-study-guide';
 const CTL=()=>Object.assign({label:'agent-control',owner:REG.repo.split('/')[0],capPerDay:6,agents:REG.agents.filter(a=>a.schedule).map(a=>a.id)},REG.control||{});
 const agDef=id=>REG.agents.find(a=>a.id===id)||{id,name:id,color:'#868e96'};
 const hasLabel=(i,n)=>(i.labels||[]).some(l=>(l&&l.name||l)===n);
@@ -555,12 +556,12 @@ function issueUrl(cmd,who){
   const body={pause:`Pause ${nm}. Scheduled runs read the open control issues when they start and stop without working while this is open. Close this issue, or press Resume on the dashboard, to undo it.`,
     resume:`Resume ${nm}. The Agent control workflow closes the matching pause issues, then this one.`,
     'run-now':`Run ${nm} at the next free slot: the next scheduled agent run does this job instead of its own (still inside the ${CTL().capPerDay}-runs-a-day cap), then closes this issue with a link to its pull request.`}[cmd];
-  return 'https://github.com/'+REG.repo+'/issues/new?'+new URLSearchParams({title:cmd+': '+who,labels:CTL().label,body:body+'\n\nOpened from the agent dashboard.'});
+  return 'https://github.com/'+safeRepo()+'/issues/new?'+new URLSearchParams({title:cmd+': '+who,labels:CTL().label,body:body+'\n\nOpened from the agent dashboard.'});
 }
 function drawControls(){
   const sel=$('cagent');if(!sel)return;const c=CTL();
   if(!sel.options.length){sel.innerHTML=c.agents.map(id=>`<option value="${esc(id)}">${esc(agDef(id).name)}</option>`).join('');sel.addEventListener('change',drawControls)}
-  const who=sel.value,set=(id,cmd,w)=>{$(id).href=issueUrl(cmd,w)};
+  const who=c.agents.includes(sel.value)?String(c.agents[c.agents.indexOf(sel.value)]):'all',set=(id,cmd,w)=>{$(id).href=issueUrl(cmd,w)};
   set('cpauseall','pause','all');set('cresumeall','resume','all');set('cpause','pause',who);set('cresume','resume',who);set('crun','run-now',who);
   const nm=w=>w==='all'?'all agents':agDef(w).name,cs=CS;let h;
   if(S.issues==null)h='<p class="note">Reading control requests.</p>';
@@ -599,8 +600,8 @@ function plannedRuns(a,b){
   return n;
 }
 function drawUsage(){
-  const svg=$('usechart');if(!svg)return;const c=CTL(),cap=c.capPerDay||6;
-  if(c.runLog)$('runloglink').href='https://github.com/'+REG.repo+'/issues/'+c.runLog;
+  const svg=$('usechart');if(!svg)return;const c=CTL(),cap=Math.max(1,Math.round(Number(c.capPerDay)))||6;
+  const logNo=Math.round(Number(c.runLog))||0;if(logNo>0)$('runloglink').href='https://github.com/'+safeRepo()+'/issues/'+logNo;
   const log=runLog(),first=log.length?Math.min(...log.map(r=>r.s)):Infinity,runs=[...log,...inferredRuns().filter(r=>r.s<first)];
   const d0=new Date(NOW());d0.setHours(0,0,0,0);const days=[];
   for(let i=6;i>=0;i--){const a=new Date(d0);a.setDate(a.getDate()-i);const b=new Date(a);b.setDate(b.getDate()+1);days.push({a:a.getTime(),b:b.getTime(),runs:runs.filter(r=>r.s>=a.getTime()&&r.s<b.getTime())})}
@@ -652,7 +653,7 @@ async function loadToken(){
   }catch(e){if(e.message==='rate')throw e}
 }
 function drawToken(){
-  const box=$('token');if(!box)return;const d=REG.deploy||{},sec=d.tokenSecret||'SITE_DEPLOY_TOKEN',renew=d.renewDays||30;
+  const box=$('token');if(!box)return;const d=REG.deploy||{},sec=String(d.tokenSecret||'SITE_DEPLOY_TOKEN'),renew=Math.round(Number(d.renewDays))||30;
   const last=(S.deps||[]).find(x=>x.status==='completed'&&x.conclusion!=='skipped'),j=last&&DJ[last.id];
   let st='wait',txt='No Deploy site runs yet.';
   if(j){const push=j.steps.find(x=>/push/i.test(x.name)),co=j.steps.find(x=>/site repo/i.test(x.name));

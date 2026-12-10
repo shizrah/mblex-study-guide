@@ -4,11 +4,11 @@
 GitHub doesn't let workflows read a secret's expiry, so the owner records it in
 dashboard/agents.json as deploy.tokenExpires (YYYY-MM-DD). This script keeps one
 open issue labelled `deploy-token` while something needs doing:
-  - the SITE_DEPLOY_TOKEN secret isn't set (env HAS_TOKEN=false),
+  - the SITE_DEPLOY_TOKEN secret isn't set (env DEPLOY_CONFIGURED=false),
   - the token has expired or expires within deploy.renewDays (default 30),
   - the expiry date hasn't been recorded,
 and closes it once none of those is true.
-Env: REPO, GH_TOKEN, HAS_TOKEN. --dry-run prints instead of writing; --today YYYY-MM-DD for tests.
+Env: REPO, GH_TOKEN, DEPLOY_CONFIGURED. --dry-run prints instead of writing; --today YYYY-MM-DD for tests.
 """
 import json
 import os
@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABEL = "deploy-token"
+DEPLOY_VAR = "SITE_DEPLOY_TOKEN"  # the Actions secret this reminder is about (its name only)
 DRY = "--dry-run" in sys.argv
 FOOTER = "\n\n_Deploy token reminder workflow (`.github/workflows/token-reminder.yml`)._"
 
@@ -35,28 +36,28 @@ def gh(*args, data=None):
     return json.loads(out) if out.strip() else {}
 
 
-def problem(dep, has_token, today):
+def problem(dep, configured, today):
     """(title, body) for what needs doing, or None when all is well."""
-    secret, renew, exp = dep.get("tokenSecret", "SITE_DEPLOY_TOKEN"), int(dep.get("renewDays", 30)), dep.get("tokenExpires")
+    renew, exp = int(dep.get("renewDays", 30)), dep.get("tokenExpires")
     steps = ("Steps: [docs/site-deploy.md](../blob/main/docs/site-deploy.md#one-time-setup-the-deploy-token-owner-only). "
              "Then put the new expiry date in `deploy.tokenExpires` in [dashboard/agents.json](../edit/main/dashboard/agents.json).")
-    if not has_token:
-        return (f"Set the {secret} secret so merges reach the live site",
-                f"`{secret}` isn't set in this repo, so the Deploy site workflow skips the push and the live site only "
+    if not configured:
+        return (f"Set the {DEPLOY_VAR} secret so merges reach the live site",
+                f"`{DEPLOY_VAR}` isn't set in this repo, so the Deploy site workflow skips the push and the live site only "
                 f"changes when someone deploys by hand.\n\n{steps}")
     if not exp:
         return ("Record when the site deploy token expires",
-                f"`{secret}` is set, but its expiry date isn't recorded, so nothing can remind you before it stops "
+                f"`{DEPLOY_VAR}` is set, but its expiry date isn't recorded, so nothing can remind you before it stops "
                 "working. Find the date under GitHub **Settings → Developer settings → Personal access tokens → "
                 "Fine-grained tokens → mblex site deploy**, and put it in `deploy.tokenExpires` "
                 "([edit dashboard/agents.json](../edit/main/dashboard/agents.json)), as `YYYY-MM-DD`.")
     left = (date.fromisoformat(exp) - today).days
     if left < 0:
         return (f"The site deploy token expired on {exp}",
-                f"`{secret}` expired on {exp}, so site deploys now fail. Generate a new token and update the secret.\n\n{steps}")
+                f"`{DEPLOY_VAR}` expired on {exp}, so site deploys now fail. Generate a new token and update the secret.\n\n{steps}")
     if left <= renew:
         return (f"Renew the site deploy token before {exp}",
-                f"`{secret}` expires on {exp}, in {left} day{'s' if left != 1 else ''}. After that, merges stop reaching "
+                f"`{DEPLOY_VAR}` expires on {exp}, in {left} day{'s' if left != 1 else ''}. After that, merges stop reaching "
                 f"the live site. Regenerate the token (or make a new one) and update the secret.\n\n{steps}")
     return None
 
@@ -64,7 +65,8 @@ def problem(dep, has_token, today):
 def main():
     reg = json.loads((ROOT / "dashboard" / "agents.json").read_text(encoding="utf-8"))
     today = date.fromisoformat(sys.argv[sys.argv.index("--today") + 1]) if "--today" in sys.argv else date.today()
-    found = problem(reg.get("deploy", {}), os.environ.get("HAS_TOKEN") == "true", today)
+    found = problem(reg.get("deploy", {}), os.environ.get("DEPLOY_CONFIGURED") == "true", today)
+    found = (str(found[0]), str(found[1])) if found else None
     repo = os.environ["REPO"]
     open_issues = [i for i in gh(f"repos/{repo}/issues?state=open&labels={LABEL}&per_page=50") if "pull_request" not in i]
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
