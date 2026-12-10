@@ -97,6 +97,7 @@ mblex-study-guide/
 │   ├── sources.json           Citable source registry
 │   ├── study-plan.json        Study plan phases
 │   └── schema/area.schema.json JSON Schema for area files
+├── dashboard/                 Live agent dashboard + agent registry (docs/agent-dashboard.md)
 ├── research/                  Research notes (Perplexity) → become content
 │   ├── README.md
 │   └── _template.md
@@ -185,6 +186,7 @@ The validator checks JSON structure, id format and uniqueness, answer indexes, o
 
 - **Claude artifact:** the existing artifact (https://claude.ai/artifact/THUg1b31wS4D4rCUSrB5Mx) was the v0.1.0 source. To update it, run the build and ask Claude to publish `dist/mblex-study-guide.html` as a new version.
 - **GitHub Pages:** works from `index.html` with no build. Pages on a **private** repo needs a paid GitHub plan (Pro or higher); on Free you'd have to make the repo public first.
+- **Agent dashboard:** a live view of the agents' pull requests, checks and deploys at https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/ (see `docs/agent-dashboard.md`).
 - **Offline:** copy `dist/mblex-study-guide.html` to any device. Fonts fall back to system fonts without internet.
 
 ## Roadmap

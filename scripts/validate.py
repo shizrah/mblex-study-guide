@@ -107,8 +107,8 @@ def check_diagrams(source_ids):
                     href = el.get("href") or el.get("{http://www.w3.org/1999/xlink}href") or ""
                     if href.startswith("data/images/") and not (ROOT / href).is_file():
                         err(f"{where}: image {href} not found")
-                    elif not href.startswith("data/images/"):
-                        err(f"{where}: images must live in data/images/ (got '{href[:40]}')")
+                    elif not href.startswith(("data/images/", "data:image/")):
+                        err(f"{where}: image href must be data/images/... or a data:image URI (got '{href[:40]}')")
                 steps = d.get("steps")
                 if steps is not None:
                     if not (isinstance(steps, list) and 2 <= len(steps) <= 8 and all(isinstance(x, str) and x.strip() for x in steps)):

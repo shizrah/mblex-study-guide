@@ -569,6 +569,16 @@ css = RM % (".an-ra .ra-p,.an-ra .ra-p2{animation:rap 1.6s linear infinite}@keyf
             ".an-ra.st4 .ra-leg{transform-origin:392px 340px;animation:ral 1.6s ease-in-out infinite}@keyframes ral{0%,55%,100%{transform:rotate(0)}75%{transform:rotate(-22deg)}}")
 D["kin-reflex-arc"] = svg(950, 440, "\n".join(b), "Stretch (deep tendon) reflex arc", steps=4, css=css, cls="an-ra")
 
+# Diagrams the illustrator agent has redrawn in a realistic style are maintained
+# by hand (see docs/agents/illustrator.md); never overwrite them from here.
+import json
+_reg = Path(__file__).resolve().parent.parent / "data" / "diagrams.json"
+KEEP = {d["id"] for d in json.loads(_reg.read_text(encoding="utf-8"))["diagrams"]
+        if d.get("style") == "realistic"} if _reg.exists() else set()
+written = 0
 for k, v in D.items():
+    if k in KEEP:
+        continue
     (OUT / f"{k}.svg").write_text(v, encoding="utf-8")
-print("wrote", len(D))
+    written += 1
+print("wrote", written, "skipped (realistic, hand-maintained):", len(KEEP & set(D)))

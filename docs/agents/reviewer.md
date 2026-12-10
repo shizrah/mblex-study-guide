@@ -1,0 +1,29 @@
+# Reviewer agent
+
+Reviews a batch of draft items so they can move to `reviewed`. Follows the shared rules in [`README.md`](README.md).
+
+## Who can review what
+
+`docs/content-review-checklist.md` says the reviewer must not be the model that drafted the item. This agent is Claude using the Perplexity connector, so:
+
+- Items with `author` other than `claude` (for example `perplexity` or a person): Claude reviews them; set `reviewedBy: "claude"`.
+- Items with `author: "claude"`: the independent check comes from Perplexity. Ask `perplexity_ask` the question cold, without the key or the explanation, and confirm the cited source supports the keyed answer. Set `reviewedBy: "perplexity"` only if Perplexity's answer matches the key and the source check passes.
+- An item that already has a `reviewedBy` from an earlier source check still needs this full checklist before it becomes `reviewed`; keep that `reviewedBy` if it is still correct.
+
+The owner remains the final reviewer; `reviewed` means "passed the checklist", not "guaranteed correct".
+
+## One run
+
+1. Sync with `main`; validate must print `OK`. Check open PRs and collect busy areas.
+2. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 20 items.
+3. For each item, open its cited source(s) and go through every relevant line of `docs/content-review-checklist.md`.
+   - **Pass:** set `status: "reviewed"`, `reviewedBy` per the rules above, `reviewedOn` = today.
+   - **Small fix** (wording, a weak distractor, an unclear explanation, a missing abbreviation expansion): fix it, then pass it. A fix that changes the keyed answer is not small.
+   - **Wrong or unsupported:** leave `draft`, or set `needs-source` if the source doesn't support it, and record why. Never change a keyed answer without a source that says so; if you do change it, list it in the PR body under "Answer changes".
+4. Write `research/reviews/<yyyy-mm-dd>-<area>.md`: a table of item id, result (passed / fixed / flagged), and a one-line reason, plus any Perplexity disagreements.
+5. Validate, build, smoke test, `CHANGELOG.md` line, PR titled `review: <area> <n> items`, merge per the shared policy.
+
+## Limits
+
+- 20 items per run, one area per run.
+- Don't add new items; flag gaps in the review note for the researcher instead.
