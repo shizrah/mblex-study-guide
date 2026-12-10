@@ -129,3 +129,23 @@ figure.dg>svg,figure.at-fig>svg{touch-action:pan-x pan-y}
 figure.zoomed>svg{touch-action:none;cursor:grab}
 figure.zoomed.panning>svg{cursor:grabbing}
 figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
+/* find it: tap the named structure on the bare diagram */
+.tq{margin:0 0 10px}
+.tqf{margin:-6px 0 16px;min-height:1.5em}
+.tqf p{margin:0 0 4px}
+.tq p{margin:0 0 4px}
+.tq-q{font-size:19px;font-weight:600}
+.tqf .why{margin-top:0}
+.dg.tap{padding-top:50px}
+.dg.tap>svg{cursor:crosshair}
+.dg.tap .lbl{visibility:hidden}
+.dg.tap .lbl.show{visibility:visible}
+.dg.tap .lbl.nol text{fill:#8c1d16}
+.dg .reg{fill:none;stroke:none;pointer-events:none}
+.dg.tap .tt{fill:transparent;stroke:none;pointer-events:all;outline:none}
+.dg.tap .tgt .tt{pointer-events:none}
+.dg.tap .tgt .tt.rg{pointer-events:all}
+.dg.tap .tt:focus-visible{stroke:#1d4ed8;stroke-width:3;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.dg.tap .tt.on{fill-opacity:1;fill:color-mix(in srgb,var(--c,#1d7a46) 22%,transparent);stroke:var(--c,#1d7a46);stroke-width:4;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+.dg.tap .tt.no{fill-opacity:1;fill:rgba(179,38,30,.12);stroke:#b3261e;stroke-width:3;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:no-preference){.dg.tap .tt.on{animation:tqin .5s cubic-bezier(.2,.7,.3,1)}@keyframes tqin{from{stroke-width:12;stroke-opacity:.2}}}

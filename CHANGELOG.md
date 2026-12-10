@@ -8,6 +8,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added
+- Diagrams tab: new **Find it** mode. The labels disappear and the app asks "Tap the axilla"; tap the structure on the diagram itself. A wrong tap names what you hit, "show me" reveals the answer, and the right structure is ringed after each question. Hit areas use the diagram's `reg` outlines, copied above the art so overlapping artwork can't swallow a tap, with a small nearest-point allowance for fingers; diagrams without outlines fall back to the nearest label point. The zoom bar no longer covers the art in this mode. The smoke test covers it. Works with zoom and pan, by keyboard (Tab to each spot, Enter), and saves the best score per diagram in this browser.
 - Nine more realistic diagrams finish the illustrator backlog: contraction types, rotator cuff, synovial joint types (animated), pitting edema grades, clean/sanitize/disinfect/sterilize, autonomic balance, breathing, DVT warning signs and boundary types. Labels checked against StatPearls, CDC, NHLBI, Open RN and NCBTMB; four sources added. Each label has a Find it hit area.
 
 ### Added
