@@ -15,7 +15,7 @@ The owner remains the final reviewer; `reviewed` means "passed the checklist", n
 ## One run
 
 1. Sync with `main`; validate must print `OK`. Check open PRs and collect busy areas.
-2. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 20 items.
+2. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 40 items. **If it returns nothing, report "nothing to review" and stop at once.**
 3. For each item, open its cited source(s) and go through every relevant line of `docs/content-review-checklist.md`.
    - **Pass:** set `status: "reviewed"`, `reviewedBy` per the rules above, `reviewedOn` = today.
    - **Small fix** (wording, a weak distractor, an unclear explanation, a missing abbreviation expansion): fix it, then pass it. A fix that changes the keyed answer is not small.
@@ -25,5 +25,5 @@ The owner remains the final reviewer; `reviewed` means "passed the checklist", n
 
 ## Limits
 
-- 20 items per run, one area per run.
+- Up to 40 items per run, one area per run.
 - Don't add new items; flag gaps in the review note for the researcher instead.
