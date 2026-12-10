@@ -2,7 +2,7 @@
 
 The builder agent (`docs/agents/builder.md`) takes the first unchecked item, builds it, and ticks it in the same PR. Add, remove or reorder items freely. Keep each item small enough for one PR.
 
-- [ ] Zoom and pan for diagrams (pinch, scroll wheel, buttons, keyboard), so detailed realistic art is readable on phones.
+- [x] Zoom and pan for diagrams (pinch, scroll wheel, buttons, keyboard), so detailed realistic art is readable on phones.
 - [ ] Tap-a-structure quiz: "Tap the supraspinatus" on a realistic diagram, with hit areas that follow the structure's outline and the right answer outlined afterwards.
 - [ ] Interactive body map: a realistic front and back figure (from the illustrator's realistic diagrams) where tapping a region shows its muscles, endangerment sites and related flashcards.
 - [ ] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
@@ -17,3 +17,4 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Print view: study notes and flashcards per area in a clean printable layout.
 - [ ] Export and import progress as a JSON file, so progress can move between devices.
 - [ ] Keyboard shortcuts for flashcards and quizzes (space to flip, 1 to 4 to answer, arrow keys to move).
+- [ ] Zoom follow-ups: a full-screen view for diagrams and atlas plates on phones, and a "zoom to marker" button in atlas quizzes so the asked structure is framed automatically.
