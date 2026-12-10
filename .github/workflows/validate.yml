@@ -18,6 +18,11 @@ jobs:
           python-version: "3.12"
       - name: Validate data
         run: python3 scripts/validate.py
+      - name: Agent queues still run
+        # Catches schema drift in docs/agents/*.json or research/ that would crash a scheduled agent.
+        run: |
+          python3 scripts/agent_queue.py status
+          python3 scripts/research_queue.py --json > /dev/null
       - name: Build single-file guide
         run: python3 scripts/build.py
       - uses: actions/setup-node@v4
