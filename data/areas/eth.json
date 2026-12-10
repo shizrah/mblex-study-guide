@@ -1,6 +1,234 @@
 {
   "id": "eth",
-  "topics": [],
+  "topics": [
+    {
+      "id": "eth-t01",
+      "title": "Ethical principles",
+      "body": [
+        "Beneficence: act in the client's best interest.",
+        "Nonmaleficence: do no harm. Screen for contraindications and adapt or refer.",
+        "Autonomy: respect the client's right to decide what happens to their body, including the right to refuse, modify or stop treatment at any time.",
+        "Justice: treat every client fairly and equitably, without discrimination.",
+        "Codes of ethics (NCBTMB, ABMP, AMTA) and state laws turn these principles into specific rules."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XI, XVI, VIII"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "do no harm; inherent worth"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t02",
+      "title": "Professional boundaries",
+      "diagram": "eth-boundaries",
+      "body": [
+        "A boundary is a limit that protects each person in the relationship.",
+        "Physical: touch only with consent, drape to protect privacy, never touch the genitals.",
+        "Emotional: listen with compassion but don't counsel, psychoanalyze or share your own problems.",
+        "Sexual: no sexual conduct of any kind with a client, consensual or not.",
+        "Financial: disclose fees in advance and refuse gifts meant to influence your decisions.",
+        "Informational: keep client information confidential and ask only for what's relevant."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: boundary; III(c); IV(k); VI(a), VI(d)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XII, XIV, XVII"
+        },
+        {
+          "id": "abmp-transference",
+          "note": "avoid psychoanalyzing clients"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t03",
+      "title": "The therapeutic relationship",
+      "diagram": "eth-transference",
+      "body": [
+        "The relationship exists to support the client's goals. It rests on trust, respect, safety, empathy and clear boundaries.",
+        "Power differential: the client is undressed, lying down and trusting, so the therapist holds more power and is always responsible for boundaries.",
+        "Transference: the client projects feelings about someone else, often an authority figure, onto the therapist, for example a crush or unexpected anger.",
+        "Countertransference: the therapist's own unresolved feelings affect how they treat the client, for example disliking a client who reminds them of someone.",
+        "Both are normal. Recognize them, stay professional and non-judgmental, and don't take them personally or act on them."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: therapeutic relationship, transference; V(b), V(c)"
+        },
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "responsibility for the relationship"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t04",
+      "title": "Dual relationships",
+      "body": [
+        "A dual relationship is any second role with a client: friend, relative, business partner, employer or romantic partner.",
+        "Avoid dual relationships that could impair judgment or lead to exploitation. Bartering and treating friends need clear agreements and extra care.",
+        "Never exploit the relationship for personal gain, and avoid conflicts of interest."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: dual relationships; V(b), V(d); IV(f)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XV"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t05",
+      "title": "Preventing sexual misconduct",
+      "body": [
+        "Sexual conduct with a client is never allowed, even if the client consents. NCBTMB extends this to at least six months after the professional relationship ends.",
+        "Sexual misconduct includes much more than contact: sexual jokes, flirting, comments about the client's body and failing to protect privacy while they undress.",
+        "If a client starts sexual behavior, stop and restate the purpose of the session. End the session if it continues, and document what happened.",
+        "Advertising must never use sexual or provocative language or images."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(a), VI(b); glossary: sexual activity; IV(h)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XIV"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t06",
+      "title": "Scope of practice and referral",
+      "diagram": "eth-scope-flow",
+      "body": [
+        "Scope of practice is what your license and training allow. It is set by state law and varies by state.",
+        "Massage therapists don't diagnose. Describe what you notice and refer to a licensed health care provider.",
+        "Represent your training honestly and offer only services you are qualified to perform.",
+        "Refer whenever a client needs care beyond your training or beyond what massage can offer."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(k), I(l), V(a); glossary: scope of practice"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "II, III, IV"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "therapists do not diagnose"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t07",
+      "title": "Confidentiality and records",
+      "diagram": "eth-confidentiality",
+      "body": [
+        "Keep the client's identity and information private in conversation, records and advertising.",
+        "Share it only when the client asks in writing, when it is medically necessary, or when the law requires it.",
+        "Get written permission from a legal guardian for minors and clients who can't consent.",
+        "NCBTMB requires client files to be kept securely for at least four years and disposed of securely. State rules may differ.",
+        "HIPAA applies only to covered entities, such as health care providers who send standard transactions like claims electronically."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(a)-(e)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX"
+        },
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t08",
+      "title": "Laws, licensure and the board",
+      "body": [
+        "Massage laws exist to protect the health, safety and welfare of the public, not the profession.",
+        "The state board evaluates applicants, uses the licensing exam to check entry-level competence, issues and renews licenses, sets standards and disciplines licensees.",
+        "Renewal usually requires continuing education.",
+        "Grounds for discipline include violating the practice act, certain criminal convictions, practicing while impaired, and breaching exam security, such as sharing exam questions."
+      ],
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "legislative declaration; Sections 201, 210, 304-305; grounds for discipline"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-t09",
+      "title": "Business ethics and communication",
+      "body": [
+        "Advertise honestly and accurately, and represent your credentials truthfully.",
+        "Tell clients your fees before the session and make financial arrangements clear in advance.",
+        "Don't refuse service based on disability, ethnicity, gender identity, sexual orientation, religion, or social or economic status.",
+        "You may refuse or end a session for just cause: an abusive or intoxicated client, a safety risk, or a request that isn't safe or appropriate.",
+        "Use professional verbal, nonverbal and written communication, and don't speak badly of colleagues."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(d), I(o), IV(d)-(l), V(h), V(i)"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "inherent worth; honesty in business"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ],
   "facts": [
     {
       "id": "eth-f01",
@@ -346,6 +574,538 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-c011",
+      "front": "Beneficence?",
+      "back": "Acting in the client's best interest",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c012",
+      "front": "Nonmaleficence?",
+      "back": "Do no harm",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c013",
+      "front": "Autonomy?",
+      "back": "The client's right to make their own decisions, including to refuse or stop treatment",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c014",
+      "front": "Justice (in ethics)?",
+      "back": "Treating all clients fairly and equitably",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c015",
+      "front": "Define a boundary.",
+      "back": "A limit that separates one person from another and protects each person's integrity",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c016",
+      "front": "Five types of boundaries?",
+      "back": "Physical, emotional, sexual, financial, informational",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c017",
+      "front": "Example of an emotional boundary violation?",
+      "back": "Counseling or psychoanalyzing a client, or sharing your own problems",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c018",
+      "front": "Example of a financial boundary?",
+      "back": "Disclosing fees before the session; refusing gifts meant to influence you",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c019",
+      "front": "Why is the client vulnerable in massage?",
+      "back": "They are undressed, lying down and trusting the therapist",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(b); glossary: sexual misconduct (power differential)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c020",
+      "front": "Example of transference?",
+      "back": "A client develops a crush on the therapist or reacts to them like a parent",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c021",
+      "front": "Example of countertransference?",
+      "back": "The therapist dislikes a client who reminds them of someone from their past",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c022",
+      "front": "How to handle transference?",
+      "back": "Stay professional and non-judgmental; don't take it personally or act on it",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c023",
+      "front": "Who must recognize and limit transference effects?",
+      "back": "The therapist",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(c)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c024",
+      "front": "Examples of dual relationships?",
+      "back": "Friend, relative, business partner, employer or romantic partner who is also a client",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c025",
+      "front": "NCBTMB: sexual relationship after care ends?",
+      "back": "Not for at least 6 months after the therapeutic relationship ends",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c026",
+      "front": "Is consensual sexual contact with a client allowed?",
+      "back": "No, never",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c027",
+      "front": "Examples of sexual misconduct besides touch?",
+      "back": "Sexual jokes, flirting, comments about the body, not protecting privacy while undressing",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: sexual activity"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c028",
+      "front": "Client initiates sexual behavior. Steps?",
+      "back": "Stop, clarify the purpose of the session, end it if it continues, document",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(b)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c029",
+      "front": "Who sets scope of practice?",
+      "back": "State law and the profession; it varies by state",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: scope of practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c030",
+      "front": "When should a therapist refer?",
+      "back": "When the client needs care beyond the therapist's training or beyond what massage offers",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c031",
+      "front": "Can you offer a technique you weren't trained in?",
+      "back": "No; provide only services you're qualified to perform",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c032",
+      "front": "NCBTMB minimum time to keep client files?",
+      "back": "4 years after the therapeutic relationship ends",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(d)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c033",
+      "front": "Consent for a minor's records or treatment?",
+      "back": "Prior written permission from a legal guardian",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(b)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c034",
+      "front": "Who must follow HIPAA?",
+      "back": "Covered entities: health plans, clearinghouses, and providers who send standard transactions electronically",
+      "sources": [
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c035",
+      "front": "Can you mention a client by name in an ad or testimonial?",
+      "back": "Only with the client's written request or permission",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c036",
+      "front": "Purpose of a massage practice act?",
+      "back": "Protect the health, safety and welfare of the public",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c037",
+      "front": "Three jobs of the state board?",
+      "back": "Evaluate applicants, issue and renew licenses, enforce standards and discipline",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c038",
+      "front": "Sharing remembered exam questions online is?",
+      "back": "A breach of exam security and grounds for discipline",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c039",
+      "front": "When must fees be disclosed?",
+      "back": "In advance of the session",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(k)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c040",
+      "front": "Can a therapist refuse service?",
+      "back": "Yes, for just cause, such as an abusive or intoxicated client or an unsafe request, but never to discriminate",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(h), V(i)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XIII, VIII"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c041",
+      "front": "Acceptable advertising?",
+      "back": "Honest, accurate, dignified; never sexual or provocative",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(g), IV(h)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c042",
+      "front": "Gift a client offers in return for a referral?",
+      "back": "Refuse it: gifts meant to influence referrals or decisions are not allowed",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c043",
+      "front": "Practicing after drinking alcohol?",
+      "back": "Not allowed; never practice under the influence",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(g)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c044",
+      "front": "A colleague acts unethically. NCBTMB says?",
+      "back": "Report it to the proper regulatory body",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "II(d)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c045",
+      "front": "Can a client change their mind after signing consent?",
+      "back": "Yes; they may refuse, modify or stop treatment at any time",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c046",
+      "front": "Professional dress?",
+      "back": "Clean, modest and professional",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(g)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c047",
+      "front": "Speaking badly of another therapist to a client?",
+      "back": "Unprofessional; don't falsely impugn colleagues",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(o)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c048",
+      "front": "What information may you ask for at intake?",
+      "back": "Only what's relevant to the professional relationship",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(c)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c049",
+      "front": "Discrimination in accepting clients?",
+      "back": "Not allowed: don't refuse service based on identity, disability, religion or status",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c050",
+      "front": "Massage board protects whom?",
+      "back": "The public",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -489,6 +1249,895 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-q007",
+      "stem": "A client declines abdominal massage that the therapist planned. Which principle should guide the therapist?",
+      "options": [
+        "Autonomy",
+        "Beneficence",
+        "Justice",
+        "Fidelity to the plan"
+      ],
+      "answer": 0,
+      "explanation": "Autonomy means respecting the client's right to decide what happens to their body, including declining part of a session.",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q008",
+      "stem": "A therapist screens a new client for contraindications before massage. Which principle does this mainly serve?",
+      "options": [
+        "Nonmaleficence",
+        "Justice",
+        "Autonomy",
+        "Veracity"
+      ],
+      "answer": 0,
+      "explanation": "Screening protects the client from harm: nonmaleficence.",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "commitment to do no harm"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q009",
+      "stem": "Charging every client the same posted rate regardless of who they are reflects:",
+      "options": [
+        "Justice",
+        "Beneficence",
+        "Nonmaleficence",
+        "Autonomy"
+      ],
+      "answer": 0,
+      "explanation": "Justice means treating all clients fairly and equitably.",
+      "sources": [
+        {
+          "id": "statpearls-medical-ethics",
+          "note": "four principles"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q010",
+      "stem": "A client tells the therapist about marriage problems and asks for advice. Best response?",
+      "options": [
+        "Listen kindly, then suggest a counselor if they want support",
+        "Give detailed advice on what to do",
+        "Share the therapist's own marriage problems",
+        "Tell the client to stop talking"
+      ],
+      "answer": 0,
+      "explanation": "Counseling is outside massage scope; listen with compassion and refer.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(l), V(a)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q011",
+      "stem": "Which is an informational boundary?",
+      "options": [
+        "Asking only for health information relevant to the session",
+        "Using a face cradle cover",
+        "Charging a cancellation fee",
+        "Wearing clean clothes"
+      ],
+      "answer": 0,
+      "explanation": "Informational boundaries protect client information and limit what is collected to what's relevant.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(c)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q012",
+      "stem": "Which is a financial boundary violation?",
+      "options": [
+        "Accepting an expensive gift meant to secure a referral",
+        "Posting fees on the website",
+        "Collecting payment after the session as agreed",
+        "Offering a gift certificate for sale"
+      ],
+      "answer": 0,
+      "explanation": "Gifts intended to influence referrals or decisions must be refused.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q013",
+      "stem": "Which boundary type is the one shown at the marker?",
+      "options": [
+        "Financial",
+        "Informational",
+        "Emotional",
+        "Physical"
+      ],
+      "answer": 0,
+      "explanation": "Financial boundaries cover fees set in advance and refusing gifts that could influence you.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(k)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XVII"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "eth-boundaries",
+      "highlight": "Financial"
+    },
+    {
+      "id": "eth-q014",
+      "stem": "Why is the therapist responsible for maintaining boundaries?",
+      "options": [
+        "The therapist holds more power in the relationship",
+        "The client pays for the session",
+        "The client might forget the rules",
+        "State law requires clients to sign a contract"
+      ],
+      "answer": 0,
+      "explanation": "The power differential puts responsibility on the therapist.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(b)"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "relationship is my responsibility"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q015",
+      "stem": "A client becomes angry at the therapist in the same way they react to a strict parent. This is:",
+      "options": [
+        "Transference",
+        "Countertransference",
+        "A dual relationship",
+        "Scope creep"
+      ],
+      "answer": 0,
+      "explanation": "Transference is the client projecting feelings about someone else, often an authority figure, onto the therapist.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q016",
+      "stem": "A therapist feels instant dislike for a new client who reminds them of a former boss. This is:",
+      "options": [
+        "Countertransference",
+        "Transference",
+        "Projection by the client",
+        "A boundary crossing by the client"
+      ],
+      "answer": 0,
+      "explanation": "Countertransference is the therapist's own unresolved feelings affecting the relationship.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q017",
+      "stem": "What is the best way to handle a client's transference?",
+      "options": [
+        "Stay professional and non-judgmental and keep boundaries clear",
+        "Confront the client about their childhood",
+        "Return the client's feelings",
+        "Refuse to see the client again immediately"
+      ],
+      "answer": 0,
+      "explanation": "Transference is normal; respond with professionalism and compassion without acting on it or analyzing the client.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q018",
+      "stem": "Which arrow is marked on the diagram?",
+      "options": [
+        "Transference",
+        "Countertransference",
+        "Power differential",
+        "Informed consent"
+      ],
+      "answer": 0,
+      "explanation": "The arrow from client to therapist shows transference: the client projecting feelings onto the therapist.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "eth-transference",
+      "highlight": "Transference"
+    },
+    {
+      "id": "eth-q019",
+      "stem": "A therapist's close friend asks to become a regular client. What is the main ethical concern?",
+      "options": [
+        "A dual relationship that could affect judgment",
+        "The friend may pay late",
+        "The friend may want a discount",
+        "There is no concern"
+      ],
+      "answer": 0,
+      "explanation": "Dual relationships can blur roles and impair professional judgment; they need clear agreements or avoidance.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(d); glossary: dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q020",
+      "stem": "A client offers to fix the therapist's car in exchange for massage. This is:",
+      "options": [
+        "A dual relationship that needs careful handling",
+        "Always required by law",
+        "A form of transference",
+        "Standard practice with no risks"
+      ],
+      "answer": 0,
+      "explanation": "Bartering creates a second, business relationship with the client.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: dual relationships"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q021",
+      "stem": "Under the NCBTMB Code of Ethics, a sexual relationship with a former client is prohibited for at least how long after care ends?",
+      "options": [
+        "6 months",
+        "1 month",
+        "2 years",
+        "There is no waiting period"
+      ],
+      "answer": 0,
+      "explanation": "NCBTMB sets a minimum of six months; some states and codes are stricter.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q022",
+      "stem": "A client initiates sexual behavior during a session. What should the therapist do first?",
+      "options": [
+        "Stop and clarify the purpose of the session",
+        "Ignore it and continue",
+        "Laugh it off",
+        "Leave the client alone without saying anything"
+      ],
+      "answer": 0,
+      "explanation": "NCBTMB says interrupt therapy and clarify the purpose; end the session if it continues, then document.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(b)"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q023",
+      "stem": "After the therapist restates the boundary, the client continues sexual comments. Next step?",
+      "options": [
+        "End the session and document it",
+        "Continue with lighter pressure",
+        "Lower the lights",
+        "Charge an extra fee"
+      ],
+      "answer": 0,
+      "explanation": "The session must end if sexual conduct continues; document what happened.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "VI(b)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q024",
+      "stem": "Which counts as sexual misconduct even without touching?",
+      "options": [
+        "Making sexual jokes with a client",
+        "Explaining draping before the session",
+        "Asking about pressure preference",
+        "Leaving the room while the client undresses"
+      ],
+      "answer": 0,
+      "explanation": "Sexual joking, flirting and similar behavior sexualize the relationship.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: sexual activity"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q025",
+      "stem": "A client with a sore knee asks the therapist to adjust (crack) the joint. Best response?",
+      "options": [
+        "Decline, explain it's outside their scope, and suggest the appropriate provider",
+        "Perform a quick manipulation",
+        "Ask the client to sign a waiver first",
+        "Have the client watch a video and try it"
+      ],
+      "answer": 0,
+      "explanation": "Offer only services you're trained and licensed to perform; refer for the rest.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "II, IV"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(k), I(l)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q026",
+      "stem": "A client asks whether they should stop taking a prescribed medication. Best response?",
+      "options": [
+        "Advise them to ask their prescriber",
+        "Tell them to stop if they feel fine",
+        "Recommend an herbal replacement",
+        "Tell them to halve the dose"
+      ],
+      "answer": 0,
+      "explanation": "Medication decisions are outside massage scope; refer to the prescriber.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(k), I(l)"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "refer when indicated"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q027",
+      "stem": "Scope of practice for massage therapists is defined mainly by:",
+      "options": [
+        "State law and regulation",
+        "The therapist's personal preference",
+        "The client's request",
+        "The employer's menu of services"
+      ],
+      "answer": 0,
+      "explanation": "Scope is set by the profession and limited by regulatory bodies, so it differs by state.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "glossary: scope of practice"
+        },
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "Section 104"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q028",
+      "stem": "A therapist took a weekend introduction to a technique. Can they advertise as a specialist in it?",
+      "options": [
+        "No; represent training and credentials honestly",
+        "Yes, any training counts",
+        "Yes, if clients ask for it",
+        "Only on social media"
+      ],
+      "answer": 0,
+      "explanation": "Codes require honest representation of qualifications.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "II"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(e)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q029",
+      "stem": "The client's insurance adjuster calls asking about the client's sessions. The therapist should:",
+      "options": [
+        "Share nothing without the client's written authorization",
+        "Give a brief summary",
+        "Confirm only the dates",
+        "Send the full file"
+      ],
+      "answer": 0,
+      "explanation": "Disclosure needs the client's written request unless medically necessary or required by law.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(a)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q030",
+      "stem": "Which is an exception to client confidentiality?",
+      "options": [
+        "Disclosure required by law, such as a court order",
+        "A friend of the client asks",
+        "Another client is curious",
+        "The therapist wants advice on social media"
+      ],
+      "answer": 0,
+      "explanation": "Information may be shared when the client asks in writing, when medically necessary, or when the law requires it.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(a)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q031",
+      "stem": "Under NCBTMB standards, client files must be kept for at least:",
+      "options": [
+        "4 years after the relationship ends",
+        "6 months",
+        "1 year",
+        "Forever"
+      ],
+      "answer": 0,
+      "explanation": "NCBTMB: retain files securely for at least four years from the end of the therapeutic relationship; check state law too.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(d)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q032",
+      "stem": "Which massage practice must follow HIPAA?",
+      "options": [
+        "One that bills health plans electronically",
+        "Every massage practice",
+        "Only spa-based practices",
+        "None, ever"
+      ],
+      "answer": 0,
+      "explanation": "HIPAA applies to covered entities, including providers who send standard transactions such as claims electronically.",
+      "sources": [
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q033",
+      "stem": "A therapist wants to post a client's glowing review with the client's full name. What is required?",
+      "options": [
+        "The client's written permission",
+        "Nothing; reviews are public",
+        "A verbal mention at the next session",
+        "Approval from the state board"
+      ],
+      "answer": 0,
+      "explanation": "Client identity is confidential in advertising unless the client requests disclosure in writing.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "IX"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q034",
+      "stem": "The main purpose of a massage therapy practice act is to:",
+      "options": [
+        "Protect the health, safety and welfare of the public",
+        "Protect therapists from competition",
+        "Set prices for massage",
+        "Promote massage schools"
+      ],
+      "answer": 0,
+      "explanation": "The Model Practice Act states public protection is its purpose.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q035",
+      "stem": "Which is a function of a state massage board?",
+      "options": [
+        "Issuing and renewing licenses",
+        "Setting the therapist's fees",
+        "Choosing clients for therapists",
+        "Selling liability insurance"
+      ],
+      "answer": 0,
+      "explanation": "Boards evaluate applicants, issue and renew licenses, set standards and discipline licensees.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "Section 210"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q036",
+      "stem": "A candidate posts questions they remember from the MBLEx online. This is:",
+      "options": [
+        "A breach of exam security and grounds for discipline",
+        "Allowed after passing",
+        "Allowed if the questions are paraphrased",
+        "A helpful study practice"
+      ],
+      "answer": 0,
+      "explanation": "Disseminating exam questions violates exam security and is grounds for discipline.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "grounds for discipline (12)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q037",
+      "stem": "License renewal in most states requires:",
+      "options": [
+        "Continuing education",
+        "Retaking the MBLEx",
+        "A new massage school diploma",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Boards set continuing education requirements for renewal.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "Sections 304-305"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q038",
+      "stem": "When should a client learn the session fee?",
+      "options": [
+        "Before the session",
+        "After the session",
+        "Only if they ask",
+        "On their credit card statement"
+      ],
+      "answer": 0,
+      "explanation": "Fees should be disclosed and financial arrangements made in advance.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(k), IV(l)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q039",
+      "stem": "Which advertisement is ethical?",
+      "options": [
+        "Accurate description of services, training and fees",
+        "A suggestive photo to attract clients",
+        "A claim that massage cures disease",
+        "A fake credential to stand out"
+      ],
+      "answer": 0,
+      "explanation": "Advertising must be honest, accurate and never sexual or misleading.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "IV(d), IV(g), IV(h)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q040",
+      "stem": "A client arrives clearly intoxicated. The therapist should:",
+      "options": [
+        "Decline to provide the session",
+        "Use lighter pressure",
+        "Give a shorter session",
+        "Have the client drink water and proceed"
+      ],
+      "answer": 0,
+      "explanation": "Therapists may refuse or end service for a client under the influence.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(h)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q041",
+      "stem": "A therapist refuses to book a client because of the client's religion. This violates:",
+      "options": [
+        "The duty not to discriminate",
+        "Scope of practice",
+        "Confidentiality",
+        "Informed consent"
+      ],
+      "answer": 0,
+      "explanation": "Codes forbid refusing service based on religion, ethnicity, disability, gender identity and similar characteristics.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q042",
+      "stem": "A client who was rear-ended this morning asks for deep neck work before seeing a doctor. Best action?",
+      "options": [
+        "Decline neck work and suggest a medical evaluation first",
+        "Do deep work to prevent stiffness",
+        "Work only with heat",
+        "Proceed if the client signs a waiver"
+      ],
+      "answer": 0,
+      "explanation": "When a request may be unsafe, err on the side of caution and refer.",
+      "sources": [
+        {
+          "id": "abmp-right-of-refusal-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q043",
+      "stem": "A therapist sees a colleague perform an unethical act. NCBTMB standards say to:",
+      "options": [
+        "Report it to the proper regulatory body",
+        "Ignore it",
+        "Confront the colleague in front of clients",
+        "Post about it online"
+      ],
+      "answer": 0,
+      "explanation": "NCBTMB certificants must report evidence of unethical, incompetent or illegal acts to the regulatory body.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "II(d)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q044",
+      "stem": "A client mentions another therapist in town did a poor job. The best response is to:",
+      "options": [
+        "Stay neutral and focus on this client's needs",
+        "Agree and criticize the other therapist",
+        "Share gossip about that therapist",
+        "Call the other therapist to complain"
+      ],
+      "answer": 0,
+      "explanation": "Don't falsely impugn colleagues; keep communication professional.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(d), I(o)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q045",
+      "stem": "Which is the therapist's right of refusal?",
+      "options": [
+        "Declining a client or request for just and reasonable cause",
+        "Refusing clients of a certain ethnicity",
+        "Refusing to refund any payment",
+        "Refusing to follow state law"
+      ],
+      "answer": 0,
+      "explanation": "Therapists may refuse treatment for just cause, never to discriminate.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XIII"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q046",
+      "stem": "A therapist takes prescribed medication that makes them drowsy. They should:",
+      "options": [
+        "Not practice while impaired",
+        "Practice but use lighter pressure",
+        "Ask clients if they mind",
+        "Take a double dose of coffee and proceed"
+      ],
+      "answer": 0,
+      "explanation": "Practicing while impaired is prohibited; only non-impairing prescribed medication is acceptable.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(g)"
+        },
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "grounds for discipline (8)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q047",
+      "stem": "Which question is appropriate on an intake form?",
+      "options": [
+        "Current medications and health conditions",
+        "Annual income",
+        "Political affiliation",
+        "Relationship history"
+      ],
+      "answer": 0,
+      "explanation": "Ask only for information relevant to the professional relationship.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(c)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q048",
+      "stem": "Which step in the scope decision is marked?",
+      "options": [
+        "No or unsure: don't do it",
+        "Yes: proceed",
+        "Client request or finding",
+        "Is it within your scope, training and state law?"
+      ],
+      "answer": 0,
+      "explanation": "When a request is outside scope, training or law, or you're unsure, don't do it: explain and refer.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(k), I(l)"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "eth-scope-flow",
+      "highlight": "No or unsure: don't do it"
     }
   ]
 }

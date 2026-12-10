@@ -329,6 +329,68 @@ for i, (t, how, what) in enumerate(cols):
 b.append(cap(15, 290, "Blue hand = the therapist. If a movement reproduces the client's pain, the tissues it loads are likely involved.", anchor="start"))
 D["asmt-rom"] = svg(790, 305, "\n".join(b), "Active, passive and resisted range of motion")
 
+# ---- Batch 2b: Ethics ----
+# Boundary types around the therapeutic relationship
+b = []
+b.append('<circle cx="390" cy="230" r="78" class="acf" fill-opacity=".14"/><circle cx="390" cy="230" r="78" fill="none" class="acs" stroke-width="2"/>')
+b.append(cap(390, 225, "Therapeutic", 15, weight="700", fill="#222") + cap(390, 245, "relationship", 15, weight="700", fill="#222"))
+items = [("Physical", "touch, draping, personal space", 390, 52, "middle"),
+         ("Emotional", "listen; don't counsel or overshare", 640, 150, "start"),
+         ("Sexual", "never, in any form", 600, 370, "start"),
+         ("Financial", "fees set in advance; no gifts to influence", 240, 370, "end"),
+         ("Informational", "confidentiality; ask only what's relevant", 210, 150, "end")]
+import math
+for t, sub, x, y, an in items:
+    b.append(f'<line x1="390" y1="230" x2="{x}" y2="{y}" stroke="#bbb" stroke-dasharray="4 4"/>')
+for t, sub, x, y, an in items:
+    b.append(lbl(t, x, y, anchor=an, size=15, sub=sub, sdx=(10 if an == "start" else -10 if an == "end" else 0), sdy=(22 if an != "middle" else 20)))
+b.append(cap(20, 440, "The therapist holds more power in the relationship, so keeping every boundary is the therapist's job.", anchor="start"))
+D["eth-boundaries"] = svg(960, 455, "\n".join(b), "Types of professional boundaries", dx=80)
+
+# Power differential and transference
+b = []
+b.append('<rect x="80" y="250" width="140" height="60" rx="8" fill="#e8e2da"/>')
+b.append(f'<circle cx="150" cy="120" r="24" fill="{SKIN}"/><rect x="120" y="148" width="60" height="100" rx="18" class="acf"/>')
+b.append(f'<circle cx="610" cy="200" r="24" fill="{SKIN}"/><rect x="580" y="228" width="60" height="82" rx="18" fill="#9bb7c9"/>')
+b.append('<line x1="20" y1="310" x2="740" y2="310" stroke="#ccc"/>')
+b.append(lbl("Therapist", 150, 32, anchor="middle", size=15, sub="more power; responsible for boundaries", sdy=20))
+b.append(lbl("Client", 610, 112, anchor="middle", size=15, sub="vulnerable: undressed, trusting", sdy=20))
+b.append('<path d="M580,205 C480,150 300,140 200,160" fill="none" stroke="#2b59c3" stroke-width="3"/><path d="M200,160 l13,-8 l-1,15 z" fill="#2b59c3"/>')
+b.append('<path d="M190,215 C300,260 470,265 572,255" fill="none" class="acs" stroke-width="3"/><path d="M572,255 l-13,-7 l2,14 z" class="acf"/>')
+b.append(lbl("Transference", 390, 76, anchor="middle", size=14, sub="client projects feelings onto the therapist", sdy=20))
+b.append(lbl("Countertransference", 390, 268, anchor="middle", size=14, sub="therapist's own feelings affect the relationship", sdy=20))
+b.append(cap(20, 360, "Both are normal. Recognize them, stay professional and non-judgmental, and never act on them.", anchor="start"))
+D["eth-transference"] = svg(760, 375, "\n".join(b), "Power differential, transference and countertransference")
+
+# Scope-of-practice decision flow
+b = []
+def node(x, y, w, h, text, sub=None, fill="#f7f5f2"):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="#d9d2c8"/>'
+            + lbl(text, x + w / 2, y + 26, anchor="middle", size=14, sub=sub, sdy=20).replace(f'y="{y+26+20+4}"', f'y="{y+48}"'))
+b.append(node(250, 15, 300, 70, "Client request or finding", "a technique, advice, or a symptom"))
+b.append(node(230, 120, 340, 80, "Is it within your scope, training and state law?", "and safe for this client today?"))
+b.append(node(20, 250, 330, 90, "Yes: proceed", "informed consent, check in, document", fill="#e3f1e8"))
+b.append(node(450, 250, 330, 90, "No or unsure: don't do it", "explain kindly and refer to a provider", fill="#f6e1df"))
+b += [arrow(400, 86, 400, 116), arrow(300, 202, 200, 246), arrow(500, 202, 600, 246)]
+b.append(cap(400, 372, "Massage therapists don't diagnose. Scope differs by state, so check your board's rules, and refer when a client needs more than massage.", 12))
+D["eth-scope-flow"] = svg(800, 385, "\n".join(b), "Scope of practice decision")
+
+# Confidentiality
+b = []
+b.append('<rect x="290" y="20" width="220" height="80" rx="12" class="acf" fill-opacity=".14" stroke="#999"/>')
+b.append(cap(400, 55, "Client information", 16, weight="700", fill="#222") + cap(400, 78, "identity, health history, notes", 12))
+b.append(cap(400, 128, "Kept private, in conversation, records and advertising, unless:", 14, weight="600", fill="#333"))
+for i, (t, sub) in enumerate([("The client asks in writing", "a signed release names who gets what"),
+                               ("It is medically necessary", "e.g. emergency care"),
+                               ("The law requires it", "e.g. a court order, mandated reports")]):
+    x = 20 + i * 260
+    b.append(f'<rect x="{x}" y="165" width="240" height="90" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
+    b.append(lbl(t, x + 120, 195, anchor="middle", size=14, sub=sub, sdy=24).replace('y="219"', 'y="221"'))
+    b.append(arrow(400, 138, x + 120, 162, w=2))
+b.append(lbl("Records: store securely; NCBTMB says keep at least 4 years, then dispose securely", 20, 290, anchor="start", size=13))
+b.append(lbl("HIPAA applies only to covered entities, such as providers who bill health plans electronically", 20, 320, anchor="start", size=13))
+D["eth-confidentiality"] = svg(800, 340, "\n".join(b), "Confidentiality and its exceptions")
+
 for k, v in D.items():
     (OUT / f"{k}.svg").write_text(v, encoding="utf-8")
 print("wrote", len(D))

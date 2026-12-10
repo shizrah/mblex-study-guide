@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 375" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Power differential, transference and countertransference</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="760" height="375" fill="#fff"/>
+<rect x="80" y="250" width="140" height="60" rx="8" fill="#e8e2da"/>
+<circle cx="150" cy="120" r="24" fill="#ead7c5"/><rect x="120" y="148" width="60" height="100" rx="18" class="acf"/>
+<circle cx="610" cy="200" r="24" fill="#ead7c5"/><rect x="580" y="228" width="60" height="82" rx="18" fill="#9bb7c9"/>
+<line x1="20" y1="310" x2="740" y2="310" stroke="#ccc"/>
+<g class="lbl" data-label="Therapist"><circle class="dot" cx="150" cy="32" r="6"/><text x="150" y="56" text-anchor="middle" font-size="15">Therapist</text><text class="sub" x="150" y="76" text-anchor="middle" font-size="12" font-weight="400" fill="#555">more power; responsible for boundaries</text></g>
+<g class="lbl" data-label="Client"><circle class="dot" cx="610" cy="112" r="6"/><text x="610" y="136" text-anchor="middle" font-size="15">Client</text><text class="sub" x="610" y="156" text-anchor="middle" font-size="12" font-weight="400" fill="#555">vulnerable: undressed, trusting</text></g>
+<path d="M580,205 C480,150 300,140 200,160" fill="none" stroke="#2b59c3" stroke-width="3"/><path d="M200,160 l13,-8 l-1,15 z" fill="#2b59c3"/>
+<path d="M190,215 C300,260 470,265 572,255" fill="none" class="acs" stroke-width="3"/><path d="M572,255 l-13,-7 l2,14 z" class="acf"/>
+<g class="lbl" data-label="Transference"><circle class="dot" cx="390" cy="76" r="6"/><text x="390" y="100" text-anchor="middle" font-size="14">Transference</text><text class="sub" x="390" y="120" text-anchor="middle" font-size="12" font-weight="400" fill="#555">client projects feelings onto the therapist</text></g>
+<g class="lbl" data-label="Countertransference"><circle class="dot" cx="390" cy="268" r="6"/><text x="390" y="292" text-anchor="middle" font-size="14">Countertransference</text><text class="sub" x="390" y="312" text-anchor="middle" font-size="12" font-weight="400" fill="#555">therapist's own feelings affect the relationship</text></g>
+<text x="20" y="360" text-anchor="start" font-size="12" font-weight="400" fill="#555">Both are normal. Recognize them, stay professional and non-judgmental, and never act on them.</text>
+</svg>

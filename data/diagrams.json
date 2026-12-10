@@ -198,6 +198,80 @@
           "note": "movement reproducing pain"
         }
       ]
+    },
+    {
+      "id": "eth-boundaries",
+      "area": "eth",
+      "title": "Types of professional boundaries",
+      "file": "diagrams/eth-boundaries.svg",
+      "alt": "The therapeutic relationship in the center, surrounded by physical, emotional, sexual, financial and informational boundaries.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "XII, XIV, XVI, XVII"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III, IV, V, VI"
+        }
+      ]
+    },
+    {
+      "id": "eth-transference",
+      "area": "eth",
+      "title": "Power differential, transference and countertransference",
+      "file": "diagrams/eth-transference.svg",
+      "alt": "A therapist standing higher than a client, with an arrow from client to therapist for transference and from therapist to client for countertransference.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "V(b), V(c); glossary"
+        }
+      ]
+    },
+    {
+      "id": "eth-scope-flow",
+      "area": "eth",
+      "title": "Scope of practice decision",
+      "file": "diagrams/eth-scope-flow.svg",
+      "alt": "Flowchart: a client request or finding leads to the question whether it is within scope, training and state law; yes leads to proceed with consent, no or unsure leads to refer.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "I(k), I(l), V(a)"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "II, IV"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "refer when indicated"
+        }
+      ]
+    },
+    {
+      "id": "eth-confidentiality",
+      "area": "eth",
+      "title": "Confidentiality and its exceptions",
+      "file": "diagrams/eth-confidentiality.svg",
+      "alt": "Client information kept private unless the client asks in writing, it is medically necessary, or the law requires it; notes on record keeping and HIPAA.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(a), III(d), III(e)"
+        },
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ]
     }
   ]
 }
