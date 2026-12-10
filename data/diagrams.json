@@ -44,14 +44,15 @@
    "area": "kin",
    "title": "Movement terms at synovial joints",
    "file": "diagrams/kin-movements.svg",
-   "alt": "Eight small panels showing flexion and extension, abduction and adduction, rotation, circumduction, dorsiflexion and plantar flexion, inversion and eversion, pronation and supination, and lateral flexion.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Eight shaded close-ups of a person: elbow bending from straight (flexion and extension); arm raised out to the side (abduction and adduction); legs with the right foot turned in and out from the hip (medial and lateral rotation); arm tracing a cone from the shoulder (circumduction); foot pulled up and pointed down at the ankle (dorsiflexion and plantar flexion); right foot from behind with the sole tilting in and out (inversion and eversion); forearm with the palm up and palm down (supination and pronation); and the trunk bending to the side (lateral flexion).",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-9-5",
      "note": "figures 9.12 and 9.13"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "path-endangerment",
@@ -90,8 +91,8 @@
    "area": "ben",
    "title": "The five Swedish strokes",
    "file": "diagrams/ben-strokes.svg",
-   "alt": "Five strips showing the motion pattern of effleurage, petrissage, friction, tapotement and vibration over muscle fibres.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Five shaded scenes of a client lying face down, draped from the waist: two flat hands gliding up the back (effleurage); hands lifting and squeezing a roll of tissue over the upper trapezius (petrissage); fingertips working back and forth across the erector muscles, with a close-up of fibres and a cross-fibre arrow (friction); a side view of loose hands striking with the little-finger edge (tapotement); and a flat hand trembling on the mid-back with ripples spreading out (vibration).",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "sherman-2006-massage-taxonomy",
@@ -101,7 +102,8 @@
      "id": "hk-common-massage-techniques",
      "note": "stroke descriptions"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "prac-body-mechanics",
@@ -241,8 +243,8 @@
    "area": "eth",
    "title": "Power differential, transference and countertransference",
    "file": "diagrams/eth-transference.svg",
-   "alt": "A therapist standing higher than a client, with an arrow from client to therapist for transference and from therapist to client for countertransference.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "A treatment room: a therapist in scrubs stands while a client wrapped in a sheet sits on the edge of the massage table. A blue arrow from client to therapist marks transference (the client thinks 'You're like my mom'); an orange arrow from therapist to client marks countertransference (the therapist thinks 'I have to fix this').",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "abmp-transference"
@@ -251,15 +253,16 @@
      "id": "ncbtmb-standards-of-practice",
      "note": "V(b), V(c); glossary"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "eth-scope-flow",
    "area": "eth",
    "title": "Scope of practice decision",
    "file": "diagrams/eth-scope-flow.svg",
-   "alt": "Flowchart: a client request or finding leads to the question whether it is within scope, training and state law; yes leads to proceed with consent, no or unsure leads to refer.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Illustrated flowchart: a client on the table asks 'Can you...?'; the therapist weighs state law, scope and training; yes leads to a scene of massage with consent and a check mark; no or unsure leads to the therapist handing the client a referral card.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "ncbtmb-standards-of-practice",
@@ -273,15 +276,16 @@
      "id": "abmp-code-of-ethics",
      "note": "refer when indicated"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "eth-confidentiality",
    "area": "eth",
    "title": "Confidentiality and its exceptions",
    "file": "diagrams/eth-confidentiality.svg",
-   "alt": "Client information kept private unless the client asks in writing, it is medically necessary, or the law requires it; notes on record keeping and HIPAA.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "A locked file cabinet beside a folder marked confidential holds client information. Three exceptions are shown: a signed release form with a pen (the client asks in writing), an ambulance (medically necessary), and a court order with a gavel (the law requires it). Notes on record keeping and HIPAA below.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "ncbtmb-standards-of-practice",
@@ -290,7 +294,8 @@
     {
      "id": "hhs-hipaa-covered-entities"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "ap-sliding-filament",
@@ -322,8 +327,8 @@
    "area": "kin",
    "title": "Movement in the three planes (animated)",
    "file": "diagrams/kin-planes-motion.svg",
-   "alt": "Three panels: a side view with the arm flexing forward in the sagittal plane, a front view with the arm abducting in the frontal plane, and a top view of the head and shoulders rotating in the transverse plane.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "alt": "Three tinted planes with shaded figures: a side view where the arm swings forward and up in the sagittal plane; a front view where the arm lifts out to the side in the frontal plane; and a top view of the head and shoulders turning in the transverse plane.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
@@ -338,7 +343,8 @@
     "Sagittal plane divides left from right. Flexion and extension happen here, like raising the arm forward.",
     "Frontal (coronal) plane divides front from back. Abduction and adduction happen here, like raising the arm out to the side.",
     "Transverse plane divides top from bottom. Rotation happens here, like turning the head to look over a shoulder."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "path-healing-phases",
