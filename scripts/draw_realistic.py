@@ -17,6 +17,19 @@ from art_kit import *  # noqa: F401,F403
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "diagrams"
 RM = "@media (prefers-reduced-motion:no-preference){%s}"
+REGS = []  # hit areas for the app's "Find it" mode, inserted before the first label
+
+
+def reg(label, d):
+    REGS.append(f'<path class="reg" data-for="{label}" d="{d}" fill="#000" fill-opacity="0"/>')
+
+
+def rect_d(x, y, w, h):
+    return f"M{x:.0f},{y:.0f} h{w:.0f} v{h:.0f} h{-w:.0f} Z"
+
+
+def ell_d(cx, cy, rx, ry):
+    return f"M{cx-rx:.1f},{cy:.1f} a{rx:.1f},{ry:.1f} 0 1,0 {2*rx:.1f},0 a{rx:.1f},{ry:.1f} 0 1,0 {-2*rx:.1f},0 Z"
 
 
 def arrowhead(x, y, ang, size=9, color="#d9772b"):
@@ -59,6 +72,7 @@ def ben_strokes():
         return cp, fr, back, lm
 
     def caption(x, y, name, desc):
+        reg(name, rect_d(x, y, PW, PH))
         lines = desc
         t = lbl(name, x + 14, y + PH + 26, size=17)
         sub = "".join(f'<text x="{x+14}" y="{y+PH+50+i*17}" font-size="13" fill="#444">{ln}</text>' for i, ln in enumerate(lines))
@@ -327,6 +341,7 @@ def kin_movements():
         cp, fr = panel_frame(D, x, y, PW, PH)
         body.append(fr + f'<g clip-path="{cp}">{f(x, y)}</g>')
         n, sub = names[i]
+        reg(n, rect_d(x, y, PW, PH))
         body.append(lbl(n, x + PW / 2, y + PH + 4, anchor="middle", size=14, sub=sub))
     return svg(W, H, "\n".join(body), "Movement terms at synovial joints", defs=str(D))
 
@@ -412,6 +427,7 @@ def kin_planes_motion():
     body.append(f'<g class="s3">{"".join(f3)}</g>')
     subs = [("Sagittal plane", "flexion and extension"), ("Frontal (coronal) plane", "abduction and adduction"), ("Transverse plane", "rotation")]
     for i, (n, sb) in enumerate(subs):
+        reg(n, rect_d(xs[i], 20, PW, PH))
         cls = f' class="s{i+1}"' if i else ""
         body.append(f'<g{cls}>{lbl(n, xs[i] + PW/2, 382, anchor="middle", size=15, sub=sb)}</g>')
     body.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="12" fill="#555">In each view the page is the plane: the limb moves flat along it, turning about an axis that points out of the page.</text>')
@@ -489,6 +505,10 @@ def eth_transference():
     o.append(path_arrow([(360, 200), (470, 226), (580, 220), (660, 186)], color="#d9772b", w=4))
     o.append(bubble(548, 120, 128, 40, (650, 176)) + '<text x="612" y="145" text-anchor="middle" font-size="12" fill="#444">"You\'re like my mom."</text>')
     o.append(bubble(140, 40, 118, 40, (250, 92)) + '<text x="199" y="65" text-anchor="middle" font-size="12" fill="#444">"I have to fix this."</text>')
+    reg("Therapist", rect_d(230, 50, 140, 330))
+    reg("Client", rect_d(580, 60, 160, 260))
+    reg("Transference", "M690,92 C600,40 470,36 356,62 L364,84 C470,72 600,76 686,112 Z")
+    reg("Countertransference", "M356,190 C470,216 580,212 662,176 L668,198 C580,236 470,240 360,212 Z")
     o.append(lbl("Therapist", 300, 438, anchor="middle", size=15, sub="more power; responsible for boundaries"))
     o.append(lbl("Client", 690, 438, anchor="middle", size=15, sub="vulnerable: undressed, trusting"))
     o.append(lbl("Transference", 520, 36, anchor="middle", size=14, sub="client projects feelings onto the therapist", plate=True))
@@ -534,6 +554,7 @@ def eth_scope_flow():
     o = []
     def node(x, y, w, h, kind, title, sub, fill="#fff", stroke="#d8d1c7"):
         r = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>']
+        reg(title, rect_d(x, y, w, h))
         r.append(scope_vignette(D, kind, x + 8, y + 8, w - 16, 104))
         r.append(lbl(title, x + w / 2, y + 118, anchor="middle", size=14, sub=sub))
         return "".join(r)
@@ -583,6 +604,7 @@ def eth_confidentiality():
     cards = [(30, "The client asks in writing", "a signed release names who gets what"), (340, "It is medically necessary", "e.g. emergency care"), (650, "The law requires it", "e.g. a court order, mandated reports")]
     for i, (x, t, sb) in enumerate(cards):
         o.append(f'<rect x="{x}" y="272" width="280" height="230" rx="12" fill="#fff" stroke="#d8d1c7" stroke-width="1.5"/>')
+        reg(t, rect_d(x, 272, 280, 230))
         art = []
         if i == 0:
             art.append(paper(D, x + 80, 290, 120, 150, -4, 6) + '<text x="{0}" y="{1}" font-size="10" font-weight="700" fill="#444">RELEASE FORM</text>'.format(x + 90, 304) +
@@ -605,15 +627,124 @@ def eth_confidentiality():
             art.append(f'<ellipse cx="{x+200}" cy="452" rx="40" ry="9" fill="#6e4424"/><ellipse cx="{x+200}" cy="448" rx="40" ry="9" fill="#9a6a3e"/>')
         o.append("".join(art))
         o.append(lbl(t, x + 140, 470, anchor="middle", size=14, sub=sb))
+    reg("Records: store securely; NCBTMB says keep at least 4 years, then dispose securely", rect_d(326, 40, 110, 150))
+    reg("HIPAA applies only to covered entities, such as providers who bill health plans electronically", rect_d(462, 62, 160, 106))
     o.append(lbl("Records: store securely; NCBTMB says keep at least 4 years, then dispose securely", 60, 540))
     o.append(lbl("HIPAA applies only to covered entities, such as providers who bill health plans electronically", 60, 572))
     return svg(W, H, "\n".join(o), "Confidentiality and its exceptions", defs=str(D))
 
 
-BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality}
+# ---------------------------------------------------------------- path-endangerment on public-domain muscle plates
+def zone(D, x, y, rx, ry=None, cls=""):
+    ry = ry or rx
+    g = D.rad([(0, "#e0262b", .75), (.6, "#e0262b", .45), (1, "#e0262b", 0)], x, y, max(rx, ry))
+    return (f'<g class="ez {cls}"><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{g}"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx*.62:.1f}" ry="{ry*.62:.1f}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/></g>')
+
+
+def path_endangerment():
+    D = Defs("pe")
+    W, H = 1180, 650
+    o = []
+    # front plate: 560 x 948 px, back plate: 560 x 743 px
+    fx, fy, fw = 250, 20, 318; fs = fw / 560
+    bx, by, bw = 600, 60, 300; bs = bw / 560
+    o.append(f'<rect x="{fx-6}" y="{fy-6}" width="{fw+12}" height="{948*fs+12:.0f}" rx="12" fill="#fbf9f6" stroke="#e2dbd0"/>')
+    o.append(f'<image href="data/images/wikimedia/muscles-front.webp" x="{fx}" y="{fy}" width="{fw}" height="{948*fs:.1f}"/>')
+    o.append(f'<rect x="{bx-6}" y="{fy-6}" width="{bw+12}" height="{948*fs+12:.0f}" rx="12" fill="#fff" stroke="#e2dbd0"/>')
+    o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{743*bs:.1f}" fill="#fff"/>')
+    o.append(f'<image href="data/images/wikimedia/muscles-back.webp" x="{bx}" y="{by}" width="{bw}" height="{743*bs:.1f}"/>')
+    F = lambda x, y: (fx + x * fs, fy + y * fs)
+    B = lambda x, y: (bx + x * bs, by + y * bs)
+    front = [("Anterior triangle of the neck", (266, 138), 10, 14, 60),
+             ("Posterior triangle of the neck", (316, 156), 12, 9, 100),
+             ("Axilla", (190, 250), 12, 16, 170),
+             ("Antecubital fossa (inner elbow)", (154, 322), 12, 12, 250),
+             ("Xiphoid process", (280, 280), 10, 10, 330),
+             ("Femoral triangle", (246, 462), 18, 22, 410)]
+    for name, (x, y), rx, ry, ly in front:
+        cx, cy = F(x, y)
+        o.append(zone(D, cx, cy, rx * fs * 1.6, ry * fs * 1.6))
+        reg(name, ell_d(cx, cy, rx * fs * 1.6, ry * fs * 1.6))
+        o.append(lbl(name, 236, ly, px=cx, py=cy, anchor="end"))
+    back = [("Occipital nerves (below the skull)", (256, 34), 20, 10, 0),
+            ("Cubital tunnel (ulnar nerve, elbow)", (394, 198), 11, 11, 0),
+            ("Kidney area (below the 12th rib)", (290, 232), 18, 16, 0),
+            ("Popliteal fossa (back of the knee)", (290, 488), 15, 14, 0)]
+    # cover the small printed labels on the old plate
+    for x0, y0, x1, y1 in ((146, 254, 198, 270), (22, 262, 52, 292), (472, 268, 498, 292)):
+        a0, b0 = B(x0, y0); a1, b1 = B(x1, y1)
+        o.append(f'<rect x="{a0:.1f}" y="{b0:.1f}" width="{a1-a0:.1f}" height="{b1-b0:.1f}" fill="#fff"/>')
+    for name, (x, y), rx, ry, ly in back:
+        cx, cy = B(x, y)
+        o.append(zone(D, cx, cy, rx * bs * 1.6, ry * bs * 1.6))
+        reg(name, ell_d(cx, cy, rx * bs * 1.6, ry * bs * 1.6))
+    cx, cy = B(232, 232)
+    o.append(zone(D, cx, cy, 18 * bs * 1.6, 16 * bs * 1.6))
+    # back labels sit on a white plate at the right edge of the back figure
+    for k, (name, (x, y), rx, ry, ly) in enumerate(back):
+        cx, cy = B(x, y)
+        o.append(lbl(name, bx + bw + 24, (80, 190, 250, 360)[k], px=cx, py=cy))
+    o.append(f'<text x="{fx+fw/2}" y="{fy+948*fs+24:.0f}" text-anchor="middle" font-size="13" font-weight="600" fill="#444">Front</text>')
+    o.append(f'<text x="{bx+bw/2}" y="{fy+948*fs+24:.0f}" text-anchor="middle" font-size="13" font-weight="600" fill="#444">Back</text>')
+    o.append(f'<text x="{W/2}" y="{H-28}" text-anchor="middle" font-size="12" fill="#555">Not no-touch zones: use broad, flat, light pressure and avoid sustained or sharp pressure.</text>')
+    o.append(f'<text x="{W/2}" y="{H-10}" text-anchor="middle" font-size="10.5" fill="#777">Muscle plates: Mikael Häggström (front) and after Gray\'s Anatomy (back), public domain, via Wikimedia Commons.</text>')
+    css = RM % ".ez{animation:ezp 2.4s ease-in-out infinite}@keyframes ezp{50%{opacity:.55}}"
+    return svg(W, H, "\n".join(o), "Endangerment sites, front and back", defs=str(D), css=css)
+
+
+# ---------------------------------------------------------------- ap-directional on the public-domain muscle plate
+def ap_directional():
+    D = Defs("ad")
+    W, H = 960, 640
+    ix, iy, iw = 330, 16, 330; k = iw / 560
+    P = lambda x, y: (ix + x * k, iy + y * k)
+    o = [f'<rect x="{ix-8}" y="{iy-6}" width="{iw+16}" height="{948*k+12:.0f}" rx="12" fill="#fbf9f6" stroke="#e2dbd0"/>',
+         f'<image href="data/images/wikimedia/muscles-front.webp" x="{ix}" y="{iy}" width="{iw}" height="{948*k:.1f}"/>']
+    top, bot = P(280, 8), P(280, 944)
+    o.append(f'<path d="M{top[0]:.1f},{top[1]:.1f} V{bot[1]:.1f}" stroke="#1f4f8a" stroke-width="2" stroke-dasharray="7 5"/>')
+    reg("Midline", rect_d(top[0] - 8, top[1], 16, bot[1] - top[1]))
+    # superior / inferior along the right side of the body
+    a, b = P(490, 330), P(490, 40)
+    o.append(path_arrow([a, b], w=4)); reg("Superior (cranial)", rect_d(b[0] - 12, b[1], 24, a[1] - b[1]))
+    a, b = P(490, 580), P(490, 900)
+    o.append(path_arrow([a, b], w=4)); reg("Inferior (caudal)", rect_d(a[0] - 12, a[1], 24, b[1] - a[1]))
+    # medial / lateral at the right thigh (viewer's right)
+    th = P(330, 520)
+    a, b = th, P(290, 520)
+    o.append(path_arrow([a, b], w=4)); reg("Medial: toward the midline", rect_d(b[0], b[1] - 12, a[0] - b[0], 24))
+    a, b = P(346, 520), P(470, 520)
+    o.append(path_arrow([a, b], w=4)); reg("Lateral: away from the midline", rect_d(a[0], a[1] - 12, b[0] - a[0], 24))
+    # proximal / distal along the viewer's left arm
+    el = P(150, 322)
+    a, b = P(140, 300), P(176, 214)
+    o.append(path_arrow([a, b], w=4)); reg("Proximal: nearer the trunk", rect_d(b[0] - 14, b[1], 28, a[1] - b[1]))
+    a, b = P(140, 344), P(100, 440)
+    o.append(path_arrow([a, b], w=4)); reg("Distal: farther from the trunk", rect_d(b[0] - 14, a[1], 28, b[1] - a[1]))
+    o.append(f'<circle cx="{el[0]:.1f}" cy="{el[1]:.1f}" r="5" fill="#fff" stroke="#d9772b" stroke-width="2"/>')
+    t = P(280, 8)
+    o.append(lbl("Midline", t[0], t[1] + 2, anchor="start"))
+    o.append(lbl("Superior (cranial)", P(490, 40)[0] + 40, P(490, 40)[1] + 20, px=P(490, 70)[0], py=P(490, 70)[1]))
+    o.append(lbl("Inferior (caudal)", P(490, 900)[0] + 40, P(490, 900)[1] - 20, px=P(490, 860)[0], py=P(490, 860)[1]))
+    o.append(lbl("Lateral: away from the midline", P(490, 520)[0] + 40, P(490, 520)[1] - 50, px=P(450, 520)[0], py=P(450, 520)[1]))
+    o.append(lbl("Medial: toward the midline", 300, P(300, 520)[1] + 50, px=P(302, 520)[0], py=P(302, 520)[1], anchor="end"))
+    o.append(lbl("Proximal: nearer the trunk", 300, P(170, 230)[1] - 40, px=P(166, 236)[0], py=P(166, 236)[1], anchor="end"))
+    o.append(lbl("Distal: farther from the trunk", 300, P(110, 420)[1] + 20, px=P(110, 420)[0], py=P(110, 420)[1], anchor="end"))
+    o.append(f'<text x="{W/2}" y="{H-46}" text-anchor="middle" font-size="12" fill="#555">Anatomical position: standing, facing forward, arms at the sides, palms forward.</text>')
+    o.append(f'<text x="{W/2}" y="{H-28}" text-anchor="middle" font-size="12" fill="#555">Anterior (ventral) = front. Posterior (dorsal) = back. Superficial = near the surface. Deep = farther in.</text>')
+    o.append(f'<text x="{W/2}" y="{H-10}" text-anchor="middle" font-size="10.5" fill="#777">Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; arrows and labels added.</text>')
+    return svg(W, H, "\n".join(o), "Anatomical position and directional terms", defs=str(D))
+
+
+BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality, "path-endangerment": path_endangerment, "ap-directional": ap_directional}
 
 if __name__ == "__main__":
     want = sys.argv[1:] or list(BUILD)
     for k in want:
-        (OUT / f"{k}.svg").write_text(BUILD[k](), encoding="utf-8")
+        REGS.clear()
+        out = BUILD[k]()
+        if REGS:
+            i = out.index('<g class="lbl"')
+            out = out[:i] + "\n".join(REGS) + "\n" + out[i:]
+        (OUT / f"{k}.svg").write_text(out, encoding="utf-8")
         print("wrote", k)
