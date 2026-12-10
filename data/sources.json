@@ -1264,6 +1264,294 @@
       "url": "https://commons.wikimedia.org/wiki/File:Gray_111_-_Vertebral_column.png",
       "tier": "textbook",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-varicose-veins",
+      "title": "Varicose Veins (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470194/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-multiple-sclerosis",
+      "title": "Multiple Sclerosis (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-parkinson",
+      "title": "Parkinson Disease (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-bell-palsy",
+      "title": "Bell Palsy (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482290/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-fibromyalgia",
+      "title": "Fibromyalgia (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK540974/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-tinea-corporis",
+      "title": "Tinea Corporis (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544360/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scabies",
+      "title": "Scabies (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-hsv1",
+      "title": "Herpes Simplex Type 1 Infection (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482197/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-cellulitis",
+      "title": "Cellulitis (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549770/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-psoriasis",
+      "title": "Psoriasis (StatPearls, updated 2026-11-02)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-herpes-zoster",
+      "title": "Herpes Zoster (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441824/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-asthma",
+      "title": "Asthma (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-copd",
+      "title": "Chronic Obstructive Pulmonary Disease (COPD) (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-hypoglycemia",
+      "title": "Hypoglycemia (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534841/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-lymphedema",
+      "title": "Lymphedema (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537239/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-plantar-fasciitis",
+      "title": "Plantar Fasciitis (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK431073/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-bursitis",
+      "title": "Bursitis (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513340/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-lateral-epicondylitis",
+      "title": "Lateral Epicondylitis (Tennis Elbow) (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK431092/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-thoracic-outlet",
+      "title": "Thoracic Outlet Syndrome (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557450/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-sciatica",
+      "title": "Sciatica (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-ischemic-stroke",
+      "title": "Ischemic Stroke (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-edema",
+      "title": "Physiology, Edema (StatPearls)",
+      "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "smj-2023-lower-limb-oedema",
+      "title": "Approach to bilateral lower limb oedema (Singapore Medical Journal, vol. 64)",
+      "publisher": "Singapore Medical Journal (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10395809/",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-comfort-for-the-fight-2013",
+      "title": "Comfort for the Fight: Pediatric Oncology Massage (Massage & Bodywork, Sep/Oct 2013)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2013/comfort-fight",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-massage-clients-with-cancer",
+      "title": "Massage Clients with Cancer (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-clients-with-cancer/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-massage-wellness",
+      "title": "Navigating the Path to Wellness With Massage Therapy (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-wellness/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-elderly-diabetes-2023",
+      "title": "Massage for Elderly Clients with Diabetes (Massage & Bodywork, Nov/Dec 2023)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2023/massage-elderly-clients-diabetes",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-diabetes-complications-2023",
+      "title": "Diabetes Complications (Massage & Bodywork, Nov/Dec 2023)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2023/diabetes-complications",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-safety-first-2013",
+      "title": "Safety First: Sanitation and Hygiene Practices (Massage & Bodywork, Nov/Dec 2013)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2013/safety-first",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-skin-conditions-2022",
+      "title": "Skin Deep: Massage and Skin Conditions (Massage Therapy Journal, 2022)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-and-skin-conditions/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-massage-blood-pressure-2015",
+      "title": "Massage Therapy Reduces Blood Pressure (Massage & Bodywork, Jan/Feb 2015)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2015/massage-therapy-reduces-blood-pressure",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-osteoporosis-2024",
+      "title": "No Bones About It: Working Safely with Clients with Osteoporosis (Massage & Bodywork, Mar/Apr 2024)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2024/working-safely-with-clients-osteoporosis",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-lymphatic-function-2016",
+      "title": "Massage for Lymphatic Function: Can It Be Justified? (Massage & Bodywork, Jan/Feb 2016)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2016/massage-lymphatic-function-can-it-be-justified",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-ms-viral-2022",
+      "title": "Multiple Sclerosis: A Viral Complication? (Massage & Bodywork, Sep/Oct 2022)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/september-october-2022/multiple-sclerosis-viral-complication",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-stand-up-to-ms",
+      "title": "Stand Up to MS (Massage Therapy Journal, 2018)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/stand-up-to-ms/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-spasticity-2024",
+      "title": "Massage Therapy and Spasticity: Can We Help? (Massage & Bodywork, Nov/Dec 2024)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2024/massage-therapy-and-spasticity",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }
