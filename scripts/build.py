@@ -18,6 +18,20 @@ DATA = ROOT / "data"
 OUT = ROOT / "dist" / "mblex-study-guide.html"
 
 
+MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}
+
+
+def inline_images(text):
+    """Swap href="data/images/..." (licensed art, see AGENTS.md) for data: URIs so the build stays one file."""
+    import base64, re
+
+    def sub(m):
+        f = ROOT / m.group(2)
+        b64 = base64.b64encode(f.read_bytes()).decode("ascii")
+        return f'{m.group(1)}="data:{MIME.get(f.suffix.lower(), "application/octet-stream")};base64,{b64}"'
+    return re.sub(r'((?:xlink:)?href)="(data/images/[^"]+)"', sub, text)
+
+
 def main():
     index = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))
     areas = []
@@ -29,7 +43,7 @@ def main():
     reg = DATA / "diagrams.json"
     if reg.exists():
         for d in json.loads(reg.read_text(encoding="utf-8"))["diagrams"]:
-            svg = (DATA / d["file"]).read_text(encoding="utf-8")
+            svg = inline_images((DATA / d["file"]).read_text(encoding="utf-8"))
             diagrams.append({**d, "svg": svg})
     payload = json.dumps({"areas": areas, "plan": plan, "diagrams": diagrams}, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON

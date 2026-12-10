@@ -103,6 +103,18 @@ def check_diagrams(source_ids):
                         elif lab in labels:
                             err(f"{where}: duplicate label '{lab}'")
                         labels.add(lab)
+                for el in root.iter("{http://www.w3.org/2000/svg}image"):
+                    href = el.get("href") or el.get("{http://www.w3.org/1999/xlink}href") or ""
+                    if href.startswith("data/images/") and not (ROOT / href).is_file():
+                        err(f"{where}: image {href} not found")
+                    elif not href.startswith(("data/images/", "data:image/")):
+                        err(f"{where}: image href must be data/images/... or a data:image URI (got '{href[:40]}')")
+                steps = d.get("steps")
+                if steps is not None:
+                    if not (isinstance(steps, list) and 2 <= len(steps) <= 8 and all(isinstance(x, str) and x.strip() for x in steps)):
+                        err(f"{where}: 'steps' must be 2 to 8 non-empty captions")
+                    elif "an" not in (root.get("class") or "").split():
+                        err(f"{where}: animated diagram SVG needs class=\"an ...\" on the root")
                 if not labels:
                     warn(f"{where}: no labels, so it can't be used for a label quiz")
         out[did] = labels

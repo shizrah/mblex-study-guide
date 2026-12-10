@@ -1,0 +1,151 @@
+{
+  "_comment": "Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches' or the regex's first capture group. 'schedule' is the default start time in UTC: hourUTC (or an hoursUTC list for several runs a day) and minuteUTC, plus optionally weekdayUTC / weekdaysUTC (0 = Sunday) or monthDayUTC, or dayParity 'odd'/'even' (day of month); no day field means every day. Keep it in step with docs/agents/README.md.",
+  "repo": "shizrah/mblex-study-guide",
+  "liveUrl": "https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/",
+  "site": {
+    "repo": "shizrah/shizrah_dev",
+    "url": "https://shizrah.github.io/shizrah_dev/mblex-study-guide/",
+    "workflow": "Deploy to GitHub Pages"
+  },
+  "ci": {
+    "workflow": "Validate content"
+  },
+  "agents": [
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "match": "^research/|^agent/research(er)?/",
+      "title": "^research: ",
+      "color": "#2f9e44",
+      "does": "Researches 2 to 3 topics with verified sources, one research note each.",
+      "schedule": {
+        "hourUTC": 0,
+        "minuteUTC": 8
+      },
+      "runbook": "docs/research-agent.md"
+    },
+    {
+      "id": "writer",
+      "name": "Writer",
+      "match": "^agent/writer/",
+      "title": "^content: \\S+ .+\\(\\d+ items\\)$",
+      "color": "#0ca678",
+      "does": "Turns every waiting research note into flashcards, questions, facts and study notes.",
+      "schedule": {
+        "hourUTC": 2,
+        "minuteUTC": 14
+      },
+      "runbook": "docs/agents/writer.md"
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "match": "^agent/reviewer/",
+      "title": "^review: ",
+      "color": "#7048e8",
+      "does": "Reviews up to 40 draft items against the checklist and fixes or promotes them.",
+      "schedule": {
+        "hourUTC": 4,
+        "minuteUTC": 17
+      },
+      "runbook": "docs/agents/reviewer.md"
+    },
+    {
+      "id": "illustrator",
+      "name": "Illustrator",
+      "match": "^agent/illustrator/",
+      "title": "^diagram: ",
+      "color": "#d6336c",
+      "does": "Redraws two diagrams realistically per run, or draws new realistic ones.",
+      "schedule": {
+        "hourUTC": 6,
+        "minuteUTC": 23
+      },
+      "runbook": "docs/agents/illustrator.md"
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "match": "^agent/builder/",
+      "title": "^app: ",
+      "color": "#1098ad",
+      "does": "Builds one interactive feature from the app backlog.",
+      "schedule": {
+        "hourUTC": 8,
+        "minuteUTC": 29,
+        "dayParity": "even"
+      },
+      "runbook": "docs/agents/builder.md"
+    },
+    {
+      "id": "freshness",
+      "name": "Freshness",
+      "match": "^agent/freshness/",
+      "title": "^chore: freshness check",
+      "color": "#5c940d",
+      "does": "Rechecks FSMTB exam facts and stale or broken source links.",
+      "schedule": {
+        "monthDayUTC": 1,
+        "hourUTC": 4,
+        "minuteUTC": 13
+      },
+      "runbook": "docs/agents/freshness.md"
+    },
+    {
+      "id": "agent",
+      "name": "Other agents",
+      "match": "^agents?/([^/]+)/",
+      "perBranch": true,
+      "color": "#e64980",
+      "does": "Agents on agent/<name>/ branches that have no entry above yet."
+    },
+    {
+      "id": "thread",
+      "name": "Claude threads",
+      "match": "^claude/(.+)$",
+      "perBranch": true,
+      "color": "#1c7ed6",
+      "does": "Claude project threads you start by hand: content batches, app changes, docs.",
+      "branches": {
+        "claude/project-thread-ptqqgn": "Content expansion thread",
+        "claude/project-thread-s8gpsu": "Agent team setup thread",
+        "claude/project-thread-eftb2e": "Dashboard thread"
+      }
+    },
+    {
+      "id": "content",
+      "name": "Sourcing passes",
+      "match": "^content/",
+      "color": "#ae3ec9",
+      "does": "Batch passes that add citations to existing items."
+    },
+    {
+      "id": "docs",
+      "name": "Docs",
+      "match": "^docs/",
+      "color": "#868e96",
+      "does": "Documentation and workflow changes."
+    },
+    {
+      "id": "publisher",
+      "name": "Site publisher",
+      "match": "^update-mblex|^add-mblex",
+      "repo": "site",
+      "color": "#f08c00",
+      "does": "Copies each new build to the live site repo."
+    },
+    {
+      "id": "digest",
+      "name": "Digest",
+      "match": "^agent/digest/",
+      "title": "^digest: ",
+      "color": "#868e96",
+      "does": "Sends one summary a day of what the agents merged; opens no PRs.",
+      "schedule": {
+        "hourUTC": 11,
+        "minuteUTC": 37
+      },
+      "runbook": "docs/agents/digest.md"
+    }
+  ]
+}

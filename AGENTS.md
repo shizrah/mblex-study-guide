@@ -12,7 +12,7 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 2. **Cite or flag.** Every new fact, flashcard and question carries `sources` (ids from `data/sources.json`) or `status: "needs-source"`. Do not invent a source, URL, page number, statistic, or date. If you can't find support, say so and leave it `needs-source`.
 3. **Stay in scope.** Content teaches what a massage therapist may do. Never write an item whose correct answer has the therapist diagnose, prescribe, or perform joint manipulation.
 4. **Exam facts expire.** Fees, timing, outline weights and policies must cite an FSMTB source with an access date. The outline used here is the 2023 outline from the 2022 Job Task Analysis; check `fsmtb.org/exam-content` for changes before editing weights.
-5. **Copyright.** Do not paste textbook passages or third-party question banks. Short factual statements in your own words are fine. Illustrations must be original.
+5. **Copyright.** Do not paste textbook passages or third-party question banks. Short factual statements in your own words are fine. Illustrations must be original, or openly licensed (public domain, CC0, CC BY) with the author, licence and file page credited.
 6. **No secrets.** Never commit API keys or personal data. Progress data lives only in the user's browser.
 7. **Validate before you finish.** Run `python3 scripts/validate.py`. It must print `OK`.
 
@@ -22,8 +22,9 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 |---|---|---|
 | `data/areas.json` | The 7 content areas: id, name, weight %, colour, file | Rarely; only when FSMTB changes the outline |
 | `data/areas/<id>.json` | Study-note topics, facts, flashcards, questions for one area | Most content work happens here |
-| `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals) | Builders; licensed images need a credit and a source |
-| `data/atlas/`, `data/images/` | Anatomy atlas: bones, muscles, nerves (`*.json`) and plates (`plates.json`: licensed image + marker positions). Third-party images live in `data/images/ORIGIN/` | Builders; every structure cites sources, every image has a credit and a source |
+| `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals). `steps` (2 to 8 captions) makes a diagram animated: elements with class `sN` appear at step N | Builders; licensed images need a credit and a source |
+| `data/images/<origin>/` | Licensed third-party art (CC BY, CC BY-SA or public domain only), embedded in a wrapper SVG via `<image href="data/images/...">`; the build inlines it | Builders; credit names author, licence and changes, plus a `sources.json` entry |
+| `data/atlas/` | Anatomy atlas: bones, muscles, nerves (`*.json`) and plates (`plates.json`: an image from `data/images/` + marker positions); see `docs/atlas.md` | Builders; every structure cites sources, every image has a credit and a source |
 | `data/sources.json` | Registry of citable sources | Add a source here before citing it |
 | `data/study-plan.json` | Phases of the Dec 2026 to Apr 2027 plan | When the plan changes |
 | `data/schema/area.schema.json` | JSON Schema for area files | When the data shape changes |
@@ -58,7 +59,7 @@ Illustrative example; `werner-pathology-7e` would need adding to `data/sources.j
 - Ids: `<area>-t01` study-note topics, `<area>-f01` facts, `<area>-c001` flashcards, `<area>-q001` questions. Never reuse or renumber an id; retire instead (`"status": "retired"`).
 - `answer` is the zero-based index of the correct option. The app shuffles options.
 - Topics (`title`, `body` list, optional `diagram`) are the Study notes tab. Cards and questions may add `diagram` and `highlight` (a label's `data-label`) for image-based items.
-- Diagrams are original SVGs or public-domain / CC images with the licence in `credit` and the file page in `data/sources.json`. Every label must be supported by the diagram's `sources`.
+- Diagrams are original SVGs or public-domain / CC0 / CC BY images (embedded in an SVG with our own labels) with the licence in `credit` and the file page in `data/sources.json`. Every label must be supported by the diagram's `sources`. The target style is realistic (see `docs/agents/illustrator.md`); a redrawn diagram carries `"style": "realistic"`.
 - 3 or 4 options. No "all of the above" / "none of the above". Distractors must be plausible and from the same category.
 - `status`: `needs-source` → `draft` (cited) → `reviewed` (passed `docs/content-review-checklist.md`). `retired` hides an item.
 - `author`: `claude`, `perplexity`, or a person's name. `reviewedBy` should be a different model or a person.
