@@ -63,6 +63,25 @@ def check_sources(where, item, source_ids):
         warn(f"{where}: needs a source")
 
 
+ACTIVE_SVG_TAGS = {"script", "foreignobject", "iframe", "object", "embed", "handler", "listener"}
+
+
+def check_svg_safe(where, root):
+    """The app inlines diagram SVGs into the page, so reject anything that can run code or load from elsewhere."""
+    for el in root.iter():
+        tag = el.tag.rsplit("}", 1)[-1].lower() if isinstance(el.tag, str) else ""
+        if tag in ACTIVE_SVG_TAGS:
+            err(f"{where}: <{tag}> is not allowed in a diagram SVG")
+        for name, value in el.attrib.items():
+            local = name.rsplit("}", 1)[-1].lower()
+            if local.startswith("on"):
+                err(f"{where}: event attribute '{local}' is not allowed in a diagram SVG")
+            elif local == "href" and not value.startswith(("#", "data/images/", "data:image/")):
+                err(f"{where}: href must be #id, data/images/... or a data:image URI (got '{value[:40]}')")
+            elif "javascript:" in value.lower().replace(" ", ""):
+                err(f"{where}: 'javascript:' is not allowed in a diagram SVG")
+
+
 def check_diagrams(source_ids):
     """Check data/diagrams.json and each SVG it names. Returns {id: set(labels)}."""
     path = DATA / "diagrams.json"
@@ -95,6 +114,7 @@ def check_diagrams(source_ids):
             else:
                 if not root.get("viewBox"):
                     err(f"{where}: SVG needs a viewBox")
+                check_svg_safe(where, root)
                 for g in root.iter("{http://www.w3.org/2000/svg}g"):
                     if "lbl" in (g.get("class") or "").split():
                         lab = g.get("data-label")

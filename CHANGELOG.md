@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Security
+- The app escapes all text from `data/` before rendering it, and `validate.py` rejects diagram SVGs with scripts, event attributes, `<foreignObject>` or outside links (agent-written content can no longer run code in the page).
+
 ### Changed
 - `.claude/settings.json` pre-allows the PR merge commands so scheduled agent runs can merge per the owner's standing rule.
 - asmt-q027 reworded to test hyperlordosis directly (dropped the ambiguous "swayback" label, also from asmt-c031 and the curves topic). Sources can carry a `flag`; flagged sources become `flagged-sources` tasks for the freshness agent (first: the archived StatPearls Kyphosis chapter).

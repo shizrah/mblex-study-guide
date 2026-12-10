@@ -6,6 +6,8 @@
  */
 (async () => {
 const $ = id => document.getElementById(id);
+// Content is plain text (validate.py rejects markup in it), so escape everything taken from data/ before it goes into innerHTML.
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function loadData() {
   if (window.MBLEX_DATA) return window.MBLEX_DATA;
@@ -32,11 +34,11 @@ const art = window.MBLEX_ART;
 const live = x => x.status !== 'retired';
 const DG = {}; (DATA.diagrams || []).forEach(d => { DG[d.id] = d; });
 const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.order).map(a => ({
-  id: a.id, n: a.name, s: a.short, w: a.weight, c: a.color,
-  t: (a.topics || []).filter(live),
-  f: a.facts.filter(live).map(x => x.text),
-  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: x.front, b: x.back, dg: x.diagram, hl: x.highlight })),
-  q: a.questions.filter(live).map(x => ({ id: x.id, stem: x.stem, options: x.options, answer: x.answer, why: x.explanation, dg: x.diagram, hl: x.highlight })),
+  id: a.id, n: esc(a.name), s: esc(a.short), w: a.weight, c: esc(a.color),
+  t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
+  f: a.facts.filter(live).map(x => esc(x.text)),
+  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight })),
+  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
 const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
@@ -63,7 +65,6 @@ const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; 
 
 // diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
 // 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
-const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
   const an = g.steps && (mode === 'show' || mode === 'anim');
@@ -71,11 +72,11 @@ const fig = (id, mode, hl) => {
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
   const cls = { quiz: 'quiz', drag: 'quiz drag', hl: 'hlm' }[mode] || '';
-  const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${g.steps[0]}</p>` : '';
+  const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>` : '';
   const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
     : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
   return `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
-  <figcaption>${mode === 'hl' ? '' : `<strong>${g.title}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${g.credit}</span>` : ''}</figcaption></figure>`
+  <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
     + (mode === 'drag' ? `<div class="bank" data-g="${id}">${sh([...raw.matchAll(/data-label="([^"]*)"/g)].map(m => m[1])).map(l => `<button class="chip" data-lab="${l}">${l}</button>`).join('')}</div>` : '');
 };
 const markHL = root => root.querySelectorAll('figure.hlm[data-hl]').forEach(f => f.querySelectorAll('.lbl').forEach(l => l.classList.toggle('hl', l.dataset.label === f.dataset.hl)));
@@ -329,7 +330,7 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 });
 
 // plan
-const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.map(p => { const now = t >= pd(p.start) && t <= pd(p.end); return `<li class="${now ? 'now' : ''}"><span class="d">${p.label}</span><div><strong>${p.focus}</strong><p>${p.tasks}</p></div></li>`; }).join(''); };
+const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.map(p => { const now = t >= pd(p.start) && t <= pd(p.end); return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
 
 pick(0); prog(); tview(); plan();
 })();
