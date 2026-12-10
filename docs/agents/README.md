@@ -10,7 +10,7 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 | Writer | [`writer.md`](writer.md) | Turns every waiting research note into flashcards, questions, facts and study notes (exits at once if none) | `data/areas/`, `data/sources.json`, the note's status | daily 02:14 |
 | Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 40 draft items against the checklist and fixes or promotes them (exits at once if none) | `data/areas/`, `research/reviews/` | daily 04:17 |
 | Illustrator | [`illustrator.md`](illustrator.md) | Redraws two existing diagrams realistically, or draws new realistic (often animated) ones | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | daily 06:23 |
-| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | even days 08:29 (pauses itself when its backlog is empty) |
+| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `scripts/smoke_test.mjs`, `docs/agents/app-backlog.md` | even days 08:29 (pauses itself when its backlog is empty) |
 | Digest | [`digest.md`](digest.md) | Sends one summary of the last 24 hours (the only agent that notifies) | nothing | daily 11:37 |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 
