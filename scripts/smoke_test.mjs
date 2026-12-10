@@ -98,6 +98,69 @@ if (await page.$('#bodymap')) {
   if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
 }
 
+// Google Drive sync, with Google mocked: no network, no real account.
+// Device A connects (picks the MBLEX folder, file created), then another device edits the file,
+// and Sync now merges both ways: higher best score kept, the other device's new card and
+// cleared miss arrive, and the page reloads with the merged progress.
+let syncOk = false;
+{
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => { window.MBLEX_SYNC_CONFIG = { clientId: 'test.apps.googleusercontent.com', apiKey: 'k', projectNumber: '1' }; });
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  const js = body => ({ status: 200, headers: { ...cors, 'content-type': 'application/javascript' }, body });
+  await ctx.route('https://accounts.google.com/gsi/client', r => r.fulfill(js(`window.google = window.google || {};
+    google.accounts = { oauth2: { initTokenClient: c => { const t = { callback: c.callback, requestAccessToken() { setTimeout(() => t.callback({ access_token: 'tok', expires_in: 3599 })); } }; return t; }, revoke: (t, cb) => cb && cb() } };`)));
+  await ctx.route('https://apis.google.com/js/api.js', r => r.fulfill(js(`window.gapi = { load: (n, o) => { window.google = window.google || {};
+    class V { constructor() {} setIncludeFolders() { return this; } setSelectFolderEnabled() { return this; } setMimeTypes() { return this; } setMode() { return this; } }
+    class B { addView() { return this; } setOAuthToken() { return this; } setTitle() { return this; } setDeveloperKey() { return this; } setAppId() { return this; }
+      setCallback(f) { this.f = f; return this; } build() { const f = this.f; return { setVisible: () => setTimeout(() => f({ action: 'picked', docs: [{ id: 'fold1', name: 'MBLEX' }] })) }; } }
+    google.picker = { DocsView: V, PickerBuilder: B, ViewId: { FOLDERS: 'folders' }, DocsViewMode: { LIST: 'list' }, Action: { PICKED: 'picked', CANCEL: 'cancel' },
+      Response: { ACTION: 'action', DOCUMENTS: 'docs' }, Document: { ID: 'id', NAME: 'name' } }; (o.callback || o)(); } };`)));
+  const files = {}; let auth = true;
+  await ctx.route('https://www.googleapis.com/**', async r => {
+    const req = r.request(), u = new URL(req.url()), m = req.method();
+    if (m === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    if (req.headers().authorization !== 'Bearer tok') auth = false;
+    const json = b => r.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(b) });
+    const id = decodeURIComponent(u.pathname.split('/files/')[1] || '');
+    if (u.pathname.startsWith('/upload/') && m === 'POST') {
+      const parts = req.postData().split(/\r\n--[^\r\n]+/), meta = JSON.parse(parts[0].split('\r\n\r\n')[1]), body = parts[1].split('\r\n\r\n')[1];
+      files.f1 = { meta, body }; return json({ id: 'f1' });
+    }
+    if (u.pathname.startsWith('/upload/') && m === 'PATCH') { files[id].body = req.postData(); return json({ id }); }
+    if (!id) return json({ files: Object.keys(files).map(k => ({ id: k, parents: files[k].meta.parents })) });
+    if (id === 'fold1') return json({ name: 'MBLEX' });
+    if (!files[id]) return r.fulfill({ status: 404, headers: cors, body: '{}' });
+    if (u.searchParams.get('alt') === 'media') return r.fulfill({ status: 200, headers: cors, body: files[id].body });
+    return json({ id, trashed: false, parents: files[id].meta.parents });
+  });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => problems.push(`sync page error: ${e.message}`));
+  await p.goto(pathToFileURL(file).href);
+  await p.evaluate(() => localStorage.setItem('mblex-guide-v1', JSON.stringify({ best: { asmt: 50 }, kc: { a: 1 }, miss: { q1: 1 } })));
+  await p.reload(); await p.waitForSelector('#sync [data-s="sync"]', { timeout: 10000 });
+  await p.click('#sync [data-s="sync"]');
+  await p.waitForFunction(() => /saved to Google Drive/.test(document.querySelector('#sync').textContent), null, { timeout: 10000 }).catch(() => {});
+  const first = files.f1 && JSON.parse(files.f1.body);
+  if (!first || first.data?.guide?.best?.asmt !== 50) problems.push('sync: connecting did not save progress to the Drive file');
+  else if (files.f1.meta.parents?.[0] !== 'fold1') problems.push('sync: file not created in the chosen folder');
+  if (!/MBLEX/.test(await p.textContent('#sync'))) problems.push('sync: panel does not name the chosen folder');
+  if (first) {
+    first.data.guide = { best: { asmt: 40, eth: 90 }, kc: { a: 1, b: 1 }, miss: {} }; files.f1.body = JSON.stringify(first);
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mblex-guide-v1')); s.best.asmt = 70; localStorage.setItem('mblex-guide-v1', JSON.stringify(s)); });
+    await Promise.all([p.waitForEvent('load', { timeout: 10000 }).catch(() => {}), p.click('#sync [data-s="sync"]')]);
+    const g = await p.evaluate(() => JSON.parse(localStorage.getItem('mblex-guide-v1')));
+    const remote = JSON.parse(files.f1.body).data.guide;
+    if (g.best?.asmt !== 70 || g.best?.eth !== 90 || !g.kc?.b || g.miss?.q1) problems.push(`sync: merge wrong locally ${JSON.stringify(g)}`);
+    else if (remote.best.asmt !== 70 || remote.best.eth !== 90) problems.push('sync: merged progress not written back to Drive');
+    else syncOk = true;
+    const mt = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { guide: { mt: { a: 40 }, best: { a: 60 } } }, { guide: { mt: { a: 30 }, best: { a: 80 } } }));
+    if (mt.guide.mt.a !== 30 || mt.guide.best.a !== 80) { problems.push('sync: conflict rules wrong (match time should keep lower, best keep higher)'); syncOk = false; }
+  }
+  if (!auth) problems.push('sync: a Drive call went out without the access token');
+  await ctx.close();
+}
+
 const start = await page.$('#test button');
 if (start) await start.click();
 else problems.push('timed test: no start button');
@@ -107,4 +170,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, Drive sync ${syncOk ? 'merges' : 'untested'}, no errors`);

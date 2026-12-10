@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Optional **Google Drive sync** of progress (`assets/js/sync.js`, settings in `assets/js/sync-config.js`, setup in `docs/drive-sync.md`). Connect Google Drive under Your progress, pick your MBLEX folder once, and the guide keeps `mblex-progress.json` there, merged three ways so changes from each device survive (higher best score, faster matching time). Uses the narrow `drive.file` scope, runs in the browser with no server, and stays hidden until a client ID is set. The smoke test covers it with Google mocked.
+
 ### Research
 - Research notes (depth): postural assessment (four non-structural sagittal postures, flexible vs structural, scoliosis 10-degree line, replacement sources for the archived StatPearls Kyphosis chapter), transference and countertransference (signs, positive countertransference, supervision), and range-of-motion testing (resisted test interpretation, springy block and spasm end feels, strain pain pattern). 59 proposed items waiting for the writer.
 
