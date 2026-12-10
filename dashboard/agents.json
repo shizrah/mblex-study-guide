@@ -10,6 +10,10 @@
   "ci": {
     "workflow": "Validate content"
   },
+  "deploy": {
+    "workflow": "Deploy site",
+    "record": "mblex-study-guide/deploy.json"
+  },
   "agents": [
     {
       "id": "researcher",
@@ -132,7 +136,7 @@
       "match": "^update-mblex|^add-mblex",
       "repo": "site",
       "color": "#f08c00",
-      "does": "Copies each new build to the live site repo."
+      "does": "Puts each merge on the live site: the Deploy site workflow after CI passes (docs/site-deploy.md), and earlier hand-made site PRs."
     },
     {
       "id": "digest",

@@ -87,8 +87,15 @@ def snapshot(reg):
                 ann[r["id"]] = json.loads(notes[0]["message"]) if notes else False
             except ValueError:
                 ann[r["id"]] = False
+    record = None
+    try:
+        rec_path = reg.get("deploy", {}).get("record", "mblex-study-guide/deploy.json")
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{reg['site']['repo']}/main/{rec_path}", timeout=30) as r:
+            record = json.load(r)
+    except Exception:  # no deploy yet, or offline
+        pass
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"taken": now, "pulls": pulls, "runs": runs, "site": site, "jobs": jobs, "ann": ann,
+    return {"taken": now, "record": record, "pulls": pulls, "runs": runs, "site": site, "jobs": jobs, "ann": ann,
             "content": {"at": None, "targets": targets, "diagrams": len(diagrams), "areas": areas}}
 
 
