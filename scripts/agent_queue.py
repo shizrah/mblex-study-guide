@@ -62,7 +62,7 @@ REALISM_ORDER = ["ap", "kin", "path", "ben", "asmt", "prac", "eth"]
 
 
 def illustrator(skip):
-    """Realism upgrades of existing diagrams first, then new backlog diagrams."""
+    """Realism upgrades first, then Find-it hit-area outlines, then new backlog diagrams."""
     reg = rq.load(DATA / "diagrams.json").get("diagrams", [])
     backlog = rq.load(AGENTS / "visual-backlog.json")
     res = backlog.get("reserved") or []
@@ -78,7 +78,24 @@ def illustrator(skip):
     titles = {d.get("title", "").lower() for d in reg}
     new = [{"kind": "new", **i} for i in backlog["items"]
            if i["id"] not in have and i["id"] not in reserved and i["title"].lower() not in titles and i["area"] not in skip]
-    return upgrades + new
+    # hit-area outlines for the Diagrams tab's Find it mode: every data-label
+    # needs a <path class="reg" data-for="<label>"> tracing the structure
+    outlines = []
+    for d in reg:
+        if d["area"] in skip or d["id"] in reserved:
+            continue
+        f = DATA / d["file"]
+        if not f.exists():
+            continue
+        svg = f.read_text(encoding="utf-8")
+        labels = set(re.findall(r'data-label="([^"]+)"', svg))
+        have_reg = set(re.findall(r'class="[^"]*\breg\b[^"]*"[^>]*data-for="([^"]+)"', svg)) | \
+            set(re.findall(r'data-for="([^"]+)"[^>]*class="[^"]*\breg\b', svg))
+        missing = sorted(labels - have_reg)
+        if len(labels) >= 2 and missing:
+            outlines.append({"kind": "outline", "id": d["id"], "area": d["area"], "title": d["title"],
+                             "missing": len(missing), "of": len(labels)})
+    return upgrades + outlines + new
 
 
 def builder(_skip):
@@ -112,7 +129,7 @@ def summary(name, res):
         label = first
     else:
         label = first.get("path") or first.get("title") or first.get("topic")
-        if first.get("kind") in ("upgrade", "new"):
+        if first.get("kind") in ("upgrade", "outline", "new"):
             label = f"{first['kind']} {label}"
         label = f"{first.get('area', '')} {label}".strip()
     return f"{len(res)} waiting; next: {label}"
