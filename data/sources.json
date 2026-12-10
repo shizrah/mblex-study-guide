@@ -2121,6 +2121,94 @@
       "url": "https://media.score.org/wp-content/uploads/2020/06/05064621/SCORE-Simple-Steps-Growing-Business-Workbook_0.pdf",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-shoulder",
+      "title": "Anatomy, Shoulder and Upper Limb, Shoulder (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK536933/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-foot-muscles",
+      "title": "Anatomy, Bony Pelvis and Lower Limb, Foot Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539705/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-calf",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Calf (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK459362/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-gastrocnemius",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Gastrocnemius Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532946/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-anterolateral-abdominal-muscles",
+      "title": "Anatomy, Anterolateral Abdominal Wall Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470334/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-back",
+      "title": "Anatomy, Back (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK539746/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-lumbar-spine",
+      "title": "Anatomy, Back, Lumbar Spine (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557616/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scalenes",
+      "title": "Anatomy, Head and Neck, Scalenus Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519058/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-joints",
+      "title": "Anatomy, Joints (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507893/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-muscle-contraction",
+      "title": "Physiology, Muscle Contraction (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537140/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-skeletal-muscle-contraction",
+      "title": "Physiology, Skeletal Muscle Contraction (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559006/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }
