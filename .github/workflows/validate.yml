@@ -1,0 +1,27 @@
+name: Validate content
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate data
+        run: python3 scripts/validate.py
+      - name: Build single-file guide
+        run: python3 scripts/build.py
+      - name: Upload built guide
+        uses: actions/upload-artifact@v4
+        with:
+          name: mblex-study-guide
+          path: dist/mblex-study-guide.html

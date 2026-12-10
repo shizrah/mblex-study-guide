@@ -1,0 +1,41 @@
+{
+  "examTargetDefault": "2027-04-15",
+  "hoursPerWeek": "6 to 8",
+  "phases": [
+    {
+      "label": "Dec 10 to Dec 31",
+      "start": "2026-12-10",
+      "end": "2026-12-31",
+      "focus": "Setup and baseline",
+      "tasks": "Confirm eligibility with your school and state board. Take the timed practice test cold and note your two weakest areas. Pick one question bank."
+    },
+    {
+      "label": "January",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "focus": "Anatomy & physiology, kinesiology",
+      "tasks": "One body system or muscle group per session. Flashcards daily for muscle attachments and actions; one quiz each weekend."
+    },
+    {
+      "label": "February",
+      "start": "2027-02-01",
+      "end": "2027-02-28",
+      "focus": "Pathology, benefits & effects",
+      "tasks": "Apply to FSMTB in early February (applications last 6 months). Make a contraindication and medication cheat sheet."
+    },
+    {
+      "label": "Mar 1 to Mar 28",
+      "start": "2027-03-01",
+      "end": "2027-03-28",
+      "focus": "Assessment, ethics, professional practice",
+      "tasks": "These three are 48% of the exam. Drill \"what should the therapist do first?\" questions. Book Pearson VUE once your Authorization to Test arrives."
+    },
+    {
+      "label": "Mar 29 to exam",
+      "start": "2027-03-29",
+      "end": "2027-04-30",
+      "focus": "Timed review",
+      "tasks": "One full timed test a week; spend the rest on your two weakest areas. Recheck fsmtb.org for outline changes. Last three days: light flashcards, check both IDs match your application."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Source registry. Content items cite sources by id. Add new sources here first. tier: official = FSMTB or a state board; professional = AMTA, ABMP, peer-reviewed or government health sources; textbook = a named massage textbook (give edition and page in the item's citation note); third-party = prep companies, blogs (use only to find leads, never as the sole source for a fact).",
+  "sources": [
+    {"id": "fsmtb-handbook-2026", "title": "MBLEx Candidate Handbook 2026 (effective Sept 17, 2026)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf", "tier": "official", "accessed": "2026-12-10"},
+    {"id": "fsmtb-handbook-2025", "title": "MBLEx Handbook 2025 (effective July 2025)", "publisher": "FSMTB", "url": "https://fsmtb.org/wp-content/uploads/2026/01/MBLEx_Handbook_2025.pdf", "tier": "official", "accessed": "2026-12-10"},
+    {"id": "fsmtb-faq", "title": "MBLEx FAQs", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-faqs/", "tier": "official", "accessed": "2026-12-10"},
+    {"id": "fsmtb-study-tools", "title": "MBLEx Study Tools", "publisher": "FSMTB", "url": "https://fsmtb.org/mblex-study-tools/", "tier": "official", "accessed": "2026-12-10"},
+    {"id": "fsmtb-exam-content", "title": "Exam Content (job task analysis history)", "publisher": "FSMTB", "url": "https://fsmtb.org/exam-content/", "tier": "official", "accessed": "2026-12-10"},
+    {"id": "abmp-2018-outline-change", "title": "FSMTB Announces Upcoming Changes to MBLEx Content", "publisher": "ABMP", "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content", "tier": "professional", "accessed": "2026-12-10"},
+    {"id": "amta-mblex-guide", "title": "Prepare for the MBLEx", "publisher": "AMTA", "url": "https://www.amtamassage.org/mblex-study-guide", "tier": "professional", "accessed": "2026-12-10"},
+    {"id": "abmp-exam-coach", "title": "ABMP Exam Coach", "publisher": "ABMP", "url": "https://seven.abmp.com/students/abmp-exam-coach", "tier": "professional", "accessed": "2026-12-10"},
+    {"id": "mea-mblex-2027", "title": "Tips for Passing the 2027 MBLEx", "publisher": "Massage Exam Academy", "url": "https://www.massageexamacademy.com/mblex-2026/", "tier": "third-party", "accessed": "2026-12-10"},
+    {"id": "oep-pass-rate-2026", "title": "MBLEx Pass Rate 2026", "publisher": "Open Exam Prep", "url": "https://open-exam-prep.com/blog/mblex-pass-rate-cat-scoring-2026", "tier": "third-party", "accessed": "2026-12-10"}
+  ]
+}

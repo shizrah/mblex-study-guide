@@ -1,0 +1,209 @@
+{
+  "id": "eth",
+  "facts": [
+    {
+      "id": "eth-f01",
+      "text": "Massage therapists do not diagnose, prescribe or perform joint manipulation. Self-care advice stays within training and state law.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f02",
+      "text": "The therapist holds more power, so the therapist is always responsible for boundaries.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f03",
+      "text": "Transference: the client's feelings toward the therapist. Countertransference: the therapist's toward the client.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f04",
+      "text": "Avoid dual relationships (business, social, romantic). Waiting periods after care ends vary by state and code.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f05",
+      "text": "Sexual misconduct is zero tolerance. Stop and address a sexual remark; end the session if it continues; document it.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f06",
+      "text": "Share records only with written consent, except where law requires (court order, suspected abuse, threat of harm).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f07",
+      "text": "The client can withdraw consent at any time, including mid-session.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-f08",
+      "text": "State boards exist to protect the public.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "eth-c001",
+      "front": "Can a massage therapist diagnose?",
+      "back": "No. Describe what you notice and refer to a licensed healthcare provider",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c002",
+      "front": "Power differential?",
+      "back": "The therapist holds more power and is responsible for keeping boundaries",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c003",
+      "front": "Transference?",
+      "back": "The client projects feelings onto the therapist",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c004",
+      "front": "Countertransference?",
+      "back": "The therapist projects feelings onto the client",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c005",
+      "front": "Dual relationship?",
+      "back": "A second role with a client (friend, business partner, romantic) that blurs the professional one",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c006",
+      "front": "Client makes a sexual comment. What do you do?",
+      "back": "Stop, state the boundary clearly, end the session if it continues, and document it",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c007",
+      "front": "Exceptions to confidentiality?",
+      "back": "Written client consent, court order, suspected abuse, threat of harm",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c008",
+      "front": "Main purpose of a state massage board?",
+      "back": "Protect the public",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c009",
+      "front": "Can informed consent be withdrawn?",
+      "back": "Yes, at any time, even mid-session",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-c010",
+      "front": "Examples of practicing outside scope?",
+      "back": "Diagnosing, prescribing medication or supplements, joint manipulation",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "eth-q001",
+      "stem": "A client asks if their shoulder pain is a rotator cuff tear. Best response:",
+      "options": [
+        "Explain you can't diagnose and refer to a physician",
+        "Confirm it based on palpation",
+        "Recommend an anti-inflammatory",
+        "Tell them it is just tension"
+      ],
+      "answer": 0,
+      "explanation": "Diagnosis is outside massage scope.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-q002",
+      "stem": "A client develops romantic feelings toward the therapist. This is:",
+      "options": [
+        "Transference",
+        "Countertransference",
+        "A dual relationship",
+        "Scope of practice"
+      ],
+      "answer": 0,
+      "explanation": "Feelings flowing from client to therapist are transference.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-q003",
+      "stem": "Which is a dual relationship?",
+      "options": [
+        "Trading massage for the client's accounting services",
+        "Rebooking a regular client",
+        "Referring a client to a chiropractor",
+        "Sending appointment reminders"
+      ],
+      "answer": 0,
+      "explanation": "Bartering adds a business role on top of the therapeutic one.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-q004",
+      "stem": "A client wants records sent to their attorney. The therapist needs:",
+      "options": [
+        "Written authorization from the client",
+        "Nothing; attorneys have automatic access",
+        "Verbal permission by phone"
+      ],
+      "answer": 0,
+      "explanation": "Release of records requires written consent.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-q005",
+      "stem": "The primary purpose of massage licensing laws is to:",
+      "options": [
+        "Protect the public",
+        "Limit competition",
+        "Set prices",
+        "Promote the profession"
+      ],
+      "answer": 0,
+      "explanation": "Boards and laws exist for public protection.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "eth-q006",
+      "stem": "Responsibility for maintaining boundaries rests with:",
+      "options": [
+        "The therapist",
+        "The client",
+        "Both equally"
+      ],
+      "answer": 0,
+      "explanation": "The power differential puts it on the therapist.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}

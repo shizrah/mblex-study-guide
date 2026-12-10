@@ -1,0 +1,214 @@
+{
+  "id": "prac",
+  "facts": [
+    {
+      "id": "prac-f01",
+      "text": "Body mechanics: lunge (bow) and horse stances, straight back, stacked joints, power from body weight. Table near knuckle height with arms hanging.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f02",
+      "text": "Wash hands at least 20 seconds before and after each client.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f03",
+      "text": "Fresh linens per client; disinfect table and face cradle between clients.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f04",
+      "text": "Use pump or squeeze dispensers so lubricant isn't contaminated.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f05",
+      "text": "Cleaning removes dirt, disinfection kills most pathogens on surfaces, sterilization kills all microbial life.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f06",
+      "text": "Genitals, gluteal cleft and women's breasts are always draped. Client undresses in private.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f07",
+      "text": "Business forms: sole proprietor, partnership, LLC, corporation. Employee (W-2) vs independent contractor (1099).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-f08",
+      "text": "Word parts: -itis inflammation, -algia pain, -osis condition, brady- slow, tachy- fast.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "prac-c001",
+      "front": "Minimum hand-washing time?",
+      "back": "At least 20 seconds with soap and water",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c002",
+      "front": "Disinfection vs sterilization?",
+      "back": "Disinfection kills most pathogens on surfaces; sterilization kills all microbial life",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c003",
+      "front": "Why use a pump bottle for lubricant?",
+      "back": "To prevent cross-contamination",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c004",
+      "front": "Areas always draped?",
+      "back": "Genitals, gluteal cleft, women's breasts",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c005",
+      "front": "Table height guideline?",
+      "back": "About knuckle level with arms hanging, adjusted for technique",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c006",
+      "front": "Lunge (bow) stance is for?",
+      "back": "Long strokes along the length of the table",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c007",
+      "front": "Horse stance is for?",
+      "back": "Strokes across the body, side to side",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c008",
+      "front": "Employee vs contractor tax forms?",
+      "back": "Employee W-2; independent contractor 1099",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c009",
+      "front": "Standard precautions?",
+      "back": "Treat all blood and body fluids as potentially infectious",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c010",
+      "front": "Suffix -itis? -algia?",
+      "back": "-itis inflammation; -algia pain",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-c011",
+      "front": "Prefix brady-? tachy-?",
+      "back": "brady- slow; tachy- fast",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "prac-q001",
+      "stem": "Which stance is best for long strokes along the table?",
+      "options": [
+        "Lunge (bow) stance",
+        "Horse stance",
+        "Upright with locked knees"
+      ],
+      "answer": 0,
+      "explanation": "The lunge lets you shift weight along the stroke.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-q002",
+      "stem": "To avoid contaminating lubricant, use:",
+      "options": [
+        "A pump or squeeze dispenser",
+        "An open jar with clean hands",
+        "A shared bowl"
+      ],
+      "answer": 0,
+      "explanation": "Fingers never touch the supply.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-q003",
+      "stem": "Which area must always stay draped?",
+      "options": [
+        "The gluteal cleft",
+        "The back",
+        "The feet",
+        "The forearms"
+      ],
+      "answer": 0,
+      "explanation": "Gluteal cleft, genitals and women's breasts stay covered.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-q004",
+      "stem": "A therapist paid per massage who sets their own hours and brings their own supplies is most likely:",
+      "options": [
+        "An independent contractor",
+        "An employee",
+        "A partner"
+      ],
+      "answer": 0,
+      "explanation": "Control over how and when you work points to contractor status.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-q005",
+      "stem": "The abbreviation Hx means:",
+      "options": [
+        "History",
+        "Hydrotherapy",
+        "Hypertension",
+        "Hematoma"
+      ],
+      "answer": 0,
+      "explanation": "Hx = history, Dx = diagnosis, Tx = treatment.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "prac-q006",
+      "stem": "Disinfecting a massage table:",
+      "options": [
+        "Kills most pathogens on the surface",
+        "Kills all microbial life including spores",
+        "Only removes visible dirt"
+      ],
+      "answer": 0,
+      "explanation": "Killing all microbial life is sterilization.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "_comment": "Index of the seven MBLEx content areas. weight = FSMTB approximate % of exam. Weights must total 100. Each area's facts, flashcards and questions live in the file named by 'file'.",
+  "outlineVersion": "FSMTB MBLEx content outline (c) 2023, from 2022 Job Task Analysis",
+  "checked": "2026-12-10",
+  "sources": [
+    "fsmtb-handbook-2026"
+  ],
+  "areas": [
+    {
+      "id": "asmt",
+      "name": "Client Assessment, Reassessment & Treatment Planning",
+      "short": "Assessment",
+      "weight": 17,
+      "color": "#2b59c3",
+      "order": 1,
+      "file": "areas/asmt.json"
+    },
+    {
+      "id": "eth",
+      "name": "Ethics, Boundaries, Laws & Regulations",
+      "short": "Ethics",
+      "weight": 16,
+      "color": "#4b5d78",
+      "order": 2,
+      "file": "areas/eth.json"
+    },
+    {
+      "id": "ben",
+      "name": "Benefits & Effects of Soft Tissue Manipulation",
+      "short": "Benefits & effects",
+      "weight": 15,
+      "color": "#0f7d73",
+      "order": 3,
+      "file": "areas/ben.json"
+    },
+    {
+      "id": "prac",
+      "name": "Guidelines for Professional Practice",
+      "short": "Professional practice",
+      "weight": 15,
+      "color": "#c49a12",
+      "order": 4,
+      "file": "areas/prac.json"
+    },
+    {
+      "id": "path",
+      "name": "Pathology, Contraindications, Areas of Caution, Special Populations",
+      "short": "Pathology",
+      "weight": 14,
+      "color": "#7a3fa0",
+      "order": 5,
+      "file": "areas/path.json"
+    },
+    {
+      "id": "kin",
+      "name": "Kinesiology",
+      "short": "Kinesiology",
+      "weight": 12,
+      "color": "#d9772b",
+      "order": 6,
+      "file": "areas/kin.json"
+    },
+    {
+      "id": "ap",
+      "name": "Anatomy & Physiology",
+      "short": "Anatomy & physiology",
+      "weight": 11,
+      "color": "#c62f45",
+      "order": 7,
+      "file": "areas/ap.json"
+    }
+  ]
+}

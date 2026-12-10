@@ -1,0 +1,215 @@
+{
+  "id": "ap",
+  "facts": [
+    {
+      "id": "ap-f01",
+      "text": "206 bones: 80 axial, 126 appendicular.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f02",
+      "text": "Four tissue types: epithelial, connective, muscle, nervous.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f03",
+      "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. Relaxation massage favours parasympathetic.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f04",
+      "text": "Lymph flows one way toward the heart with no pump, draining into the subclavian veins.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f05",
+      "text": "The diaphragm is the main muscle of inhalation.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f06",
+      "text": "Abdominal massage follows the colon clockwise: ascending, transverse, descending.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f07",
+      "text": "Inflammation: redness, heat, swelling, pain, loss of function. Healing: inflammatory, proliferative, remodeling.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-f08",
+      "text": "Energetic anatomy: TCM qi and 12 primary meridians; Ayurveda 7 chakras and 3 doshas.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ap-c001",
+      "front": "Bones in the adult skeleton?",
+      "back": "206 (80 axial, 126 appendicular)",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c002",
+      "front": "Four tissue types?",
+      "back": "Epithelial, connective, muscle, nervous",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c003",
+      "front": "Sympathetic vs parasympathetic?",
+      "back": "Fight or flight vs rest and digest",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c004",
+      "front": "Where does lymph return to the blood?",
+      "back": "The subclavian veins, via the thoracic duct and right lymphatic duct",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c005",
+      "front": "Main muscle of inhalation?",
+      "back": "Diaphragm",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c006",
+      "front": "Direction of abdominal massage?",
+      "back": "Clockwise: ascending, transverse, descending colon",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c007",
+      "front": "Five signs of inflammation?",
+      "back": "Redness, heat, swelling, pain, loss of function",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c008",
+      "front": "Three phases of tissue healing?",
+      "back": "Inflammatory, proliferative (repair), remodeling",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c009",
+      "front": "Arteries vs veins?",
+      "back": "Arteries carry blood away from the heart; veins carry it back",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c010",
+      "front": "Which plane divides left from right?",
+      "back": "Sagittal",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-c011",
+      "front": "Primary meridians in TCM?",
+      "back": "12",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ap-q001",
+      "stem": "Which system returns excess tissue fluid to the bloodstream?",
+      "options": [
+        "Lymphatic",
+        "Urinary",
+        "Endocrine",
+        "Integumentary"
+      ],
+      "answer": 0,
+      "explanation": "Lymph vessels collect interstitial fluid.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-q002",
+      "stem": "Which branch of the nervous system dominates in a relaxing massage?",
+      "options": [
+        "Parasympathetic",
+        "Sympathetic",
+        "Somatic motor"
+      ],
+      "answer": 0,
+      "explanation": "Rest and digest.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-q003",
+      "stem": "The frontal plane divides the body into:",
+      "options": [
+        "Anterior and posterior",
+        "Left and right",
+        "Superior and inferior",
+        "Medial and lateral"
+      ],
+      "answer": 0,
+      "explanation": "Frontal (coronal) = front and back.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-q004",
+      "stem": "New collagen is laid down mainly during which healing phase?",
+      "options": [
+        "Proliferative",
+        "Inflammatory",
+        "Remodeling"
+      ],
+      "answer": 0,
+      "explanation": "Repair runs roughly days 3 to 21.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-q005",
+      "stem": "Which skin layer has no blood vessels?",
+      "options": [
+        "Epidermis",
+        "Dermis",
+        "Hypodermis"
+      ],
+      "answer": 0,
+      "explanation": "The epidermis is avascular.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "ap-q006",
+      "stem": "In Ayurveda, energy centres along the spine are:",
+      "options": [
+        "Chakras",
+        "Meridians",
+        "Tsubos",
+        "Doshas"
+      ],
+      "answer": 0,
+      "explanation": "Seven chakras run from the base of the spine to the crown.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}

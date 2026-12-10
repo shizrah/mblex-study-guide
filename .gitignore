@@ -1,0 +1,27 @@
+# Build output (regenerate with: python3 scripts/build.py)
+dist/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (if tooling is added later)
+node_modules/
+
+# Local secrets and scratch. Never commit API keys (Perplexity, Anthropic, etc.)
+.env
+.env.*
+*.local.*
+.claude/settings.local.json
+research/_scratch/

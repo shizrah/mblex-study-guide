@@ -1,0 +1,224 @@
+{
+  "id": "path",
+  "facts": [
+    {
+      "id": "path-f01",
+      "text": "General contraindications: fever, contagious illness, suspected DVT, severe uncontrolled hypertension, intoxication, medical emergency.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f02",
+      "text": "Local contraindications: open wounds, burns, acute injury, local infection, rashes, varicose veins, recent surgery sites, undiagnosed lumps.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f03",
+      "text": "DVT red flags: calf pain, heat, redness, swelling. Do not massage; refer right away.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f04",
+      "text": "Endangerment sites include the neck triangles, axilla, cubital fossa, femoral triangle, popliteal fossa, upper abdomen, kidney area, sciatic notch.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f05",
+      "text": "Sprain = ligament. Strain = muscle or tendon.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f06",
+      "text": "Pregnancy: side-lying or semi-reclined in the second half; lying flat can compress the vena cava.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f07",
+      "text": "Anticoagulants and pain relievers: lighter pressure. Blood pressure meds: sit up and stand slowly.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-f08",
+      "text": "Spinal cord injury at T6 or above: risk of autonomic dysreflexia.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "path-c001",
+      "front": "Signs of deep vein thrombosis?",
+      "back": "Calf pain, heat, redness, swelling. No massage; refer immediately",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c002",
+      "front": "Sprain vs strain?",
+      "back": "Sprain: ligament. Strain: muscle or tendon",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c003",
+      "front": "Client on anticoagulants?",
+      "back": "Lighter pressure because of bruising risk",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c004",
+      "front": "Client on blood pressure medication?",
+      "back": "Risk of dizziness on standing; sit up and stand slowly",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c005",
+      "front": "Client on pain relievers or muscle relaxants?",
+      "back": "Reduced pain feedback; lighter pressure and more check-ins",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c006",
+      "front": "Client on corticosteroids?",
+      "back": "Thin skin and fragile bones; gentle pressure, avoid injection sites",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c007",
+      "front": "Carpal tunnel syndrome compresses which nerve?",
+      "back": "Median nerve",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c008",
+      "front": "Rheumatoid vs osteoarthritis?",
+      "back": "RA is autoimmune with flare-ups; OA is degenerative wear",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c009",
+      "front": "Positioning later in pregnancy?",
+      "back": "Side-lying or semi-reclined; avoid lying flat on the back",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c010",
+      "front": "Autonomic dysreflexia risk?",
+      "back": "Spinal cord injury at T6 or above",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c011",
+      "front": "Endangerment site behind the knee?",
+      "back": "Popliteal fossa",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-c012",
+      "front": "Absolute vs local contraindication?",
+      "back": "Absolute: no massage. Local: avoid that area only",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "path-q001",
+      "stem": "After a long flight a client has a warm, swollen, painful calf. Best action:",
+      "options": [
+        "Do not massage; refer to a physician right away",
+        "Light effleurage toward the heart",
+        "Apply heat and proceed",
+        "Massage only the other leg"
+      ],
+      "answer": 0,
+      "explanation": "These are DVT red flags; massage could dislodge a clot.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-q002",
+      "stem": "A client taking warfarin needs:",
+      "options": [
+        "Lighter pressure due to bruising risk",
+        "Deeper pressure",
+        "Cold packs only",
+        "No change"
+      ],
+      "answer": 0,
+      "explanation": "Warfarin is an anticoagulant.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-q003",
+      "stem": "The femoral triangle is located at the:",
+      "options": [
+        "Anterior upper thigh",
+        "Back of the knee",
+        "Front of the elbow",
+        "Side of the neck"
+      ],
+      "answer": 0,
+      "explanation": "Femoral artery, vein and nerve pass through it.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-q004",
+      "stem": "Which is a local contraindication?",
+      "options": [
+        "Varicose veins",
+        "Fever",
+        "Influenza",
+        "Severe uncontrolled hypertension"
+      ],
+      "answer": 0,
+      "explanation": "Avoid the area; the rest of the body can be massaged.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-q005",
+      "stem": "Impetigo is:",
+      "options": [
+        "A contagious bacterial skin infection",
+        "A fungal infection",
+        "An autoimmune disease",
+        "A type of arthritis"
+      ],
+      "answer": 0,
+      "explanation": "Impetigo is bacterial and contagious.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "path-q006",
+      "stem": "A client with diabetic neuropathy in the feet needs:",
+      "options": [
+        "Lighter pressure and skin checks; sensation may be reduced",
+        "Deep pressure to stimulate the nerves",
+        "No massage anywhere"
+      ],
+      "answer": 0,
+      "explanation": "Reduced sensation means the client can't report overwork.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}

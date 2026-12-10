@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "area.schema.json",
+  "title": "MBLEx content area file (data/areas/<id>.json)",
+  "type": "object",
+  "required": [
+    "id",
+    "facts",
+    "flashcards",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "status": {
+      "description": "needs-source: migrated or drafted, no citation yet. draft: cited, not yet reviewed. reviewed: passed docs/content-review-checklist.md. retired: hidden from the app, kept for history.",
+      "enum": [
+        "needs-source",
+        "draft",
+        "reviewed",
+        "retired"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "An id from data/sources.json"
+          },
+          "note": {
+            "type": "string",
+            "description": "Page, section, edition or quote locator"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "sources",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+-f[0-9]{2,}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 10
+          },
+          "sources": {
+            "$ref": "#/$defs/sources"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "author": {
+            "type": "string"
+          },
+          "reviewedBy": {
+            "type": "string"
+          },
+          "reviewedOn": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "flashcards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "front",
+          "back",
+          "sources",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+-c[0-9]{3,}$"
+          },
+          "front": {
+            "type": "string"
+          },
+          "back": {
+            "type": "string"
+          },
+          "sources": {
+            "$ref": "#/$defs/sources"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "author": {
+            "type": "string"
+          },
+          "reviewedBy": {
+            "type": "string"
+          },
+          "reviewedOn": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "stem",
+          "options",
+          "answer",
+          "explanation",
+          "sources",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+-q[0-9]{3,}$"
+          },
+          "stem": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Zero-based index of the correct option. The app shuffles options at runtime."
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "sources": {
+            "$ref": "#/$defs/sources"
+          },
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "author": {
+            "type": "string"
+          },
+          "reviewedBy": {
+            "type": "string"
+          },
+          "reviewedOn": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

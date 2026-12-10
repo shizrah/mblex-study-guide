@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-10
+
+### Added
+- Interactive study guide migrated from the original single-file Claude artifact: 7 weighted content areas with original SVG illustrations, key facts, flashcards, per-area quizzes, timed practice test, progress tracking, exam countdown and study plan.
+- Content split into JSON: `data/areas.json`, `data/areas/<id>.json` (56 facts, 78 flashcards, 42 questions), `data/sources.json` (10 sources), `data/study-plan.json`, and a JSON Schema.
+- `scripts/validate.py` content checks and `scripts/build.py` single-file bundler.
+- Dual-model guidance: `AGENTS.md`, `CLAUDE.md`, `PERPLEXITY.md`, `docs/dual-model-workflow.md`, `docs/content-review-checklist.md`, `docs/sources-and-citations.md`, `research/` template.
+- Written study guide export in `docs/study-guide.md`.
+- GitHub Actions validation workflow, PR template and issue templates.
+- MIT license.
+
+### Notes
+- All migrated items are marked `needs-source`; per-item citations are the next milestone.

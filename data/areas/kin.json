@@ -1,0 +1,223 @@
+{
+  "id": "kin",
+  "facts": [
+    {
+      "id": "kin-f01",
+      "text": "Muscle structure outside in: epimysium, fascicle (perimysium), fiber (endomysium), myofibril, sarcomere (actin and myosin).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f02",
+      "text": "Contractions: isometric (no length change), concentric (shortening), eccentric (lengthening under load).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f03",
+      "text": "Roles: agonist, antagonist, synergist, fixator.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f04",
+      "text": "Muscle spindles sense stretch (stretch reflex). Golgi tendon organs sense tension (autogenic inhibition).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f05",
+      "text": "Reciprocal inhibition: contracting the agonist relaxes the antagonist.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f06",
+      "text": "Passive ROM stresses inert tissue (ligament, capsule). Resisted ROM tests contractile tissue (muscle, tendon).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f07",
+      "text": "Synovial joints: hinge, pivot, ball-and-socket, saddle, condyloid, plane.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-f08",
+      "text": "Rotator cuff (SITS): supraspinatus, infraspinatus, teres minor, subscapularis.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "kin-c001",
+      "front": "Rotator cuff muscles?",
+      "back": "SITS: supraspinatus, infraspinatus, teres minor, subscapularis",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c002",
+      "front": "Which rotator cuff muscle starts abduction?",
+      "back": "Supraspinatus",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c003",
+      "front": "Muscle spindle detects?",
+      "back": "Change in length and speed of stretch",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c004",
+      "front": "Golgi tendon organ detects?",
+      "back": "Tension; triggers autogenic inhibition",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c005",
+      "front": "Reciprocal inhibition?",
+      "back": "Contracting the agonist relaxes the antagonist",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c006",
+      "front": "Eccentric contraction?",
+      "back": "The muscle lengthens while under tension",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c007",
+      "front": "Only quadriceps muscle crossing the hip?",
+      "back": "Rectus femoris",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c008",
+      "front": "Common hamstring origin?",
+      "back": "Ischial tuberosity",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c009",
+      "front": "Pes anserinus muscles?",
+      "back": "Sartorius, gracilis, semitendinosus",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c010",
+      "front": "One SCM contracting does what?",
+      "back": "Rotates the head to the opposite side and side-bends to the same side",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c011",
+      "front": "Serratus anterior action?",
+      "back": "Protracts the scapula",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-c012",
+      "front": "Example of a saddle joint?",
+      "back": "Thumb carpometacarpal joint",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "kin-q001",
+      "stem": "Which muscle laterally rotates the hip and can compress the sciatic nerve?",
+      "options": [
+        "Piriformis",
+        "Gluteus medius",
+        "Iliopsoas",
+        "Adductor longus"
+      ],
+      "answer": 0,
+      "explanation": "The sciatic nerve runs under or through piriformis.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-q002",
+      "stem": "Lowering into a squat, the quadriceps contract:",
+      "options": [
+        "Eccentrically",
+        "Concentrically",
+        "Isometrically"
+      ],
+      "answer": 0,
+      "explanation": "They lengthen under load to control the descent.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-q003",
+      "stem": "Which proprioceptor causes autogenic inhibition?",
+      "options": [
+        "Golgi tendon organ",
+        "Muscle spindle",
+        "Pacinian corpuscle",
+        "Ruffini ending"
+      ],
+      "answer": 0,
+      "explanation": "GTOs sense tension and relax the same muscle.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-q004",
+      "stem": "Which ROM test best isolates a ligament?",
+      "options": [
+        "Passive",
+        "Active",
+        "Resisted"
+      ],
+      "answer": 0,
+      "explanation": "Passive movement loads inert tissue without muscle contraction.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-q005",
+      "stem": "The prime mover of hip flexion is:",
+      "options": [
+        "Iliopsoas",
+        "Gluteus maximus",
+        "Biceps femoris",
+        "Gastrocnemius"
+      ],
+      "answer": 0,
+      "explanation": "Iliopsoas is the strongest hip flexor.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "kin-q006",
+      "stem": "Which muscle helps upper trapezius elevate the scapula?",
+      "options": [
+        "Levator scapulae",
+        "Serratus anterior",
+        "Pectoralis major",
+        "Latissimus dorsi"
+      ],
+      "answer": 0,
+      "explanation": "Its name says it: it lifts the scapula.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}

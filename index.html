@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBLEx study guide</title>
+<meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, key facts, flashcards, quizzes, a timed practice test, progress tracking and a study plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>MBLEx study guide</h1>
+    <p>Seven content areas, weighted the way FSMTB weights the exam. Pick an area, read the key facts, then drill flashcards and quizzes until every bar is full.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>100</b><span>questions</span></div>
+    <div class="stat"><b>110 min</b><span>no going back</span></div>
+    <div class="stat"><b>Pass/fail</b><span>no score shown</span></div>
+    <div class="stat"><b>$265</b><span>per attempt</span></div>
+  </div>
+  <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"></div>
+</div></header>
+
+<section class="band"><div class="wrap main">
+  <nav class="nav" id="nav" aria-label="Content areas"></nav>
+  <div class="panel" id="panel"><p class="mut">Loading study content…</p></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>Timed practice test</h2>
+    <p>Every quiz question from all seven areas, shuffled, at the real exam's pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back.</p>
+    <div id="test"></div>
+  </div>
+  <div>
+    <h2>Your progress</h2>
+    <p class="mut">Flashcards marked "Got it" and your best quiz score per area. Saved in this browser only.</p>
+    <div class="prog" id="prog"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Study plan to April 2027</h2>
+  <p class="mut">About 6 to 8 hours a week. The current phase is highlighted.</p>
+  <ol class="plan" id="plan"></ol>
+</div></section>
+
+<footer class="band alt"><div class="wrap">
+  Exam facts and weightings: <a href="https://fsmtb.org/wp-content/uploads/2026/09/MBLEx-Candidate-Handbook-2026.pdf">FSMTB MBLEx Candidate Handbook 2026</a> (effective Sept 17, 2026) and <a href="https://fsmtb.org/mblex-faqs/">FSMTB MBLEx FAQ</a>, checked Dec 10, 2026. Flashcards and questions are original practice material based on standard massage textbook content, not official FSMTB items. Illustrations are original drawings. Check FSMTB for outline changes before your exam.
+</div></footer>
+
+<!-- build:inline-data -->
+<script src="assets/js/art.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

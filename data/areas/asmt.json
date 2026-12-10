@@ -1,0 +1,208 @@
+{
+  "id": "asmt",
+  "facts": [
+    {
+      "id": "asmt-f01",
+      "text": "SOAP notes: Subjective (client report), Objective (your observations and tests), Assessment (results, changes), Plan (next steps, self-care).",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f02",
+      "text": "Intake covers health history, medications, goals, contraindication screening and informed consent before touch.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f03",
+      "text": "Ideal plumb line: earlobe, shoulder, greater trochanter, just in front of the knee, in front of the lateral malleolus.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f04",
+      "text": "Upper crossed: tight pecs, upper traps, levator scapulae; weak deep neck flexors, lower traps, rhomboids.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f05",
+      "text": "Lower crossed: tight hip flexors and lumbar erectors; weak abdominals and glutes.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f06",
+      "text": "Gait has a stance phase and a swing phase; look for asymmetry.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f07",
+      "text": "Palpation assesses temperature, texture, tone and tenderness.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-f08",
+      "text": "Clinical reasoning: rule out contraindications, set goals with the client, choose techniques, reassess, refer out when outside scope.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "asmt-c001",
+      "front": "What does SOAP stand for?",
+      "back": "Subjective, Objective, Assessment, Plan",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c002",
+      "front": "What goes in the S section?",
+      "back": "What the client reports: pain level, history, goals",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c003",
+      "front": "What goes in the O section?",
+      "back": "What you observe and measure: posture, palpation findings, ROM, techniques used",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c004",
+      "front": "Plumb line landmarks in ideal posture?",
+      "back": "Earlobe, shoulder, greater trochanter, just anterior to the knee, anterior to the lateral malleolus",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c005",
+      "front": "Upper crossed syndrome?",
+      "back": "Tight pecs, upper traps, levator scapulae; weak deep neck flexors, lower traps, rhomboids",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c006",
+      "front": "Lower crossed syndrome?",
+      "back": "Tight hip flexors and lumbar erectors; weak abdominals and glutes",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c007",
+      "front": "Two phases of gait?",
+      "back": "Stance and swing",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c008",
+      "front": "Four things palpation assesses?",
+      "back": "Temperature, texture, tone, tenderness",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c009",
+      "front": "First step of clinical reasoning?",
+      "back": "Rule out contraindications",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-c010",
+      "front": "Why reassess after treatment?",
+      "back": "To evaluate the response and adjust the treatment plan",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ],
+  "questions": [
+    {
+      "id": "asmt-q001",
+      "stem": "\"Client states right shoulder pain is 6/10\" belongs in which SOAP section?",
+      "options": [
+        "Subjective",
+        "Objective",
+        "Assessment",
+        "Plan"
+      ],
+      "answer": 0,
+      "explanation": "It is the client's own report.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-q002",
+      "stem": "\"Right shoulder elevated; tender upper trapezius\" belongs in:",
+      "options": [
+        "Objective",
+        "Subjective",
+        "Plan"
+      ],
+      "answer": 0,
+      "explanation": "These are the therapist's observations and findings.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-q003",
+      "stem": "Forward head and rounded shoulders most suggest:",
+      "options": [
+        "Upper crossed syndrome",
+        "Lower crossed syndrome",
+        "Flat back posture",
+        "Scoliosis"
+      ],
+      "answer": 0,
+      "explanation": "Upper crossed pattern: tight pecs and upper traps, weak deep neck flexors.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-q004",
+      "stem": "Before setting treatment goals, the therapist should first:",
+      "options": [
+        "Rule out contraindications",
+        "Choose a modality",
+        "Book the next session",
+        "Begin deep work"
+      ],
+      "answer": 0,
+      "explanation": "Safety comes before planning.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-q005",
+      "stem": "Anterior pelvic tilt with weak abdominals is part of:",
+      "options": [
+        "Lower crossed syndrome",
+        "Upper crossed syndrome",
+        "Kyphosis"
+      ],
+      "answer": 0,
+      "explanation": "Lower crossed: tight hip flexors and erectors, weak abs and glutes.",
+      "sources": [],
+      "status": "needs-source"
+    },
+    {
+      "id": "asmt-q006",
+      "stem": "The health history form should be:",
+      "options": [
+        "Reviewed and updated regularly",
+        "Collected only at the first visit",
+        "Checked only if the client complains"
+      ],
+      "answer": 0,
+      "explanation": "Health status and medications change between visits.",
+      "sources": [],
+      "status": "needs-source"
+    }
+  ]
+}
