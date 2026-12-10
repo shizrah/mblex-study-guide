@@ -44,6 +44,7 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         with:
           ref: ${{ env.SHA }}
+          fetch-depth: 0  # build_history.py walks main's history
       - uses: actions/setup-python@v5
         if: steps.token.outputs.ok == 'true'
         with:
@@ -55,6 +56,7 @@ jobs:
         run: |
           python3 scripts/validate.py
           python3 scripts/build.py
+          python3 scripts/build_history.py
           python3 scripts/build_dashboard.py --snapshot
       - name: Check out the site repo
         if: steps.token.outputs.ok == 'true'
