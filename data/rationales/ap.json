@@ -1,0 +1,316 @@
+{
+ "area": "ap",
+ "rationales": [
+  {
+   "id": "ap-q001",
+   "author": "claude",
+   "why": {
+    "Urinary": "The urinary system removes waste and regulates fluid through the kidneys, not tissue fluid return.",
+    "Endocrine": "The endocrine system signals with hormones.",
+    "Integumentary": "The integumentary system is the skin, hair and nails."
+   }
+  },
+  {
+   "id": "ap-q002",
+   "author": "claude",
+   "why": {
+    "Sympathetic": "Sympathetic is fight-or-flight, the opposite of relaxation.",
+    "Somatic motor": "Somatic motor controls voluntary skeletal muscle."
+   }
+  },
+  {
+   "id": "ap-q003",
+   "author": "claude",
+   "why": {
+    "Left and right": "That is the sagittal plane.",
+    "Superior and inferior": "That is the transverse plane.",
+    "Medial and lateral": "Medial and lateral are directions, not a plane's halves."
+   }
+  },
+  {
+   "id": "ap-q004",
+   "author": "claude",
+   "why": {
+    "Inflammatory": "The inflammatory phase clears debris before new tissue forms.",
+    "Remodeling": "Remodeling reorganizes collagen that was laid down earlier."
+   }
+  },
+  {
+   "id": "ap-q005",
+   "author": "claude",
+   "why": {
+    "Dermis": "The dermis is richly vascular.",
+    "Hypodermis": "The hypodermis has blood vessels and fat."
+   }
+  },
+  {
+   "id": "ap-q006",
+   "author": "claude",
+   "why": {
+    "Meridians": "Meridians are the pathways for qi in Traditional Chinese Medicine.",
+    "Tsubos": "Tsubos are pressure points along meridians.",
+    "Doshas": "Doshas are Ayurvedic constitutions."
+   }
+  },
+  {
+   "id": "ap-q007",
+   "author": "claude",
+   "why": {
+    "Proximal": "Proximal points toward the trunk.",
+    "Medial": "Medial points toward the midline.",
+    "Superior": "Superior means toward the head."
+   }
+  },
+  {
+   "id": "ap-q008",
+   "author": "claude",
+   "why": {
+    "Proximal": "The elbow is proximal to the wrist, not the other way round.",
+    "Superficial": "Superficial means nearer the surface.",
+    "Medial": "Medial means nearer the midline."
+   }
+  },
+  {
+   "id": "ap-q009",
+   "author": "claude",
+   "why": {
+    "Intraperitoneal": "Intraperitoneal organs are wrapped in peritoneum.",
+    "Mediastinal": "The mediastinum is in the chest.",
+    "Subcutaneous": "Subcutaneous means under the skin."
+   }
+  },
+  {
+   "id": "ap-q010",
+   "author": "claude",
+   "why": {
+    "Vertebral": "The vertebral cavity holds the spinal cord.",
+    "Thoracic": "The thoracic cavity holds the heart and lungs.",
+    "Abdominopelvic": "The abdominopelvic cavity holds digestive, urinary and reproductive organs."
+   }
+  },
+  {
+   "id": "ap-q011",
+   "author": "claude",
+   "why": {
+    "Act faster, because they skip synapses": "Blood transport is slower than nerve conduction.",
+    "Only affect skeletal muscle": "Hormones affect many tissues.",
+    "Travel along axons": "Nerve signals travel along axons; hormones travel in the blood."
+   }
+  },
+  {
+   "id": "ap-q012",
+   "author": "claude",
+   "why": {
+    "Pericardium": "The pericardium surrounds the heart.",
+    "Peritoneum": "The peritoneum lines the abdominopelvic cavity.",
+    "Periosteum": "The periosteum covers bone; it isn't a serous membrane."
+   }
+  },
+  {
+   "id": "ap-q013",
+   "author": "claude",
+   "why": {
+    "Positive feedback": "Positive feedback amplifies a change.",
+    "A voluntary reflex": "Sweating is involuntary.",
+    "Sympathetic failure": "Sweating is a normal sympathetic response, not a failure."
+   }
+  },
+  {
+   "id": "ap-q014",
+   "author": "claude",
+   "why": {
+    "Connective": "Connective tissue supports and binds.",
+    "Muscle": "Muscle tissue contracts.",
+    "Nervous": "Nervous tissue carries signals."
+   }
+  },
+  {
+   "id": "ap-q015",
+   "author": "claude",
+   "why": {
+    "Contains no living cells": "Cartilage contains living chondrocytes.",
+    "Is constantly replaced by muscle": "Muscle doesn't replace cartilage.",
+    "Is the hardest tissue in the body": "Tooth enamel and bone are harder; hardness isn't the reason."
+   }
+  },
+  {
+   "id": "ap-q016",
+   "author": "claude",
+   "why": {
+    "Dermis": "The dermis holds vessels, nerves and glands, not the main fat layer.",
+    "Epidermis": "The epidermis is the outer protective layer.",
+    "Stratum corneum": "The stratum corneum is the dead outer layer of the epidermis."
+   }
+  },
+  {
+   "id": "ap-q017",
+   "author": "claude",
+   "why": {
+    "Meissner (tactile) corpuscle": "Meissner corpuscles sense light touch.",
+    "Merkel cell": "Merkel cells sense sustained light pressure and texture.",
+    "Muscle spindle": "Muscle spindles sense muscle stretch."
+   }
+  },
+  {
+   "id": "ap-q018",
+   "author": "claude",
+   "why": {
+    "Parasympathetic nervous system": "Arrector pili have only sympathetic supply.",
+    "Somatic motor nerves": "Somatic nerves control skeletal muscle; arrector pili are smooth muscle.",
+    "Sebaceous glands": "Sebaceous glands secrete oil; they don't contract muscle."
+   }
+  },
+  {
+   "id": "ap-q019",
+   "author": "claude",
+   "why": {
+    "Yellow bone marrow": "Yellow marrow mainly stores fat.",
+    "The periosteum": "The periosteum covers bone; it doesn't make blood cells.",
+    "Compact bone": "Compact bone is dense outer bone."
+   }
+  },
+  {
+   "id": "ap-q020",
+   "author": "claude",
+   "why": {
+    "Long bones": "Long bones are longer than wide, like the femur.",
+    "Flat bones": "Flat bones are thin, like the skull and ribs.",
+    "Sesamoid bones": "Sesamoid bones sit in tendons, like the patella."
+   }
+  },
+  {
+   "id": "ap-q021",
+   "author": "claude",
+   "why": {
+    "Osteoblast": "Osteoblasts build bone.",
+    "Osteocyte": "Osteocytes maintain mature bone.",
+    "Chondrocyte": "Chondrocytes are cartilage cells."
+   }
+  },
+  {
+   "id": "ap-q022",
+   "author": "claude",
+   "why": {
+    "Skeletal": "Skeletal muscle is striated but voluntary.",
+    "Smooth": "Smooth muscle is involuntary but not striated."
+   }
+  },
+  {
+   "id": "ap-q023",
+   "author": "claude",
+   "why": {
+    "Biceps brachii": "Biceps is skeletal muscle.",
+    "Muscles attached to the skull": "These are skeletal muscles.",
+    "Heart wall": "The heart wall is cardiac muscle."
+   }
+  },
+  {
+   "id": "ap-q024",
+   "author": "claude",
+   "why": {
+    "Epimysium": "Epimysium wraps the whole muscle.",
+    "Endomysium": "Endomysium wraps each fibre.",
+    "Periosteum": "Periosteum covers bone."
+   }
+  },
+  {
+   "id": "ap-q025",
+   "author": "claude",
+   "why": {
+    "Potassium": "Potassium is involved in resetting the membrane, not starting contraction.",
+    "Chloride": "Chloride doesn't trigger contraction.",
+    "Iron": "Iron carries oxygen in hemoglobin and myoglobin."
+   }
+  },
+  {
+   "id": "ap-q026",
+   "author": "claude",
+   "why": {
+    "Peripheral nervous system": "The PNS is everything outside the brain and spinal cord.",
+    "Autonomic nervous system": "The ANS is a division controlling involuntary functions.",
+    "Somatic nervous system": "The somatic system controls voluntary movement and senses."
+   }
+  },
+  {
+   "id": "ap-q027",
+   "author": "claude",
+   "why": {
+    "Dendrite": "Dendrites receive signals toward the cell body.",
+    "Myelin": "Myelin insulates the axon; it doesn't carry the impulse itself.",
+    "Synapse": "A synapse is the junction between cells."
+   }
+  },
+  {
+   "id": "ap-q028",
+   "author": "claude",
+   "why": {
+    "Femoral": "The femoral nerve comes from the lumbar plexus and runs in front of the thigh.",
+    "Radial": "The radial nerve is in the arm.",
+    "Phrenic": "The phrenic nerve supplies the diaphragm."
+   }
+  },
+  {
+   "id": "ap-q029",
+   "author": "claude",
+   "why": {
+    "Golgi tendon organ": "Golgi tendon organs sense tendon tension.",
+    "Nociceptor": "Nociceptors sense pain.",
+    "Meissner corpuscle": "Meissner corpuscles sense light touch in the skin."
+   }
+  },
+  {
+   "id": "ap-q030",
+   "author": "claude",
+   "why": {
+    "Right ventricle": "The right ventricle pumps to the lungs.",
+    "Left atrium": "The left atrium fills the left ventricle.",
+    "Right atrium": "The right atrium receives blood from the body."
+   }
+  },
+  {
+   "id": "ap-q031",
+   "author": "claude",
+   "why": {
+    "Body, through the aorta": "That is the left ventricle's route.",
+    "Left atrium, directly": "Blood must pass through the lungs first.",
+    "Brain, through the carotid arteries": "Carotid blood comes from the aorta."
+   }
+  },
+  {
+   "id": "ap-q032",
+   "author": "claude",
+   "why": {
+    "Arteries in the legs pull blood upward": "Arteries carry blood away from the heart.",
+    "The lymph nodes pump blood toward the heart": "Lymph nodes filter lymph; they don't pump blood.",
+    "Gravity helps venous blood rise": "Gravity works against venous return from the legs."
+   }
+  },
+  {
+   "id": "ap-q033",
+   "author": "claude",
+   "why": {
+    "Contraction of the diaphragm": "The diaphragm contracts for inhalation.",
+    "Contraction of the scalenes": "Scalenes help with forced inhalation.",
+    "Contraction of the external intercostals": "External intercostals assist inhalation."
+   }
+  },
+  {
+   "id": "ap-q034",
+   "author": "claude",
+   "why": {
+    "Epinephrine": "Epinephrine comes from the adrenal medulla in the short-term response.",
+    "Melatonin": "Melatonin comes from the pineal gland.",
+    "Insulin": "Insulin comes from the pancreas."
+   }
+  },
+  {
+   "id": "ap-q035",
+   "author": "claude",
+   "why": {
+    "Cerebellum": "The cerebellum coordinates movement and balance.",
+    "Thalamus": "The thalamus relays sensory information.",
+    "Pons": "The pons relays signals and helps regulate breathing."
+   }
+  }
+ ]
+}

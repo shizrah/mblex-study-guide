@@ -1,0 +1,325 @@
+{
+ "area": "kin",
+ "rationales": [
+  {
+   "id": "kin-q001",
+   "author": "claude",
+   "why": {
+    "Gluteus medius": "Gluteus medius mainly abducts the hip and sits above the sciatic nerve's exit.",
+    "Iliopsoas": "Iliopsoas flexes the hip from the front.",
+    "Adductor longus": "Adductor longus is on the inner thigh, away from the sciatic nerve."
+   }
+  },
+  {
+   "id": "kin-q002",
+   "author": "claude",
+   "why": {
+    "Concentrically": "Concentric means shortening, as when standing up.",
+    "Isometrically": "Isometric means no change in length; the knee is moving."
+   }
+  },
+  {
+   "id": "kin-q003",
+   "author": "claude",
+   "why": {
+    "Muscle spindle": "Spindles sense stretch and make the muscle contract, not relax.",
+    "Pacinian corpuscle": "Pacinian corpuscles sense vibration and deep pressure.",
+    "Ruffini ending": "Ruffini endings sense sustained pressure and skin stretch."
+   }
+  },
+  {
+   "id": "kin-q004",
+   "author": "claude",
+   "why": {
+    "Active": "Active movement loads both muscle and inert tissue, so it can't isolate a ligament.",
+    "Resisted": "Resisted testing loads contractile tissue, not ligaments."
+   }
+  },
+  {
+   "id": "kin-q005",
+   "author": "claude",
+   "why": {
+    "Gluteus maximus": "Gluteus maximus extends the hip.",
+    "Biceps femoris": "Biceps femoris extends the hip and flexes the knee.",
+    "Gastrocnemius": "Gastrocnemius plantarflexes the ankle and helps flex the knee."
+   }
+  },
+  {
+   "id": "kin-q006",
+   "author": "claude",
+   "why": {
+    "Serratus anterior": "Serratus anterior protracts and upwardly rotates the scapula.",
+    "Pectoralis major": "Pectoralis major moves the humerus, not the scapula directly.",
+    "Latissimus dorsi": "Latissimus dorsi pulls the arm and shoulder down."
+   }
+  },
+  {
+   "id": "kin-q007",
+   "author": "claude",
+   "why": {
+    "Flexion and extension": "These happen in the sagittal plane.",
+    "Abduction and adduction": "These happen in the frontal plane.",
+    "Lateral flexion": "Side-bending happens in the frontal plane."
+   }
+  },
+  {
+   "id": "kin-q008",
+   "author": "claude",
+   "why": {
+    "Inversion and eversion": "These turn the sole inward and outward.",
+    "Pronation and supination": "These describe forearm rotation (or combined foot motions), not pointing the toes up and down.",
+    "Flexion and extension of the knee": "The panel shows the ankle, not the knee."
+   }
+  },
+  {
+   "id": "kin-q009",
+   "author": "claude",
+   "why": {
+    "Adduction": "Adduction moves the limb toward the midline.",
+    "Flexion": "Flexion raises the arm forward, in the sagittal plane.",
+    "Medial rotation": "Medial rotation turns the limb inward around its long axis."
+   }
+  },
+  {
+   "id": "kin-q010",
+   "author": "claude",
+   "why": {
+    "Supination": "Supination turns the palm forward, back to anatomical position.",
+    "Eversion": "Eversion is a foot movement.",
+    "Lateral rotation": "Lateral rotation turns the whole arm at the shoulder."
+   }
+  },
+  {
+   "id": "kin-q011",
+   "author": "claude",
+   "why": {
+    "Infraspinatus": "Infraspinatus inserts on the greater tubercle.",
+    "Teres minor": "Teres minor inserts on the greater tubercle.",
+    "Supraspinatus": "Supraspinatus inserts on the greater tubercle."
+   }
+  },
+  {
+   "id": "kin-q012",
+   "author": "claude",
+   "why": {
+    "Supraspinatus": "Supraspinatus starts abduction; the deltoid takes over.",
+    "Pectoralis major": "Pectoralis major adducts and medially rotates the arm.",
+    "Latissimus dorsi": "Latissimus dorsi adducts and extends the arm."
+   }
+  },
+  {
+   "id": "kin-q013",
+   "author": "claude",
+   "why": {
+    "Serratus anterior and pectoralis minor": "These protract the scapula, the opposite movement.",
+    "Latissimus dorsi and teres major": "These act on the humerus.",
+    "Levator scapulae and upper trapezius": "These elevate the scapula."
+   }
+  },
+  {
+   "id": "kin-q014",
+   "author": "claude",
+   "why": {
+    "Infraspinatus": "Infraspinatus laterally rotates the humerus and inserts on the greater tubercle.",
+    "Deltoid": "The deltoid inserts on the deltoid tuberosity and mainly abducts.",
+    "Supraspinatus": "Supraspinatus starts abduction and inserts on the greater tubercle."
+   }
+  },
+  {
+   "id": "kin-q015",
+   "author": "claude",
+   "why": {
+    "Biceps brachii": "Biceps inserts on the radial tuberosity.",
+    "Brachialis": "Brachialis inserts on the ulnar tuberosity and coronoid process.",
+    "Brachioradialis": "Brachioradialis inserts near the radial styloid."
+   }
+  },
+  {
+   "id": "kin-q016",
+   "author": "claude",
+   "why": {
+    "Brachialis": "Brachialis flexes the elbow but doesn't supinate.",
+    "Triceps brachii": "Triceps extends the elbow.",
+    "Pronator teres": "Pronator teres pronates, the opposite of supination."
+   }
+  },
+  {
+   "id": "kin-q017",
+   "author": "claude",
+   "why": {
+    "Lateral epicondyle of the humerus": "That is the common extensor origin.",
+    "Olecranon": "The olecranon is where triceps inserts.",
+    "Radial styloid process": "The radial styloid is at the wrist, near the brachioradialis insertion."
+   }
+  },
+  {
+   "id": "kin-q018",
+   "author": "claude",
+   "why": {
+    "Gluteus maximus": "Gluteus maximus is the main hip extensor.",
+    "Adductor longus": "Adductor longus adducts the hip, the opposite movement.",
+    "Iliacus": "Iliacus flexes the hip."
+   }
+  },
+  {
+   "id": "kin-q019",
+   "author": "claude",
+   "why": {
+    "Greater trochanter": "The greater trochanter is where the gluteus medius and minimus insert.",
+    "Anterior superior iliac spine": "The ASIS is an origin for sartorius.",
+    "Ischial tuberosity": "The ischial tuberosity is the hamstrings' origin."
+   }
+  },
+  {
+   "id": "kin-q020",
+   "author": "claude",
+   "why": {
+    "Gracilis": "Gracilis adducts the hip and flexes the knee; it doesn't abduct or laterally rotate.",
+    "Rectus femoris": "Rectus femoris flexes the hip but extends the knee.",
+    "Semitendinosus": "Semitendinosus extends the hip."
+   }
+  },
+  {
+   "id": "kin-q021",
+   "author": "claude",
+   "why": {
+    "Eccentric": "Eccentric is lengthening under load, as when sitting down.",
+    "Isometric": "Isometric means no change in length; the knee is straightening."
+   }
+  },
+  {
+   "id": "kin-q022",
+   "author": "claude",
+   "why": {
+    "Pes anserinus on the medial tibia": "The pes anserinus is the shared insertion of sartorius, gracilis and semitendinosus.",
+    "Iliotibial band to the lateral tibia": "The IT band carries tensor fasciae latae and gluteus maximus fibres.",
+    "Calcaneal tendon": "The calcaneal tendon is the calf's insertion on the heel."
+   }
+  },
+  {
+   "id": "kin-q023",
+   "author": "claude",
+   "why": {
+    "Quadriceps": "The quadriceps extend the knee.",
+    "Hip adductors": "The adductors pull the thigh toward the midline.",
+    "Gluteus medius and minimus": "These abduct the hip."
+   }
+  },
+  {
+   "id": "kin-q024",
+   "author": "claude",
+   "why": {
+    "Fibularis longus": "Fibularis longus everts and plantarflexes.",
+    "Soleus": "Soleus plantarflexes.",
+    "Tibialis posterior": "Tibialis posterior inverts but plantarflexes."
+   }
+  },
+  {
+   "id": "kin-q025",
+   "author": "claude",
+   "why": {
+    "Tibialis anterior and tibialis posterior": "Both invert the foot.",
+    "Gastrocnemius and soleus": "These plantarflex the ankle.",
+    "Flexor digitorum longus and flexor hallucis longus": "These flex the toes and help invert."
+   }
+  },
+  {
+   "id": "kin-q026",
+   "author": "claude",
+   "why": {
+    "Tibialis anterior and tibialis posterior": "These insert on the foot bones, not the calcaneus via one tendon.",
+    "Fibularis longus and brevis": "These run behind the lateral malleolus to the foot.",
+    "Popliteus and flexor digitorum longus": "Popliteus acts at the knee; flexor digitorum longus goes to the toes."
+   }
+  },
+  {
+   "id": "kin-q027",
+   "author": "claude",
+   "why": {
+    "Inserts on the tibial tuberosity": "That is the quadriceps' attachment.",
+    "Starts on the ischial tuberosity": "That is the hamstrings' origin.",
+    "Attaches to the patella": "The quadriceps tendon attaches to the patella."
+   }
+  },
+  {
+   "id": "kin-q028",
+   "author": "claude",
+   "why": {
+    "Rectus abdominis": "Rectus abdominis is in the front wall and mainly flexes the trunk.",
+    "Latissimus dorsi": "Latissimus dorsi acts mainly on the arm.",
+    "Gluteus medius": "Gluteus medius acts on the hip."
+   }
+  },
+  {
+   "id": "kin-q029",
+   "author": "claude",
+   "why": {
+    "External oblique": "The most superficial of the flat muscles.",
+    "Internal oblique": "The middle layer.",
+    "Rectus abdominis": "Rectus abdominis is a strap muscle, not one of the flat layers."
+   }
+  },
+  {
+   "id": "kin-q030",
+   "author": "claude",
+   "why": {
+    "Spinalis, longissimus, iliocostalis": "That is medial to lateral, the reverse.",
+    "Longissimus, iliocostalis, spinalis": "Longissimus is the middle column, not the lateral one.",
+    "Iliocostalis, spinalis, longissimus": "Spinalis is the most medial, so it comes last."
+   }
+  },
+  {
+   "id": "kin-q031",
+   "author": "claude",
+   "why": {
+    "Left sternocleidomastoid": "The left SCM tilts the head left and turns it right.",
+    "Right levator scapulae": "Levator scapulae elevates the scapula and turns the head to the same side.",
+    "Left scalenes": "The left scalenes tilt the neck to the left."
+   }
+  },
+  {
+   "id": "kin-q032",
+   "author": "claude",
+   "why": {
+    "Sciatic nerve": "The sciatic nerve is in the buttock and thigh.",
+    "Carotid artery": "The carotid runs in front of the scalenes, under the SCM.",
+    "Vagus nerve": "The vagus runs with the carotid in the carotid sheath."
+   }
+  },
+  {
+   "id": "kin-q033",
+   "author": "claude",
+   "why": {
+    "Masseter": "Masseter closes the jaw.",
+    "Temporalis": "Temporalis closes and retracts the jaw.",
+    "Medial pterygoid": "Medial pterygoid closes the jaw."
+   }
+  },
+  {
+   "id": "kin-q034",
+   "author": "claude",
+   "why": {
+    "Knee": "The knee is a hinge (modified hinge) joint.",
+    "Hip": "The hip is a ball-and-socket joint.",
+    "Acromioclavicular joint": "The AC joint is a gliding (plane) joint."
+   }
+  },
+  {
+   "id": "kin-q035",
+   "author": "claude",
+   "why": {
+    "Knee and elbow": "Both are hinge joints.",
+    "Hip and knee": "The knee is a hinge joint.",
+    "Shoulder and elbow": "The elbow is a hinge joint."
+   }
+  },
+  {
+   "id": "kin-q036",
+   "author": "claude",
+   "why": {
+    "Concentric": "Concentric means shortening; the joint would move.",
+    "Eccentric": "Eccentric means lengthening; the joint would move."
+   }
+  }
+ ]
+}

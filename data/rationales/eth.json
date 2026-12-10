@@ -1,0 +1,489 @@
+{
+ "area": "eth",
+ "rationales": [
+  {
+   "id": "eth-q001",
+   "author": "claude",
+   "why": {
+    "Confirm it based on palpation": "Palpation can't confirm a tear, and naming a condition is diagnosing.",
+    "Recommend an anti-inflammatory": "Recommending medication is outside massage scope.",
+    "Tell them it is just tension": "Dismissing the pain is still a diagnosis, and it could delay needed care."
+   }
+  },
+  {
+   "id": "eth-q002",
+   "author": "claude",
+   "why": {
+    "Countertransference": "Countertransference runs the other way: the therapist's feelings toward the client.",
+    "A dual relationship": "A dual relationship is a second role, such as friend or business partner, not feelings the client projects.",
+    "Scope of practice": "Scope of practice is what a therapist may legally do, not a client's feelings."
+   }
+  },
+  {
+   "id": "eth-q003",
+   "author": "claude",
+   "why": {
+    "Rebooking a regular client": "Rebooking keeps a single, therapeutic relationship.",
+    "Referring a client to a chiropractor": "Referral is a normal professional step, not a second role.",
+    "Sending appointment reminders": "Reminders are part of running the practice, not a second relationship."
+   }
+  },
+  {
+   "id": "eth-q004",
+   "author": "claude",
+   "why": {
+    "Nothing; attorneys have automatic access": "Attorneys need the client's written authorization or a legal order.",
+    "Verbal permission by phone": "Release of records requires written consent."
+   }
+  },
+  {
+   "id": "eth-q005",
+   "author": "claude",
+   "why": {
+    "Limit competition": "Licensing isn't meant to protect therapists' business.",
+    "Set prices": "Boards don't set what therapists charge.",
+    "Promote the profession": "Promotion is the job of professional associations, not licensing law."
+   }
+  },
+  {
+   "id": "eth-q006",
+   "author": "claude",
+   "why": {
+    "The client": "The client is the less powerful party; they can't carry this responsibility.",
+    "Both equally": "The power differential puts it on the therapist, not on both."
+   }
+  },
+  {
+   "id": "eth-q007",
+   "author": "claude",
+   "why": {
+    "Beneficence": "Beneficence is doing good for the client; it doesn't override their right to decline.",
+    "Justice": "Justice is fair, equal treatment of all clients.",
+    "Fidelity to the plan": "A plan never outranks the client's choice about their own body."
+   }
+  },
+  {
+   "id": "eth-q008",
+   "author": "claude",
+   "why": {
+    "Justice": "Justice is about fairness to all clients, not screening for harm.",
+    "Autonomy": "Autonomy is the client's right to decide; screening is about preventing harm.",
+    "Veracity": "Veracity is truthfulness, not screening."
+   }
+  },
+  {
+   "id": "eth-q009",
+   "author": "claude",
+   "why": {
+    "Beneficence": "Beneficence is doing good for the client, not fair pricing.",
+    "Nonmaleficence": "Nonmaleficence is avoiding harm.",
+    "Autonomy": "Autonomy is the client's right to make their own choices."
+   }
+  },
+  {
+   "id": "eth-q010",
+   "author": "claude",
+   "why": {
+    "Give detailed advice on what to do": "Counseling is outside massage scope.",
+    "Share the therapist's own marriage problems": "This shifts the focus to the therapist and blurs the relationship.",
+    "Tell the client to stop talking": "This is unkind; listen with compassion and refer if they want support."
+   }
+  },
+  {
+   "id": "eth-q011",
+   "author": "claude",
+   "why": {
+    "Using a face cradle cover": "That is hygiene, a physical measure.",
+    "Charging a cancellation fee": "That is a financial boundary.",
+    "Wearing clean clothes": "That is professional appearance, not information."
+   }
+  },
+  {
+   "id": "eth-q012",
+   "author": "claude",
+   "why": {
+    "Posting fees on the website": "Posting fees openly supports a clear financial boundary.",
+    "Collecting payment after the session as agreed": "Payment on agreed terms is ethical.",
+    "Offering a gift certificate for sale": "Selling gift certificates is a normal business practice."
+   }
+  },
+  {
+   "id": "eth-q013",
+   "author": "claude",
+   "why": {
+    "Informational": "Informational boundaries cover client information and what is collected.",
+    "Emotional": "Emotional boundaries keep the therapist's and client's feelings separate.",
+    "Physical": "Physical boundaries cover touch, draping and space."
+   }
+  },
+  {
+   "id": "eth-q014",
+   "author": "claude",
+   "why": {
+    "The client pays for the session": "Payment doesn't create the responsibility; the power difference does.",
+    "The client might forget the rules": "Responsibility doesn't depend on the client's memory.",
+    "State law requires clients to sign a contract": "No such contract creates this duty; it comes from the therapist's role."
+   }
+  },
+  {
+   "id": "eth-q015",
+   "author": "claude",
+   "why": {
+    "Countertransference": "Countertransference is the therapist's feelings toward the client.",
+    "A dual relationship": "No second role exists; these are projected feelings.",
+    "Scope creep": "Scope creep is doing work beyond your training or license."
+   }
+  },
+  {
+   "id": "eth-q016",
+   "author": "claude",
+   "why": {
+    "Transference": "Transference is the client projecting onto the therapist.",
+    "Projection by the client": "The feelings here are the therapist's, not the client's.",
+    "A boundary crossing by the client": "The client did nothing; the reaction comes from the therapist's past."
+   }
+  },
+  {
+   "id": "eth-q017",
+   "author": "claude",
+   "why": {
+    "Confront the client about their childhood": "Analyzing the client is counseling, outside scope.",
+    "Return the client's feelings": "Acting on transference violates professional boundaries.",
+    "Refuse to see the client again immediately": "Transference is normal; ending care is for continued boundary violations."
+   }
+  },
+  {
+   "id": "eth-q018",
+   "author": "claude",
+   "why": {
+    "Countertransference": "Countertransference runs from therapist to client, the opposite direction.",
+    "Power differential": "The power differential is the imbalance between roles, not an arrow of feelings.",
+    "Informed consent": "Informed consent is an agreement, not feelings projected onto the therapist."
+   }
+  },
+  {
+   "id": "eth-q019",
+   "author": "claude",
+   "why": {
+    "The friend may pay late": "Payment may be a side issue, but the main concern is blurred roles.",
+    "The friend may want a discount": "Discount pressure is one symptom; the core issue is the dual relationship.",
+    "There is no concern": "Treating a friend is a dual relationship that needs clear agreements or avoidance."
+   }
+  },
+  {
+   "id": "eth-q020",
+   "author": "claude",
+   "why": {
+    "Countertransference": "Countertransference is the therapist's feelings, not a trade.",
+    "A form of transference": "Transference is projected feelings, not a business deal.",
+    "Standard practice with no risks": "Bartering adds a second relationship that can blur roles."
+   }
+  },
+  {
+   "id": "eth-q021",
+   "author": "claude",
+   "why": {
+    "1 month": "Shorter than NCBTMB's minimum.",
+    "2 years": "Some codes or states may be stricter, but NCBTMB's minimum is six months.",
+    "There is no waiting period": "NCBTMB sets a minimum of six months."
+   }
+  },
+  {
+   "id": "eth-q022",
+   "author": "claude",
+   "why": {
+    "Ignore it and continue": "Continuing implies the behavior is acceptable.",
+    "Laugh it off": "Laughing it off leaves the boundary unclear.",
+    "Leave the client alone without saying anything": "The first step is to stop and clarify the session's purpose."
+   }
+  },
+  {
+   "id": "eth-q023",
+   "author": "claude",
+   "why": {
+    "Continue with lighter pressure": "The session must end when sexual conduct continues.",
+    "Lower the lights": "This could encourage the behavior.",
+    "Charge an extra fee": "A fee doesn't address misconduct; ending and documenting does."
+   }
+  },
+  {
+   "id": "eth-q024",
+   "author": "claude",
+   "why": {
+    "Explaining draping before the session": "Explaining draping protects the client's privacy.",
+    "Asking about pressure preference": "A normal part of client-centered care.",
+    "Leaving the room while the client undresses": "Leaving protects privacy; it's expected practice."
+   }
+  },
+  {
+   "id": "eth-q025",
+   "author": "claude",
+   "why": {
+    "Perform a quick manipulation": "Joint manipulation is outside massage scope.",
+    "Ask the client to sign a waiver first": "A waiver doesn't make an out-of-scope act legal.",
+    "Have the client watch a video and try it": "Directing a client to self-manipulate is still outside scope and unsafe."
+   }
+  },
+  {
+   "id": "eth-q026",
+   "author": "claude",
+   "why": {
+    "Tell them to stop if they feel fine": "Medication advice is outside scope.",
+    "Recommend an herbal replacement": "Recommending substitutes is prescribing, outside scope.",
+    "Tell them to halve the dose": "Changing a dose is prescribing, outside scope."
+   }
+  },
+  {
+   "id": "eth-q027",
+   "author": "claude",
+   "why": {
+    "The therapist's personal preference": "Preference can narrow what you offer but doesn't define legal scope.",
+    "The client's request": "Clients can't expand a therapist's legal scope.",
+    "The employer's menu of services": "An employer can't authorize services the law doesn't allow."
+   }
+  },
+  {
+   "id": "eth-q028",
+   "author": "claude",
+   "why": {
+    "Yes, any training counts": "An introduction isn't specialist training; claiming it misleads clients.",
+    "Yes, if clients ask for it": "Demand doesn't make a credential claim honest.",
+    "Only on social media": "Honesty rules apply to all advertising."
+   }
+  },
+  {
+   "id": "eth-q029",
+   "author": "claude",
+   "why": {
+    "Give a brief summary": "Any disclosure needs the client's written authorization.",
+    "Confirm only the dates": "Even dates of service are confidential.",
+    "Send the full file": "Sending records without written authorization breaches confidentiality."
+   }
+  },
+  {
+   "id": "eth-q030",
+   "author": "claude",
+   "why": {
+    "A friend of the client asks": "Friends have no right to client information.",
+    "Another client is curious": "Curiosity is never a reason to disclose.",
+    "The therapist wants advice on social media": "Posting client details breaks confidentiality; consult privately without identifying the client."
+   }
+  },
+  {
+   "id": "eth-q031",
+   "author": "claude",
+   "why": {
+    "6 months": "Too short; NCBTMB requires at least four years.",
+    "1 year": "Too short; NCBTMB requires at least four years.",
+    "Forever": "NCBTMB sets a four-year minimum, not permanent retention; state law may differ."
+   }
+  },
+  {
+   "id": "eth-q032",
+   "author": "claude",
+   "why": {
+    "Every massage practice": "HIPAA covers only covered entities, such as providers billing health plans electronically.",
+    "Only spa-based practices": "Setting doesn't decide HIPAA; electronic billing of health plans does.",
+    "None, ever": "A practice that bills health plans electronically is a covered entity."
+   }
+  },
+  {
+   "id": "eth-q033",
+   "author": "claude",
+   "why": {
+    "Nothing; reviews are public": "Using the client's name in advertising needs their written permission.",
+    "A verbal mention at the next session": "Written permission is needed.",
+    "Approval from the state board": "Boards don't approve reviews; the client's consent is what matters."
+   }
+  },
+  {
+   "id": "eth-q034",
+   "author": "claude",
+   "why": {
+    "Protect therapists from competition": "Practice acts exist for the public, not the profession's business.",
+    "Set prices for massage": "Practice acts don't set fees.",
+    "Promote massage schools": "Promotion isn't the purpose of a practice act."
+   }
+  },
+  {
+   "id": "eth-q035",
+   "author": "claude",
+   "why": {
+    "Setting the therapist's fees": "Boards don't set fees.",
+    "Choosing clients for therapists": "Boards have no role in choosing clients.",
+    "Selling liability insurance": "Insurance comes from private companies and associations."
+   }
+  },
+  {
+   "id": "eth-q036",
+   "author": "claude",
+   "why": {
+    "Allowed after passing": "Exam content stays secure after you pass.",
+    "Allowed if the questions are paraphrased": "Sharing remembered items in any wording breaches exam security.",
+    "A helpful study practice": "It's a breach of security and grounds for discipline."
+   }
+  },
+  {
+   "id": "eth-q037",
+   "author": "claude",
+   "why": {
+    "Retaking the MBLEx": "The MBLEx is taken for initial licensure, not at each renewal.",
+    "A new massage school diploma": "Renewal doesn't require repeating school.",
+    "Nothing": "Renewal includes requirements such as continuing education."
+   }
+  },
+  {
+   "id": "eth-q038",
+   "author": "claude",
+   "why": {
+    "After the session": "Clients should know the cost before agreeing to the session.",
+    "Only if they ask": "The therapist should disclose fees up front.",
+    "On their credit card statement": "That is far too late for informed agreement."
+   }
+  },
+  {
+   "id": "eth-q039",
+   "author": "claude",
+   "why": {
+    "A suggestive photo to attract clients": "Sexual or suggestive advertising is unethical.",
+    "A claim that massage cures disease": "Cure claims are misleading and outside scope.",
+    "A fake credential to stand out": "False credentials are dishonest and may be illegal."
+   }
+  },
+  {
+   "id": "eth-q040",
+   "author": "claude",
+   "why": {
+    "Use lighter pressure": "Intoxication affects judgment and consent, not just pressure tolerance.",
+    "Give a shorter session": "A shorter session doesn't fix the problem.",
+    "Have the client drink water and proceed": "Water doesn't make an intoxicated client able to consent safely."
+   }
+  },
+  {
+   "id": "eth-q041",
+   "author": "claude",
+   "why": {
+    "Scope of practice": "Scope covers what services are allowed, not who may receive them.",
+    "Confidentiality": "Nothing was disclosed; the problem is unequal treatment.",
+    "Informed consent": "Consent isn't the issue; refusing service for religion is discrimination."
+   }
+  },
+  {
+   "id": "eth-q042",
+   "author": "claude",
+   "why": {
+    "Do deep work to prevent stiffness": "Deep work on a possibly injured neck could cause harm.",
+    "Work only with heat": "Heat could worsen an acute injury.",
+    "Proceed if the client signs a waiver": "A waiver doesn't make an unsafe treatment safe."
+   }
+  },
+  {
+   "id": "eth-q043",
+   "author": "claude",
+   "why": {
+    "Ignore it": "NCBTMB requires reporting evidence of unethical acts.",
+    "Confront the colleague in front of clients": "This is unprofessional and breaches the clients' trust.",
+    "Post about it online": "Public posts aren't the proper channel and may defame."
+   }
+  },
+  {
+   "id": "eth-q044",
+   "author": "claude",
+   "why": {
+    "Agree and criticize the other therapist": "Criticizing colleagues is unprofessional.",
+    "Share gossip about that therapist": "Gossip damages the profession and the relationship.",
+    "Call the other therapist to complain": "This breaks the client's confidence."
+   }
+  },
+  {
+   "id": "eth-q045",
+   "author": "claude",
+   "why": {
+    "Refusing clients of a certain ethnicity": "Refusing on ethnicity is discrimination, never a just cause.",
+    "Refusing to refund any payment": "Refund policy isn't the right of refusal.",
+    "Refusing to follow state law": "Therapists must follow state law."
+   }
+  },
+  {
+   "id": "eth-q046",
+   "author": "claude",
+   "why": {
+    "Practice but use lighter pressure": "Impairment affects judgment and safety, not just pressure.",
+    "Ask clients if they mind": "Clients can't consent away the therapist's duty not to practice impaired.",
+    "Take a double dose of coffee and proceed": "Caffeine doesn't undo impairment."
+   }
+  },
+  {
+   "id": "eth-q047",
+   "author": "claude",
+   "why": {
+    "Annual income": "Not relevant to massage care.",
+    "Political affiliation": "Not relevant and intrusive.",
+    "Relationship history": "Not relevant to the professional relationship."
+   }
+  },
+  {
+   "id": "eth-q048",
+   "author": "claude",
+   "why": {
+    "Yes: proceed": "That is the other branch, for requests within scope, training and law.",
+    "Client request or finding": "That is the starting box, not the decision outcome.",
+    "Is it within your scope, training and state law?": "That is the question box; the marked step is its no-or-unsure answer."
+   }
+  },
+  {
+   "id": "eth-q049",
+   "author": "claude",
+   "why": {
+    "Share the details, since the client asked how the therapist is doing": "Sharing turns the client into the caregiver, which exploits the relationship.",
+    "Talk about it only if the session time is not shortened": "The problem is the role reversal, not session length.",
+    "Share once, then ask the client for advice next session": "Asking for advice still uses the client for support."
+   }
+  },
+  {
+   "id": "eth-q050",
+   "author": "claude",
+   "why": {
+    "Explain which supplement the client needs for energy": "Recommending supplements for symptoms is outside scope and pressures the client.",
+    "Offer a discount if the client buys before leaving": "That pressures the client to buy.",
+    "Add a free sample to encourage a later purchase": "This still promotes products in the treatment room."
+   }
+  },
+  {
+   "id": "eth-q051",
+   "author": "claude",
+   "why": {
+    "Answer briefly to build rapport": "Sharing dating details invites a personal relationship.",
+    "Say nothing and keep working": "Silence leaves the boundary unclear.",
+    "End the session immediately": "Ending is for continued or sexual behavior, not a first personal question."
+   }
+  },
+  {
+   "id": "eth-q052",
+   "author": "claude",
+   "why": {
+    "Raising your voice so the client knows you are angry": "Anger escalates instead of stating the boundary calmly.",
+    "Laughing it off to keep the mood light": "This suggests the joke is acceptable.",
+    "Making a sarcastic comment back": "Sarcasm is aggressive and unclear."
+   }
+  },
+  {
+   "id": "eth-q053",
+   "author": "claude",
+   "why": {
+    "Accept once so the client stops asking": "Accepting creates a dual relationship and rewards the behavior.",
+    "Keep declining politely at every session indefinitely": "When a stated boundary keeps being crossed, the next step is to end care.",
+    "Ask a coworker to take the client without explaining why": "The client needs to hear the boundary and consequence directly."
+   }
+  },
+  {
+   "id": "eth-q054",
+   "author": "claude",
+   "why": {
+    "Accept it, since it helps retain the client": "Mixing personal and professional accounts creates a dual relationship.",
+    "Accept it but don't post about work": "The connection itself blurs the relationship.",
+    "Block the client and cancel future appointments": "Too harsh for a first request; redirect them to the business page."
+   }
+  }
+ ]
+}
