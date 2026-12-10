@@ -1,0 +1,7 @@
+{
+  "_comment": "Weak spots to prioritise. The owner names areas (asmt, eth, ben, prac, path, kin, ap) or topic slugs from research/targets.json they keep missing; Claude edits this file. scripts/research_queue.py and scripts/agent_queue.py rank these first for the researcher, reviewer and illustrator. Leave the lists empty for normal exam-weighted order.",
+  "areas": [],
+  "topics": [],
+  "note": "",
+  "updated": "2026-12-10"
+}

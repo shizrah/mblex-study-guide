@@ -31,7 +31,7 @@ Keeping the agent to `research/` means it can't collide with content work on `da
 1. **Sync.** Start from the latest `main`. Run `python3 scripts/validate.py`; if it doesn't print `OK`, stop and report that instead of researching.
 2. **Check what's in flight.** List open PRs (`gh api repos/shizrah/mblex-study-guide/pulls?state=open`). Treat any topic slug that appears in an open PR's branch name or changed `research/` files as taken.
 3. **Pick the task.** Run `python3 scripts/research_queue.py --json`. Take the first task that isn't taken, skipping tasks of kind `exam-facts` and `stale-sources` (the freshness agent owns those). If the run was given a specific area/topic, use that instead. Don't re-research anything listed under `pendingNotes`.
-4. **Research.** Aim for 10 to 20 proposed items on one topic.
+4. **Research.** Each run takes the **top 3 untaken tasks** (2 if the first is large), one research note per topic, 10 to 20 proposed items each, all in one PR. Batching saves the fixed cost of starting a session.
    - Prefer `perplexity_search` restricted to good domains (for example `openstax.org`, `ncbi.nlm.nih.gov`, `medlineplus.gov`, `niams.nih.gov`, `cdc.gov`, `nccih.nih.gov`, `amtamassage.org`, `abmp.com`, `ncbtmb.org`, `fsmtb.org`, state board sites). Use `perplexity_reason` only to summarise what the verified sources say.
    - Source tiers are in `docs/sources-and-citations.md`. Third-party prep sites are leads only.
    - Exam logistics (fees, timing, outline, policies) must come from `fsmtb.org`.
@@ -48,12 +48,12 @@ Keeping the agent to `research/` means it can't collide with content work on `da
    - `exam-facts`: open the current FSMTB candidate handbook and exam-content page; report only what changed (fees, timing, outline weights, policies) with the page and date. Changes to `data/areas.json` weights need your approval.
    - `stale-sources`: reopen each listed URL; list which still work, which moved (with the new URL) and which are gone.
 8. **Check.** Run `python3 scripts/validate.py` (it must still print `OK`; the run shouldn't have touched `data/`).
-9. **Open a PR.** Branch `research/<yyyy-mm-dd>-<area>-<topic-slug>`, commit `research: <area> <topic>`, push, and open a PR against `main` titled `research: <area> - <topic title>`. The PR body lists the sources (verified/dropped counts), the number of proposed items, anything disputed or state-specific, and the cross-check result. Assign `shizrah`. Wait for the `validate` check to pass, then merge the PR (`gh api -X PUT repos/shizrah/mblex-study-guide/pulls/<n>/merge -f merge_method=squash`). Merge only a PR whose changes are all under `research/`; if anything else changed, or the check fails, leave it open and report why. Never push to `main` directly.
+9. **Open a PR.** Branch `research/<yyyy-mm-dd>-<first-topic-slug>` (or `agent/researcher/...`), one commit per note (`research: <area> <topic>`), push, and open one PR against `main` titled `research: <topic title>; <topic title>; ...`. The PR body lists the sources (verified/dropped counts), the number of proposed items, anything disputed or state-specific, and the cross-check result. Assign `shizrah`. Wait for the `validate` check to pass, then merge the PR (`gh api -X PUT repos/shizrah/mblex-study-guide/pulls/<n>/merge -f merge_method=squash`). Merge only a PR whose changes are all under `research/`; if anything else changed, or the check fails, leave it open and report why. Never push to `main` directly.
 10. **Report.** End with a three-line summary: topic, PR link, and anything that needs your judgement.
 
 ## Limits and safety
 
-- One topic per run. If research turns up more than 20 good items, keep the best 20 and list the rest as follow-up topics in the note.
+- Up to 3 topics per run, one note each. If research on one topic turns up more than 20 good items, keep the best 20 and list the rest as follow-up topics in the note.
 - If the Perplexity connector isn't available, stop and say so; don't research from memory.
 - If fewer than two sources verify, still open the PR but mark every proposed item `needs-source` and say so at the top of the PR.
 - Follow the hard rules in `AGENTS.md`: no real or "recalled" MBLEx questions, no textbook passages, no items whose answer has the therapist diagnose, prescribe or manipulate joints.

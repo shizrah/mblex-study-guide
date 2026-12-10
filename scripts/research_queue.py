@@ -54,7 +54,15 @@ def notes():
     return out
 
 
+def focus():
+    """Weak spots the owner named (docs/agents/focus.json): areas and topic slugs."""
+    p = ROOT / "docs" / "agents" / "focus.json"
+    f = load(p) if p.exists() else {}
+    return set(f.get("areas", [])), set(f.get("topics", []))
+
+
 def build(today):
+    focus_areas, focus_topics = focus()
     index = load(DATA / "areas.json")
     targets = load(RESEARCH / "targets.json")
     sources = load(DATA / "sources.json")["sources"]
@@ -116,7 +124,8 @@ def build(today):
             tasks.append({"priority": 4, "kind": "new-content", "area": cov["area"],
                           "topic": slug, "title": title,
                           # spread work across areas: each later topic in the same area ranks lower
-                          "score": round(cov["score"] / (k + 1), 2),
+                          "score": round(cov["score"] / (k + 1)
+                                         * (10 if slug in focus_topics else 3 if cov["area"] in focus_areas else 1), 2),
                           "why": (f"{cov['area']} has {cov['questions']}/{cov['questionTarget']} questions, "
                                   f"{cov['flashcards']}/{cov['flashcardTarget']} flashcards")})
             k += 1

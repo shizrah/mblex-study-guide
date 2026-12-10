@@ -17,13 +17,9 @@
       "match": "^research/|^agent/research(er)?/",
       "title": "^research: ",
       "color": "#2f9e44",
-      "does": "Researches one topic with verified sources and writes a research note.",
+      "does": "Researches 2 to 3 topics with verified sources, one research note each.",
       "schedule": {
         "hourUTC": 0,
-        "hoursUTC": [
-          0,
-          12
-        ],
         "minuteUTC": 8
       },
       "runbook": "docs/research-agent.md"
@@ -34,9 +30,9 @@
       "match": "^agent/writer/",
       "title": "^content: \\S+ .+\\(\\d+ items\\)$",
       "color": "#0ca678",
-      "does": "Turns one merged research note into flashcards, questions, facts and study notes.",
+      "does": "Turns every waiting research note into flashcards, questions, facts and study notes.",
       "schedule": {
-        "hourUTC": 14,
+        "hourUTC": 2,
         "minuteUTC": 14
       },
       "runbook": "docs/agents/writer.md"
@@ -47,11 +43,10 @@
       "match": "^agent/reviewer/",
       "title": "^review: ",
       "color": "#7048e8",
-      "does": "Reviews up to 20 draft items against the checklist and fixes or promotes them.",
+      "does": "Reviews up to 40 draft items against the checklist and fixes or promotes them.",
       "schedule": {
         "hourUTC": 4,
-        "minuteUTC": 17,
-        "dayParity": "odd"
+        "minuteUTC": 17
       },
       "runbook": "docs/agents/reviewer.md"
     },
@@ -61,7 +56,7 @@
       "match": "^agent/illustrator/",
       "title": "^diagram: ",
       "color": "#d6336c",
-      "does": "Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram.",
+      "does": "Redraws two diagrams realistically per run, or draws new realistic ones.",
       "schedule": {
         "hourUTC": 6,
         "minuteUTC": 23
@@ -138,6 +133,19 @@
       "repo": "site",
       "color": "#f08c00",
       "does": "Copies each new build to the live site repo."
+    },
+    {
+      "id": "digest",
+      "name": "Digest",
+      "match": "^agent/digest/",
+      "title": "^digest: ",
+      "color": "#868e96",
+      "does": "Sends one summary a day of what the agents merged; opens no PRs.",
+      "schedule": {
+        "hourUTC": 11,
+        "minuteUTC": 37
+      },
+      "runbook": "docs/agents/digest.md"
     }
   ]
 }

@@ -2,18 +2,19 @@
 
 ## Run budget
 
-The owner capped the agents at **6 runs a day** in total (2026-12-10), because Claude can't read the plan's usage meter and so can't pause itself at a usage threshold. The schedule below stays within the cap: 5 runs on a normal day, 6 on the 1st of the month.
+The owner capped the agents at **6 runs a day** in total (2026-12-10), because Claude can't read the plan's usage meter and so can't pause itself at a usage threshold. Each session has a fixed start-up cost (reading the repo, runbook and sources), so agents run once a day and do a batch of work per run. The schedule stays within the cap: 5 runs on odd days (6 on the 1st, with freshness), 6 on even days.
 
-| Agent | When (UTC) | Runs a day | Scheduled task |
+| Agent | When (UTC) | Work per run | Scheduled task |
 |---|---|---|---|
-| Researcher | 00:08 and 12:08 daily | 2 | MBLEx researcher (every 12h) |
-| Writer | 14:14 daily (two hours after the researcher) | 1 | MBLEx writer (daily) |
-| Illustrator | 06:23 daily | 1 | MBLEx illustrator (daily) |
-| Reviewer | 04:17 on odd days of the month | 0.5 | MBLEx reviewer (odd days) |
-| Builder | 08:29 on even days of the month | 0.5 | MBLEx builder (even days) |
-| Freshness | 04:13 on the 1st of the month | monthly | MBLEx freshness agent |
+| Researcher | 00:08 daily | 2 to 3 topics | MBLEx researcher (daily) |
+| Writer | 02:14 daily | every waiting note, up to 60 items; exits at once if none | MBLEx writer (batched daily) |
+| Reviewer | 04:17 daily | up to 40 items; exits at once if none | MBLEx reviewer (daily) |
+| Illustrator | 06:23 daily | 2 diagrams | MBLEx illustrator (batched daily) |
+| Builder | 08:29 on even days | 1 feature; pauses itself when the backlog is empty | MBLEx builder (batched even days) |
+| Digest | 11:37 daily | one summary of the last 24 hours | MBLEx daily digest |
+| Freshness | 04:13 on the 1st | exam facts and stale sources | MBLEx freshness agent |
 
-Each run is one Claude session in a new thread of the project. A run that finds its previous PR unfinished spends the run finishing it rather than starting more work (shared rule 0 in `README.md`).
+Only the digest and freshness tasks send push notifications; the others run quietly and their results appear in the digest. Each run is a Claude session in a new thread of the project. A run that finds its previous PR unfinished spends the run finishing it rather than starting more work (shared rule 0 in `README.md`).
 
 To change the schedule, update this table, `docs/agents/README.md` and `dashboard/agents.json` in the same PR, and keep the daily total at 6 or fewer unless the owner raises the cap.
 
@@ -27,7 +28,7 @@ Or on claude.ai: open the project's scheduled tasks and switch each "MBLEx …" 
 
 Claude's tools can switch a scheduled task off but not back on. Two ways:
 
-1. **On claude.ai** (keeps run history): switch the tasks in the table above back on. Leave the older ones (weekly, "Wed/Fri", "Thu/Sat", "Mon/Sat", "every 12h" except the researcher) off; they are superseded.
-2. **Ask Claude: "resume agents"**: Claude creates fresh copies of the tasks in the table, with the same names, times and prompts, each set to start a new thread per run with push notifications. The prompts follow one pattern: "<Agent> agent run for the repo shizrah/mblex-study-guide. Check out the latest main, read AGENTS.md, docs/agents/README.md and the agent's runbook, and follow them exactly for ONE run…". The paused copies stay off.
+1. **On claude.ai** (keeps run history): switch the tasks named in the table above back on. Leave every other "MBLEx" task off; they are superseded earlier schedules.
+2. **Ask Claude: "resume agents"**: Claude creates fresh copies of the tasks in the table, with the same names, times and prompts, each set to start a new thread per run, push notifications only on the digest and freshness tasks. The prompts follow one pattern: "<Agent> agent run for the repo shizrah/mblex-study-guide. Check out the latest main, read AGENTS.md, docs/agents/README.md and the agent's runbook, and follow them exactly for ONE run…". The paused copies stay off.
 
-After either, check with `list_triggers` that exactly the six tasks in the table are enabled.
+After either, check with `list_triggers` that exactly the seven tasks in the table are enabled.
