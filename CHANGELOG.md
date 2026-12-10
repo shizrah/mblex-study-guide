@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Reviewer: 40 ethics questions (eth-q001 to q040) reviewed with a cold Perplexity check; 5 small wording fixes, no answer changes. Note in `research/reviews/2026-12-10-eth.md`.
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added
