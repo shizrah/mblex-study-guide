@@ -1,0 +1,97 @@
+"""Checks for the anatomy atlas (data/atlas/). Called by scripts/validate.py.
+
+Errors: broken structure, duplicate or badly formed ids, unknown groups or
+sources, missing images, marker ids that don't exist, markers off the plate,
+and skeleton totals that don't add up (206 bones: 80 axial, 126 appendicular,
+and each group's own count).
+"""
+import json
+import re
+
+ITEM_PREFIX = {"bones": "bone", "muscles": "mus", "nerves": "nrv"}
+REQUIRED = {
+    "bones": ("id", "name", "count", "group", "location"),
+    "muscles": ("id", "name", "group", "origin", "insertion", "action", "innervation"),
+    "nerves": ("id", "name", "group"),
+}
+
+
+def check(root, data, source_ids, check_sources, err, warn):
+    atlas = data / "atlas"
+    if not (atlas / "index.json").exists():
+        return "atlas: none"
+
+    def load(p):
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            err(f"{p.relative_to(root)}: {e}")
+            return None
+
+    index = load(atlas / "index.json") or {"systems": []}
+    ids, counts = {}, {}
+    for s in index["systems"]:
+        sid = s.get("id")
+        d = load(atlas / s.get("file", ""))
+        if d is None:
+            continue
+        rel = f"atlas/{s.get('file')}"
+        groups = {g.get("id"): g for g in d.get("groups", [])}
+        live = 0
+        for i, x in enumerate(d.get("items", [])):
+            xid = x.get("id", f"#{i}")
+            where = f"{rel} {xid}"
+            for k in REQUIRED.get(sid, ("id", "name")):
+                if x.get(k) in (None, "", []):
+                    err(f"{where}: missing '{k}'")
+            if not re.fullmatch(rf"{ITEM_PREFIX.get(sid, sid)}-[a-z0-9-]+", str(xid)):
+                err(f"{where}: id should look like {ITEM_PREFIX.get(sid, sid)}-name")
+            if xid in ids:
+                err(f"{where}: duplicate id")
+            ids[xid] = x
+            if x.get("group") not in groups:
+                err(f"{where}: unknown group '{x.get('group')}'")
+            check_sources(where, x, source_ids)
+            if x.get("status") != "retired":
+                live += 1
+        counts[sid] = live
+        if sid == "bones":
+            items = [x for x in d.get("items", []) if x.get("status") != "retired"]
+            total = sum(x.get("count", 0) for x in items)
+            if total != 206:
+                err(f"{rel}: bone counts total {total}, expected 206")
+            for div, want in (("axial", 80), ("appendicular", 126)):
+                got = sum(x.get("count", 0) for x in items if groups.get(x.get("group"), {}).get("division") == div)
+                if got != want:
+                    err(f"{rel}: {div} bones total {got}, expected {want}")
+            for gid, g in groups.items():
+                got = sum(x.get("count", 0) for x in items if x.get("group") == gid)
+                if got != g.get("count"):
+                    err(f"{rel}: group {gid} bones total {got}, group says {g.get('count')}")
+
+    plates = (load(atlas / "plates.json") or {}).get("plates", [])
+    placed = set()
+    for p in plates:
+        where = f"atlas/plates.json {p.get('id')}"
+        for k in ("id", "system", "title", "image", "width", "height", "alt", "credit", "sources", "markers"):
+            if k not in p:
+                err(f"{where}: missing '{k}'")
+        img = root / p.get("image", "")
+        if not img.is_file():
+            err(f"{where}: image {p.get('image')} not found")
+        elif img.stat().st_size > 250_000:
+            warn(f"{where}: image is {img.stat().st_size // 1024} KB; keep plates small, the build inlines them")
+        for s in p.get("sources", []):
+            if s.get("id") not in source_ids:
+                err(f"{where}: unknown source id '{s.get('id')}'")
+        for mid, pts in p.get("markers", {}).items():
+            if mid not in ids:
+                err(f"{where}: marker for unknown id '{mid}'")
+            placed.add(mid)
+            for pt in pts:
+                if not (isinstance(pt, list) and len(pt) == 2 and all(0 <= v <= 100 for v in pt)):
+                    err(f"{where}: marker {mid} has a bad position {pt}")
+    unplaced = [i for i, x in ids.items() if i not in placed and x.get("status") != "retired"]
+    if unplaced:
+        warn(f"atlas: {len(unplaced)} structures have no marker on any plate (they still appear in lists): {', '.join(unplaced[:8])}{'…' if len(unplaced) > 8 else ''}")
+    return "atlas: " + ", ".join(f"{n} {k}" for k, n in counts.items()) + f", {len(plates)} plates"

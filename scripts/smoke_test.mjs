@@ -43,6 +43,28 @@ for (let i = 0; i < areas.length; i++) {
   }
 }
 
+// anatomy atlas: every system with data, every plate, every mode
+let plates = 0;
+if (await page.$('#atlas')) {
+  await page.waitForSelector('#atlas .at-fig', { timeout: 10000 });
+  const systems = await page.$$eval('#atlas [data-sys]:not([disabled])', bs => bs.map(b => b.dataset.sys));
+  for (const s of systems) {
+    await page.click(`#atlas [data-sys="${s}"]`);
+    const ids = await page.$$eval('#atlas [data-plate]', bs => bs.map(b => b.dataset.plate));
+    for (const id of ids) {
+      await page.click(`#atlas .at-bar [data-plate="${id}"]`); plates++;
+      for (const m of ['explore', 'name', 'find', 'drag', 'cards']) {
+        await page.click(`#atlas [data-mode="${m}"]`);
+        if (!(await page.$('#atlas .at-fig image'))) problems.push(`atlas ${s}/${id}/${m}: no plate image`);
+        if (!(await page.$$('#atlas g.mk')).length) problems.push(`atlas ${s}/${id}/${m}: no markers`);
+      }
+      await page.click('#atlas [data-mode="name"]');
+      const opt = await page.$('#atlas .opt'); if (opt) await opt.click(); else problems.push(`atlas ${s}/${id}: name-it quiz has no options`);
+    }
+  }
+  await page.click('#atlas [data-mode="explore"]');
+}
+
 const start = await page.$('#test button');
 if (start) await start.click();
 else problems.push('timed test: no start button');
@@ -52,4 +74,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, ${plates} atlas plates, no errors`);

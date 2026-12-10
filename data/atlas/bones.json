@@ -1,0 +1,1520 @@
+{
+ "_comment": "Atlas: every bone of the adult skeleton (206). count = how many of that bone in the body (paired bones count 2). Coordinates in views are percentages of the figure (x, y). Types follow OpenStax A&P 2e Table 6.1; null where that table gives none.",
+ "groups": [
+  {
+   "id": "cranial",
+   "name": "Cranial bones",
+   "division": "axial",
+   "count": 8,
+   "note": "Enclose and protect the brain"
+  },
+  {
+   "id": "facial",
+   "name": "Facial bones",
+   "division": "axial",
+   "count": 14,
+   "note": "Form the face, nasal cavity and upper and lower jaws"
+  },
+  {
+   "id": "ossicles",
+   "name": "Auditory ossicles",
+   "division": "axial",
+   "count": 6,
+   "note": "Three tiny bones in each middle ear"
+  },
+  {
+   "id": "hyoid",
+   "name": "Hyoid",
+   "division": "axial",
+   "count": 1,
+   "note": "Floats in the neck; touches no other bone"
+  },
+  {
+   "id": "vertebral",
+   "name": "Vertebral column",
+   "division": "axial",
+   "count": 26,
+   "note": "24 vertebrae plus the sacrum and coccyx"
+  },
+  {
+   "id": "thoracic",
+   "name": "Thoracic cage",
+   "division": "axial",
+   "count": 25,
+   "note": "Sternum and 12 pairs of ribs"
+  },
+  {
+   "id": "pectoral",
+   "name": "Pectoral (shoulder) girdle",
+   "division": "appendicular",
+   "count": 4,
+   "note": "Clavicle and scapula on each side"
+  },
+  {
+   "id": "upper-limb",
+   "name": "Upper limb",
+   "division": "appendicular",
+   "count": 60,
+   "note": "Arm, forearm, wrist and hand"
+  },
+  {
+   "id": "pelvic",
+   "name": "Pelvic girdle",
+   "division": "appendicular",
+   "count": 2,
+   "note": "Two hip bones; with the sacrum and coccyx they form the pelvis"
+  },
+  {
+   "id": "lower-limb",
+   "name": "Lower limb",
+   "division": "appendicular",
+   "count": 60,
+   "note": "Thigh, knee, leg, ankle and foot"
+  }
+ ],
+ "items": [
+  {
+   "id": "bone-frontal",
+   "name": "Frontal bone",
+   "count": 1,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Forehead and the roof of each eye socket",
+   "landmarks": [
+    "supraorbital margin"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-parietal",
+   "name": "Parietal bone",
+   "count": 2,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Top and upper sides of the skull",
+   "landmarks": [
+    "sagittal suture",
+    "coronal suture"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-temporal",
+   "name": "Temporal bone",
+   "count": 2,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Lower side of the skull around the ear",
+   "landmarks": [
+    "mastoid process",
+    "external acoustic meatus",
+    "zygomatic process",
+    "styloid process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-occipital",
+   "name": "Occipital bone",
+   "count": 1,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Back and base of the skull",
+   "landmarks": [
+    "external occipital protuberance",
+    "superior nuchal line",
+    "foramen magnum"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-sphenoid",
+   "name": "Sphenoid bone",
+   "count": 1,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Bat-shaped bone across the middle of the skull base; seen at the temple",
+   "landmarks": [
+    "sella turcica",
+    "greater wing"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-ethmoid",
+   "name": "Ethmoid bone",
+   "count": 1,
+   "group": "cranial",
+   "type": "flat",
+   "location": "Between the eye sockets, forming the upper nasal cavity",
+   "landmarks": [
+    "cribriform plate",
+    "crista galli"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-nasal",
+   "name": "Nasal bone",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Bridge of the nose",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-maxilla",
+   "name": "Maxilla",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Upper jaw; holds the upper teeth and forms most of the hard palate",
+   "landmarks": [
+    "alveolar process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-zygomatic",
+   "name": "Zygomatic bone",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Cheekbone",
+   "landmarks": [
+    "zygomatic arch"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-lacrimal",
+   "name": "Lacrimal bone",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Medial wall of each eye socket",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-palatine",
+   "name": "Palatine bone",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Back part of the hard palate",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-inferior-nasal-concha",
+   "name": "Inferior nasal concha",
+   "count": 2,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Lower curved plate on each lateral wall of the nasal cavity",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-vomer",
+   "name": "Vomer",
+   "count": 1,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Lower part of the nasal septum",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-mandible",
+   "name": "Mandible",
+   "count": 1,
+   "group": "facial",
+   "type": "irregular",
+   "location": "Lower jaw; the only skull bone that moves freely",
+   "landmarks": [
+    "condylar process",
+    "coronoid process",
+    "angle of the mandible"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-malleus",
+   "name": "Malleus",
+   "count": 2,
+   "group": "ossicles",
+   "type": null,
+   "location": "Middle ear, attached to the eardrum (hammer)",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-14-1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-incus",
+   "name": "Incus",
+   "count": 2,
+   "group": "ossicles",
+   "type": null,
+   "location": "Middle ear, between malleus and stapes (anvil)",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-14-1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-stapes",
+   "name": "Stapes",
+   "count": 2,
+   "group": "ossicles",
+   "type": null,
+   "location": "Middle ear, against the oval window of the inner ear (stirrup)",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-14-1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-hyoid",
+   "name": "Hyoid bone",
+   "count": 1,
+   "group": "hyoid",
+   "type": null,
+   "location": "Front of the upper neck, above the larynx",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-2"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-atlas",
+   "name": "Atlas (C1)",
+   "count": 1,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Top cervical vertebra; supports the skull and has no body",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-axis",
+   "name": "Axis (C2)",
+   "count": 1,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Second cervical vertebra; its dens is the pivot the atlas turns on",
+   "landmarks": [
+    "dens"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-c3-c6",
+   "name": "Cervical vertebrae C3 to C6",
+   "count": 4,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Mid neck",
+   "landmarks": [
+    "bifid spinous process",
+    "transverse foramen"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-c7",
+   "name": "C7 (vertebra prominens)",
+   "count": 1,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Base of the neck; its long spinous process is the bump you feel there",
+   "landmarks": [
+    "spinous process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-thoracic-vertebrae",
+   "name": "Thoracic vertebrae (T1 to T12)",
+   "count": 12,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Upper and mid back; each articulates with ribs",
+   "landmarks": [
+    "spinous process",
+    "transverse process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-lumbar-vertebrae",
+   "name": "Lumbar vertebrae (L1 to L5)",
+   "count": 5,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Low back; the largest vertebral bodies",
+   "landmarks": [
+    "spinous process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-sacrum",
+   "name": "Sacrum",
+   "count": 1,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Five fused vertebrae between the hip bones",
+   "landmarks": [
+    "sacral promontory",
+    "sacral foramina"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-coccyx",
+   "name": "Coccyx",
+   "count": 1,
+   "group": "vertebral",
+   "type": "irregular",
+   "location": "Tailbone, below the sacrum",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-3"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-sternum",
+   "name": "Sternum",
+   "count": 1,
+   "group": "thoracic",
+   "type": "flat",
+   "location": "Front centre of the chest",
+   "landmarks": [
+    "manubrium",
+    "jugular (suprasternal) notch",
+    "sternal angle",
+    "body",
+    "xiphoid process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-true-ribs",
+   "name": "True ribs (1 to 7)",
+   "count": 14,
+   "group": "thoracic",
+   "type": "flat",
+   "location": "Attach directly to the sternum by their own costal cartilage",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-false-ribs",
+   "name": "False ribs (8 to 10)",
+   "count": 6,
+   "group": "thoracic",
+   "type": "flat",
+   "location": "Costal cartilage joins the cartilage of the rib above",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-floating-ribs",
+   "name": "Floating ribs (11 and 12)",
+   "count": 4,
+   "group": "thoracic",
+   "type": "flat",
+   "location": "No anterior attachment; ends sit in the flank muscles",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-7-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "axial"
+  },
+  {
+   "id": "bone-clavicle",
+   "name": "Clavicle",
+   "count": 2,
+   "group": "pectoral",
+   "type": "long",
+   "location": "Collarbone, from sternum to acromion; the only horizontal long bone",
+   "landmarks": [
+    "sternal end",
+    "acromial end"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-1"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-scapula",
+   "name": "Scapula",
+   "count": 2,
+   "group": "pectoral",
+   "type": "flat",
+   "location": "Shoulder blade on the upper back",
+   "landmarks": [
+    "acromion",
+    "coracoid process",
+    "spine of the scapula",
+    "glenoid cavity",
+    "supraspinous fossa",
+    "infraspinous fossa",
+    "subscapular fossa",
+    "medial border",
+    "lateral border",
+    "inferior angle",
+    "superior angle"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-1"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-humerus",
+   "name": "Humerus",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Arm bone, shoulder to elbow",
+   "landmarks": [
+    "greater tubercle",
+    "lesser tubercle",
+    "intertubercular groove",
+    "deltoid tuberosity",
+    "medial epicondyle",
+    "lateral epicondyle",
+    "olecranon fossa"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-radius",
+   "name": "Radius",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Lateral (thumb-side) forearm bone",
+   "landmarks": [
+    "radial tuberosity",
+    "styloid process",
+    "head of the radius"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-ulna",
+   "name": "Ulna",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Medial (little-finger-side) forearm bone",
+   "landmarks": [
+    "olecranon",
+    "coronoid process",
+    "styloid process"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-scaphoid",
+   "name": "Scaphoid",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Proximal row of carpals, thumb side; most often fractured carpal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-lunate",
+   "name": "Lunate",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Proximal row of carpals, between scaphoid and triquetrum",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-triquetrum",
+   "name": "Triquetrum",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Proximal row of carpals, little-finger side",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-pisiform",
+   "name": "Pisiform",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Small pea-shaped carpal on the palm side of the triquetrum",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-trapezium",
+   "name": "Trapezium",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Distal row of carpals, at the base of the thumb",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-trapezoid",
+   "name": "Trapezoid",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Distal row of carpals, beside the trapezium",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-capitate",
+   "name": "Capitate",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Distal row of carpals, the largest carpal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-hamate",
+   "name": "Hamate",
+   "count": 2,
+   "group": "upper-limb",
+   "type": "short",
+   "location": "Distal row of carpals, little-finger side; has a hook",
+   "landmarks": [
+    "hook of the hamate"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-metacarpals",
+   "name": "Metacarpals (I to V)",
+   "count": 10,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Palm of the hand; numbered from the thumb",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-hand-proximal-phalanges",
+   "name": "Proximal phalanges of the hand",
+   "count": 10,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Base of each finger and thumb",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-hand-middle-phalanges",
+   "name": "Middle phalanges of the hand",
+   "count": 8,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Middle of fingers 2 to 5; the thumb has none",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-hand-distal-phalanges",
+   "name": "Distal phalanges of the hand",
+   "count": 10,
+   "group": "upper-limb",
+   "type": "long",
+   "location": "Fingertips and thumb tip",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-2"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-hip-bone",
+   "name": "Hip bone (os coxae)",
+   "count": 2,
+   "group": "pelvic",
+   "type": null,
+   "location": "Ilium, ischium and pubis, fused by adulthood",
+   "landmarks": [
+    "iliac crest",
+    "anterior superior iliac spine",
+    "posterior superior iliac spine",
+    "ischial tuberosity",
+    "acetabulum",
+    "pubic symphysis",
+    "greater sciatic notch",
+    "obturator foramen"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-3"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-femur",
+   "name": "Femur",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Thigh bone, the longest and strongest bone",
+   "landmarks": [
+    "head of the femur",
+    "neck of the femur",
+    "greater trochanter",
+    "lesser trochanter",
+    "linea aspera",
+    "medial condyle",
+    "lateral condyle",
+    "medial epicondyle",
+    "lateral epicondyle"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-patella",
+   "name": "Patella",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "sesamoid",
+   "location": "Kneecap, inside the quadriceps tendon; the largest sesamoid bone",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-tibia",
+   "name": "Tibia",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Shin bone, medial and weight-bearing",
+   "landmarks": [
+    "tibial tuberosity",
+    "medial malleolus",
+    "anterior border",
+    "medial condyle",
+    "lateral condyle"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-fibula",
+   "name": "Fibula",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Thin lateral leg bone; not weight-bearing",
+   "landmarks": [
+    "head of the fibula",
+    "lateral malleolus"
+   ],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-calcaneus",
+   "name": "Calcaneus",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "Heel bone, the largest tarsal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-talus",
+   "name": "Talus",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "Top of the foot under the tibia; forms the ankle joint",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-navicular",
+   "name": "Navicular",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "Medial foot, in front of the talus",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-cuboid",
+   "name": "Cuboid",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "Lateral foot, in front of the calcaneus",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-medial-cuneiform",
+   "name": "Medial cuneiform",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "In front of the navicular, behind the first metatarsal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-intermediate-cuneiform",
+   "name": "Intermediate cuneiform",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "In front of the navicular, behind the second metatarsal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-lateral-cuneiform",
+   "name": "Lateral cuneiform",
+   "count": 2,
+   "group": "lower-limb",
+   "type": "short",
+   "location": "In front of the navicular, behind the third metatarsal",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-metatarsals",
+   "name": "Metatarsals (I to V)",
+   "count": 10,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Middle of the foot; numbered from the big toe",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-foot-proximal-phalanges",
+   "name": "Proximal phalanges of the foot",
+   "count": 10,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Base of each toe",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-foot-middle-phalanges",
+   "name": "Middle phalanges of the foot",
+   "count": 8,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Middle of toes 2 to 5; the big toe has none",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  },
+  {
+   "id": "bone-foot-distal-phalanges",
+   "name": "Distal phalanges of the foot",
+   "count": 10,
+   "group": "lower-limb",
+   "type": "long",
+   "location": "Toe tips",
+   "landmarks": [],
+   "sources": [
+    {
+     "id": "openstax-ap2e-8-4"
+    },
+    {
+     "id": "openstax-ap2e-6-2",
+     "note": "bone classification, Table 6.1"
+    }
+   ],
+   "status": "draft",
+   "author": "claude",
+   "division": "appendicular"
+  }
+ ],
+ "filters": [
+  {
+   "id": "axial",
+   "name": "Axial skeleton (80)"
+  },
+  {
+   "id": "appendicular",
+   "name": "Appendicular skeleton (126)"
+  },
+  {
+   "id": "long",
+   "name": "Long bones"
+  },
+  {
+   "id": "short",
+   "name": "Short bones"
+  },
+  {
+   "id": "flat",
+   "name": "Flat bones"
+  },
+  {
+   "id": "irregular",
+   "name": "Irregular bones"
+  },
+  {
+   "id": "sesamoid",
+   "name": "Sesamoid bones"
+  }
+ ]
+}

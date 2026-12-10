@@ -1,0 +1,42 @@
+/* Anatomy atlas (assets/js/atlas.js). Uses the main stylesheet's tokens: --ink, --mut, --line, --tile, --bg, --ok, --bad. */
+.at-bar{display:grid;gap:10px;margin:16px 0}
+.at-filt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.at-filt label{display:grid;gap:2px}
+.at-filt input,.at-filt select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:min(320px,100%)}
+.at-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+.at-stage{position:sticky;top:12px}
+.at-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;color:#16181d}
+.at-fig svg{display:block;width:100%;height:auto;max-height:82vh}
+.at-fig figcaption{font-size:13px;color:#5a5f6b;padding:6px 4px 0}
+.at-fig .mk{cursor:pointer;outline:none}
+.at-fig .mk .hit{fill:transparent}
+.at-fig .mk .dot{fill:var(--c,#7d1f2b);stroke:#fff;stroke-width:1.5;opacity:.9}
+.at-fig .mk.dim{opacity:.18;pointer-events:none}
+.at-fig .mk.hov .dot,.at-fig .mk:focus-visible .dot{fill:#1d4ed8;opacity:1}
+.at-fig .mk.on .dot{fill:#facc15;stroke:#111;stroke-width:2.5;opacity:1}
+.at-fig .mk.done .dot{fill:var(--ok)}
+.at-fig .mk.bad .dot{fill:var(--bad)}
+.at-fig .mk text{fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:"Source Sans 3",sans-serif;font-weight:600;pointer-events:none}
+.at-side{min-width:0}
+.at-card{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.at-card h3{margin:0 0 6px}
+.at-card dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 14px;margin:10px 0 0}
+.at-card dt{color:var(--mut);font-size:15px}
+.at-card dd{margin:0}
+.at-src{margin:12px 0 0;font-size:14px}
+.at-src a{color:inherit}
+.at-list{margin-top:14px;max-height:60vh;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+.at-list summary{font-weight:700;cursor:pointer;padding:6px 0}
+.at-list ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.at-li,.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.at-li:hover,.chip:hover{border-color:var(--c)}
+.at-li.on,.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.at-li.kn::after{content:" \2713";color:var(--ok)}
+.at-tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{cursor:grab}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.at-prog{margin-top:24px}
+.at-prog h3{margin:0 0 4px}
+@media(prefers-reduced-motion:no-preference){.at-fig .mk.on .dot{animation:atpulse 1.3s ease-in-out infinite}@keyframes atpulse{50%{stroke-width:6}}}
+@media(max-width:860px){.at-main{grid-template-columns:minmax(0,1fr)}.at-stage{position:static}.at-fig svg{max-height:70vh}}
+.at-li.off{color:var(--mut);border-style:dashed}
