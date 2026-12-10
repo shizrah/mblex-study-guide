@@ -14,7 +14,7 @@
     "workflow": "Deploy site",
     "record": "mblex-study-guide/deploy.json",
     "tokenSecret": "SITE_DEPLOY_TOKEN",
-    "tokenExpires": null,
+    "tokenExpires": "2027-12-10",
     "renewDays": 30,
     "_tokenComment": "tokenExpires: the SITE_DEPLOY_TOKEN expiry date as YYYY-MM-DD, typed in by the owner when they create or renew the token. The dashboard counts down to it and .github/workflows/token-reminder.yml opens a deploy-token issue renewDays before it."
   },
