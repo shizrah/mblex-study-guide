@@ -5,6 +5,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Nine more realistic diagrams finish the illustrator backlog: contraction types, rotator cuff, synovial joint types (animated), pitting edema grades, clean/sanitize/disinfect/sterilize, autonomic balance, breathing, DVT warning signs and boundary types. Labels checked against StatPearls, CDC, NHLBI, Open RN and NCBTMB; four sources added. Each label has a Find it hit area.
+
+### Added
 - Three new animated, realistic diagrams from the illustrator backlog: handwashing in the CDC's five steps (shaded hands at a sink, 20-second timer), superficial lymph flow on a faded public-domain muscle plate, and blood flow through a shaded heart section. Four StatPearls sources added for heart and lymph labels.
 
 ### Changed

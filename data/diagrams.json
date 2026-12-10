@@ -492,6 +492,169 @@
     }
    ],
    "style": "realistic"
+  },
+  {
+   "id": "kin-contraction-types",
+   "area": "kin",
+   "title": "Concentric, eccentric and isometric contraction",
+   "file": "diagrams/kin-contraction-types.svg",
+   "alt": "Three side views of a person holding a dumbbell with the biceps shown in red: the forearm lifting as the biceps shortens (concentric), lowering slowly as it lengthens under load (eccentric), and held still at a right angle (isometric).",
+   "credit": "Original shaded drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-muscle-contraction",
+     "note": "contraction types"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "asmt-pitting-edema",
+   "area": "asmt",
+   "title": "Pitting edema grades",
+   "file": "diagrams/asmt-pitting-edema.svg",
+   "alt": "Four panels of skin pressed by a fingertip: at 1+ a barely visible dent that rebounds at once, at 2+ and 3+ deeper dents that fill more slowly, and at 4+ a deep dent that takes over 20 seconds to rebound.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "openrn-integumentary-assessment",
+     "note": "1+ barely detectable, immediate rebound; 4+ deep, over 20 seconds"
+    },
+    {
+     "id": "statpearls-edema",
+     "note": "pitting edema"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "prac-infection-ladder",
+   "area": "prac",
+   "title": "Clean, sanitize, disinfect, sterilize",
+   "file": "diagrams/prac-infection-ladder.svg",
+   "alt": "Four rising steps, each with a magnifying glass over a surface: many germs and dirt at cleaning, fewer at sanitizing, a few at disinfection, none at sterilization.",
+   "credit": "Original shaded drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "cdc-disinfection-terms",
+     "note": "cleaning, disinfection, sterilization"
+    },
+    {
+     "id": "cdc-disinfection-glossary",
+     "note": "sanitizer, disinfection, sterilization"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ben-ans-balance",
+   "area": "ben",
+   "title": "Sympathetic vs parasympathetic",
+   "file": "diagrams/ben-ans-balance.svg",
+   "alt": "A brass balance scale: the left pan holds a large heart, lungs and stomach for fight or flight (heart rate up, faster breathing, digestion slows); the right pan holds them for rest and digest (heart rate down, slower breathing, digestion resumes). An arrow shows moderate-pressure massage tipping the balance toward rest and digest.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-ans",
+     "note": "sympathetic and parasympathetic effects"
+    },
+    {
+     "id": "diego-field-moderate-pressure",
+     "note": "massage and parasympathetic response"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ap-breathing",
+   "area": "ap",
+   "title": "Diaphragm and breathing",
+   "file": "diagrams/ap-breathing.svg",
+   "alt": "Front views of the rib cage, lungs and diaphragm. Inhale: the diaphragm contracts and flattens, the external intercostals lift the ribs and the lungs fill. Exhale: the diaphragm relaxes and domes upward and the ribs fall.",
+   "credit": "Original shaded drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-thorax-muscles",
+     "note": "diaphragm and external intercostals"
+    },
+    {
+     "id": "statpearls-respiratory-drive",
+     "note": "inspiration active, expiration passive"
+    },
+    {
+     "id": "statpearls-diaphragm",
+     "note": "diaphragm"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "path-dvt",
+   "area": "path",
+   "title": "Deep vein thrombosis warning signs",
+   "file": "diagrams/path-dvt.svg",
+   "alt": "The backs of two lower legs: the affected calf is swollen, red and warm, beside a normal leg. A magnified view shows a dark clot inside a deep vein. A red banner says not to massage the leg and to refer for medical care right away.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "nhlbi-dvt",
+     "note": "signs: swelling, pain or tenderness, warmth, redness"
+    },
+    {
+     "id": "medlineplus-dvt",
+     "note": "clot can travel to the lungs"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "kin-rotator-cuff",
+   "area": "kin",
+   "title": "Rotator cuff (SITS) muscles",
+   "file": "diagrams/kin-rotator-cuff.svg",
+   "alt": "Shaded right scapula and humerus. Back view: supraspinatus above the spine of the scapula, infraspinatus below it and teres minor along the lateral border, running to the greater tubercle. Front view: subscapularis filling the front of the scapula to the lesser tubercle.",
+   "credit": "Original shaded drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-rotator-cuff",
+     "note": "attachments and actions"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "kin-joint-types",
+   "area": "kin",
+   "title": "Synovial joint types in motion",
+   "file": "diagrams/kin-joint-types.svg",
+   "alt": "Six pairs of shaded bone ends showing each synovial joint type and its motion: ball-and-socket, hinge, pivot, saddle, condyloid and plane (gliding).",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-joints",
+     "note": "synovial joint types and examples"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "eth-boundary-types",
+   "area": "eth",
+   "title": "Types of professional boundaries",
+   "file": "diagrams/eth-boundary-types.svg",
+   "alt": "Five small scenes: a hand on a draped client's back (physical), a therapist listening to a client (emotional), a securely draped client with a no symbol (sexual), a posted fee schedule and card reader (financial), and a locked file cabinet (informational).",
+   "credit": "Original shaded drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "ncbtmb-code-of-ethics",
+     "note": "boundaries"
+    },
+    {
+     "id": "ncbtmb-standards-of-practice",
+     "note": "III, IV, V, VI"
+    }
+   ],
+   "style": "realistic"
   }
  ]
 }
