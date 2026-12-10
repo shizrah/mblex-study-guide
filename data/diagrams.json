@@ -6,12 +6,16 @@
    "area": "ap",
    "title": "Anatomical position and directional terms",
    "file": "diagrams/ap-directional.svg",
-   "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "A public-domain anterior muscle plate of a man in anatomical position with a dashed midline and orange arrows: up for superior, down for inferior, toward and away from the midline at the thigh for medial and lateral, and toward the shoulder and the hand along the arm for proximal and distal.",
+   "credit": "Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; arrows and labels added for this project.",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
      "note": "directional terms, anatomical position"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
     }
    ],
    "style": "realistic"
@@ -59,12 +63,20 @@
    "area": "path",
    "title": "Endangerment sites, front and back",
    "file": "diagrams/path-endangerment.svg",
-   "alt": "Front and back body outlines with red markers on common endangerment sites.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "Front and back muscle plates of the human body with pulsing red zones over ten endangerment sites: the anterior and posterior triangles of the neck, axilla, antecubital fossa, xiphoid process and femoral triangle in front; the base of the skull, kidney area, cubital tunnel at the elbow and popliteal fossa behind.",
+   "credit": "Muscle plates: Mikael Häggström (front) and Häggström after Gray's Anatomy (back), public domain, via Wikimedia Commons; zones, labels and covering of printed text added for this project.",
    "sources": [
     {
      "id": "abmp-endangerment-sites-2020",
      "note": "sites by location"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
+    },
+    {
+     "id": "wikimedia-muscles-back",
+     "note": "base image"
     }
    ],
    "style": "realistic"

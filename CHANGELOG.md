@@ -5,6 +5,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Realism redo, part 2: endangerment sites and directional terms now sit on real public-domain muscle plates (Häggström, after Gray's Anatomy) instead of drawn outlines; endangerment zones pulse gently. Every redrawn diagram carries `reg` hit areas for the Diagrams tab's Find it mode.
+
+### Changed
 - Realism redo, part 1: the Swedish strokes, movement terms, planes-of-motion animation and three ethics diagrams (transference, scope decision, confidentiality) are redrawn as shaded scenes with people, hands and a draped client, from a new shared drawing kit (`scripts/art_kit.py`, `scripts/draw_realistic.py`). Strokes animate gently when motion is allowed.
 
 ### Changed
