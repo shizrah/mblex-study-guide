@@ -148,7 +148,7 @@ b += [lbl("Sagittal plane: left and right", 620, 560, 406, 608, anchor="start", 
       lbl("Frontal (coronal) plane: front and back", 620, 420, 452, 515, anchor="start", sub="Movements: abduction, adduction, lateral flexion", sdx=10),
       lbl("Transverse plane: upper and lower", 620, 250, 566, 270, anchor="start", sub="Movements: rotation (medial and lateral)", sdx=10)]
 b.append(cap(40, 680, "Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.", anchor="start"))
-b.append(cap(40, 698, "Figure: OpenStax Anatomy and Physiology (CC BY 4.0), labels added.", 11, anchor="start"))
+b.append(cap(40, 698, "Figure: OpenStax College, Anatomy &amp; Physiology (2013 edition), CC BY 4.0, via Wikimedia Commons; labels added.", 11, anchor="start"))
 D["kin-planes"] = svg(930, 710, "\n".join(b), "Body planes and the movements in each")
 
 # 3. Movement terms: 8 panels
