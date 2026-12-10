@@ -654,6 +654,454 @@
      ]
     ]
    }
+  },
+  {
+   "id": "mus-front",
+   "system": "muscles",
+   "title": "Front",
+   "image": "data/images/wikimedia/muscles-front.webp",
+   "width": 560,
+   "height": 948,
+   "alt": "Human muscles seen from the front. The figure's right side shows the superficial layer; its left side shows deeper muscles.",
+   "credit": "Muscles: Mikael Häggström, public domain, via Wikimedia Commons; markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-muscles-front"
+    }
+   ],
+   "markers": {
+    "mus-occipitofrontalis": [
+     [
+      46.5,
+      4
+     ]
+    ],
+    "mus-orbicularis-oculi": [
+     [
+      44.8,
+      7.2
+     ]
+    ],
+    "mus-zygomaticus-major": [
+     [
+      45.5,
+      10
+     ]
+    ],
+    "mus-orbicularis-oris": [
+     [
+      48.5,
+      11.5
+     ]
+    ],
+    "mus-buccinator": [
+     [
+      54,
+      11.8
+     ]
+    ],
+    "mus-masseter": [
+     [
+      56.2,
+      10.8
+     ]
+    ],
+    "mus-temporalis": [
+     [
+      42.6,
+      5.5
+     ]
+    ],
+    "mus-sternocleidomastoid": [
+     [
+      45.8,
+      14.2
+     ]
+    ],
+    "mus-platysma": [
+     [
+      54.5,
+      13.5
+     ]
+    ],
+    "mus-trapezius": [
+     [
+      39,
+      16.8
+     ]
+    ],
+    "mus-deltoid": [
+     [
+      29,
+      21
+     ]
+    ],
+    "mus-pectoralis-major": [
+     [
+      39,
+      23
+     ]
+    ],
+    "mus-biceps-brachii": [
+     [
+      28,
+      28.5
+     ]
+    ],
+    "mus-brachialis": [
+     [
+      25.5,
+      33
+     ]
+    ],
+    "mus-latissimus-dorsi": [
+     [
+      35.5,
+      28.5
+     ]
+    ],
+    "mus-serratus-anterior": [
+     [
+      62.5,
+      28.5
+     ]
+    ],
+    "mus-pectoralis-minor": [
+     [
+      61,
+      22
+     ]
+    ],
+    "mus-external-intercostals": [
+     [
+      55.5,
+      24.6
+     ]
+    ],
+    "mus-subclavius": [
+     [
+      57.5,
+      19
+     ]
+    ],
+    "mus-external-oblique": [
+     [
+      37,
+      38
+     ]
+    ],
+    "mus-internal-oblique": [
+     [
+      59,
+      38
+     ]
+    ],
+    "mus-rectus-abdominis": [
+     [
+      45,
+      34
+     ]
+    ],
+    "mus-brachioradialis": [
+     [
+      20.5,
+      38.5
+     ]
+    ],
+    "mus-pronator-teres": [
+     [
+      24.5,
+      37.5
+     ]
+    ],
+    "mus-flexor-carpi-radialis": [
+     [
+      23,
+      40.5
+     ]
+    ],
+    "mus-palmaris-longus": [
+     [
+      24.3,
+      41.5
+     ]
+    ],
+    "mus-flexor-carpi-ulnaris": [
+     [
+      26.5,
+      40
+     ]
+    ],
+    "mus-flexor-digitorum-superficialis": [
+     [
+      24.5,
+      43
+     ]
+    ],
+    "mus-abductor-pollicis-brevis": [
+     [
+      13.5,
+      48.5
+     ]
+    ],
+    "mus-abductor-digiti-minimi-hand": [
+     [
+      19,
+      49.5
+     ]
+    ],
+    "mus-lumbricals-hand": [
+     [
+      15.5,
+      50.5
+     ]
+    ],
+    "mus-tensor-fasciae-latae": [
+     [
+      35.5,
+      48
+     ]
+    ],
+    "mus-sartorius": [
+     [
+      41,
+      54
+     ]
+    ],
+    "mus-rectus-femoris": [
+     [
+      38.5,
+      56
+     ]
+    ],
+    "mus-vastus-lateralis": [
+     [
+      35,
+      58
+     ]
+    ],
+    "mus-vastus-medialis": [
+     [
+      44,
+      61.5
+     ]
+    ],
+    "mus-psoas-major": [
+     [
+      42,
+      49.5
+     ]
+    ],
+    "mus-pectineus": [
+     [
+      45,
+      50.5
+     ]
+    ],
+    "mus-adductor-longus": [
+     [
+      46,
+      53
+     ]
+    ],
+    "mus-gracilis": [
+     [
+      47,
+      57.5
+     ]
+    ],
+    "mus-tibialis-anterior": [
+     [
+      40,
+      74
+     ]
+    ],
+    "mus-extensor-digitorum-longus": [
+     [
+      38,
+      76.5
+     ]
+    ],
+    "mus-fibularis-longus": [
+     [
+      36.3,
+      74
+     ]
+    ],
+    "mus-gastrocnemius": [
+     [
+      45,
+      72.5
+     ]
+    ],
+    "mus-soleus": [
+     [
+      44.5,
+      78
+     ]
+    ],
+    "mus-extensor-hallucis-longus": [
+     [
+      40,
+      81.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mus-back",
+   "system": "muscles",
+   "title": "Back",
+   "image": "data/images/wikimedia/muscles-back.webp",
+   "width": 560,
+   "height": 743,
+   "alt": "Human muscles seen from the back. The figure's left side shows the superficial layer; its right side and the hips show deeper muscles.",
+   "credit": "Muscles: Mikael Häggström, from Gray's Anatomy plates, public domain, via Wikimedia Commons; markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-muscles-back"
+    }
+   ],
+   "markers": {
+    "mus-trapezius": [
+     [
+      38,
+      14
+     ]
+    ],
+    "mus-deltoid": [
+     [
+      27,
+      16
+     ]
+    ],
+    "mus-infraspinatus": [
+     [
+      33,
+      17.5
+     ]
+    ],
+    "mus-teres-major": [
+     [
+      34,
+      21
+     ]
+    ],
+    "mus-latissimus-dorsi": [
+     [
+      36,
+      27
+     ]
+    ],
+    "mus-external-oblique": [
+     [
+      35.5,
+      31.5
+     ]
+    ],
+    "mus-triceps-brachii": [
+     [
+      24,
+      20
+     ]
+    ],
+    "mus-splenius-capitis": [
+     [
+      49,
+      6.5
+     ]
+    ],
+    "mus-levator-scapulae": [
+     [
+      51.5,
+      10.5
+     ]
+    ],
+    "mus-rhomboid-minor": [
+     [
+      49.5,
+      13
+     ]
+    ],
+    "mus-rhomboid-major": [
+     [
+      49.5,
+      17.5
+     ]
+    ],
+    "mus-gluteus-medius": [
+     [
+      36,
+      39
+     ]
+    ],
+    "mus-gluteus-maximus": [
+     [
+      41,
+      42
+     ]
+    ],
+    "mus-piriformis": [
+     [
+      37,
+      41
+     ]
+    ],
+    "mus-quadratus-femoris": [
+     [
+      37,
+      44.5
+     ]
+    ],
+    "mus-adductor-magnus": [
+     [
+      40,
+      47
+     ]
+    ],
+    "mus-biceps-femoris": [
+     [
+      37,
+      52
+     ]
+    ],
+    "mus-semitendinosus": [
+     [
+      41,
+      51
+     ]
+    ],
+    "mus-semimembranosus": [
+     [
+      42.5,
+      55
+     ]
+    ],
+    "mus-gastrocnemius": [
+     [
+      37,
+      63.5
+     ]
+    ],
+    "mus-popliteus": [
+     [
+      39.5,
+      66
+     ]
+    ],
+    "mus-soleus": [
+     [
+      37.5,
+      71
+     ]
+    ],
+    "mus-fibularis-longus": [
+     [
+      35.2,
+      74
+     ]
+    ]
+   }
   }
  ]
 }
