@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/shizrah/mblex-study-guide/pulls/*/merge*)",
+      "Bash(gh pr merge*)"
+    ]
+  }
+}
