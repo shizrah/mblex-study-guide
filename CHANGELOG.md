@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Research notes (depth, awaiting the writer): asmt intake and health history (16 items), eth boundaries (14 items), asmt informed consent process (14 items); 4 new ABMP sources verified 2026-12-10.
 - `pauseAreas` in `docs/agents/focus.json`: agent queues skip those areas. Researcher, writer and builder run again during the sprint, outside the five sprint areas. Areas already at target get "depth" research topics, ranked after below-target areas.
 - Anatomy atlas, batch 1 (skeleton): all 206 bones in 63 entries (`data/atlas/bones.json`) grouped into 10 groups (axial 80, appendicular 126), with bone type, location and palpable landmarks, cited to OpenStax A&P 2e. Six realistic plates (full skeleton front and back, skull side and front, hand and wrist, foot) from public-domain and CC BY-SA Wikimedia art with labels removed (`data/images/wikimedia/`, `data/atlas/plates.json`). Explore, search and filter (by group, division or bone type), plus Name it, Find it, Drag labels and Flashcards modes with progress saved in the browser (`assets/js/atlas.js`, `assets/css/atlas.css`). `scripts/atlas_check.py` (run by `validate.py`) checks the 206/80/126 totals, ids, groups, sources, images and marker positions; the smoke test clicks every plate and mode. 15 new sources.
 - Sprint note in `docs/agents/schedule.md`: researcher, writer and builder paused Dec 10 to 20 while area threads finish content; resume set for Dec 21.
