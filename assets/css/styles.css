@@ -119,7 +119,8 @@ footer a{color:inherit}
 @media(max-width:560px){.match{gap:6px}.mt{font-size:14px;padding:8px}}
 @media(prefers-reduced-motion:no-preference){.chip.no,.mt.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
 /* zoom and pan (diagrams and atlas plates) */
-.zm{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* zoom bar sits above the art, not on it, so it never hides a marker or label */
+.zm{display:flex;width:max-content;margin:0 0 6px auto;align-items:center;gap:2px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .zm button{min-width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#16181d;font:700 18px/1 "Source Sans 3",sans-serif;cursor:pointer}
 .zm button:hover:not(:disabled){background:#eef0f4}
 .zm button:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:1px}
