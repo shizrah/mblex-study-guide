@@ -18,12 +18,12 @@ DATA = ROOT / "data"
 OUT = ROOT / "dist" / "mblex-study-guide.html"
 
 
-MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}
+MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}  # one map for diagrams and atlas plates
 
 
 def inline_images(text):
     """Swap href="data/images/..." (licensed art, see AGENTS.md) for data: URIs so the build stays one file."""
-    import base64, re
+    import re
 
     def sub(m):
         f = ROOT / m.group(2)
@@ -69,8 +69,6 @@ def main():
     OUT.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
 
-
-MIME = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml"}
 
 
 def inline_atlas(html):

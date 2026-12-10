@@ -65,7 +65,9 @@ def illustrator(skip):
     """Realism upgrades of existing diagrams first, then new backlog diagrams."""
     reg = rq.load(DATA / "diagrams.json").get("diagrams", [])
     backlog = rq.load(AGENTS / "visual-backlog.json")
-    reserved = set(backlog.get("reserved", {}).get("ids", []))
+    res = backlog.get("reserved") or []
+    # threads write either {"ids": [...]} or a bare list; accept both
+    reserved = set(res.get("ids", []) if isinstance(res, dict) else res)
     upgrades = sorted(
         ({"kind": "upgrade", "id": d["id"], "area": d["area"], "title": d["title"]}
          for d in reg if d.get("style") != "realistic" and d["area"] not in skip
