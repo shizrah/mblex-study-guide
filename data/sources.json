@@ -208,6 +208,118 @@
       "url": "https://docs.legis.wisconsin.gov/statutes/statutes/460/12",
       "tier": "official",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "field-2014-massage-review",
+      "title": "Massage Therapy Research Review (Complement Ther Clin Pract 2014;20(4):224)",
+      "publisher": "Tiffany Field, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5467308/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sherman-2006-massage-taxonomy",
+      "title": "Development of a taxonomy to describe massage treatments for musculoskeletal pain (BMC Complement Altern Med 2006)",
+      "publisher": "BMC via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1544351/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "hk-common-massage-techniques",
+      "title": "Common massage techniques (book excerpt)",
+      "publisher": "Human Kinetics",
+      "url": "https://us.humankinetics.com/blogs/excerpt/common-massage-techniques",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "aapmr-thermal-modalities",
+      "title": "Therapeutic Modalities - Thermal (PM&R KnowledgeNow)",
+      "publisher": "American Academy of Physical Medicine and Rehabilitation",
+      "url": "https://now.aapmr.org/therapeutic-modalities-thermal/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-ankle-sprain",
+      "title": "Ankle sprain - aftercare",
+      "publisher": "MedlinePlus, U.S. National Library of Medicine",
+      "url": "https://www.medlineplus.gov/ency/patientinstructions/000574.htm",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "physiocan-2010-epa-contraindications",
+      "title": "Electrophysical Agents: Contraindications and Precautions (Physiotherapy Canada 2010)",
+      "publisher": "Physiotherapy Canada via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3031347/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "uw-physical-agents",
+      "title": "Physical Agents (Therapeutic Modalities) Used in Rehabilitation (CME slides, Gilbertson)",
+      "publisher": "University of Washington CME",
+      "url": "https://uw.cloud-cme.com/assets/uw/pdf/6.%20Gilbertson.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "buckley-2009-mld-review",
+      "title": "Systematic Review of Efficacy for Manual Lymphatic Drainage Techniques in Sports Medicine and Rehabilitation (J Man Manip Ther 2009)",
+      "publisher": "JMMT via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2755111/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-myofascial-pain",
+      "title": "Myofascial Pain Syndrome (StatPearls, updated 2025-04-13)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499882/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "brummitt-2008-sports-massage",
+      "title": "The Role of Massage in Sports Performance and Rehabilitation (N Am J Sports Phys Ther 2008)",
+      "publisher": "NAJSPT via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953308/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-post-event",
+      "title": "Finish Strong: Post-Event Sports Massage (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/post-event-sports-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-event-day",
+      "title": "Game Plan: Sports Massage for Athletes on Event Day (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/the-game-plan/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nccih-reflexology",
+      "title": "Reflexology",
+      "publisher": "National Center for Complementary and Integrative Health (NIH)",
+      "url": "https://www.nccih.nih.gov/health/reflexology",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cleveland-reflexology",
+      "title": "Reflexology: What It Is, and Does It Work?",
+      "publisher": "Cleveland Clinic",
+      "url": "https://health.clevelandclinic.org/reflexology",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }

@@ -3,21 +3,49 @@
   "facts": [
     {
       "id": "ben-f01",
-      "text": "Physiological effects: parasympathetic response, lower heart rate and blood pressure, better local circulation and lymph flow, lower muscle tension, pain relief.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Physiological effects can include a relaxation (parasympathetic) response with lower heart rate and blood pressure, increased local circulation, less muscle tension and pain relief. The strength of the evidence varies by effect.",
+      "sources": [
+        {
+          "id": "field-2014-massage-review",
+          "note": "heart rate, cortisol, diastolic BP, vagal activity"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "Massage: effects"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f02",
       "text": "Mechanical effects come from direct pressure on tissue; reflexive effects work through the nervous system.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "Massage: effects, physiologic vs mechanical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f03",
       "text": "Five Swedish strokes: effleurage, petrissage, friction, tapotement, vibration.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy",
+          "note": "Swedish massage five basic strokes; tapotement = percussion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f04",
@@ -28,26 +56,68 @@
     {
       "id": "ben-f05",
       "text": "Heat: vasodilation and muscle relaxation, for chronic tension. Not for acute inflammation or reduced sensation.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "heat contraindications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f06",
-      "text": "Cold: vasoconstriction, less swelling and pain, for acute injury in roughly the first 24 to 72 hours. Stages: cold, burning, aching, numb.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Cold: vasoconstriction, less swelling and pain; used for acute injury, especially the first day or two. Stages: cold, burning, aching, numb. Avoid with Raynaud's or impaired sensation.",
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "cryotherapy, stages of cooling"
+        },
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "medlineplus-ankle-sprain",
+          "note": "ice for the first 24 hours and after"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f07",
-      "text": "Manual lymphatic drainage (Vodder) uses very light pressure toward the nodes.",
-      "sources": [],
-      "status": "needs-source"
+      "text": "Manual lymphatic drainage (Vodder method) uses a very light touch rather than heavy pressure.",
+      "sources": [
+        {
+          "id": "buckley-2009-mld-review",
+          "note": "Vodder: light touch instead of heavy pressure"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-f08",
       "text": "Trigger points are hyperirritable spots in a taut band that refer pain; treated with ischemic compression.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-myofascial-pain",
+          "note": "Introduction; Treatment/Management"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "flashcards": [
@@ -55,22 +125,53 @@
       "id": "ben-c001",
       "front": "The five Swedish strokes?",
       "back": "Effleurage, petrissage, friction, tapotement, vibration",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "sherman-2006-massage-taxonomy"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c002",
       "front": "Effleurage direction on the limbs?",
-      "back": "Toward the heart",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Distal to proximal (toward the heart)",
+      "sources": [
+        {
+          "id": "brummitt-2008-sports-massage",
+          "note": "distal to proximal"
+        },
+        {
+          "id": "amta-post-event",
+          "note": "strokes that move toward the heart"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c003",
       "front": "Petrissage?",
-      "back": "Kneading: lifting, squeezing and rolling tissue",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Kneading: lifting and wringing tissue",
+      "sources": [
+        {
+          "id": "brummitt-2008-sports-massage",
+          "note": "kneading, wringing, scooping"
+        },
+        {
+          "id": "sherman-2006-massage-taxonomy",
+          "note": "kneading and lifting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c004",
@@ -90,50 +191,106 @@
       "id": "ben-c006",
       "front": "Heat causes?",
       "back": "Vasodilation and muscle relaxation; best for chronic conditions",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c007",
       "front": "Cold causes?",
       "back": "Vasoconstriction, less swelling and pain; best for acute injury",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "cryotherapy for acute injuries"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c008",
       "front": "Four stages of cold?",
       "back": "Cold, burning, aching, numb",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "uw-physical-agents",
+          "note": "Stages of Cooling"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c009",
       "front": "Gate control theory?",
       "back": "Touch signals compete with pain signals at the spinal cord and reduce pain",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "field-2014-massage-review",
+          "note": "Gate Control Theory"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c010",
       "front": "Pressure in manual lymphatic drainage?",
-      "back": "Very light and rhythmic, directed toward lymph nodes",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Very light; the Vodder method replaced heavy pressure with a light touch",
+      "sources": [
+        {
+          "id": "buckley-2009-mld-review"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c011",
       "front": "Trigger point?",
       "back": "A hyperirritable spot in a taut band that refers pain elsewhere",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-myofascial-pain"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-c012",
       "front": "Pre-event sports massage?",
-      "back": "Short, brisk and stimulating, with no deep work",
-      "sources": [],
-      "status": "needs-source"
+      "back": "Short, quick and light, with no deep tissue work",
+      "sources": [
+        {
+          "id": "amta-event-day",
+          "note": "quicker, lighter strokes; no deep tissue; few to 15 minutes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ],
   "questions": [
@@ -148,8 +305,16 @@
       ],
       "answer": 0,
       "explanation": "Effleurage warms tissue and spreads lubricant.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "hk-common-massage-techniques",
+          "note": "effleurage introduces touch at the start"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-q002",
@@ -162,8 +327,23 @@
       ],
       "answer": 0,
       "explanation": "Cold limits swelling in acute injury.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "medlineplus-ankle-sprain"
+        },
+        {
+          "id": "physiocan-2010-epa-contraindications",
+          "note": "cold: Raynaud's; impaired sensation"
+        },
+        {
+          "id": "uw-physical-agents",
+          "note": "cryotherapy contraindications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-q003",
@@ -176,8 +356,16 @@
       ],
       "answer": 0,
       "explanation": "Sustained pressure releases trigger points.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "statpearls-myofascial-pain",
+          "note": "ischemic compression"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-q004",
@@ -189,8 +377,16 @@
       ],
       "answer": 0,
       "explanation": "Relaxation massage shifts toward parasympathetic.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "field-2014-massage-review",
+          "note": "heart rate"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-q005",
@@ -202,8 +398,16 @@
       ],
       "answer": 0,
       "explanation": "Tissue is fatigued and may have micro-injury.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "amta-post-event",
+          "note": "lighter, smoother strokes; never deep or intense"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "ben-q006",
@@ -216,8 +420,20 @@
       ],
       "answer": 0,
       "explanation": "Reflexology maps the body onto feet, hands and ears.",
-      "sources": [],
-      "status": "needs-source"
+      "sources": [
+        {
+          "id": "nccih-reflexology",
+          "note": "feet or hands"
+        },
+        {
+          "id": "cleveland-reflexology",
+          "note": "some also target hands and ears"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     }
   ]
 }
