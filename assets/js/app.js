@@ -40,10 +40,17 @@ const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.o
   id: a.id, n: esc(a.name), s: esc(a.short), w: a.weight, c: esc(a.color),
   t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
   f: a.facts.filter(live).map(x => esc(x.text)),
-  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight })),
-  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight })),
+  k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.front })),
+  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight, st: x.status, rb: x.reviewedBy, raw: x.stem })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
+// review status badge and "flag this item" link (opens a prefilled GitHub issue labelled content-flag)
+const REPO = 'https://github.com/shizrah/mblex-study-guide';
+const badge = x => x.st === 'reviewed'
+  ? `<span class="rvb ok" title="Passed the content review checklist${x.rb ? ` (checked by ${esc(x.rb)})` : ''}">&#10003; Reviewed</span>`
+  : '<span class="rvb" title="Cited, but not yet through the full review checklist">Draft</span>';
+const flag = (x, area) => { const t = `Flag: ${x.id}`, b = `**Item:** \`${x.id}\` (${area})\n**Text:** ${String(x.raw || '').slice(0, 300)}\n\n**What looks wrong?**\n\n\n**Source or reason (optional):**\n`;
+  return `<a class="flg" href="${esc(`${REPO}/issues/new?labels=content-flag&title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`)}" target="_blank" rel="noopener" title="Report a possible error in this item (opens GitHub)">Flag this item</a>`; };
 const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
 
 // saved state (this browser only)
@@ -62,7 +69,7 @@ const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const 
 const svg = (d, cls) => `<svg viewBox="0 0 200 150" role="img" aria-label="${d.s} illustration"${cls ? ` class="${cls}"` : ''}>${art[d.id] ? art[d.id](d.c) : ''}</svg>`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-const mkQ = (d, q) => ({ d, id: q.id, text: q.stem, dg: q.dg, hl: q.hl, o: sh(q.options.map((t, i) => ({ t, ok: i === q.answer, n: q.notes?.[i] || '' }))), why: q.why });
+const mkQ = (d, q) => ({ d, id: q.id, text: q.stem, dg: q.dg, hl: q.hl, st: q.st, rb: q.rb, raw: q.raw, o: sh(q.options.map((t, i) => ({ t, ok: i === q.answer, n: q.notes?.[i] || '' }))), why: q.why });
 // after answering: each option shows why it is right or wrong (rationale text is escaped at load)
 // a: chosen index, -1 not answered yet (options live), -2 not answered but show the key (answer review)
 const optsHTML = (q, a) => q.o.map((o, j) => `<button class="opt${a === -1 ? '' : o.ok ? ' right' : j === a ? ' wrong' : ''}" data-o="${j}"${a === -1 ? '' : ' disabled'}>${o.t}${a !== -1 && o.n && !o.ok ? `<span class="on"><b>${j === a ? 'Why this is wrong' : 'Why not'}:</b> ${o.n}</span>` : ''}</button>`).join('');
@@ -273,8 +280,8 @@ const quizHTML = (qz, d) => {
   if (qz.i >= qz.qs.length) { const p = Math.round(qz.right / qz.qs.length * 100);
     return `<p class="q">You scored ${qz.right} of ${qz.qs.length} (${p}%).</p>${d && !qz.misses ? `<p class="mut">Best so far: ${S.best[d.id] ?? p}%</p>` : ''}<div class="row"><button class="btn pri" data-a="retry">Try again</button>${missCount(d) ? `<button class="btn" data-a="misses">Review misses (${missCount(d)})</button>` : ''}${d ? '<button class="btn" data-a="tocards">Review flashcards</button>' : ''}</div>`; }
   const q = qz.qs[qz.i], a = qz.ans;
-  return `<p class="mut">${qz.misses ? 'Reviewing misses · ' : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, a)}</div>
-  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row"><span class="sp"></span><button class="btn pri" data-a="next">${qz.i + 1 < qz.qs.length ? 'Next question' : 'See score'}</button></div>`}`;
+  return `<p class="mut">${qz.misses ? 'Reviewing misses · ' : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''} ${badge(q)}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, a)}</div>
+  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${flag(q, q.d.id)}<span class="sp"></span><button class="btn pri" data-a="next">${qz.i + 1 < qz.qs.length ? 'Next question' : 'See score'}</button></div>`}`;
 };
 const newQuiz = (qs, misses) => ({ qs, misses, i: 0, right: 0, ans: -1 });
 
@@ -314,11 +321,11 @@ const body = () => {
   if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
-    const filt = `<div class="row" style="margin:0 0 14px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Still learning (${d.k.length - known})</button></div>`;
+    const filt = `<div class="row" style="margin:0 0 14px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Still learning (${d.k.length - known})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div>`;
     if (!deck.length) return filt + `<p class="mut">${onlyLearning ? 'Every card here is marked "Got it". Switch to All cards to keep reviewing.' : 'No flashcards in this area yet.'}</p>`;
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
-    <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} marked known</span><span class="sp"></span>
+    <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} marked known</span>${badge(k)}${flag(k, d.id)}<span class="sp"></span>
     <button class="btn" data-a="again">Still learning</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="shuffle">Shuffle</button></div>`;
   }
   const m = missCount(d);
@@ -411,6 +418,6 @@ const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.m
 
 pick(0); prog(); tview(); plan();
 // a small API for assets/js/study.js (Today, spaced repetition, smart practice, day-by-day plan)
-window.MBLEX_APP = { D, S, save, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); if (tab === 'cards') panel(); } };
+window.MBLEX_APP = { D, S, save, badge, flag, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); if (tab === 'cards') panel(); } };
 document.dispatchEvent(new CustomEvent('mblex:ready'));
 })();

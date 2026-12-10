@@ -225,3 +225,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dp ul{margin:4px 0 0;padding-left:18px;font-size:15px}
 @media(max-width:960px){.td-tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dp>li{grid-template-columns:minmax(0,1fr)}}
+/* review status badge and flag link */
+.rvb{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);vertical-align:1px;margin-left:6px;white-space:nowrap}
+.rvb.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.flg{font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:2px;margin-left:8px;white-space:nowrap}
+.flg:hover,.flg:focus-visible{color:var(--ink)}

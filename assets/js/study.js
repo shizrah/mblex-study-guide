@@ -120,8 +120,8 @@ const spHTML = () => {
   if (SP.i >= SP.qs.length) { const p = Math.round(SP.right / SP.qs.length * 100);
     return `<p class="q">${SP.right} of ${SP.qs.length} right (${p}%).</p><p class="mut">Your weak-area ranking and readiness estimate have been updated.</p><div class="row"><button class="btn pri" data-s="sp" data-area="${SP.area || ''}">Another round</button><button class="btn" data-s="spclose">Done</button></div>`; }
   const q = SP.qs[SP.i], a = SP.ans;
-  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Smart practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
-  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row"><span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
+  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Smart practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s} ${A.badge ? A.badge(q) : ''}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
+  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${A.flag ? A.flag(q, q.d.id) : ''}<span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
 };
 
 // ---------- day-by-day plan ----------
