@@ -9,7 +9,7 @@
  * of keeping them secret. Never put a client secret here.
  */
 window.MBLEX_SYNC_CONFIG = window.MBLEX_SYNC_CONFIG || {
-  clientId: '',      // OAuth 2.0 Web client ID, ends in .apps.googleusercontent.com
-  apiKey: '',        // API key restricted to the Google Picker API
-  projectNumber: '', // Google Cloud project number (digits), used by the folder picker
+  clientId: '377727251475-u82p6chpl7bs9clkh7bckv30jekklact.apps.googleusercontent.com',      // OAuth 2.0 Web client ID, ends in .apps.googleusercontent.com
+  apiKey: 'AIzaSyAed-qgDhXmof00BqfzP0w_rKa3RS6ebUQ',        // API key restricted to the Google Picker API
+  projectNumber: '377727251475', // Google Cloud project number (digits), used by the folder picker
 };

@@ -64,6 +64,7 @@ const loadScript = src => new Promise((ok, no) => {
   document.head.appendChild(s);
 });
 const gis = loadScript('https://accounts.google.com/gsi/client');
+gis.catch(() => {}); // reported when the button is pressed, not as an unhandled rejection
 
 let token = null, tokenExp = 0, client = null, busy = false, msg = '', timer = null, lastSent = '';
 const live = () => token && Date.now() < tokenExp - 60e3;
