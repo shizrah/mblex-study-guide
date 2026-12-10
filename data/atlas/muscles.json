@@ -313,8 +313,13 @@
       "tags": [
         "breathing"
       ],
-      "sources": [],
-      "status": "needs-source",
+      "sources": [
+        {
+          "id": "statpearls-scalenes",
+          "note": "origins on cervical transverse processes; anterior and middle insert on rib 1, posterior on rib 2; elevate ribs 1-2, lateral inclination; anterior rami C3-C8"
+        }
+      ],
+      "status": "draft",
       "author": "claude"
     },
     {
