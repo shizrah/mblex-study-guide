@@ -201,6 +201,6 @@ The validator checks JSON structure, id format and uniqueness, answer indexes, o
 ## Contributing, license and credits
 
 - See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report a wrong fact with the "Content error" issue template.
-- Licensed under the [MIT License](LICENSE), code and content alike.
+- Licensed under the [MIT License](LICENSE), code and our own text, questions and original SVG art alike. Third-party images in `data/images/` (and the plates and diagrams built from them) are **not** MIT: each keeps its own licence (public domain, CC BY or CC BY-SA) and attribution, given in its `credit` field and its `data/sources.json` entry. CC BY-SA images, such as the atlas foot plate, stay under CC BY-SA, including our edited versions.
 - Exam facts: FSMTB MBLEx Candidate Handbook 2026 and FSMTB MBLEx FAQ. MBLEx is a product of the Federation of State Massage Therapy Boards; this project is not affiliated with or endorsed by FSMTB.
 - Built with Claude, researched with Perplexity.
