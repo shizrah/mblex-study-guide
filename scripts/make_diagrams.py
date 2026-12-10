@@ -211,6 +211,124 @@ b += [lbl("Horse stance: work directly in front", 500, 30, anchor="start", size=
 b.append(cap(20, 365, "Table height: AMTA suggests starting at about half your own height, then adjusting for leg and torso length.", anchor="start", size=13))
 D["prac-body-mechanics"] = svg(840, 380, "\n".join(b), "Body mechanics: bow and horse stances")
 
+# ---- Batch 2: Assessment ----
+def box(x, y, w, h, title, sub, fill="#f7f5f2"):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="#e3ddd5"/>'
+            + lbl(title, x + w / 2, y + 22, anchor="middle", size=14, sub=sub, sdy=20).replace(f'y="{y+22+20+4}"', f'y="{y+44}"'))
+
+# Session flow
+steps = [("1. Intake and health history", "interview, form, medications, goals"),
+         ("2. Informed consent", "explain plan, benefits, risks, right to stop"),
+         ("3. Assessment", "visual, palpation, range of motion"),
+         ("4. Treatment", "within scope; check in on pressure"),
+         ("5. Reassessment", "how did the tissue and client respond?"),
+         ("6. Document and plan", "SOAP note, self-care, next visit")]
+b = []
+pos = [(20, 20), (300, 20), (580, 20), (580, 190), (300, 190), (20, 190)]
+for (t, sub), (x, y) in zip(steps, pos):
+    b.append(f'<rect x="{x}" y="{y}" width="250" height="110" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
+    b.append(lbl(t, x + 16, y + 34, anchor="start", size=15, sub=sub, sdx=0, sdy=26))
+b += [arrow(272, 75, 296, 75), arrow(552, 75, 576, 75), arrow(705, 132, 705, 186), arrow(576, 245, 554, 245), arrow(296, 245, 274, 245)]
+b.append(arrow(145, 186, 145, 134))
+b.append(cap(20, 330, "Next visit starts again at intake: ask what changed since last time and update the health history.", anchor="start"))
+D["asmt-session-flow"] = svg(850, 345, "\n".join(b), "How a massage session is organized")
+
+# Plumb line, lateral view (figure faces right)
+b = []
+S = SKIN
+b.append(f'<ellipse cx="200" cy="60" rx="24" ry="28" fill="{S}"/>')
+b.append(f'<path d="M188,84 L206,84 L210,104 L184,104 Z" fill="{S}"/>')
+b.append(f'<path d="M180,100 Q214,96 222,120 Q228,170 214,206 Q206,232 214,256 L178,262 Q172,232 178,206 Q170,160 180,100 Z" fill="{S}"/>')
+b.append(f'<polyline points="196,116 198,190 204,252" fill="none" stroke="#dcc6b2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>')
+b.append(f'<polyline points="196,250 200,350 194,438" fill="none" stroke="{S}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>')
+b.append(f'<path d="M180,440 L232,440 Q240,452 230,456 L180,456 Z" fill="{S}"/>')
+b.append('<line x1="194" y1="20" x2="194" y2="470" stroke="#2b59c3" stroke-width="2" stroke-dasharray="7 5"/>')
+b.append('<path d="M188,470 L200,470 L194,482 Z" fill="#2b59c3"/>')
+for name, y in [("Earlobe", 62), ("Shoulder joint", 118), ("Greater trochanter", 252), ("Slightly in front of the knee joint", 350), ("Slightly in front of the lateral malleolus", 436)]:
+    b.append(f'<circle cx="194" cy="{y}" r="4" fill="#2b59c3"/>')
+    b.append(lbl(name, 330, y, 196, y, anchor="start"))
+b.append(cap(20, 500, "Side view of ideal standing posture: the plumb line falls through these landmarks.", anchor="start"))
+D["asmt-plumb"] = svg(640, 515, "\n".join(b), "Plumb line landmarks, side view")
+
+# Spinal curves
+def spine(cx, pts, n=17, w=16):
+    import math
+    out = []
+    # pts: list of (x,y) control points of a smooth path; sample with Catmull-Rom
+    def cr(p0, p1, p2, p3, t):
+        return tuple(0.5 * ((2 * p1[i]) + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t * t + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t ** 3) for i in range(2))
+    P = [pts[0]] + pts + [pts[-1]]
+    samples = []
+    for i in range(1, len(P) - 2):
+        for k in range(12):
+            samples.append(cr(P[i - 1], P[i], P[i + 1], P[i + 2], k / 12))
+    samples.append(pts[-1])
+    acc = [0.0]
+    for a_, b_ in zip(samples, samples[1:]):
+        acc.append(acc[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+    for j in range(n):
+        target = acc[-1] * j / (n - 1)
+        k = min(range(len(acc)), key=lambda i: abs(acc[i] - target))
+        x, y = samples[k]
+        out.append(f'<rect x="{cx + x - w / 2:.1f}" y="{y - 6:.1f}" width="{w}" height="12" rx="4" fill="#e9dcc6" stroke="#bda98c"/>')
+    return "".join(out)
+b = []
+cols = [("Normal curves", "gentle S-shape",
+         [(4, 45), (14, 75), (4, 105), (-14, 150), (-6, 200), (14, 245), (2, 290)]),
+        ("Hyperkyphosis", "rounded upper back",
+         [(10, 45), (20, 75), (2, 105), (-34, 155), (-12, 210), (12, 250), (2, 290)]),
+        ("Hyperlordosis", "swayback low back",
+         [(4, 45), (14, 75), (4, 105), (-12, 150), (6, 195), (34, 240), (4, 290)]),
+        ("Scoliosis", "sideways curve",
+         [(0, 45), (4, 80), (26, 130), (16, 180), (-20, 230), (-6, 265), (0, 290)])]
+for i, (t, sub, pts) in enumerate(cols):
+    cx = 100 + i * 190
+    b.append(f'<rect x="{cx-85}" y="15" width="170" height="300" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
+    b.append(spine(cx, pts))
+    b.append(cap(cx - 75, 32, "back view" if i == 3 else "side view, facing right", 10, anchor="start"))
+    b.append(lbl(t, cx, 336, anchor="middle", size=14, sub=sub, sdy=18).replace('y="360"', 'y="358"'))
+D["asmt-spine-curves"] = svg(780, 390, "\n".join(b), "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis")
+
+# Gait cycle
+b = []
+b.append('<rect x="30" y="80" width="420" height="40" rx="6" class="acf" fill-opacity=".85"/>')
+b.append('<rect x="450" y="80" width="280" height="40" rx="6" fill="#c9b29d"/>')
+b.append(lbl("Stance phase (about 60%): foot on the ground", 30, 50, anchor="start", size=14))
+b.append(lbl("Swing phase (about 40%): foot moving forward", 450, 50, anchor="start", size=14))
+for name, x, y in [("Heel strike", 30, 160), ("Foot flat", 150, 200), ("Midstance", 270, 160), ("Toe-off", 450, 200), ("Mid-swing", 590, 160)]:
+    b.append(f'<line x1="{x}" y1="120" x2="{x}" y2="{y-8}" stroke="#555"/>')
+    b.append(lbl(name, x, y, anchor="middle", size=13))
+b.append(cap(30, 250, "Observe from the front, back and side. Antalgic gait (a limp) shortens stance on the painful side.", anchor="start"))
+b.append(cap(30, 270, "Trendelenburg gait: the pelvis drops on the swing side, usually from weak hip abductors (gluteus medius).", anchor="start"))
+D["asmt-gait"] = svg(800, 285, "\n".join(b), "The gait cycle", dx=25)
+
+# Range of motion types
+b = []
+cols = [("Active", "Client moves the joint alone", "Shows functional range (what the client can do)"),
+        ("Passive", "Therapist moves it; client relaxed", "Shows inert tissue (ligament, capsule) and end feel"),
+        ("Resisted", "Client pushes; therapist holds still", "Shows contractile tissue (muscle, tendon) and strength")]
+for i, (t, how, what) in enumerate(cols):
+    x = 15 + i * 255
+    b.append(f'<rect x="{x}" y="15" width="240" height="250" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
+    ox, oy = x + 70, 175
+    b.append(f'<line x1="{ox}" y1="{oy-70}" x2="{ox}" y2="{oy}" stroke="{SKIN}" stroke-width="16" stroke-linecap="round"/>')
+    b.append(f'<line x1="{ox}" y1="{oy}" x2="{ox+70}" y2="{oy-50}" stroke="{SKIN}" stroke-width="14" stroke-linecap="round"/>')
+    b.append(f'<circle cx="{ox}" cy="{oy}" r="8" fill="#c9b29d"/>')
+    if i == 0:
+        b.append(arc_arrow(ox, oy, 60, -10, -60))
+    elif i == 1:
+        b.append(f'<path d="M{ox+60},{oy-70} q22,-6 30,14 l0,26 q-8,10 -26,4 z" fill="#8fb3c9"/>')
+        b.append(arc_arrow(ox, oy, 60, -10, -60))
+    else:
+        b.append(f'<path d="M{ox+68},{oy-86} q22,-6 30,14 l0,26 q-8,10 -26,4 z" fill="#8fb3c9"/>')
+        b.append(arrow(ox + 40, oy - 20, ox + 62, oy - 44) + arrow(ox + 112, oy - 92, ox + 92, oy - 70, cls="ac"))
+    b.append(lbl(t, x + 20, 40, anchor="start", size=16, sub=how, sdy=22))
+    b.append(cap(x + 20, 205, what.split(" (")[0] if len(what) > 40 else what, 12, anchor="start"))
+    if "(" in what:
+        b.append(cap(x + 20, 223, "(" + what.split(" (")[1], 12, anchor="start"))
+b.append(cap(15, 290, "Blue hand = the therapist. If a movement reproduces the client's pain, the tissues it loads are likely involved.", anchor="start"))
+D["asmt-rom"] = svg(790, 305, "\n".join(b), "Active, passive and resisted range of motion")
+
 for k, v in D.items():
     (OUT / f"{k}.svg").write_text(v, encoding="utf-8")
 print("wrote", len(D))

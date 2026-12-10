@@ -904,6 +904,46 @@
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
       "tier": "textbook",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-vertebral-column",
+      "title": "Anatomy, Back, Vertebral Column (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK525969/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-kyphosis",
+      "title": "Kyphosis (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK558945/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openrn-nursing-skills-msk",
+      "title": "Nursing Skills, Chapter 13 Musculoskeletal Assessment (Open RN, CC BY 4.0)",
+      "publisher": "Open RN via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596714/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "physiopedia-end-feel",
+      "title": "End-Feel",
+      "publisher": "Physiopedia",
+      "url": "https://www.physio-pedia.com/End-Feel",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-pain-assessment",
+      "title": "Pain Assessment (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556098/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
     }
   ]
 }

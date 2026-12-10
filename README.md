@@ -33,7 +33,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study plan** from December 2026 to April 2027 with the current phase highlighted.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content: 7 study-note topics, 7 diagrams, 56 key facts, 78 flashcards, 57 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
+Current content: 15 study-note topics, 12 diagrams, 56 key facts, 123 flashcards, 100 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 
