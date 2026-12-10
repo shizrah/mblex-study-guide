@@ -616,6 +616,134 @@
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies/peripheral-neuropathy",
       "tier": "official",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-10-2",
+      "title": "Anatomy and Physiology 2e, 10.2 Skeletal Muscle (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap-10-4",
+      "title": "Anatomy and Physiology, 10.4 Nervous System Control of Muscle Tension (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/10-4-nervous-system-control-of-muscle-tension",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-1",
+      "title": "Anatomy and Physiology 2e, 11.1 Interactions of Skeletal Muscles (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-9-4",
+      "title": "Anatomy and Physiology 2e, 9.4 Synovial Joints (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-5",
+      "title": "Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-11-6",
+      "title": "Anatomy and Physiology 2e, 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-rotator-cuff",
+      "title": "Anatomy, Rotator Cuff (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-muscle-energy",
+      "title": "Physiology, Muscle Energy (StatPearls): muscle spindles, Golgi tendon organs, reciprocal inhibition",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559029/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-femoral-muscles",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Femoral Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500008/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-femur",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Femur (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532982/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-thigh-muscles",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482445/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-sciatic-nerve",
+      "title": "Anatomy, Sciatic Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scm",
+      "title": "Anatomy, Head and Neck: Sternocleidomastoid Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532881/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-sc-joint",
+      "title": "Anatomy, Shoulder and Upper Limb, Sternoclavicular Joint (StatPearls): scapular elevators",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537258/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-freedom-in-motion-2021",
+      "title": "Freedom in Motion: Reviving the Use of Joint Movement Techniques (Massage & Bodywork, Nov/Dec 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2021/freedom-motion-reviving-use-joint-movement-techniques",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-assessment-biomechanics-2019",
+      "title": "Understanding Assessment Biomechanics (Massage & Bodywork, Nov/Dec 2019)",
+      "publisher": "Whitney Lowe, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2019/understanding-assessment-biomechanics",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }
