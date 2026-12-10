@@ -148,7 +148,7 @@ b += [lbl("Sagittal plane: left and right", 620, 560, 406, 608, anchor="start", 
       lbl("Frontal (coronal) plane: front and back", 620, 420, 452, 515, anchor="start", sub="Movements: abduction, adduction, lateral flexion", sdx=10),
       lbl("Transverse plane: upper and lower", 620, 250, 566, 270, anchor="start", sub="Movements: rotation (medial and lateral)", sdx=10)]
 b.append(cap(40, 680, "Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.", anchor="start"))
-b.append(cap(40, 698, "Figure: OpenStax Anatomy and Physiology (CC BY 4.0), labels added.", 11, anchor="start"))
+b.append(cap(40, 698, "Figure: OpenStax College, Anatomy &amp; Physiology (2013 edition), CC BY 4.0, via Wikimedia Commons; labels added.", 11, anchor="start"))
 D["kin-planes"] = svg(930, 710, "\n".join(b), "Body planes and the movements in each")
 
 # 3. Movement terms: 8 panels
@@ -479,23 +479,40 @@ RM = "@media (prefers-reduced-motion:no-preference){%s}"
 
 # Sliding filament model
 ACT, MYO = "#2b8a8a", "#b5562b"
+def actin(x0, x1, y):
+    """Thin filament: two twisted strands of globular actin."""
+    out = []
+    n = int((x1 - x0) / 5)
+    for i in range(n + 1):
+        x = x0 + i * (x1 - x0) / n
+        import math
+        dy = 2.2 * math.sin(i * 0.9)
+        out.append(f'<circle cx="{x:.1f}" cy="{y + dy:.1f}" r="2.6" fill="url(#sf-ac)"/>')
+        out.append(f'<circle cx="{x + 2.5:.1f}" cy="{y - dy:.1f}" r="2.6" fill="url(#sf-ac2)"/>')
+    return "".join(out)
 def zgroup(cls, zx, x0, x1, lab):
-    g = [f'<g class="{cls}">', f'<rect x="{zx-6}" y="160" width="12" height="130" rx="3" fill="#444"/>']
+    zig = " ".join(f"{zx + (5 if i % 2 else -5)},{160 + i * 10}" for i in range(14))
+    g = [f'<g class="{cls}">', f'<polyline points="{zig}" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linejoin="round"/>']
     for y in (180, 210, 240, 270):
-        g.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{ACT}" stroke-width="5" stroke-linecap="round"/>')
+        g.append(actin(x0, x1, y))
     g.append(lab)
     g.append('</g>')
     return "".join(g)
-b = ['<rect x="100" y="150" width="600" height="150" rx="10" fill="#f7f1ed"/>']
+b = ['<defs><radialGradient id="sf-ac" cx=".35" cy=".35"><stop offset="0" stop-color="#9fe0d8"/><stop offset="1" stop-color="#1f7a73"/></radialGradient>'
+     '<radialGradient id="sf-ac2" cx=".35" cy=".35"><stop offset="0" stop-color="#b9ece5"/><stop offset="1" stop-color="#2b8f86"/></radialGradient>'
+     '<linearGradient id="sf-my" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a72"/><stop offset=".5" stop-color="#b5562b"/><stop offset="1" stop-color="#7d3517"/></linearGradient>'
+     '<radialGradient id="sf-bg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#fbf3ec"/><stop offset="1" stop-color="#ead9ca"/></radialGradient></defs>',
+     '<rect x="100" y="150" width="600" height="150" rx="10" fill="url(#sf-bg)"/>']
 b.append('<line x1="400" y1="168" x2="400" y2="282" stroke="#777" stroke-width="2" stroke-dasharray="4 4"/>')
 for y in (195, 225, 255):
-    b.append(f'<line x1="250" y1="{y}" x2="550" y2="{y}" stroke="{MYO}" stroke-width="10" stroke-linecap="round"/>')
+    b.append(f'<rect x="250" y="{y - 5}" width="300" height="10" rx="5" fill="url(#sf-my)"/>')
 xb = ['<g class="s3 sf-xb">']
 for y in (195, 225, 255):
     for x in list(range(262, 380, 22)) + list(range(428, 545, 22)):
         lean = 7 if x < 400 else -7
-        xb.append(f'<line x1="{x}" y1="{y-5}" x2="{x+lean}" y2="{y-12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
-        xb.append(f'<line x1="{x}" y1="{y+5}" x2="{x+lean}" y2="{y+12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
+        for sgn in (-1, 1):
+            xb.append(f'<g><line x1="{x}" y1="{y+5*sgn}" x2="{x+lean*0.6:.1f}" y2="{y+9*sgn}" stroke="#9c4521" stroke-width="2"/>'
+                      f'<ellipse cx="{x+lean:.1f}" cy="{y+11*sgn}" rx="3.6" ry="2.4" fill="#d9774a" stroke="#7d3517" stroke-width=".8"/></g>')
 xb.append('</g>')
 b.append("".join(xb))
 b.append(zgroup("sf-l", 120, 126, 330, lbl("Z line", 120, 135, anchor="start") + lbl("Actin (thin filament)", 190, 365, 190, 272, anchor="start")))
@@ -509,7 +526,7 @@ b.append(lbl("M line", 400, 320, 400, 282, anchor="start"))
 b.append(lbl("Myosin (thick filament)", 560, 340, 540, 257, anchor="start"))
 b.append(cap(400, 400, "One sarcomere, the unit between two Z lines. In contraction the Z lines move closer and the I band and H zone shrink.", 12))
 css = (".an-sf .sf-l,.an-sf .sf-r{transition:transform 1.6s ease-in-out}.an-sf.st4 .sf-l{transform:translateX(64px)}.an-sf.st4 .sf-r{transform:translateX(-64px)}"
-       + RM % ".an-sf.st3 .sf-xb line{animation:sfx .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes sfx{50%{transform:rotate(25deg)}}")
+       + RM % ".an-sf.st3 .sf-xb g{animation:sfx .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes sfx{50%{transform:rotate(25deg)}}")
 D["ap-sliding-filament"] = svg(800, 420, "\n".join(b), "Sliding filament model of muscle contraction", steps=4, css=css, cls="an-sf")
 
 # Movement in the three planes
@@ -553,7 +570,14 @@ D["kin-planes-motion"] = svg(900, 430, "\n".join(b), "Movements in the three bod
 
 # Tissue healing phases
 b = []
-b.append('<rect x="40" y="60" width="820" height="40" fill="#e9c9b0"/><rect x="40" y="100" width="820" height="110" fill="#f3dfd0"/>')
+b.append('<defs><linearGradient id="hp-ep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ae8e"/><stop offset="1" stop-color="#ecc9ad"/></linearGradient>'
+         '<linearGradient id="hp-de" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d9c8"/><stop offset="1" stop-color="#f7e9dd"/></linearGradient></defs>')
+b.append('<rect x="40" y="60" width="820" height="40" fill="url(#hp-ep)"/><rect x="40" y="100" width="820" height="110" fill="url(#hp-de)"/>')
+b.append('<path d="M40,60 ' + " ".join(f"Q{45+i*20},{56 if i%2 else 64} {50+i*20},60" for i in range(41)) + '" fill="none" stroke="#c28f6d" stroke-width="1.5"/>')
+for hx in (130, 250, 650, 830):
+    b.append(f'<path d="M{hx},64 q-4,50 6,96" fill="none" stroke="#6b4a36" stroke-width="2"/><ellipse cx="{hx+6}" cy="162" rx="7" ry="10" fill="#e8c2a7" stroke="#c28f6d"/>')
+for vx in (200, 340, 560, 720):
+    b.append(f'<path d="M{vx-30},190 q30,-22 60,0" fill="none" stroke="#c0392b" stroke-width="2.5" opacity=".6"/>')
 b.append(cap(52, 85, "Epidermis", 12, anchor="start") + cap(52, 125, "Dermis", 12, anchor="start"))
 GAP = "M400,60 L500,60 L470,170 L430,170 Z"
 b.append(f'<path d="{GAP}" fill="#fff" stroke="#c9a68a"/>')
@@ -585,10 +609,14 @@ D["path-healing-phases"] = svg(900, 395, "\n".join(b), "Phases of tissue healing
 
 # Lymph flow
 LY = "#2e8b57"
-b = ['<defs><linearGradient id="lf-grad" x1="0" x2="1"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#3b5fa8"/></linearGradient></defs>']
-b.append('<path d="M40,110 L390,110" stroke="url(#lf-grad)" stroke-width="26" stroke-linecap="round"/>')
+b = ['<defs><linearGradient id="lf-grad" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#3b5fa8"/></linearGradient>'
+     '<radialGradient id="lf-cell" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbf1e6"/><stop offset="1" stop-color="#e8d3bd"/></radialGradient>'
+     '<linearGradient id="lf-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
+     '<radialGradient id="lf-node" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c8e6c9"/><stop offset="1" stop-color="#6fb27a"/></radialGradient></defs>']
+b.append('<path d="M40,110 L390,110" stroke="url(#lf-grad)" stroke-width="26" stroke-linecap="round"/><rect x="28" y="97" width="374" height="26" rx="13" fill="url(#lf-tube)"/>'
+         + "".join(f'<ellipse cx="{x}" cy="110" rx="6" ry="4" fill="#e57373" stroke="#9a2a2a" stroke-width=".6" opacity=".9"/>' for x in (70, 120, 175, 230, 290, 345)))
 for x in (70, 150, 230, 310):
-    b.append(f'<rect x="{x}" y="160" width="58" height="44" rx="16" fill="#f1e4d6" stroke="#dccab6"/>')
+    b.append(f'<rect x="{x}" y="160" width="58" height="44" rx="16" fill="url(#lf-cell)" stroke="#d2bba3"/><ellipse cx="{x+29}" cy="182" rx="9" ry="7" fill="#b48fb5" opacity=".75"/>')
 b.append('<g class="lf-fl">' + "".join(f'<circle cx="{x}" cy="{136}" r="4" fill="#4aa3df"/>' for x in (95, 140, 185, 250, 295, 345)) + '</g>')
 b.append(lbl("Blood capillary", 215, 60, 215, 98, anchor="start"))
 b.append(lbl("Interstitial fluid", 410, 150, 360, 140, anchor="start"))
@@ -599,10 +627,10 @@ VES = "M390,244 C470,244 470,250 520,250 C560,250 560,250 590,250"
 b.append(f'<g class="s3"><path d="{VES}" fill="none" stroke="{LY}" stroke-width="14" stroke-linecap="round" opacity=".35"/>'
          + "".join(f'<path d="M{x},238 L{x+10},250 L{x},262" fill="none" stroke="{LY}" stroke-width="3"/>' for x in (430, 500))
          + f'<path class="lf-d1" d="{VES}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
-         + f'<ellipse cx="625" cy="250" rx="40" ry="26" fill="#a5d6a7" stroke="{LY}" stroke-width="3"/><path d="M640,232 q-14,18 0,36" fill="none" stroke="{LY}" stroke-width="2"/>'
+         + f'<ellipse cx="625" cy="250" rx="40" ry="26" fill="url(#lf-node)" stroke="{LY}" stroke-width="3"/><path d="M640,232 q-14,18 0,36" fill="none" stroke="{LY}" stroke-width="2"/>'
          + lbl("Valve", 500, 300, 505, 262, anchor="start") + lbl("Lymph node (filters lymph)", 625, 330, 625, 276, anchor="middle") + '</g>')
 DUCT = "M665,250 C720,250 740,200 760,96"
-b.append('<g class="s4"><path d="M600,82 L880,82" stroke="#3b5fa8" stroke-width="26" stroke-linecap="round"/>'
+b.append('<g class="s4"><path d="M600,82 L880,82" stroke="#3b5fa8" stroke-width="26" stroke-linecap="round"/><rect x="587" y="69" width="306" height="26" rx="13" fill="url(#lf-tube)"/>'
          + f'<path d="{DUCT}" fill="none" stroke="{LY}" stroke-width="12" stroke-linecap="round" opacity=".35"/>'
          + f'<path class="lf-d2" d="{DUCT}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
          + lbl("Subclavian vein", 840, 40, 840, 70, anchor="end") + cap(790, 180, "thoracic duct (left) or", 12, anchor="start") + cap(790, 196, "right lymphatic duct", 12, anchor="start") + '</g>')
@@ -615,13 +643,20 @@ D["ap-lymph-flow"] = svg(900, 400, "\n".join(b), "How lymph flows back to the bl
 # Stretch reflex arc
 SEN, MOT = "#2b59c3", "#d9772b"
 b = []
-b.append('<ellipse cx="730" cy="160" rx="115" ry="85" fill="#f3ece4" stroke="#b8aa9a" stroke-width="2"/>')
-b.append('<path d="M730,110 C700,80 660,80 660,110 C660,135 700,140 712,160 C700,180 655,190 660,215 C665,240 705,232 730,205 C755,232 795,240 800,215 C805,190 760,180 748,160 C760,140 800,135 800,110 C800,80 760,80 730,110 Z" fill="#d9cde3" stroke="#a593b8"/>')
+b.append('<defs><radialGradient id="ra-wm" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fbf7f1"/><stop offset="1" stop-color="#e6d9c8"/></radialGradient>'
+         '<radialGradient id="ra-gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#cdbcd9"/><stop offset="1" stop-color="#a893bb"/></radialGradient>'
+         '<linearGradient id="ra-leg" gradientUnits="userSpaceOnUse" x1="0" y1="295" x2="0" y2="365"><stop offset="0" stop-color="#f1dcc8"/><stop offset=".6" stop-color="#e2c3a7"/><stop offset="1" stop-color="#c49a7c"/></linearGradient>'
+         '<linearGradient id="ra-shin" gradientUnits="userSpaceOnUse" x1="370" y1="0" x2="440" y2="0"><stop offset="0" stop-color="#c79f80"/><stop offset=".5" stop-color="#efd8c3"/><stop offset="1" stop-color="#c49a7c"/></linearGradient>'
+         '<radialGradient id="ra-mu" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#d98b78"/><stop offset="1" stop-color="#a24a3a"/></radialGradient>'
+         '<clipPath id="ra-mc"><ellipse cx="225" cy="322" rx="125" ry="30"/></clipPath></defs>')
+b.append('<ellipse cx="730" cy="160" rx="115" ry="85" fill="url(#ra-wm)" stroke="#b8aa9a" stroke-width="2"/>')
+b.append('<path d="M730,110 C700,80 660,80 660,110 C660,135 700,140 712,160 C700,180 655,190 660,215 C665,240 705,232 730,205 C755,232 795,240 800,215 C805,190 760,180 748,160 C760,140 800,135 800,110 C800,80 760,80 730,110 Z" fill="url(#ra-gm)" stroke="#8f78a6"/><circle cx="730" cy="160" r="4" fill="#fff" stroke="#a593b8"/>')
 b.append(cap(730, 62, "Spinal cord (cross-section)", 12) + cap(860, 105, "dorsal", 11) + cap(860, 225, "ventral", 11))
-b.append(f'<path d="M80,330 L380,330" stroke="{SKIN}" stroke-width="70" stroke-linecap="round"/>')
-b.append('<ellipse cx="225" cy="322" rx="125" ry="30" fill="#c97b6b"/>')
+b.append('<path d="M80,330 L380,330" stroke="url(#ra-leg)" stroke-width="70" stroke-linecap="round"/>')
+b.append('<ellipse cx="225" cy="322" rx="125" ry="30" fill="url(#ra-mu)"/>')
+b.append('<g clip-path="url(#ra-mc)" stroke="#8c3a2c" stroke-width=".8" opacity=".55">' + "".join(f'<path d="M95,{300+i*4} Q225,{296+i*4} 355,{300+i*4}" fill="none"/>' for i in range(12)) + '</g>')
 b.append('<ellipse cx="225" cy="322" rx="30" ry="8" fill="#f1d28a" stroke="#8a6d00"/>')
-b.append(f'<g class="ra-leg"><path d="M392,340 L420,450" stroke="{SKIN}" stroke-width="56" stroke-linecap="round"/></g>')
+b.append(f'<g class="ra-leg"><path d="M392,340 L420,450" stroke="url(#ra-shin)" stroke-width="56" stroke-linecap="round"/></g>')
 b.append('<path d="M350,318 L392,330" stroke="#e8e0d6" stroke-width="8" stroke-linecap="round"/>')
 b.append('<g class="ra-ham"><path d="M455,262 L420,300" stroke="#555" stroke-width="6" stroke-linecap="round"/><rect x="402" y="290" width="34" height="18" rx="5" fill="#666" transform="rotate(-42 419 299)"/></g>')
 SP = "M232,316 C300,200 470,90 590,95 C640,97 670,110 690,130"

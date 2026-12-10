@@ -23,6 +23,367 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "path-t02",
+      "title": "Contraindications, cautions and medications",
+      "body": [
+        "Decide for the person, not the diagnosis: weigh the risks and benefits of massage for this client today and design a session that keeps the benefits and avoids the risks.",
+        "General (whole-body) contraindications mean no massage this session: fever, acute contagious illness, suspected DVT (deep vein thrombosis), or a client who is intoxicated.",
+        "Local contraindications mean avoid that area and work elsewhere: open wounds, local infection or rash, recent injury or surgery, varicose veins, tumor sites, a recent insulin injection site.",
+        "An area that is swollen, hot, red and painful, or swelling that has no known cause, needs a referral before it is massaged.",
+        "Where a client cannot give accurate pressure feedback (numbness, pain medication, muscle relaxants), use conservative pressure and check in more often.",
+        "Medications: anticoagulants mean bruising risk (lighter pressure). Corticosteroids, including creams, can thin the skin. Blood pressure medication can cause dizziness on standing: finish with brisker strokes and have the client sit up slowly. If a client feels lightheaded, have them lie down until it passes.",
+        "When a client asks for something that is not safe, say no and explain why. Err on the side of caution."
+      ],
+      "sources": [
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "weigh risks and benefits; feedback; medications"
+        },
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2 contraindications"
+        },
+        {
+          "id": "abmp-ethics-iq-3-2017",
+          "note": "refuse a client under the influence"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "refer swollen, hot, red, painful areas and undiagnosed edema"
+        },
+        {
+          "id": "amta-massage-and-medication",
+          "note": "anticoagulants, corticosteroids, antihypertensives"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025",
+          "note": "err on the side of caution"
+        },
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "insulin injection site"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t03",
+      "title": "Circulatory conditions",
+      "body": [
+        "DVT: a clot in a deep vein, usually of the leg. Signs are pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
+        "Varicose veins: dilated, twisted superficial veins, usually in the legs, caused by faulty (incompetent) valves and raised venous pressure. Avoid direct pressure over them.",
+        "Hypertension (high blood pressure): massage is expected to be safe for a client whose blood pressure is managed. Screen for other contraindications and encourage the client to keep taking prescribed medication.",
+        "Edema is excess fluid in the tissues. Pitting edema keeps a dent after you press; lymphedema is usually nonpitting.",
+        "Common systemic causes of edema are heart failure, kidney disease, liver disease and some medications. New or unexplained swelling, especially in both legs with shortness of breath, needs a medical referral first.",
+        "Stroke: sudden weakness, numbness or trouble speaking needs prompt emergency medical care."
+      ],
+      "sources": [
+        {
+          "id": "medlineplus-dvt",
+          "note": "symptoms"
+        },
+        {
+          "id": "nhlbi-dvt",
+          "note": "call a provider right away"
+        },
+        {
+          "id": "statpearls-varicose-veins",
+          "note": "definition; valve incompetence"
+        },
+        {
+          "id": "abmp-massage-blood-pressure-2015",
+          "note": "safety; keep taking medication"
+        },
+        {
+          "id": "smj-2023-lower-limb-oedema",
+          "note": "pitting vs nonpitting; heart failure signs"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "common causes; undiagnosed edema"
+        },
+        {
+          "id": "statpearls-edema",
+          "note": "causes"
+        },
+        {
+          "id": "statpearls-ischemic-stroke",
+          "note": "warning signs, prompt evaluation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t04",
+      "title": "Musculoskeletal conditions",
+      "body": [
+        "Sprain: ligament. Strain: muscle or tendon. Acute injuries are a local contraindication.",
+        "Bursitis: inflammation of a bursa, a fluid-filled sac near bony prominences between bones, muscles, tendons and ligaments.",
+        "Lateral epicondylitis (tennis elbow): overuse of the common wrist-extensor tendon at the lateral elbow, from repeated gripping and wrist extension.",
+        "Plantar fasciitis: degenerative irritation where the plantar fascia attaches to the heel. Pain is sharp and worst with the first steps in the morning.",
+        "Osteoporosis: fragile bones that can fracture with very little force, especially the vertebrae, hip and pelvis, ribs and wrists. Never press straight down into these bones; angle pressure away from bone and bolster well.",
+        "Osteoarthritis is cartilage breakdown; rheumatoid arthritis is autoimmune and flares.",
+        "Fibromyalgia: chronic widespread pain with fatigue, poor sleep and trouble thinking clearly.",
+        "Thoracic outlet syndrome: compression of the nerves and blood vessels passing through the thoracic outlet toward the arm."
+      ],
+      "sources": [
+        {
+          "id": "medlineplus-sprains-strains",
+          "note": "definitions"
+        },
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "recent injury"
+        },
+        {
+          "id": "statpearls-bursitis",
+          "note": "definition"
+        },
+        {
+          "id": "statpearls-lateral-epicondylitis",
+          "note": "definition"
+        },
+        {
+          "id": "statpearls-plantar-fasciitis",
+          "note": "presentation"
+        },
+        {
+          "id": "abmp-osteoporosis-2024",
+          "note": "risks and accommodations"
+        },
+        {
+          "id": "niams-healthy-joints",
+          "note": "OA"
+        },
+        {
+          "id": "niams-rheumatoid-arthritis",
+          "note": "RA"
+        },
+        {
+          "id": "statpearls-fibromyalgia",
+          "note": "definition"
+        },
+        {
+          "id": "statpearls-thoracic-outlet",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t05",
+      "title": "Nervous system conditions",
+      "body": [
+        "MS (multiple sclerosis): an autoimmune disease that strips myelin in the brain and spinal cord. Many clients are heat sensitive, so skip the table warmer and hot packs. Use slow, predictable strokes: deep or fast work can set off painful spasms.",
+        "Parkinson disease: loss of dopamine-producing neurons, causing slowness of movement plus resting tremor or rigidity.",
+        "Bell palsy: sudden paralysis of one side of the face from the facial nerve (cranial nerve VII).",
+        "Sciatica: pain or tingling along the sciatic nerve down one leg, most often from a herniated lumbar disc.",
+        "Spasticity (very high muscle tone) follows upper motor neuron damage: stroke, brain or spinal cord injury, cerebral palsy, MS.",
+        "Numb areas (for example diabetic neuropathy) call for conservative pressure, because the client cannot warn you that pressure is too much.",
+        "Spinal cord injury at T6 or above carries a risk of autonomic dysreflexia."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-multiple-sclerosis",
+          "note": "definition"
+        },
+        {
+          "id": "amta-stand-up-to-ms",
+          "note": "heat sensitivity"
+        },
+        {
+          "id": "abmp-ms-viral-2022",
+          "note": "slow, predictable massage; temperature"
+        },
+        {
+          "id": "statpearls-parkinson",
+          "note": "cardinal features"
+        },
+        {
+          "id": "statpearls-bell-palsy",
+          "note": "CN VII"
+        },
+        {
+          "id": "statpearls-sciatica",
+          "note": "definition, causes"
+        },
+        {
+          "id": "abmp-spasticity-2024",
+          "note": "UMN conditions; reduced sensation"
+        },
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "neuropathy and pressure"
+        },
+        {
+          "id": "statpearls-autonomic-dysreflexia",
+          "note": "T6 or above"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t06",
+      "title": "Skin conditions and contagious illness",
+      "body": [
+        "Communicable skin conditions include ringworm (tinea, a fungus), athlete's foot, scabies (a mite), warts, impetigo (bacteria), and herpes viruses (cold sores, shingles). Avoid contact.",
+        "Cellulitis: a spreading bacterial infection of the deeper skin, red, warm, swollen and tender, sometimes with fever. Do not massage; refer.",
+        "Shingles (herpes zoster): reactivated chickenpox virus, causing a painful one-sided rash along a dermatome. Pain can last afterward (postherpetic neuralgia).",
+        "Psoriasis is immune-mediated and not contagious: massage can proceed.",
+        "Use standard precautions when a client has broken skin, you have cuts or hangnails, or there is contact with body fluids.",
+        "A therapist with a cold or flu cancels appointments until no longer contagious. If mites or lice are found in the practice, close until it has been deep cleaned."
+      ],
+      "sources": [
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "communicable vs noncommunicable"
+        },
+        {
+          "id": "statpearls-tinea-corporis",
+          "note": "fungal"
+        },
+        {
+          "id": "statpearls-scabies",
+          "note": "mite"
+        },
+        {
+          "id": "medlineplus-impetigo",
+          "note": "bacterial"
+        },
+        {
+          "id": "statpearls-hsv1",
+          "note": "cold sores"
+        },
+        {
+          "id": "statpearls-cellulitis",
+          "note": "definition"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "refer hot, red, swollen areas"
+        },
+        {
+          "id": "statpearls-herpes-zoster",
+          "note": "dermatomal rash; postherpetic neuralgia"
+        },
+        {
+          "id": "statpearls-psoriasis",
+          "note": "not contagious"
+        },
+        {
+          "id": "abmp-safety-first-2013",
+          "note": "standard precautions; ill therapist"
+        },
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "cancel when contagious; mites or lice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t07",
+      "title": "Respiratory and endocrine conditions",
+      "body": [
+        "Asthma: chronic airway inflammation with intermittent airflow obstruction. Symptoms are wheezing, cough, shortness of breath and chest tightness; triggers include allergens, infections, exercise and cold air.",
+        "COPD (chronic obstructive pulmonary disease): persistent, progressive airflow limitation, usually after long exposure to smoke or other noxious particles.",
+        "Diabetes: ask about insulin. Avoid the most recent injection site, and schedule massage when blood sugar is stable rather than just after an injection.",
+        "Massage may lower blood sugar. Signs of hypoglycemia include sweating, shakiness, a racing heart, hunger and confusion. Stop and help the client take fast sugar; agree on a plan before the session.",
+        "Neuropathy and poor circulation can hide wounds and infections in the feet: check the skin and keep pressure light."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-asthma",
+          "note": "definition, symptoms, triggers"
+        },
+        {
+          "id": "statpearls-copd",
+          "note": "definition"
+        },
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "injection sites, timing, hypoglycemia plan"
+        },
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "injection site; neuropathy; feet"
+        },
+        {
+          "id": "statpearls-hypoglycemia",
+          "note": "symptoms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t08",
+      "title": "Cancer and lymphedema",
+      "body": [
+        "Massage can be safe and helpful for people with cancer, adapted to their treatment. Ask about surgery, chemotherapy, radiation and any restrictions from their physician, and follow those restrictions.",
+        "Avoid tumor sites, skin treated with radiation, open wounds or bruises, and medical devices. Leave about a 4-inch radius around a chemotherapy port.",
+        "Use lighter pressure; deep pressure is almost never appropriate. Sessions are often shorter.",
+        "Many clients with cancer are at risk for DVT: keep leg work to gentle strokes toward the heart.",
+        "Lymphedema: swelling after lymph nodes are removed or treated with radiation. A client who has had nodes removed or radiated has a lifelong risk, so that area gets only the lightest touch."
+      ],
+      "sources": [
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "intake, restrictions, port radius, shorter sessions"
+        },
+        {
+          "id": "amta-massage-wellness",
+          "note": "areas to avoid; lifelong lymphedema risk"
+        },
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "radiated skin, ports, deep pressure, DVT risk, nodes"
+        },
+        {
+          "id": "statpearls-lymphedema",
+          "note": "definition, risk factors"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-t09",
+      "title": "Inflammation and tissue healing",
+      "diagram": "path-healing-phases",
+      "body": [
+        "Inflammation is the immune response to an irritant such as a germ or an injury. Five signs of acute inflammation: redness, heat, swelling, pain and loss of function.",
+        "Redness and heat come from small blood vessels widening; swelling comes from fluid entering the tissue.",
+        "Healing has four overlapping phases: hemostasis (clotting, minutes), inflammation (about days 1 to 6), proliferation (new tissue and collagen, about day 4 to week 3), and remodeling (from about week 3 for up to a year or more).",
+        "Acute injuries and local inflammation are local contraindications; work around them and refer anything with no known cause."
+      ],
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "five signs; vessel dilation; swelling"
+        },
+        {
+          "id": "statpearls-wound-healing",
+          "note": "4 phases"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "phase timelines"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "inflammation without a known cause"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -323,6 +684,946 @@
         }
       ],
       "status": "draft"
+    },
+    {
+      "id": "path-c013",
+      "front": "Fever: massage or reschedule?",
+      "back": "Reschedule. Fever is a general contraindication",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: fever"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c014",
+      "front": "Client appears intoxicated?",
+      "back": "Do not massage; reschedule",
+      "sources": [
+        {
+          "id": "abmp-ethics-iq-3-2017",
+          "note": "refuse a client under the influence"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c015",
+      "front": "How do you decide if massage is safe for a condition?",
+      "back": "Weigh the risks and benefits for this client, then adapt the session",
+      "sources": [
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "weigh relative risks and benefits"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c016",
+      "front": "Area is swollen, hot, red and painful?",
+      "back": "Don't massage it; refer to a medical professional",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "contraindications and cautions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c017",
+      "front": "Swelling with no known cause?",
+      "back": "Refer before massaging it",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "undiagnosed persistent edema"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c018",
+      "front": "Client can't feel pressure in an area?",
+      "back": "Use conservative pressure; they can't warn you it is too much",
+      "sources": [
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "accurate feedback"
+        },
+        {
+          "id": "abmp-spasticity-2024",
+          "note": "reduced sensation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c019",
+      "front": "Client groggy or on blood pressure meds at the end of a session?",
+      "back": "Finish with brisker strokes; sit up and stand slowly",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "stimulating strokes; move slowly"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c020",
+      "front": "Client feels lightheaded getting up?",
+      "back": "Have them lie down until it passes",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "lightheadedness"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c021",
+      "front": "Corticosteroid cream on the skin?",
+      "back": "It can thin the skin; adjust pressure there",
+      "sources": [
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "topical corticosteroid creams"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c022",
+      "front": "Varicose veins?",
+      "back": "Dilated, twisted superficial veins, usually in the legs. Avoid pressure over them",
+      "sources": [
+        {
+          "id": "statpearls-varicose-veins",
+          "note": "definition"
+        },
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "varicose veins listed"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c023",
+      "front": "What causes varicose veins?",
+      "back": "Faulty (incompetent) vein valves and raised venous pressure",
+      "sources": [
+        {
+          "id": "statpearls-varicose-veins",
+          "note": "etiology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c024",
+      "front": "Controlled hypertension: massage?",
+      "back": "Generally safe. Screen for other contraindications; client keeps taking prescribed meds",
+      "sources": [
+        {
+          "id": "abmp-massage-blood-pressure-2015",
+          "note": "conclusion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c025",
+      "front": "Pitting edema?",
+      "back": "Pressing leaves a dent that stays",
+      "sources": [
+        {
+          "id": "smj-2023-lower-limb-oedema",
+          "note": "pitting definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c026",
+      "front": "Lymphedema: pitting or nonpitting?",
+      "back": "Usually nonpitting",
+      "sources": [
+        {
+          "id": "smj-2023-lower-limb-oedema",
+          "note": "lymphoedema usually nonpitting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c027",
+      "front": "Common systemic causes of edema?",
+      "back": "Heart failure, kidney disease, liver disease, some medications",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "common causes"
+        },
+        {
+          "id": "statpearls-edema",
+          "note": "clinical significance"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c028",
+      "front": "Why only gentle leg strokes for many clients with cancer?",
+      "back": "They are at higher risk of DVT",
+      "sources": [
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "DVT risk"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c029",
+      "front": "Stroke warning signs?",
+      "back": "Sudden weakness, numbness or trouble speaking. Get emergency help",
+      "sources": [
+        {
+          "id": "statpearls-ischemic-stroke",
+          "note": "warning signs; prompt evaluation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c030",
+      "front": "Bursitis?",
+      "back": "Inflamed bursa, a fluid sac near bony prominences",
+      "sources": [
+        {
+          "id": "statpearls-bursitis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c031",
+      "front": "Lateral epicondylitis (tennis elbow)?",
+      "back": "Overuse of the wrist-extensor tendon at the lateral elbow, from gripping and wrist extension",
+      "sources": [
+        {
+          "id": "statpearls-lateral-epicondylitis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c032",
+      "front": "Plantar fasciitis pain is worst when?",
+      "back": "First steps out of bed in the morning",
+      "sources": [
+        {
+          "id": "statpearls-plantar-fasciitis",
+          "note": "history and physical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c033",
+      "front": "Where is plantar fasciitis pain?",
+      "back": "Bottom of the heel, at the plantar fascia's attachment",
+      "sources": [
+        {
+          "id": "statpearls-plantar-fasciitis",
+          "note": "medial calcaneal tuberosity"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c034",
+      "front": "Osteoporosis risk in massage?",
+      "back": "Fractures with very little force",
+      "sources": [
+        {
+          "id": "abmp-osteoporosis-2024",
+          "note": "risks"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c035",
+      "front": "How to apply pressure with osteoporosis?",
+      "back": "Angle pressure so it doesn't compress bone; bolster well",
+      "sources": [
+        {
+          "id": "abmp-osteoporosis-2024",
+          "note": "accommodations"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c036",
+      "front": "Bones of most concern in osteoporosis?",
+      "back": "Vertebrae, hip and pelvis, ribs, forearms and wrists",
+      "sources": [
+        {
+          "id": "abmp-osteoporosis-2024",
+          "note": "accommodations"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c037",
+      "front": "Fibromyalgia?",
+      "back": "Chronic widespread pain with fatigue, poor sleep and thinking problems",
+      "sources": [
+        {
+          "id": "statpearls-fibromyalgia",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c038",
+      "front": "Thoracic outlet syndrome?",
+      "back": "Compression of nerves and vessels passing through the thoracic outlet to the arm",
+      "sources": [
+        {
+          "id": "statpearls-thoracic-outlet",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c039",
+      "front": "Sciatica?",
+      "back": "Pain or tingling along the sciatic nerve down the leg, most often from a herniated lumbar disc",
+      "sources": [
+        {
+          "id": "statpearls-sciatica",
+          "note": "definition, cause"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c040",
+      "front": "What makes sciatica pain worse?",
+      "back": "Bending forward, twisting, coughing",
+      "sources": [
+        {
+          "id": "statpearls-sciatica",
+          "note": "excerpt"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c041",
+      "front": "Acute injury site?",
+      "back": "Local contraindication: work around it",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "recent injury"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c042",
+      "front": "Multiple sclerosis (MS)?",
+      "back": "Autoimmune loss of myelin in the brain and spinal cord",
+      "sources": [
+        {
+          "id": "statpearls-multiple-sclerosis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c043",
+      "front": "MS and heat?",
+      "back": "Often heat sensitive: skip the table warmer and hot packs",
+      "sources": [
+        {
+          "id": "amta-stand-up-to-ms",
+          "note": "heat"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "table warmer"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c044",
+      "front": "Massage style for MS?",
+      "back": "Slow, comfortable, predictable; deep or fast work can trigger spasms",
+      "sources": [
+        {
+          "id": "abmp-ms-viral-2022",
+          "note": "implications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c045",
+      "front": "Parkinson disease?",
+      "back": "Loss of dopamine neurons: slow movement plus resting tremor or rigidity",
+      "sources": [
+        {
+          "id": "statpearls-parkinson",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c046",
+      "front": "Bell palsy?",
+      "back": "Sudden one-sided facial paralysis; facial nerve (cranial nerve VII)",
+      "sources": [
+        {
+          "id": "statpearls-bell-palsy",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c047",
+      "front": "Diabetic neuropathy and pressure?",
+      "back": "Client may not feel too much pressure: monitor yourself and stay light",
+      "sources": [
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "neuropathy"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c048",
+      "front": "Spasticity follows which kind of damage?",
+      "back": "Upper motor neuron: stroke, brain or spinal cord injury, cerebral palsy, MS",
+      "sources": [
+        {
+          "id": "abmp-spasticity-2024",
+          "note": "UMN"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c049",
+      "front": "Shingles (herpes zoster)?",
+      "back": "Reactivated chickenpox virus: painful one-sided rash along a dermatome",
+      "sources": [
+        {
+          "id": "statpearls-herpes-zoster",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c050",
+      "front": "Postherpetic neuralgia?",
+      "back": "Nerve pain that lasts after a shingles rash clears",
+      "sources": [
+        {
+          "id": "statpearls-herpes-zoster",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c051",
+      "front": "Ringworm (tinea corporis)?",
+      "back": "Contagious fungal skin infection; ring-shaped scaly patch",
+      "sources": [
+        {
+          "id": "statpearls-tinea-corporis",
+          "note": "definition"
+        },
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "communicable"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c052",
+      "front": "Scabies?",
+      "back": "Contagious mite infestation; intense itching",
+      "sources": [
+        {
+          "id": "statpearls-scabies",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c053",
+      "front": "Mites or lice found in the practice?",
+      "back": "Close until the space is deep cleaned",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c054",
+      "front": "Cold sore (herpes simplex 1)?",
+      "back": "Contagious viral blisters around the mouth; avoid the area",
+      "sources": [
+        {
+          "id": "statpearls-hsv1",
+          "note": "orolabial herpes"
+        },
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "herpes viruses"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c055",
+      "front": "Cellulitis?",
+      "back": "Spreading bacterial skin infection: red, warm, swollen, tender, maybe fever. Refer",
+      "sources": [
+        {
+          "id": "statpearls-cellulitis",
+          "note": "definition"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "refer"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c056",
+      "front": "Is psoriasis contagious?",
+      "back": "No. It is immune-mediated; massage can proceed",
+      "sources": [
+        {
+          "id": "statpearls-psoriasis",
+          "note": "patient education"
+        },
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "noncommunicable"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c057",
+      "front": "Athlete's foot?",
+      "back": "Contagious fungus; can spread to the client's other areas and to you",
+      "sources": [
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "athlete's foot"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c058",
+      "front": "Name three communicable skin conditions",
+      "back": "Ringworm, scabies, warts",
+      "sources": [
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "communicable skin conditions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c059",
+      "front": "Client has a communicable skin condition?",
+      "back": "Avoid massage there, or reschedule: protects the client, you and other clients",
+      "sources": [
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "avoid massage with communicable disease"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025",
+          "note": "contagious condition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c060",
+      "front": "How long is a cold contagious?",
+      "back": "From about a day before symptoms to about 5 days after they start",
+      "sources": [
+        {
+          "id": "abmp-safety-first-2013",
+          "note": "common cold"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c061",
+      "front": "When do you use standard precautions?",
+      "back": "Client has broken skin, you have cuts or hangnails, or body fluid contact",
+      "sources": [
+        {
+          "id": "abmp-safety-first-2013",
+          "note": "standard precautions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c062",
+      "front": "Asthma?",
+      "back": "Chronic airway inflammation with intermittent obstruction: wheeze, cough, breathlessness, chest tightness",
+      "sources": [
+        {
+          "id": "statpearls-asthma",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c063",
+      "front": "Common asthma triggers?",
+      "back": "Allergens, viral infections, exercise, cold air",
+      "sources": [
+        {
+          "id": "statpearls-asthma",
+          "note": "history and physical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c064",
+      "front": "COPD (chronic obstructive pulmonary disease)?",
+      "back": "Persistent, progressive airflow limitation, usually from smoke or noxious particles",
+      "sources": [
+        {
+          "id": "statpearls-copd",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c065",
+      "front": "Signs of hypoglycemia (low blood sugar)?",
+      "back": "Sweating, shakiness, racing heart, hunger, confusion",
+      "sources": [
+        {
+          "id": "statpearls-hypoglycemia",
+          "note": "clinical manifestations"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c066",
+      "front": "Client becomes hypoglycemic on the table?",
+      "back": "Stop and help them take fast sugar, as planned beforehand",
+      "sources": [
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "hypoglycemia plan"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c067",
+      "front": "Insulin injection site?",
+      "back": "Local contraindication: rubbing can change how fast insulin is absorbed",
+      "sources": [
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "injection site"
+        },
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "injection site"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c068",
+      "front": "When to schedule massage for a client on insulin?",
+      "back": "When levels are stable, mid-cycle, not right after an injection",
+      "sources": [
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "timing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c069",
+      "front": "Why check the feet of a client with diabetes?",
+      "back": "Numbness and poor circulation can hide wounds and infections",
+      "sources": [
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "protocol"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c070",
+      "front": "Client with cancer: areas to avoid?",
+      "back": "Tumor sites, radiated skin, open wounds or bruises, medical devices",
+      "sources": [
+        {
+          "id": "amta-massage-wellness",
+          "note": "NCCIH precautions"
+        },
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "areas to avoid"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c071",
+      "front": "Chemotherapy port?",
+      "back": "Leave about a 4-inch radius untouched",
+      "sources": [
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "port"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c072",
+      "front": "Lymph nodes removed or radiated?",
+      "back": "Lifelong lymphedema risk: lightest touch only in that area",
+      "sources": [
+        {
+          "id": "amta-massage-wellness",
+          "note": "lifelong risk"
+        },
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "lightest touch"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c073",
+      "front": "Pressure for clients in cancer treatment?",
+      "back": "Lighter; deep pressure is almost never appropriate",
+      "sources": [
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "deep pressure"
+        },
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "lighter touch"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c074",
+      "front": "Client's physician set restrictions?",
+      "back": "Apply the same restrictions in your session",
+      "sources": [
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "intake"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c075",
+      "front": "Session length for clients with cancer?",
+      "back": "Often shorter, 30 minutes or less",
+      "sources": [
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "during the session"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c076",
+      "front": "Lymphedema?",
+      "back": "Swelling from poor lymph drainage, often after lymph node removal or radiation",
+      "sources": [
+        {
+          "id": "statpearls-lymphedema",
+          "note": "patient education"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c077",
+      "front": "Five signs of acute inflammation?",
+      "back": "Redness, heat, swelling, pain, loss of function",
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "signs"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c078",
+      "front": "Why is inflamed tissue red and hot?",
+      "back": "Small blood vessels widen and bring in more blood",
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "what inflammation involves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c079",
+      "front": "Phases of tissue healing, in order?",
+      "back": "Hemostasis, inflammation, proliferation, remodeling",
+      "sources": [
+        {
+          "id": "statpearls-wound-healing",
+          "note": "pathophysiology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-c080",
+      "front": "When does remodeling start, and how long does it last?",
+      "back": "Around week 3; up to a year or more",
+      "sources": [
+        {
+          "id": "statpearls-wound-healing",
+          "note": "remodeling"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "week 3 to years"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -514,6 +1815,767 @@
         {
           "id": "abmp-endangerment-sites-2020",
           "note": "broad, flat, light pressure"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q010",
+      "stem": "A client arrives with a fever and body aches. What should the therapist do?",
+      "options": [
+        "Reschedule the session",
+        "Use lighter pressure and continue",
+        "Massage the back only",
+        "Apply hot packs to help them sweat it out"
+      ],
+      "answer": 0,
+      "explanation": "Fever is a general contraindication: no massage this session.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: fever"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "acute systemic infection"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q011",
+      "stem": "A therapist wakes up with a sore throat and a runny nose. What is the best action?",
+      "options": [
+        "Cancel appointments until no longer contagious",
+        "Wear a mask and keep all appointments",
+        "See only clients who say they don't mind",
+        "Shorten each session to 30 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Colds spread through the air and by contact; ABMP standards say to cancel while contagious.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "item 16"
+        },
+        {
+          "id": "abmp-safety-first-2013",
+          "note": "not feeling well"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q012",
+      "stem": "A client's forearm is swollen, hot, red and painful, and they don't know why. What should the therapist do?",
+      "options": [
+        "Avoid the area and refer the client to a medical professional",
+        "Use lymphatic strokes to move the swelling",
+        "Apply ice, then deep friction",
+        "Apply heat to increase circulation"
+      ],
+      "answer": 0,
+      "explanation": "Signs of inflammation with no known cause need a medical referral before the area is massaged.",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "contraindications and cautions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q013",
+      "stem": "Ringworm (tinea corporis) is caused by a:",
+      "options": [
+        "Fungus",
+        "Bacterium",
+        "Virus",
+        "Mite"
+      ],
+      "answer": 0,
+      "explanation": "Despite the name, ringworm is a dermatophyte fungal infection.",
+      "sources": [
+        {
+          "id": "statpearls-tinea-corporis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q014",
+      "stem": "A client has an active cold sore on the lip. What is the best approach?",
+      "options": [
+        "Avoid the face and the lesion, and follow hygiene precautions",
+        "Massage the face wearing gloves",
+        "Use friction on the lesion to dry it out",
+        "No change; cold sores are not contagious"
+      ],
+      "answer": 0,
+      "explanation": "Cold sores are caused by herpes simplex virus 1 (HSV-1) and are contagious; avoid contact.",
+      "sources": [
+        {
+          "id": "statpearls-hsv1",
+          "note": "orolabial herpes"
+        },
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "herpes viruses"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q015",
+      "stem": "Scabies is caused by a:",
+      "options": [
+        "Mite",
+        "Fungus",
+        "Virus",
+        "Bacterium"
+      ],
+      "answer": 0,
+      "explanation": "Scabies is a contagious infestation by the mite Sarcoptes scabiei.",
+      "sources": [
+        {
+          "id": "statpearls-scabies",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q016",
+      "stem": "Which skin condition is NOT contagious?",
+      "options": [
+        "Psoriasis",
+        "Scabies",
+        "Impetigo",
+        "Ringworm"
+      ],
+      "answer": 0,
+      "explanation": "Psoriasis is immune-mediated and not contagious, so massage can proceed.",
+      "sources": [
+        {
+          "id": "statpearls-psoriasis",
+          "note": "patient education"
+        },
+        {
+          "id": "amta-skin-conditions-2022",
+          "note": "communicable vs noncommunicable"
+        },
+        {
+          "id": "medlineplus-impetigo",
+          "note": "contagious"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q017",
+      "stem": "Shingles is caused by reactivation of which virus?",
+      "options": [
+        "Varicella-zoster (chickenpox) virus",
+        "Herpes simplex virus 1",
+        "Human papillomavirus",
+        "Influenza virus"
+      ],
+      "answer": 0,
+      "explanation": "Varicella-zoster virus causes chickenpox, then can reactivate as shingles along a dermatome.",
+      "sources": [
+        {
+          "id": "statpearls-herpes-zoster",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q018",
+      "stem": "A client's lower leg is red, warm, swollen and tender, and they feel feverish. What should the therapist do?",
+      "options": [
+        "Do not massage; refer the client promptly",
+        "Use effleurage toward the heart",
+        "Massage around the red area only",
+        "Apply a cold pack and continue"
+      ],
+      "answer": 0,
+      "explanation": "These are signs of a spreading infection such as cellulitis (or a DVT). Fever is a general contraindication.",
+      "sources": [
+        {
+          "id": "statpearls-cellulitis",
+          "note": "definition"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "refer"
+        },
+        {
+          "id": "nhlbi-dvt",
+          "note": "symptoms"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q019",
+      "stem": "How should a therapist work on a leg with prominent varicose veins?",
+      "options": [
+        "Avoid direct pressure over the veins",
+        "Use deep stripping strokes to empty them",
+        "Use tapotement over them",
+        "Use cross-fiber friction on them"
+      ],
+      "answer": 0,
+      "explanation": "Varicose veins are a local contraindication.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2"
+        },
+        {
+          "id": "statpearls-varicose-veins",
+          "note": "dilated, tortuous veins"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q020",
+      "stem": "Varicose veins mainly result from:",
+      "options": [
+        "Incompetent vein valves",
+        "Plaque in the arteries",
+        "Removal of lymph nodes",
+        "Chronic muscle spasm"
+      ],
+      "answer": 0,
+      "explanation": "Faulty valves let blood flow backward and raise venous pressure.",
+      "sources": [
+        {
+          "id": "statpearls-varicose-veins",
+          "note": "etiology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q021",
+      "stem": "A client with high blood pressure controlled by medication asks for a massage. What should the therapist do?",
+      "options": [
+        "Proceed after screening for other contraindications; the client keeps taking their medication",
+        "Refuse; hypertension is an absolute contraindication",
+        "Suggest they stop the medication since massage lowers blood pressure",
+        "Offer only seated massage"
+      ],
+      "answer": 0,
+      "explanation": "Massage is expected to be safe for hypertension. Advising on medication is outside scope.",
+      "sources": [
+        {
+          "id": "abmp-massage-blood-pressure-2015",
+          "note": "conclusion"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q022",
+      "stem": "Pitting edema means:",
+      "options": [
+        "Pressing the swollen area leaves a dent that stays",
+        "The skin springs back at once",
+        "The swelling feels hard and leaves no mark",
+        "The area is red and hot"
+      ],
+      "answer": 0,
+      "explanation": "Pitting: firm pressure leaves an indentation. Lymphedema is usually nonpitting.",
+      "sources": [
+        {
+          "id": "smj-2023-lower-limb-oedema",
+          "note": "pitting definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q023",
+      "stem": "A client has new swelling in both ankles and gets short of breath walking upstairs. What should the therapist do first?",
+      "options": [
+        "Refer the client to a physician before massage",
+        "Do lymphatic drainage on both legs",
+        "Elevate the legs and use deep effleurage",
+        "Use contrast hydrotherapy on the ankles"
+      ],
+      "answer": 0,
+      "explanation": "New swelling in both legs with breathlessness can signal heart failure; undiagnosed edema needs a referral.",
+      "sources": [
+        {
+          "id": "smj-2023-lower-limb-oedema",
+          "note": "heart failure signs"
+        },
+        {
+          "id": "abmp-lymphatic-function-2016",
+          "note": "undiagnosed edema"
+        },
+        {
+          "id": "amta-massage-and-medication",
+          "note": "new swelling: physician referral"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q024",
+      "stem": "A client with osteoporosis asks for deep pressure on the back. What should the therapist do?",
+      "options": [
+        "Angle pressure so it doesn't compress the vertebrae and ribs",
+        "Apply deep compression on the spinous processes",
+        "Suggest an automated massage chair instead",
+        "Give full deep tissue work as requested"
+      ],
+      "answer": 0,
+      "explanation": "Fragile bones can fracture with little force. Explain why and adjust.",
+      "sources": [
+        {
+          "id": "abmp-osteoporosis-2024",
+          "note": "accommodations"
+        },
+        {
+          "id": "abmp-right-of-refusal-2025",
+          "note": "osteoporosis example"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q025",
+      "stem": "Lateral epicondylitis involves which structure?",
+      "options": [
+        "The common extensor tendon at the lateral elbow",
+        "The common flexor tendon at the medial elbow",
+        "The biceps tendon",
+        "The ulnar nerve"
+      ],
+      "answer": 0,
+      "explanation": "Tennis elbow is overuse of the extensor carpi radialis brevis origin.",
+      "sources": [
+        {
+          "id": "statpearls-lateral-epicondylitis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q026",
+      "stem": "Plantar fasciitis pain is typically worst:",
+      "options": [
+        "With the first steps in the morning",
+        "Only after a long run",
+        "Only at night in bed",
+        "Only while sitting"
+      ],
+      "answer": 0,
+      "explanation": "Pain is sharp at the heel and often eases with walking, then builds again with activity.",
+      "sources": [
+        {
+          "id": "statpearls-plantar-fasciitis",
+          "note": "history and physical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q027",
+      "stem": "Bursitis is inflammation of a:",
+      "options": [
+        "Fluid-filled sac near a joint or bony prominence",
+        "Ligament",
+        "Tendon sheath",
+        "Nerve root"
+      ],
+      "answer": 0,
+      "explanation": "A bursa is a synovium-lined sac between bones, muscles, tendons and ligaments.",
+      "sources": [
+        {
+          "id": "statpearls-bursitis",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q028",
+      "stem": "Fibromyalgia is best described as:",
+      "options": [
+        "Chronic widespread pain with fatigue and poor sleep",
+        "Autoimmune destruction of joint cartilage",
+        "Loss of myelin in the central nervous system",
+        "A contagious muscle infection"
+      ],
+      "answer": 0,
+      "explanation": "Fibromyalgia is a chronic pain disorder with fatigue, sleep and cognitive symptoms.",
+      "sources": [
+        {
+          "id": "statpearls-fibromyalgia",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q029",
+      "stem": "The most common cause of sciatica is:",
+      "options": [
+        "A herniated or bulging lumbar disc",
+        "Varicose veins",
+        "Osteoporosis of the femur",
+        "Thoracic outlet syndrome"
+      ],
+      "answer": 0,
+      "explanation": "Sciatica is pain along the sciatic nerve, usually from a lumbar disc.",
+      "sources": [
+        {
+          "id": "statpearls-sciatica",
+          "note": "etiology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q030",
+      "stem": "Thoracic outlet syndrome involves compression of:",
+      "options": [
+        "Nerves and vessels passing through the thoracic outlet",
+        "The median nerve at the wrist",
+        "The sciatic nerve in the buttock",
+        "The spinal cord in the neck"
+      ],
+      "answer": 0,
+      "explanation": "Median nerve compression at the wrist is carpal tunnel syndrome.",
+      "sources": [
+        {
+          "id": "statpearls-thoracic-outlet",
+          "note": "definition"
+        },
+        {
+          "id": "niams-carpal-tunnel",
+          "note": "median nerve"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q031",
+      "stem": "Which accommodation suits many clients with multiple sclerosis (MS)?",
+      "options": [
+        "Skip the table warmer and hot packs",
+        "Use vigorous tapotement to reduce spasticity",
+        "Use hot stones throughout",
+        "Use deep, fast strokes"
+      ],
+      "answer": 0,
+      "explanation": "Many people with MS are heat sensitive; deep or fast work can trigger spasms.",
+      "sources": [
+        {
+          "id": "amta-stand-up-to-ms",
+          "note": "heat"
+        },
+        {
+          "id": "abmp-ms-viral-2022",
+          "note": "slow, predictable"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q032",
+      "stem": "Parkinson disease is characterized by:",
+      "options": [
+        "Slow movement with resting tremor or rigidity",
+        "One-sided facial paralysis",
+        "Widespread pain and fatigue",
+        "Sudden loss of speech"
+      ],
+      "answer": 0,
+      "explanation": "Parkinson disease follows loss of dopamine-producing neurons.",
+      "sources": [
+        {
+          "id": "statpearls-parkinson",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q033",
+      "stem": "During a session a client suddenly has slurred speech and weakness on one side. What should the therapist do?",
+      "options": [
+        "Stop and call emergency services",
+        "Let them rest, then continue",
+        "Give them juice and continue",
+        "Reposition them and use lighter pressure"
+      ],
+      "answer": 0,
+      "explanation": "These are stroke warning signs that need prompt emergency care.",
+      "sources": [
+        {
+          "id": "statpearls-ischemic-stroke",
+          "note": "warning signs; prompt evaluation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q034",
+      "stem": "Bell palsy affects which nerve?",
+      "options": [
+        "Facial nerve (cranial nerve VII)",
+        "Trigeminal nerve (cranial nerve V)",
+        "Vagus nerve (cranial nerve X)",
+        "Hypoglossal nerve (cranial nerve XII)"
+      ],
+      "answer": 0,
+      "explanation": "Bell palsy is sudden one-sided paralysis of the face from the seventh cranial nerve.",
+      "sources": [
+        {
+          "id": "statpearls-bell-palsy",
+          "note": "definition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q035",
+      "stem": "For a client who uses insulin, which is a local contraindication?",
+      "options": [
+        "The most recent injection site",
+        "Both feet",
+        "The whole abdomen",
+        "The hands"
+      ],
+      "answer": 0,
+      "explanation": "Rubbing the site can change how fast insulin is absorbed.",
+      "sources": [
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "injection site"
+        },
+        {
+          "id": "abmp-elderly-diabetes-2023",
+          "note": "injection site"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q036",
+      "stem": "Midway through a session, a client with diabetes becomes sweaty, shaky and confused. What should the therapist do?",
+      "options": [
+        "Stop and help them take fast-acting sugar",
+        "Continue with lighter pressure",
+        "Give water and continue",
+        "Have them breathe deeply, then continue"
+      ],
+      "answer": 0,
+      "explanation": "These are signs of hypoglycemia (low blood sugar); agree a plan with the client before the session.",
+      "sources": [
+        {
+          "id": "statpearls-hypoglycemia",
+          "note": "symptoms"
+        },
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "hypoglycemia plan"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q037",
+      "stem": "Why schedule massage for a client on insulin when their blood sugar is stable?",
+      "options": [
+        "Massage may lower blood sugar",
+        "Massage raises blood sugar",
+        "Massage cancels the insulin",
+        "Massage causes high blood pressure"
+      ],
+      "answer": 0,
+      "explanation": "Massage can lower blood sugar, so avoid the time just after an injection.",
+      "sources": [
+        {
+          "id": "abmp-diabetes-complications-2023",
+          "note": "timing"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q038",
+      "stem": "Which statement describes asthma?",
+      "options": [
+        "Chronic airway inflammation with intermittent airflow obstruction",
+        "Permanent destruction of the alveoli from smoking",
+        "A bacterial infection of the lungs",
+        "Fluid build-up in the legs"
+      ],
+      "answer": 0,
+      "explanation": "Asthma symptoms come and go; COPD (chronic obstructive pulmonary disease) is persistent and progressive.",
+      "sources": [
+        {
+          "id": "statpearls-asthma",
+          "note": "introduction"
+        },
+        {
+          "id": "statpearls-copd",
+          "note": "introduction"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q039",
+      "stem": "A client in chemotherapy has a port in the upper chest. What should the therapist do?",
+      "options": [
+        "Leave a wide margin around the port and use lighter pressure",
+        "Work deeply around the port to improve circulation",
+        "Massage directly over the port",
+        "Refuse; massage is never safe with cancer"
+      ],
+      "answer": 0,
+      "explanation": "AMTA guidance: about a 4-inch radius around a port, lighter touch overall.",
+      "sources": [
+        {
+          "id": "amta-massage-clients-with-cancer",
+          "note": "port; lighter touch"
+        },
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "avoid the port"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q040",
+      "stem": "A client had lymph nodes removed from the armpit years ago. How should the therapist treat that arm?",
+      "options": [
+        "Lightest touch only; the lymphedema risk is lifelong",
+        "Normal deep work, since it was years ago",
+        "Vigorous friction to stimulate drainage",
+        "Hot packs before massage"
+      ],
+      "answer": 0,
+      "explanation": "Removing or radiating lymph nodes leaves a lifelong risk of lymphedema.",
+      "sources": [
+        {
+          "id": "amta-massage-wellness",
+          "note": "lifelong risk"
+        },
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "lightest touch"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q041",
+      "stem": "During radiation therapy, the treated skin should be:",
+      "options": [
+        "Avoided",
+        "Massaged with deep friction",
+        "Warmed with hot packs",
+        "Exfoliated"
+      ],
+      "answer": 0,
+      "explanation": "Irradiated skin is sensitive and should not be massaged.",
+      "sources": [
+        {
+          "id": "abmp-comfort-for-the-fight-2013",
+          "note": "irradiated skin"
+        },
+        {
+          "id": "amta-massage-wellness",
+          "note": "after radiation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q042",
+      "stem": "Granulation tissue and new collagen form in which phase of healing?",
+      "options": [
+        "Proliferation",
+        "Hemostasis",
+        "Inflammation",
+        "Remodeling"
+      ],
+      "answer": 0,
+      "explanation": "Proliferation runs from about day 4 to week 3; remodeling follows.",
+      "sources": [
+        {
+          "id": "statpearls-wound-healing",
+          "note": "proliferation"
+        },
+        {
+          "id": "statpearls-wound-assessment",
+          "note": "phase timelines"
+        }
+      ],
+      "diagram": "path-healing-phases",
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q043",
+      "stem": "Which is one of the five classic signs of acute inflammation?",
+      "options": [
+        "Loss of function",
+        "Pallor",
+        "Coldness",
+        "Numbness"
+      ],
+      "answer": 0,
+      "explanation": "The five signs are redness, heat, swelling, pain and loss of function.",
+      "sources": [
+        {
+          "id": "informedhealth-inflammation",
+          "note": "signs"
         }
       ],
       "status": "draft",

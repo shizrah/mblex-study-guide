@@ -239,6 +239,37 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "prac-t08",
+      "title": "Healthcare terminology and strategic planning",
+      "body": [
+        "Medical terms are built from parts: a prefix (start), a word root (the body part), a suffix (end, often a condition or procedure) and a combining vowel, usually o, to help pronunciation. Example: hepat/o/megaly.",
+        "Prefixes: hyper- above or excessive; hypo- below or deficient; sub- below; intra- within; brady- slow; tachy- fast.",
+        "Suffixes: -itis inflammation; -algia pain; -ectomy surgical removal; -logy study of; -osis abnormal condition.",
+        "Chart abbreviations: Hx history, Dx diagnosis, Tx treatment.",
+        "Strategic planning (SCORE): write a vision statement, do a SWOT analysis, then set SMART goals (specific, measurable, attainable, relevant, timely).",
+        "SWOT: strengths and weaknesses are internal to the business; opportunities and threats are external, such as a new competitor or a market change."
+      ],
+      "sources": [
+        {
+          "id": "openrn-medical-terminology",
+          "note": "word parts, prefixes and suffixes"
+        },
+        {
+          "id": "ncbi-nbk36548-abbrev",
+          "note": "hx, dx, tx"
+        },
+        {
+          "id": "score-growing-business-workbook",
+          "note": "Strategic Planning"
+        },
+        {
+          "id": "score-swot-questions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -798,6 +829,246 @@
       "sources": [
         {
           "id": "ftc-advertising-faq"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c032",
+      "front": "Internal parts of a SWOT analysis?",
+      "back": "Strengths and weaknesses (opportunities and threats are external)",
+      "sources": [
+        {
+          "id": "score-swot-questions"
+        },
+        {
+          "id": "score-growing-business-workbook"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c033",
+      "front": "SMART goals stand for?",
+      "back": "Specific, measurable, attainable, relevant, timely",
+      "sources": [
+        {
+          "id": "score-growing-business-workbook",
+          "note": "Strategic Planning"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c034",
+      "front": "Prefix hyper-? hypo-?",
+      "back": "hyper- above or excessive; hypo- below or deficient",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c035",
+      "front": "Suffix -ectomy? -logy?",
+      "back": "-ectomy surgical removal; -logy study of",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c036",
+      "front": "What is a combining vowel?",
+      "back": "Usually the letter o, joining a word root to a suffix or another root (hepat/o/megaly)",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c037",
+      "front": "Dx and Tx mean?",
+      "back": "Dx diagnosis; Tx treatment",
+      "sources": [
+        {
+          "id": "ncbi-nbk36548-abbrev"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c038",
+      "front": "Most tax records are kept how long?",
+      "back": "At least 3 years (6 if income was under-reported by more than 25%)",
+      "sources": [
+        {
+          "id": "irs-record-retention"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c039",
+      "front": "Employment tax records kept how long?",
+      "back": "At least 4 years after the tax is due or paid",
+      "sources": [
+        {
+          "id": "irs-record-retention"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c040",
+      "front": "Products liability insurance covers?",
+      "back": "Injury from products used in the session, such as a reaction to lotion",
+      "sources": [
+        {
+          "id": "abmp-insurance-faq"
+        },
+        {
+          "id": "amta-liability-coverage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c041",
+      "front": "When does HIPAA apply to a massage practice?",
+      "back": "When it sends health information electronically for standard transactions such as insurance billing",
+      "sources": [
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c042",
+      "front": "Where to share cancellation and no-show policies?",
+      "back": "At intake with a signature, and on your website and social pages",
+      "sources": [
+        {
+          "id": "abmp-prevention-policy-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c043",
+      "front": "Disability questions before a job offer?",
+      "back": "Not allowed (EEOC)",
+      "sources": [
+        {
+          "id": "eeoc-prohibited-practices"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c044",
+      "front": "How often to check massage table bolts and cables?",
+      "back": "Daily, and at once if the table squeaks, creaks or wobbles",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "A Stable Table"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c045",
+      "front": "Premises hazards to fix for client safety?",
+      "back": "Cracked walkways, poor lighting, stairs without handrails, loose area rugs",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "There's a Lot to a Lot"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c046",
+      "front": "How to store clean linens?",
+      "back": "In a closed cabinet; sanitize hands before taking them out",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist item 24"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c047",
+      "front": "How hot is too hot for a massage stone?",
+      "back": "Too hot for you to hold for 5 seconds is too hot for the client",
+      "sources": [
+        {
+          "id": "amta-hot-stone"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c048",
+      "front": "Prone draping: how low can the drape go?",
+      "back": "To the base of the sacrum",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c049",
+      "front": "Supine draping on the chest?",
+      "back": "Drape usually covers up to the armpits; lower only with permission",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Sensitive Regions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-c050",
+      "front": "Self-employed income is reported on?",
+      "back": "Schedule C (profit or loss), with self-employment tax on Schedule SE",
+      "sources": [
+        {
+          "id": "irs-self-employment-tax"
         }
       ],
       "status": "draft",
@@ -1387,6 +1658,347 @@
       "sources": [
         {
           "id": "ftc-advertising-faq"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q029",
+      "stem": "A therapist lists \"a new spa opening down the street\" in a SWOT analysis. Where does it belong?",
+      "options": [
+        "Threats",
+        "Strengths",
+        "Weaknesses",
+        "Opportunities"
+      ],
+      "answer": 0,
+      "explanation": "A new competitor is an external factor that could hurt the business, so it is a threat.",
+      "sources": [
+        {
+          "id": "score-swot-questions"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q030",
+      "stem": "Which goal is written in SMART form?",
+      "options": [
+        "Book 10 new clients a month by June 30",
+        "Get more clients",
+        "Become the best therapist in town",
+        "Improve marketing someday"
+      ],
+      "answer": 0,
+      "explanation": "SMART goals are specific, measurable, attainable, relevant and timely.",
+      "sources": [
+        {
+          "id": "score-growing-business-workbook",
+          "note": "Strategic Planning"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q031",
+      "stem": "Which business plan section describes the target market and the industry outlook?",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Funding request",
+        "Organization and management"
+      ],
+      "answer": 0,
+      "explanation": "The market analysis covers the industry outlook and the target market.",
+      "sources": [
+        {
+          "id": "sba-business-plan",
+          "note": "Market analysis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q032",
+      "stem": "During an interview for a front-desk job, which question is appropriate?",
+      "options": [
+        "Can you work Saturdays from 9 to 5?",
+        "How old are you?",
+        "Do you plan to have children?",
+        "What church do you attend?"
+      ],
+      "answer": 0,
+      "explanation": "Ask only about what the job requires; questions about age, children or religion should be avoided.",
+      "sources": [
+        {
+          "id": "eeoc-prohibited-practices"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q033",
+      "stem": "A therapist kept business records for a tax return filed 2 years ago with no problems. How much longer should they keep them, at minimum?",
+      "options": [
+        "About 1 more year (3 years total)",
+        "They can discard them now",
+        "5 more years",
+        "Forever"
+      ],
+      "answer": 0,
+      "explanation": "In most cases the IRS says to keep records for 3 years from filing.",
+      "sources": [
+        {
+          "id": "irs-record-retention"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q034",
+      "stem": "A client has a skin reaction to a massage lotion and files a claim. Which coverage applies?",
+      "options": [
+        "Products liability",
+        "General liability",
+        "Fire legal liability",
+        "Workers' compensation"
+      ],
+      "answer": 0,
+      "explanation": "Products liability covers claims about products such as lotion; general liability covers accidents like slips and falls.",
+      "sources": [
+        {
+          "id": "abmp-insurance-faq"
+        },
+        {
+          "id": "amta-liability-coverage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q035",
+      "stem": "A cash-only massage practice does not bill insurance or send health information electronically. Which is true?",
+      "options": [
+        "HIPAA likely doesn't apply, but records must still be kept confidential",
+        "HIPAA applies to every massage therapist",
+        "Records can be shared freely",
+        "Paper records don't need to be stored securely"
+      ],
+      "answer": 0,
+      "explanation": "HIPAA covers a provider only if it sends health information electronically for standard transactions. Confidentiality is still an ethical duty.",
+      "sources": [
+        {
+          "id": "hhs-hipaa-covered-entities"
+        },
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q036",
+      "stem": "A client arrives 20 minutes late for a 60-minute session. The written policy, signed at intake, says sessions end on time. What should the therapist do?",
+      "options": [
+        "Give a 40-minute session and end on time",
+        "Give the full hour and make the next client wait",
+        "Refuse to see the client",
+        "Charge double"
+      ],
+      "answer": 0,
+      "explanation": "Apply the written late-arrival policy consistently: the session ends at the scheduled time.",
+      "sources": [
+        {
+          "id": "abmp-prevention-policy-2022"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample business policies"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q037",
+      "stem": "When is the best time to tell a new client about the cancellation policy?",
+      "options": [
+        "When booking and at intake, in writing",
+        "After the first missed appointment",
+        "Only if the client asks",
+        "At the end of the first session"
+      ],
+      "answer": 0,
+      "explanation": "Policies work only when clients know them before a problem happens: tell them when booking and have them sign at intake.",
+      "sources": [
+        {
+          "id": "abmp-prevention-policy-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q038",
+      "stem": "A massage table creaks and wobbles slightly as a client climbs on. What should the therapist do?",
+      "options": [
+        "Have the client get off, then check and tighten bolts and cables",
+        "Continue and check after the session",
+        "Use lighter strokes",
+        "Add a second bolster"
+      ],
+      "answer": 0,
+      "explanation": "Check the table immediately if it squeaks, creaks or wobbles. A collapse could seriously injure the client.",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "A Stable Table"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q039",
+      "stem": "Which change makes a massage office safer for arriving clients?",
+      "options": [
+        "Removing loose area rugs and fixing outdoor lighting",
+        "Adding scented candles in the hallway",
+        "Placing the table near the door",
+        "Dimming the stairway lights"
+      ],
+      "answer": 0,
+      "explanation": "Trip hazards, dark walkways and unstable stairs can injure clients, and therapists can be held liable.",
+      "sources": [
+        {
+          "id": "abmp-good-housekeeping",
+          "note": "There's a Lot to a Lot"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q040",
+      "stem": "Where should clean linens be stored?",
+      "options": [
+        "In a closed cabinet",
+        "On an open shelf in the treatment room",
+        "In the laundry basket",
+        "Under the massage table"
+      ],
+      "answer": 0,
+      "explanation": "ABMP's hygiene standards call for storing clean linens in a closed cabinet.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "checklist item 24"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q041",
+      "stem": "Which soap set-up is most sanitary for a massage practice?",
+      "options": [
+        "Liquid soap in a pump dispenser",
+        "A shared bar of soap",
+        "A bowl of soap flakes",
+        "Dish soap in an open dish"
+      ],
+      "answer": 0,
+      "explanation": "Liquid soap with a pump dispenser is the most sanitary option; ABMP advises avoiding bar soap.",
+      "sources": [
+        {
+          "id": "abmp-healthy-practice-toolkit",
+          "note": "Proper Hand Washing Procedure"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q042",
+      "stem": "A client lying prone asks for work on the low back. How far may the drape be lowered?",
+      "options": [
+        "To the base of the sacrum",
+        "To mid-buttock",
+        "Below the gluteal fold",
+        "It may be removed if the client agrees"
+      ],
+      "answer": 0,
+      "explanation": "Prone, the drape may be lowered to the base of the sacrum; the buttocks need explicit permission and one side at a time.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Draping"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q043",
+      "stem": "The term \"hypertension\" means:",
+      "options": [
+        "High blood pressure",
+        "Low blood pressure",
+        "Inflammation of a vein",
+        "Slow heart rate"
+      ],
+      "answer": 0,
+      "explanation": "Hyper- means above or excessive, so hypertension is excessive (high) blood pressure.",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q044",
+      "stem": "A client's intake form says \"appendectomy 2019.\" What does this mean?",
+      "options": [
+        "The appendix was surgically removed",
+        "The appendix was inflamed",
+        "The appendix was studied",
+        "The appendix is painful"
+      ],
+      "answer": 0,
+      "explanation": "The suffix -ectomy means surgical removal.",
+      "sources": [
+        {
+          "id": "openrn-medical-terminology"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "prac-q045",
+      "stem": "A therapist is the only owner of a business that is not a legal entity separate from them. This structure is a:",
+      "options": [
+        "Sole proprietorship",
+        "Limited liability company",
+        "Corporation",
+        "Limited partnership"
+      ],
+      "answer": 0,
+      "explanation": "A sole proprietorship has one owner and does not create a separate business entity, so the owner is personally liable.",
+      "sources": [
+        {
+          "id": "sba-business-structure",
+          "note": "Sole proprietorship"
         }
       ],
       "status": "draft",
