@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
 <title>SOAP note sections</title>
-<style>.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}.hand{font-family:&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Comic Sans MS&apos;, cursive;fill:#1d3a8a;font-size:12.5px}.rule{stroke:#b9d3e6;stroke-width:1}</style>
+<style>.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}.hand{font-family:&apos;Segoe Print&apos;, &apos;Bradley Hand&apos;, &apos;Comic Sans MS&apos;, cursive;fill:#1d3a8a;font-size:12.5px}.rule{stroke:#b9d3e6;stroke-width:1}.reg{fill:transparent;stroke:none}</style>
 <defs>
 <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c48d58"/><stop offset=".45" stop-color="#a8723f"/><stop offset=".55" stop-color="#b07a46"/><stop offset="1" stop-color="#7e5230"/></linearGradient>
 <pattern id="grain" width="60" height="9" patternUnits="userSpaceOnUse"><path d="M0 4 Q15 1 30 4 T60 4" fill="none" stroke="#6e4527" stroke-opacity=".18" stroke-width="1.2"/></pattern>
@@ -23,6 +23,10 @@
 
 <line class="rule" x1="98" y1="138" x2="508" y2="138"/><line class="rule" x1="98" y1="164" x2="508" y2="164"/>
 <circle cx="70" cy="138" r="20" fill="url(#tab0)" stroke="#2b59c3" stroke-width="1" filter="url(#sh2)"/><text x="70" y="147" text-anchor="middle" font-size="25" font-weight="800" fill="#fff">S</text>
+<path class="reg" data-for="Subjective: what the client reports" d="M50,100 h460 a6,6 0 0 1 6,6 v78 a6,6 0 0 1 -6,6 h-460 a6,6 0 0 1 -6,-6 v-78 a6,6 0 0 1 6,-6 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Objective: what you observe, palpate and do" d="M50,193 h460 a6,6 0 0 1 6,6 v78 a6,6 0 0 1 -6,6 h-460 a6,6 0 0 1 -6,-6 v-78 a6,6 0 0 1 6,-6 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Assessment: changes and response to treatment" d="M50,286 h460 a6,6 0 0 1 6,6 v78 a6,6 0 0 1 -6,6 h-460 a6,6 0 0 1 -6,-6 v-78 a6,6 0 0 1 6,-6 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Plan: next steps and self-care" d="M50,379 h460 a6,6 0 0 1 6,6 v78 a6,6 0 0 1 -6,6 h-460 a6,6 0 0 1 -6,-6 v-78 a6,6 0 0 1 6,-6 Z" fill="#000" fill-opacity="0"/>
 <g class="lbl" data-label="Subjective: what the client reports"><circle class="dot" cx="106" cy="120" r="6"/><text x="116" y="125" text-anchor="start" font-size="15">Subjective: what the client reports</text></g>
 <text x="104" y="159" class="hand">Client states right shoulder pain is 6/10 when reaching.</text>
 <line class="rule" x1="98" y1="231" x2="508" y2="231"/><line class="rule" x1="98" y1="257" x2="508" y2="257"/>

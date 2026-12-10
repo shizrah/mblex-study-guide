@@ -8,6 +8,8 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 - Research notes (depth): postural assessment (four non-structural sagittal postures, flexible vs structural, scoliosis 10-degree line, replacement sources for the archived StatPearls Kyphosis chapter), transference and countertransference (signs, positive countertransference, supervision), and range-of-motion testing (resisted test interpretation, springy block and spasm end feels, strain pain pattern). 59 proposed items waiting for the writer.
 
 ### Changed
+- Find it outlines for four assessment diagrams: SOAP note sections, session flow, plumb line landmarks and spinal curves. Each label now has a hit area traced on the art (spines traced from the drawn vertebrae, landmarks as small regions round each point), so taps no longer fall back to the nearest label point.
+- The spinal curves diagram now cites StatPearls Kyphoscoliosis (NBK562183) instead of the archived StatPearls Kyphosis chapter.
 - Reviewer: 40 ethics questions (eth-q001 to q040) reviewed with a cold Perplexity check; 5 small wording fixes, no answer changes. Note in `research/reviews/2026-12-10-eth.md`.
 - Freshness check 2026-12-10: the archived StatPearls Kyphosis chapter is replaced in six assessment items (asmt-t05, c030, c033, c034, q028, q029) by current StatPearls Kyphoscoliosis and Scheuermann Disease chapters (citations only, wording unchanged). FSMTB exam facts unchanged.
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
