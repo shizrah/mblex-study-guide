@@ -82,6 +82,22 @@ if (await page.$('#atlas')) {
   await page.click('#atlas [data-mode="explore"]');
 }
 
+// body map: two plates with selectable regions; choosing one (keyboard and list button) fills the info panel
+let bmRegions = 0;
+if (await page.$('#bodymap')) {
+  await page.waitForSelector('#bodymap g.bm-r', { timeout: 10000 });
+  if ((await page.$$('#bodymap figure.bm-fig image')).length !== 2) problems.push('body map: expected front and back plates');
+  bmRegions = (await page.$$('#bodymap g.bm-r')).length;
+  if (bmRegions < 10) problems.push(`body map: only ${bmRegions} regions`);
+  await page.focus('#bodymap g.bm-r[data-r="f-neck"]'); await page.keyboard.press('Enter');
+  if (!/Neck/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: Enter on a region did not select it');
+  if (!(await page.$$('#bodymap .bm-mus li')).length) problems.push('body map: neck shows no muscles');
+  if (!(await page.$$('#bodymap .bm-site li')).length) problems.push('body map: neck shows no endangerment sites');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]');
+  if (!/Buttock/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: list button did not select its region');
+  if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
+}
+
 const start = await page.$('#test button');
 if (start) await start.click();
 else problems.push('timed test: no start button');
@@ -91,4 +107,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, no errors`);
