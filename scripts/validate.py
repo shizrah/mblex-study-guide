@@ -209,8 +209,11 @@ def main():
                 if k not in p:
                     err(f"study-plan.json: phase missing '{k}'")
 
+    import atlas_check  # scripts/atlas_check.py
+    atlas = atlas_check.check(ROOT, DATA, source_ids, check_sources, err, warn)
+
     print(f"Content: {counts['topics']} topics, {counts['facts']} facts, {counts['flashcards']} flashcards, "
-          f"{counts['questions']} questions, {len(diagrams)} diagrams, {len(source_ids)} sources")
+          f"{counts['questions']} questions, {len(diagrams)} diagrams, {len(source_ids)} sources; {atlas}")
     return finish(strict)
 
 

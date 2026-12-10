@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/atlas.css">
 </head>
 <body>
 <header class="band top"><div class="wrap">
@@ -27,6 +28,12 @@
 <section class="band"><div class="wrap main">
   <nav class="nav" id="nav" aria-label="Content areas"></nav>
   <div class="panel" id="panel"><p class="mut">Loading study content…</p></div>
+</div></section>
+
+<section class="band" id="atlas-band"><div class="wrap">
+  <h2>Anatomy atlas</h2>
+  <p class="mut">Every bone of the skeleton on realistic plates, with muscles and nerves to follow. Explore by region or group, then quiz yourself: name the highlighted structure, find it on the body, or drag labels onto it. Supports the A&amp;P (11%) and Kinesiology (12%) areas.</p>
+  <div id="atlas"><p class="mut">Loading the atlas…</p></div>
 </div></section>
 
 <section class="band alt"><div class="wrap two">
@@ -55,5 +62,7 @@
 <!-- build:inline-data -->
 <script src="assets/js/art.js"></script>
 <script src="assets/js/app.js"></script>
+<!-- build:atlas-data -->
+<script src="assets/js/atlas.js"></script>
 </body>
 </html>

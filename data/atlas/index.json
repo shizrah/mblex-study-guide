@@ -1,0 +1,8 @@
+{
+  "_comment": "Atlas systems. Each file holds groups and items for one body system. Marker positions live in plates.json.",
+  "systems": [
+    {"id": "bones", "label": "Skeleton", "file": "bones.json", "color": "#a16207"},
+    {"id": "muscles", "label": "Muscles", "file": "muscles.json", "color": "#b3261e"},
+    {"id": "nerves", "label": "Nerves", "file": "nerves.json", "color": "#7c3aed"}
+  ]
+}
