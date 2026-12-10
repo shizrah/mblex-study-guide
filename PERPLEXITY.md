@@ -1,10 +1,10 @@
 # PERPLEXITY.md
 
-Instructions for using Perplexity on this project. Paste the **Space instructions** block below into the custom instructions of a Perplexity Space (or the start of a thread) and attach `AGENTS.md`, `docs/sources-and-citations.md` and `research/_template.md` as files if your plan allows file uploads. Feature names and limits vary by Perplexity plan; check yours.
+Instructions for using Perplexity on this project. Paste the **Project instructions** block below into the instructions of a Perplexity Project (Perplexity renamed Spaces to Projects; as of December 2026 the sidebar shows **Projects**). Attach `AGENTS.md`, `docs/sources-and-citations.md` and `research/_template.md` as project files if your plan allows uploads. Feature names and limits vary by Perplexity plan and change often; check yours.
 
 Perplexity's role is the **researcher and fact-checker**. It finds current, citable sources and drafts content in a research note. Claude turns notes into JSON, validates, and builds. Neither model's output is trusted until the other (or you) has reviewed it.
 
-## Space instructions (copy from here)
+## Project instructions (copy from here)
 
 ```
 You are the research partner for an MBLEx (massage therapy licensing exam) study guide.
@@ -24,6 +24,14 @@ The full shared rules are in AGENTS.md; follow them. Key points:
    "status": "draft" and "author": "perplexity".
 6. Flag anything that is disputed, varies by state, or may have changed recently.
 ```
+
+## Setting up the Project
+
+1. Sign in at perplexity.ai and open **Projects** in the left sidebar.
+2. Create a new project named `MBLEx study guide`.
+3. Paste the block above into the project's instructions.
+4. Add the three files above as project sources/files, if offered.
+5. Start every research thread from inside that project so the instructions apply.
 
 ## Good Perplexity tasks
 

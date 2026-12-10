@@ -12,6 +12,8 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 - Sourced 23 of 26 Benefits & effects (`ben`) items: 14 new sources (AMTA, NIH/NCCIH, MedlinePlus, StatPearls, AAPM&R, peer-reviewed reviews). Cold, lymphatic drainage, effleurage and pre-event wording tightened. Research note: `research/ben/2026-12-10-source-check.md`.
 - Sourced all 24 Ethics (`eth`) items: 7 new sources (NCBTMB, ABMP, FSMTB Model Practice Act, Wisconsin statute). Scope, dual-relationship, confidentiality and countertransference wording corrected to match sources. Research note: `research/eth/2026-12-10-source-check.md`.
 - Sourced all 24 Assessment (`asmt`) items: 9 new sources, items moved from `needs-source` to `draft`. Palpation, SOAP-goals and plumb-line wording corrected to match sources. Research note: `research/asmt/2026-12-10-source-check.md`.
+- Perplexity setup now refers to Projects (Perplexity's new name for Spaces), with setup steps in `PERPLEXITY.md`.
+- Added `research/asmt/` with the first source-check prompt for the Assessment area.
 
 ## [0.1.0] - 2026-12-10
 

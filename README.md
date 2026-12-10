@@ -109,7 +109,7 @@ mblex-study-guide/
 ├── .github/                   CI validation, PR and issue templates
 ├── AGENTS.md                  Shared rules for every AI model (source of truth)
 ├── CLAUDE.md                  Claude-specific additions (imports AGENTS.md)
-├── PERPLEXITY.md              Perplexity Space instructions to paste in
+├── PERPLEXITY.md              Perplexity Project instructions to paste in
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 └── LICENSE                    MIT
@@ -146,16 +146,16 @@ All 176 items migrated from the original guide start as `needs-source`. Sourcing
 |---|---|---|
 | Role | Researcher and fact-checker | Builder and editor |
 | Produces | Research notes with citations in `research/` | JSON content, app changes, validation, PRs |
-| Instructions | [`PERPLEXITY.md`](PERPLEXITY.md) (paste into a Perplexity Space) | [`CLAUDE.md`](CLAUDE.md) (auto-loaded by Claude Code) |
+| Instructions | [`PERPLEXITY.md`](PERPLEXITY.md) (paste into a Perplexity Project) | [`CLAUDE.md`](CLAUDE.md) (auto-loaded by Claude Code) |
 | Shared rules | [`AGENTS.md`](AGENTS.md) | [`AGENTS.md`](AGENTS.md) |
 
 The loop: plan a batch → Perplexity researches and drafts → Claude converts, validates and opens a PR → the model that didn't draft an item reviews it → you approve and merge. Details and example prompts: [`docs/dual-model-workflow.md`](docs/dual-model-workflow.md).
 
 **Setting up Perplexity (one time):**
 
-1. In Perplexity, create a Space named "MBLEx study guide" (Spaces and file uploads depend on your plan).
-2. Paste the "Space instructions" block from `PERPLEXITY.md` into the Space's instructions.
-3. Upload `AGENTS.md`, `docs/sources-and-citations.md` and `research/_template.md` to the Space if file uploads are available.
+1. In Perplexity, open **Projects** (formerly Spaces) and create one named "MBLEx study guide". Available features depend on your plan.
+2. Paste the "Project instructions" block from `PERPLEXITY.md` into the project's instructions.
+3. Add `AGENTS.md`, `docs/sources-and-citations.md` and `research/_template.md` to the project's files if uploads are available.
 
 **Setting up Claude:** Claude Code reads `CLAUDE.md` (and through it `AGENTS.md`) automatically. In a Claude project thread, add this repo under Project settings so new threads can work on it.
 
