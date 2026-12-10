@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Diagrams tab: new **Find it** mode. The labels disappear and the app asks "Tap the axilla"; tap the structure on the diagram itself. A wrong tap names what you hit, "show me" reveals the answer, and the right structure is ringed after each question. Hit areas use a structure outline when the SVG has one (`<path class="reg" data-for="Label">`), otherwise the nearest label anchor. Works with zoom and pan, by keyboard (Tab to each spot, Enter), and saves the best score per diagram in this browser.
+
 ### Changed
 - Realism redo, part 1: the Swedish strokes, movement terms, planes-of-motion animation and three ethics diagrams (transference, scope decision, confidentiality) are redrawn as shaded scenes with people, hands and a draped client, from a new shared drawing kit (`scripts/art_kit.py`, `scripts/draw_realistic.py`). Strokes animate gently when motion is allowed.
 
