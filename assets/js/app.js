@@ -68,7 +68,9 @@ const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; 
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
   const an = g.steps && (mode === 'show' || mode === 'anim');
-  let raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="img" aria-label="${esc(g.alt)}" `);
+  // quiz, drag and find-it modes put focusable markers inside the svg, which an img role may not contain
+  const role = mode === 'quiz' || mode === 'drag' || mode === 'tap' ? 'group' : 'img';
+  let raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="${role}" aria-label="${esc(g.alt)}" `);
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
   if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`); }

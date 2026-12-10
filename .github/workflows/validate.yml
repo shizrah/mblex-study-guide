@@ -31,13 +31,19 @@ jobs:
         run: |
           python3 scripts/build.py
           python3 scripts/build_dashboard.py
+      - name: Image and page size budgets
+        id: images
+        # Warns on oversized SVGs and images, fails over the hard limits (scripts/check_images.py --fix shrinks them).
+        run: python3 scripts/check_images.py --github
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Smoke test the built page
         id: smoke
+        env:
+          A11Y_REQUIRED: "1"   # also runs axe-core; fails on serious or critical axe-core (WCAG 2.2 AA) violations
         run: |
-          npm install --no-save --no-package-lock playwright@1.49
+          npm install --no-save --no-package-lock playwright@1.49 axe-core@4
           npx playwright install --with-deps chromium
           node scripts/smoke_test.mjs
       - name: Upload built guide
@@ -52,6 +58,7 @@ jobs:
           STEP_VALIDATE: ${{ steps.validate.outcome }}
           STEP_AGENT_QUEUES: ${{ steps.queues.outcome }}
           STEP_BUILD: ${{ steps.build.outcome }}
+          STEP_IMAGE_SIZES: ${{ steps.images.outcome }}
           STEP_SMOKE_TEST: ${{ steps.smoke.outcome }}
           VALIDATE_LOG: ${{ runner.temp }}/validate.log
         run: python3 scripts/ci_summary.py

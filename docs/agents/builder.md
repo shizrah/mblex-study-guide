@@ -12,7 +12,7 @@ Builds one interactive feature per run from [`app-backlog.md`](app-backlog.md). 
    - Accessible by keyboard and screen reader (buttons, labels, `aria-*`), readable at 360 px wide, and respects `prefers-reduced-motion`.
    - No content changes in `data/` beyond what the feature strictly needs.
 5. Tick the item in `app-backlog.md` (`- [x]`) and add any follow-up ideas as new unchecked items at the end.
-6. Validate, build, run `node scripts/smoke_test.mjs`, and exercise the new feature in headless Chromium with a short Playwright script (kept in `/tmp`, not committed). Extend `scripts/smoke_test.mjs` to cover the new feature (it is in the builder's paths): at least that it renders and one interaction works without console errors. Only add checks; never remove or loosen an existing one. Take a screenshot at 1280 px and 390 px to check the layout.
+6. Validate, build, run `node scripts/smoke_test.mjs`, and exercise the new feature in headless Chromium with a short Playwright script (kept in `/tmp`, not committed). Extend `scripts/smoke_test.mjs` to cover the new feature (it is in the builder's paths): at least that it renders and one interaction works without console errors. Only add checks; never remove or loosen an existing one. Install `axe-core` (`npm install --no-save axe-core@4`) so the smoke test's accessibility scan runs locally as it does in CI: it fails on serious or critical WCAG violations (contrast, missing names, focusable items inside an `img`). Take a screenshot at 1280 px and 390 px to check the layout.
 7. changelog fragment in `changes/`, PR titled `app: <feature>`, merge per the shared policy.
 
 ## Realism

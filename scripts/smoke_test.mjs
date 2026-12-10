@@ -7,7 +7,13 @@
 // and every tab inside it, starts the timed test, and fails on any page error,
 // console error, or an area panel that renders empty. Agents run this before
 // merging any change to the app or to data/.
+//
+// Accessibility: with axe-core installed (`npm install --no-save axe-core@4`), it also
+// scans each view against WCAG 2.2 A/AA and fails on any serious or critical
+// violation (contrast, names and labels, focusable content hidden from screen readers).
+// Without axe-core it prints a note and skips that part, unless A11Y_REQUIRED=1 (CI).
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -15,6 +21,29 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const file = resolve(process.argv[2] || 'dist/mblex-study-guide.html');
 const problems = [];
+
+let axeSource = null;
+try { axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); }
+catch { if (process.env.A11Y_REQUIRED === '1') problems.push('a11y: axe-core is not installed (npm install --no-save axe-core@4)'); }
+const a11yViolations = new Map(); // rule|target -> message, so one bug seen in many views is reported once
+let a11yScans = 0;
+async function a11y(view) {
+  if (!axeSource) return;
+  if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSource });
+  const found = await page.evaluate(async () => {
+    const r = await window.axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+      resultTypes: ['violations'],
+    });
+    return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+      .flatMap(v => v.nodes.map(n => ({ id: v.id, impact: v.impact, help: v.help, target: n.target.join(' '), why: (n.failureSummary || '').split('\n')[1]?.trim() || '' })));
+  });
+  a11yScans++;
+  for (const v of found) {
+    const key = `${v.id}|${v.target}`;
+    if (!a11yViolations.has(key)) a11yViolations.set(key, `a11y ${v.impact} ${v.id} in ${view}: ${v.help}. ${v.target} ${v.why}`.trim());
+  }
+}
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -30,6 +59,7 @@ await page.goto(pathToFileURL(file).href);
 await page.waitForSelector('#nav button', { timeout: 10000 });
 const areas = await page.$$('#nav button');
 if (areas.length !== 7) problems.push(`expected 7 area buttons, found ${areas.length}`);
+await a11y('home');
 
 for (let i = 0; i < areas.length; i++) {
   await page.click(`#nav button[data-i="${i}"]`);
@@ -40,6 +70,8 @@ for (let i = 0; i < areas.length; i++) {
     const text = (await page.textContent('#panel .pb')) || '';
     const hasSvg = await page.$('#panel .pb svg');
     if (!text.trim() && !hasSvg) problems.push(`area ${i} tab ${t}: empty panel`);
+    // every tab of the first area; in the others, the tabs whose colours come from the area
+    if (i === 0 || t === 'cards' || t === 'diagrams' || t === 'quiz') await a11y(`area ${i} ${t}`);
   }
 }
 
@@ -55,6 +87,7 @@ for (let i = 0; i < areas.length && !found; i++) {
   if (!name) { problems.push(`find it ${g}: no prompt`); break; }
   await page.$eval(`#panel figure.tap[data-dg="${g}"]`, (f, nm) => { const k = [...f.querySelectorAll('.lbl')].findIndex(l => l.dataset.label === nm); f.querySelector(`.tt[data-t="${k}"]`)?.focus(); }, name);
   await page.keyboard.press('Enter');
+  await a11y('find it');
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
 }
@@ -74,6 +107,7 @@ if (await page.$('#atlas')) {
         await page.click(`#atlas [data-mode="${m}"]`);
         if (!(await page.$('#atlas .at-fig image'))) problems.push(`atlas ${s}/${id}/${m}: no plate image`);
         if (!(await page.$$('#atlas g.mk')).length) problems.push(`atlas ${s}/${id}/${m}: no markers`);
+        if (plates === 1) await a11y(`atlas ${m}`);
       }
       await page.click('#atlas [data-mode="name"]');
       const opt = await page.$('#atlas .opt'); if (opt) await opt.click(); else problems.push(`atlas ${s}/${id}: name-it quiz has no options`);
@@ -96,15 +130,17 @@ if (await page.$('#bodymap')) {
   await page.click('#bodymap .bm-list [data-r="b-glute"]');
   if (!/Buttock/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: list button did not select its region');
   if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
+  await a11y('body map');
 }
 
 const start = await page.$('#test button');
-if (start) await start.click();
+if (start) { await start.click(); await a11y('timed test'); }
 else problems.push('timed test: no start button');
+problems.push(...a11yViolations.values());
 
 await browser.close();
 if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
