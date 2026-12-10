@@ -20,6 +20,14 @@ jobs:
         run: python3 scripts/validate.py
       - name: Build single-file guide
         run: python3 scripts/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Smoke test the built page
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium
+          node scripts/smoke_test.mjs
       - name: Upload built guide
         uses: actions/upload-artifact@v4
         with:
