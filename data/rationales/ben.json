@@ -1,0 +1,408 @@
+{
+ "area": "ben",
+ "rationales": [
+  {
+   "id": "ben-q001",
+   "author": "claude",
+   "why": {
+    "Tapotement": "Tapotement is stimulating percussion, used mid-session and followed by effleurage.",
+    "Friction": "Friction is a specific technique for targeted tissue, not an opening or closing stroke.",
+    "Vibration": "Vibration is a specific technique, not the usual way to open or close."
+   }
+  },
+  {
+   "id": "ben-q002",
+   "author": "claude",
+   "why": {
+    "Chronic low back stiffness before stretching": "Chronic stiffness responds better to heat.",
+    "A client with Raynaud's": "Raynaud's is a contraindication to cold.",
+    "An area with no sensation": "Without sensation the client can't feel a cold injury."
+   }
+  },
+  {
+   "id": "ben-q003",
+   "author": "claude",
+   "why": {
+    "Lymphedema": "Lymphedema needs very light lymphatic drainage, not sustained pressure.",
+    "Varicose veins": "Pressure over varicose veins is avoided.",
+    "Fractures": "A fracture is a local contraindication."
+   }
+  },
+  {
+   "id": "ben-q004",
+   "author": "claude",
+   "why": {
+    "Increased cortisol": "Relaxation massage doesn't raise cortisol.",
+    "Sympathetic activation": "Relaxation shifts toward the parasympathetic side, not sympathetic."
+   }
+  },
+  {
+   "id": "ben-q005",
+   "author": "claude",
+   "why": {
+    "Deep and aggressive": "Fatigued tissue with possible micro-injury shouldn't get deep, aggressive work.",
+    "Only brisk tapotement": "Tapotement stimulates muscle spindles and can trigger cramps after an event."
+   }
+  },
+  {
+   "id": "ben-q006",
+   "author": "claude",
+   "why": {
+    "Spine meridians": "Meridians belong to acupressure and shiatsu, not reflexology.",
+    "Cranial bones": "Cranial work is a different modality.",
+    "Fascial planes": "Fascial planes are the focus of myofascial release."
+   }
+  },
+  {
+   "id": "ben-q007",
+   "author": "claude",
+   "why": {
+    "Effleurage": "Effleurage is a long gliding stroke, not kneading.",
+    "Tapotement": "Tapotement is rhythmic percussion.",
+    "Vibration": "Vibration is a fine shaking or trembling movement."
+   }
+  },
+  {
+   "id": "ben-q008",
+   "author": "claude",
+   "why": {
+    "Tapotement": "Percussion is too stimulating to start a session.",
+    "Cross-fiber friction": "Friction is specific work done after the tissue is warmed.",
+    "Petrissage": "Kneading follows the opening effleurage."
+   }
+  },
+  {
+   "id": "ben-q009",
+   "author": "claude",
+   "why": {
+    "Fast, brisk tapotement over the whole back": "Fast percussion is stimulating, not calming.",
+    "Quick, deep petrissage of the large muscles": "A quick pace stimulates whatever the depth.",
+    "Vigorous jostling of each limb in turn": "Vigorous movement is invigorating, not calming."
+   }
+  },
+  {
+   "id": "ben-q010",
+   "author": "claude",
+   "why": {
+    "Slow effleurage": "Slow effleurage calms the nervous system.",
+    "Static holding": "Still holding is calming.",
+    "Light superficial stroking": "Light, slow stroking supports relaxation."
+   }
+  },
+  {
+   "id": "ben-q011",
+   "author": "claude",
+   "why": {
+    "Light effleurage toward the heart": "Light flushing strokes suit post-event work.",
+    "Gentle, broad compression": "Gentle compression is appropriate after an event.",
+    "Slow, light petrissage": "Light, slow kneading is appropriate after an event."
+   }
+  },
+  {
+   "id": "ben-q012",
+   "author": "claude",
+   "why": {
+    "Over the upper trapezius and shoulders": "The shoulders are well padded and a common chair massage area.",
+    "Over the deltoids and upper arms": "These muscular areas tolerate tapotement.",
+    "Over the mid-back muscles beside the spine": "The thick paraspinal muscles are an accepted area; the risk is lower, over the kidneys."
+   }
+  },
+  {
+   "id": "ben-q013",
+   "author": "claude",
+   "why": {
+    "Specific to general, ending with deep work": "Sessions open broadly and close with calming strokes, not deep work.",
+    "Deep pressure first, then lighter strokes": "Deep work comes after the tissue is warmed.",
+    "Tapotement first to wake the tissue": "Sessions open with effleurage, not percussion."
+   }
+  },
+  {
+   "id": "ben-q014",
+   "author": "claude",
+   "why": {
+    "To remove excess lubricant from the skin": "Effleurage spreads lubricant; it isn't used to remove it.",
+    "To test the joint's passive range of motion": "Range of motion is tested by moving the joint, not by stroking.",
+    "To raise the level of stimulation further": "Effleurage calms, countering tapotement's stimulation."
+   }
+  },
+  {
+   "id": "ben-q015",
+   "author": "claude",
+   "why": {
+    "Along the whole muscle with plenty of oil": "That is effleurage; friction is specific and usually uses little lubricant.",
+    "As rhythmic percussive strikes": "That is tapotement.",
+    "As a light skin stretch toward the nodes": "That is manual lymphatic drainage."
+   }
+  },
+  {
+   "id": "ben-q016",
+   "author": "claude",
+   "why": {
+    "The deep muscle belly": "Skin rolling lifts the skin, not the muscle.",
+    "The joint capsule": "The joint capsule is deep and isn't reached by skin rolling.",
+    "The lymph nodes": "Lymph nodes are addressed by light lymphatic drainage, not skin rolling."
+   }
+  },
+  {
+   "id": "ben-q017",
+   "author": "claude",
+   "why": {
+    "A slower heart rate during the session": "That works through the nervous system, a reflexive effect.",
+    "Less anxiety after the session": "A psychological and nervous-system effect, not a mechanical one.",
+    "Pain eased through gate control": "Gate control is a nervous-system mechanism."
+   }
+  },
+  {
+   "id": "ben-q018",
+   "author": "claude",
+   "why": {
+    "Reciprocal inhibition": "Reciprocal inhibition relaxes a muscle when its antagonist contracts.",
+    "The hunting reflex": "The hunting reflex is cycling blood flow during prolonged cold.",
+    "Autogenic inhibition": "Autogenic inhibition relaxes a muscle after its own contraction, via the Golgi tendon organ."
+   }
+  },
+  {
+   "id": "ben-q019",
+   "author": "claude",
+   "why": {
+    "Cortisol level": "Single-session effects on cortisol were very small and not significant.",
+    "Blood lactate": "Massage hasn't been shown to change lactate clearance.",
+    "Muscle mass": "Massage doesn't build muscle."
+   }
+  },
+  {
+   "id": "ben-q020",
+   "author": "claude",
+   "why": {
+    "Yes, clearing lactic acid is its main proven effect": "Reviews found massage doesn't change lactate clearance.",
+    "Only deep tissue massage clears lactic acid": "No type of massage was shown to clear lactate.",
+    "Lactic acid is the cause of all next-day soreness": "Next-day soreness isn't explained by lactic acid."
+   }
+  },
+  {
+   "id": "ben-q021",
+   "author": "claude",
+   "why": {
+    "It reliably increases maximal strength before competing": "A systematic review found no strength benefit.",
+    "Deep work just before an event prevents most injuries": "Event-day work stays light; deep work isn't shown to prevent injury.",
+    "It should last at least an hour to be effective": "Pre-event massage is short and light."
+   }
+  },
+  {
+   "id": "ben-q022",
+   "author": "claude",
+   "why": {
+    "Building muscle mass and strength": "Massage doesn't build muscle or strength.",
+    "Clearing lactate from the blood": "Massage didn't change lactate clearance.",
+    "Increasing bone mineral density": "There's no evidence massage increases bone density."
+   }
+  },
+  {
+   "id": "ben-q023",
+   "author": "claude",
+   "why": {
+    "A client with chronic low back stiffness": "Heat suits chronic stiffness.",
+    "A client with stiff hands from osteoarthritis": "Heat suits chronic joint stiffness.",
+    "A client with tight neck muscles from desk work": "Heat suits chronic muscle tension."
+   }
+  },
+  {
+   "id": "ben-q024",
+   "author": "claude",
+   "why": {
+    "Use extra-hot water so they can feel it": "Hotter water raises the risk of a burn the client can't feel.",
+    "Use ice instead": "Impaired sensation rules out cold too.",
+    "Soak the feet for 45 minutes": "Duration doesn't solve the problem; the client can't sense injury."
+   }
+  },
+  {
+   "id": "ben-q025",
+   "author": "claude",
+   "why": {
+    "45 to 60 minutes": "Far too long; risks cold injury.",
+    "1 to 2 minutes": "Too short for a therapeutic effect.",
+    "Until the skin blisters": "Blistering is injury."
+   }
+  },
+  {
+   "id": "ben-q026",
+   "author": "claude",
+   "why": {
+    "Place it directly on bare skin so the heat goes deeper": "Direct contact risks burns.",
+    "Have the client lie on it with no padding underneath": "Body weight on an unpadded hot pack raises burn risk.",
+    "Leave it in place for a full hour for the best effect": "Limit to 15 to 20 minutes."
+   }
+  },
+  {
+   "id": "ben-q027",
+   "author": "claude",
+   "why": {
+    "The whole back": "Paraffin suits irregular surfaces like hands and feet.",
+    "A fresh bruise": "Heat is avoided on fresh injury.",
+    "An open wound": "Open wounds are a contraindication."
+   }
+  },
+  {
+   "id": "ben-q028",
+   "author": "claude",
+   "why": {
+    "Numbness": "Numbness comes last, after aching.",
+    "Warmth": "Warmth isn't a stage of cold application.",
+    "Itching": "Itching isn't one of the stages."
+   }
+  },
+  {
+   "id": "ben-q029",
+   "author": "claude",
+   "why": {
+    "Slow effleurage": "Gentle massage doesn't trigger cold vasospasm.",
+    "Gentle petrissage of the forearm": "Gentle kneading is not a cold application.",
+    "Passive range of motion": "Moving a joint doesn't involve cold."
+   }
+  },
+  {
+   "id": "ben-q030",
+   "author": "claude",
+   "why": {
+    "Deep cross-fiber friction": "Deep pressure collapses the small lymph vessels MLD aims to stimulate.",
+    "Brisk percussion": "Percussion is too forceful for lymphatic work.",
+    "Firm compression into the muscle": "MLD works the skin, not the muscle."
+   }
+  },
+  {
+   "id": "ben-q031",
+   "author": "claude",
+   "why": {
+    "At the fingertips, pushing fluid upward": "Pushing fluid toward blocked areas doesn't help; central areas are cleared first.",
+    "Only on the most swollen part of the forearm": "Treatment starts centrally, not at the swelling.",
+    "With deep kneading in the armpit": "MLD uses very light pressure, never deep kneading."
+   }
+  },
+  {
+   "id": "ben-q032",
+   "author": "claude",
+   "why": {
+    "Tapotement (percussion)": "Percussion is rhythmic striking, not sustained pressure.",
+    "Reflexology of the feet": "Reflexology uses points on the feet, hands and ears.",
+    "Superficial effleurage": "Effleurage is gliding, not sustained pressure with stretch."
+   }
+  },
+  {
+   "id": "ben-q033",
+   "author": "claude",
+   "why": {
+    "Strain-counterstrain": "Counterstrain holds a tender point in a position of ease; no contraction.",
+    "Ballistic stretching": "Ballistic stretching uses bouncing, not an isometric contraction.",
+    "Ischemic compression": "Ischemic compression is sustained pressure on a trigger point."
+   }
+  },
+  {
+   "id": "ben-q034",
+   "author": "claude",
+   "why": {
+    "Autogenic inhibition": "Autogenic inhibition relaxes the same muscle that contracted.",
+    "The hunting reflex": "That is a response to prolonged cold.",
+    "Gate control": "Gate control explains pain modulation, not muscle relaxation."
+   }
+  },
+  {
+   "id": "ben-q035",
+   "author": "claude",
+   "why": {
+    "Reciprocal inhibition via the antagonist": "That relaxes the opposite muscle, not the one that contracted.",
+    "The stretch reflex via the muscle spindle": "The stretch reflex makes a muscle contract, not relax.",
+    "Referred pain": "Referred pain is pain felt away from its source."
+   }
+  },
+  {
+   "id": "ben-q036",
+   "author": "claude",
+   "why": {
+    "An isometric contraction against the restrictive barrier": "That describes muscle energy or PNF, a direct technique.",
+    "Brisk percussion over the belly of the muscle": "That is tapotement.",
+    "Deep friction applied across the fibres of a tendon": "That is cross-fiber friction."
+   }
+  },
+  {
+   "id": "ben-q037",
+   "author": "claude",
+   "why": {
+    "Reiki": "Reiki uses light touch or hands above the body, not point pressure.",
+    "Manual lymphatic drainage": "MLD uses light skin stretching toward lymph nodes.",
+    "Swedish massage": "Swedish massage uses strokes such as effleurage and petrissage, not meridian points."
+   }
+  },
+  {
+   "id": "ben-q038",
+   "author": "claude",
+   "why": {
+    "Thai massage": "Thai massage comes from Thailand.",
+    "Reflexology": "Reflexology uses reflex points on the feet, hands and ears.",
+    "Rolfing": "Rolfing is a structural fascial method from the United States."
+   }
+  },
+  {
+   "id": "ben-q039",
+   "author": "claude",
+   "why": {
+    "Very light skin stretching directed toward the lymph nodes": "That is manual lymphatic drainage.",
+    "Hands held just above the body without touching it": "That describes reiki.",
+    "Deep friction across a single tendon or ligament": "That is cross-fiber friction."
+   }
+  },
+  {
+   "id": "ben-q040",
+   "author": "claude",
+   "why": {
+    "It has been proven in trials to cure chronic pain": "NCCIH reports it hasn't been clearly shown to work.",
+    "It can replace medical care for most conditions": "No complementary approach should replace medical care.",
+    "It works by deep pressure on myofascial trigger points": "Reiki uses light hand placement, not deep pressure."
+   }
+  },
+  {
+   "id": "ben-q041",
+   "author": "claude",
+   "why": {
+    "Use deep cross-fiber friction": "Friction adds drag that can tear fragile skin.",
+    "Add brisk tapotement": "Percussion can bruise or tear fragile tissue.",
+    "Skip lubricant entirely": "Less lubricant means more drag; more lubrication helps."
+   }
+  },
+  {
+   "id": "ben-q042",
+   "author": "claude",
+   "why": {
+    "Work prone for the whole session to reach the back": "Prone can be hard for frail elders, and getting there needs turning.",
+    "Change positions several times to reach every area": "Fewer position changes are safer.",
+    "Have the client stand and lean on the table": "Standing adds fall risk."
+   }
+  },
+  {
+   "id": "ben-q043",
+   "author": "claude",
+   "why": {
+    "Deep pressure over the area to boost immunity": "Firm pressure over a tumour is avoided, and the immunity claim is unsupported.",
+    "Refuse to massage the client at all, even with clearance": "With clearance and precautions, massage can be supportive care.",
+    "Vigorous strokes over the area to flush out toxins": "Vigorous work over a sensitive treatment area is unsafe; 'toxins' isn't a basis for care."
+   }
+  },
+  {
+   "id": "ben-q044",
+   "author": "claude",
+   "why": {
+    "Give the deep tissue massage the client requested": "Clients on anticoagulants bruise and bleed easily; deep work is avoided.",
+    "Switch to brisk tapotement over the same areas": "Percussion can also cause bruising.",
+    "Apply ice to each area before every stroke": "Ice doesn't make deep pressure safe for someone on a blood thinner."
+   }
+  },
+  {
+   "id": "ben-q045",
+   "author": "claude",
+   "why": {
+    "Light effleurage on healthy adults": "Light work on healthy adults is low risk.",
+    "Hand reflexology during a short session": "Not the pattern seen in reported serious events.",
+    "Seated chair massage given over clothing": "Not the pattern seen in reported serious events."
+   }
+  }
+ ]
+}

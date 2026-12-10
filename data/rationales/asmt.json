@@ -1,9 +1,578 @@
 {
-  "area": "asmt",
-  "rationales": [
-    {"id": "asmt-q001", "author": "claude", "why": {
-      "Objective": "Objective holds what the therapist observes, measures or palpates. A pain rating the client gives is their own report.",
-      "Assessment": "Assessment holds the therapist's interpretation of findings and the client's response to treatment, not the client's words.",
-      "Plan": "Plan holds what happens next: future sessions, homework, referrals."}}
-  ]
+ "area": "asmt",
+ "rationales": [
+  {
+   "id": "asmt-q001",
+   "author": "claude",
+   "why": {
+    "Objective": "Objective holds what the therapist observes, measures or palpates. A pain rating the client gives is their own report.",
+    "Assessment": "Assessment holds the therapist's interpretation of findings and how the client responded, not the client's words.",
+    "Plan": "Plan holds next steps such as future sessions, self-care and referrals."
+   }
+  },
+  {
+   "id": "asmt-q002",
+   "author": "claude",
+   "why": {
+    "Subjective": "Subjective is what the client reports. An elevated shoulder and tenderness found on palpation are the therapist's findings.",
+    "Plan": "Plan records what happens next, not what the therapist found today."
+   }
+  },
+  {
+   "id": "asmt-q003",
+   "author": "claude",
+   "why": {
+    "Lower crossed syndrome": "Lower crossed is a pelvic pattern: anterior tilt with tight hip flexors and weak abdominals, not a head and shoulder pattern.",
+    "Flat back posture": "Flat back is a reduced lumbar curve; it doesn't describe the head and shoulders.",
+    "Scoliosis": "Scoliosis is a sideways curve seen from behind, not a forward head and rounded shoulders seen from the side."
+   }
+  },
+  {
+   "id": "asmt-q004",
+   "author": "claude",
+   "why": {
+    "Choose a modality": "A technique is chosen only after the therapist knows massage is safe for this client.",
+    "Book the next session": "Scheduling follows the plan; it can't come before deciding whether and how to treat.",
+    "Begin deep work": "Touching before screening could harm a client with a contraindication."
+   }
+  },
+  {
+   "id": "asmt-q005",
+   "author": "claude",
+   "why": {
+    "Upper crossed syndrome": "Upper crossed involves the neck and shoulders: tight pectorals and upper trapezius, weak deep neck flexors.",
+    "Kyphosis": "Kyphosis is an increased rounding of the thoracic spine, not a pelvic tilt with weak abdominals."
+   }
+  },
+  {
+   "id": "asmt-q006",
+   "author": "claude",
+   "why": {
+    "Collected only at the first visit": "Health and medications change between visits, so a first-visit form alone goes out of date.",
+    "Checked only if the client complains": "Clients may not mention changes unless asked, so waiting for a complaint misses contraindications."
+   }
+  },
+  {
+   "id": "asmt-q007",
+   "author": "claude",
+   "why": {
+    "Subjective": "Subjective is what the client says. A taut band is something the therapist palpated.",
+    "Assessment": "Assessment interprets findings and the client's response; the raw palpation finding goes in Objective.",
+    "Plan": "Plan records next steps, not today's findings."
+   }
+  },
+  {
+   "id": "asmt-q008",
+   "author": "claude",
+   "why": {
+    "Assessment": "Assessment records interpretation and response to treatment, not homework or rebooking.",
+    "Objective": "Objective holds what the therapist observed and did during the session.",
+    "Subjective": "Subjective is the client's report, not instructions for what comes next."
+   }
+  },
+  {
+   "id": "asmt-q009",
+   "author": "claude",
+   "why": {
+    "Start with light effleurage to help the client relax": "Any touch before the health history could miss a contraindication.",
+    "Palpate the area of complaint": "Palpation is part of assessment, which follows the intake interview.",
+    "Choose a technique from the client's job": "Technique choice comes after intake shows what is safe and what the client wants."
+   }
+  },
+  {
+   "id": "asmt-q010",
+   "author": "claude",
+   "why": {
+    "Over 21 years old": "Consent depends on competence and free choice, not on being 21. Minors need a parent or guardian to consent.",
+    "Carrying a physician's referral": "Most massage needs no referral; a referral doesn't make consent valid.",
+    "Paid in advance for the session": "Payment has nothing to do with whether consent is informed and voluntary."
+   }
+  },
+  {
+   "id": "asmt-q011",
+   "author": "claude",
+   "why": {
+    "The minor alone": "A minor can't give legal consent on their own; a parent or guardian must.",
+    "The therapist's supervisor": "A supervisor has no authority to consent for a client.",
+    "No consent is needed for minors": "Consent is always needed; for minors it comes from a parent or guardian."
+   }
+  },
+  {
+   "id": "asmt-q012",
+   "author": "claude",
+   "why": {
+    "Finish the current area first": "Continuing after the client asks to stop ignores their right to end the session.",
+    "Switch to lighter pressure without asking": "Changing pressure isn't stopping; the client asked to stop.",
+    "Explain why continuing would help": "Pressuring a client to continue overrides their withdrawal of consent."
+   }
+  },
+  {
+   "id": "asmt-q013",
+   "author": "claude",
+   "why": {
+    "Decide what the condition is and treat it": "Massage therapists don't diagnose.",
+    "Massage with deep pressure to test the area": "Testing an uncertain condition with pressure risks harm.",
+    "Proceed and watch for a reaction": "When safety is uncertain, the conservative choice is to get medical clearance first."
+   }
+  },
+  {
+   "id": "asmt-q014",
+   "author": "claude",
+   "why": {
+    "A guarantee that symptoms will resolve": "Promising results is misleading; consent covers realistic benefits and limits.",
+    "The therapist's personal medical history": "The therapist's own health isn't part of the client's decision.",
+    "Other clients' results": "Other clients' outcomes are confidential and don't inform this client's risks."
+   }
+  },
+  {
+   "id": "asmt-q015",
+   "author": "claude",
+   "why": {
+    "Ignore it; medications don't affect massage": "Many medications change how a client responds to massage, so they matter.",
+    "Tell the client to stop taking it": "Advising on medication is outside the therapist's scope.",
+    "Cancel all future sessions": "A new medication calls for an update and possible adjustment, not ending care."
+   }
+  },
+  {
+   "id": "asmt-q016",
+   "author": "claude",
+   "why": {
+    "Feel better": "Not measurable and has no time frame.",
+    "Be more relaxed": "Vague: there's no way to tell when it's achieved.",
+    "Have less tight muscles": "Not functional or time-bound, and hard to measure."
+   }
+  },
+  {
+   "id": "asmt-q017",
+   "author": "claude",
+   "why": {
+    "Objective": "The therapist didn't observe this; the client reported it.",
+    "Assessment": "Assessment is the therapist's interpretation, not the client's description of limits.",
+    "Plan": "Plan records next steps, not the client's current limitations."
+   }
+  },
+  {
+   "id": "asmt-q018",
+   "author": "claude",
+   "why": {
+    "Only the area the client wants massaged": "The area alone says nothing about onset, duration or intensity.",
+    "The client's favorite pressure": "A preference, not a description of the symptom.",
+    "The cost of the session": "A business detail, not clinical information."
+   }
+  },
+  {
+   "id": "asmt-q019",
+   "author": "claude",
+   "why": {
+    "No, notes are only for medical massage": "Wellness sessions should be documented too, with less detail if needed.",
+    "Only if the client complains": "Documentation is routine, not a reaction to complaints.",
+    "Only the first session": "Each session should be documented, not just the first."
+   }
+  },
+  {
+   "id": "asmt-q020",
+   "author": "claude",
+   "why": {
+    "Mild pain": "Mild pain sits low on the scale but above 0.",
+    "Moderate pain": "Moderate pain falls in the middle of the scale.",
+    "The worst possible pain": "That is 10, the top of the scale."
+   }
+  },
+  {
+   "id": "asmt-q021",
+   "author": "claude",
+   "why": {
+    "Tip of the nose": "The nose is in front of the plumb line in good posture.",
+    "Back of the skull": "The back of the skull lies behind the line.",
+    "Chin": "The chin is in front of the line."
+   }
+  },
+  {
+   "id": "asmt-q022",
+   "author": "claude",
+   "why": {
+    "Iliac crest": "The iliac crest is the top of the hip bone, above the marked point.",
+    "Lateral malleolus": "The lateral malleolus is at the ankle; the line falls slightly in front of it.",
+    "Acromion of the shoulder": "The line passes through the shoulder joint, not the hip."
+   }
+  },
+  {
+   "id": "asmt-q023",
+   "author": "claude",
+   "why": {
+    "Through the heel": "The heel is behind the ideal line.",
+    "Through the toes": "The toes are well in front of it.",
+    "Behind the Achilles tendon": "That would be far behind the ankle joint."
+   }
+  },
+  {
+   "id": "asmt-q024",
+   "author": "claude",
+   "why": {
+    "Hyperlordosis": "Hyperlordosis is an increased inward curve, usually of the lumbar spine.",
+    "Scoliosis": "Scoliosis is a sideways curve, not forward rounding.",
+    "Lateral flexion": "Lateral flexion is a side-bending movement, not a postural curve."
+   }
+  },
+  {
+   "id": "asmt-q025",
+   "author": "claude",
+   "why": {
+    "Hyperkyphosis": "Hyperkyphosis is increased upper-back rounding seen from the side, not a sideways curve.",
+    "Hyperlordosis": "Hyperlordosis is an increased inward lumbar curve seen from the side.",
+    "Normal curves": "Normal curves are seen from the side; from behind, a healthy spine looks straight."
+   }
+  },
+  {
+   "id": "asmt-q026",
+   "author": "claude",
+   "why": {
+    "Hyperlordosis": "An increased lumbar curve is seen from the side and doesn't make shoulders and hips uneven.",
+    "Upper crossed syndrome": "Upper crossed shows as forward head and rounded shoulders, not side-to-side unevenness.",
+    "Antalgic gait": "Antalgic gait is a limp, seen while walking, not a standing posture."
+   }
+  },
+  {
+   "id": "asmt-q027",
+   "author": "claude",
+   "why": {
+    "Hyperkyphosis": "Hyperkyphosis is an increased outward curve of the thoracic spine.",
+    "Scoliosis": "Scoliosis is a sideways curve.",
+    "Flat back": "Flat back is a reduced lumbar curve, the opposite of this finding."
+   }
+  },
+  {
+   "id": "asmt-q028",
+   "author": "claude",
+   "why": {
+    "Sagittal": "Kyphosis and lordosis are sagittal-plane curves seen from the side.",
+    "Transverse": "The transverse plane is for rotation, not the sideways curve itself.",
+    "Oblique": "Oblique isn't one of the three cardinal planes used to describe these curves."
+   }
+  },
+  {
+   "id": "asmt-q029",
+   "author": "claude",
+   "why": {
+    "A rigid, structural kyphosis": "A structural curve stays rigid lying down; this one straightened.",
+    "Scoliosis": "Scoliosis is a sideways curve, not upper-back rounding.",
+    "Hyperlordosis": "Hyperlordosis is an increased lumbar curve, not a rounded upper back."
+   }
+  },
+  {
+   "id": "asmt-q030",
+   "author": "claude",
+   "why": {
+    "Cervical kyphosis, thoracic lordosis, lumbar kyphosis": "This reverses every normal curve.",
+    "A completely straight spine": "A healthy adult spine has gentle curves seen from the side.",
+    "Thoracic scoliosis": "Scoliosis is a deviation, not a normal curve."
+   }
+  },
+  {
+   "id": "asmt-q031",
+   "author": "claude",
+   "why": {
+    "Pectorals and upper trapezius": "These are the tight muscles in upper crossed.",
+    "Hip flexors and lumbar erectors": "These are tight in lower crossed syndrome.",
+    "Hamstrings and calves": "These aren't part of the upper crossed pattern."
+   }
+  },
+  {
+   "id": "asmt-q032",
+   "author": "claude",
+   "why": {
+    "Abdominals and gluteals": "These are the weak muscles in lower crossed.",
+    "Deep neck flexors": "These are weak in upper crossed syndrome.",
+    "Rhomboids": "Weak rhomboids belong to upper crossed syndrome."
+   }
+  },
+  {
+   "id": "asmt-q033",
+   "author": "claude",
+   "why": {
+    "40%": "About 40% is the swing phase.",
+    "25%": "Too little; stance takes most of the cycle.",
+    "90%": "Too much; the leg spends about 40% of the cycle swinging."
+   }
+  },
+  {
+   "id": "asmt-q034",
+   "author": "claude",
+   "why": {
+    "Heel strike": "Heel strike begins stance.",
+    "Mid-swing": "Mid-swing is part of the swing phase.",
+    "Foot flat": "Foot flat happens early in stance, not at its end."
+   }
+  },
+  {
+   "id": "asmt-q035",
+   "author": "claude",
+   "why": {
+    "Trendelenburg gait": "Trendelenburg gait is a pelvic drop from weak hip abductors.",
+    "Parkinsonian gait": "Parkinsonian gait is shuffling with short steps, not a pain-driven limp.",
+    "Steppage gait": "Steppage gait lifts the knee high to clear a dropped foot."
+   }
+  },
+  {
+   "id": "asmt-q036",
+   "author": "claude",
+   "why": {
+    "Rectus abdominis": "The abdominals don't hold the pelvis level in single-leg stance.",
+    "Gastrocnemius": "The calf works at the ankle, not on pelvic level.",
+    "Biceps femoris": "A hamstring extends the hip and flexes the knee; it doesn't stop the pelvis dropping."
+   }
+  },
+  {
+   "id": "asmt-q037",
+   "author": "claude",
+   "why": {
+    "\"My neck hurts when I drive\"": "This is the client's report, so it's subjective.",
+    "Pain rated 6/10 by the client": "A pain rating comes from the client, so it's subjective.",
+    "The client wants to relax": "A goal the client states, not a palpation finding."
+   }
+  },
+  {
+   "id": "asmt-q038",
+   "author": "claude",
+   "why": {
+    "Use deep friction to break up swelling": "Deep work on acute inflammation can worsen the injury.",
+    "Apply heat and massage it": "Heat and direct massage add to acute inflammation.",
+    "Cancel massage everywhere": "A local contraindication means avoiding the area; the rest of the body can be worked."
+   }
+  },
+  {
+   "id": "asmt-q039",
+   "author": "claude",
+   "why": {
+    "Muscle strength": "Strength is tested with resisted movement, not passive.",
+    "The client's willingness to move": "In passive ROM the client stays relaxed, so it doesn't test willingness.",
+    "Skin temperature": "Temperature is found by palpation, not range of motion."
+   }
+  },
+  {
+   "id": "asmt-q040",
+   "author": "claude",
+   "why": {
+    "Ligament laxity": "Ligaments are inert tissue, tested passively.",
+    "Joint capsule end feel": "End feel is judged during passive movement.",
+    "Skin hydration": "Hydration is a palpation finding."
+   }
+  },
+  {
+   "id": "asmt-q041",
+   "author": "claude",
+   "why": {
+    "Active": "In active movement the client moves the joint alone, with no counterforce.",
+    "Passive": "In passive movement the therapist moves a relaxed limb.",
+    "Circumduction": "Circumduction is a circular movement, not a type of range-of-motion test."
+   }
+  },
+  {
+   "id": "asmt-q042",
+   "author": "claude",
+   "why": {
+    "Push past it quickly": "Forcing past resistance risks injury.",
+    "Ask the client to hold their breath": "Breath-holding adds tension and doesn't make forcing safe.",
+    "Switch to joint manipulation": "Joint manipulation is outside massage therapy scope."
+   }
+  },
+  {
+   "id": "asmt-q043",
+   "author": "claude",
+   "why": {
+    "Soft tissue approximation": "Soft tissue approximation is the feel of muscle bulk meeting, as in elbow flexion.",
+    "Empty": "An empty end feel is abnormal: pain stops movement first.",
+    "Springy block": "A springy block is abnormal, often something caught inside the joint."
+   }
+  },
+  {
+   "id": "asmt-q044",
+   "author": "claude",
+   "why": {
+    "The joint moves farther than normal with no pain": "That describes hypermobility, not an empty end feel.",
+    "Bone meets bone at end range": "That is a hard end feel.",
+    "Muscle bulk stops the movement": "That is soft tissue approximation."
+   }
+  },
+  {
+   "id": "asmt-q045",
+   "author": "claude",
+   "why": {
+    "The pain must be coming from the joint surfaces": "Active movement loads muscles, tendons and joint structures together, so it can't single out the joint surfaces.",
+    "Massage to the shoulder is contraindicated": "A painful movement guides where to work or what to avoid; it doesn't rule out shoulder massage.",
+    "Passive testing of the shoulder is no longer needed": "Findings should be cross-checked with other movements, such as passive and resisted tests."
+   }
+  },
+  {
+   "id": "asmt-q046",
+   "author": "claude",
+   "why": {
+    "Name the most likely condition": "Naming a condition is diagnosing, which is outside scope.",
+    "Recommend a medication": "Prescribing or recommending medication is outside scope.",
+    "Order an X-ray": "Ordering imaging is a medical act outside scope."
+   }
+  },
+  {
+   "id": "asmt-q047",
+   "author": "claude",
+   "why": {
+    "Keep the same plan indefinitely": "A plan that isn't working should change.",
+    "Increase pressure until it hurts": "More pain isn't a valid strategy and risks harm.",
+    "Stop documenting the sessions": "Documentation is how lack of progress shows; it must continue."
+   }
+  },
+  {
+   "id": "asmt-q048",
+   "author": "claude",
+   "why": {
+    "The therapist alone": "Goals reflect the client's concerns, so the client takes part.",
+    "The client's employer": "An employer has no role in the client's treatment goals.",
+    "The insurance company": "An insurer may pay for care but doesn't set the client's goals with the therapist."
+   }
+  },
+  {
+   "id": "asmt-q049",
+   "author": "claude",
+   "why": {
+    "Informed consent": "Consent comes before treatment.",
+    "Intake interview": "Intake is at the start of the session.",
+    "Booking the next client": "The client must be reassessed and the session documented first."
+   }
+  },
+  {
+   "id": "asmt-q050",
+   "author": "claude",
+   "why": {
+    "Judge it from their facial expression": "Expressions vary and may hide or exaggerate pain.",
+    "Estimate it from palpation": "Palpation finds tissue changes but can't measure how much pain the client feels.",
+    "Use the therapist's own experience": "Pain is subjective; only the client can rate it."
+   }
+  },
+  {
+   "id": "asmt-q051",
+   "author": "claude",
+   "why": {
+    "The front only": "A single view misses side-to-side and front-to-back deviations.",
+    "Above, with the client lying down": "Gait is observed while the client walks.",
+    "Behind only": "One view misses deviations seen from the front and side."
+   }
+  },
+  {
+   "id": "asmt-q052",
+   "author": "claude",
+   "why": {
+    "Proceed, since the client agreed to a full-body massage": "The gluteals weren't discussed and are a sensitive area, so they need specific permission.",
+    "Work through the drape without mentioning it": "Working a sensitive area without asking skips consent.",
+    "Undrape both gluteals to assess the area first": "Undraping a sensitive area needs explicit permission, usually one side at a time."
+   }
+  },
+  {
+   "id": "asmt-q053",
+   "author": "claude",
+   "why": {
+    "The client gives verbal permission at the start of the session": "NCBTMB requires written consent, plus a plan of care and state permission.",
+    "A physician has diagnosed a breast condition": "A diagnosis isn't the requirement; the plan of care, written consent and state law are.",
+    "The client's partner is present in the room": "A partner's presence isn't part of the standard."
+   }
+  },
+  {
+   "id": "asmt-q054",
+   "author": "claude",
+   "why": {
+    "Use it briefly and ask afterward whether the client liked it": "Consent comes before a change in the plan, not after.",
+    "Nothing new is needed; consent was given at the first visit": "Consent covers the plan the client agreed to; a new technique changes it.",
+    "Have the client sign a waiver releasing the therapist from liability": "A waiver isn't informed consent and doesn't explain the technique."
+   }
+  },
+  {
+   "id": "asmt-q055",
+   "author": "claude",
+   "why": {
+    "A one-time signature that stays valid for a year": "Consent is ongoing and must be updated when the plan changes.",
+    "An agreement given only after the first session is complete": "Consent comes before treatment.",
+    "A form that, once signed, the client cannot change": "The client can modify or withdraw consent at any time."
+   }
+  },
+  {
+   "id": "asmt-q056",
+   "author": "claude",
+   "why": {
+    "Continue, since consent was already given": "The client may withdraw consent at any point; tensing is a sign to check in.",
+    "Use deeper pressure to help the muscles relax": "Deeper pressure on a guarding client ignores their signals.",
+    "Finish quickly to limit the client's discomfort": "Rushing on doesn't respect the client's right to stop or change the session."
+   }
+  },
+  {
+   "id": "asmt-q057",
+   "author": "claude",
+   "why": {
+    "The client alone, since they are an adult": "Being an adult isn't enough; the client must be competent to consent.",
+    "The therapist, based on professional judgment": "The therapist can't consent on the client's behalf.",
+    "Any family member who is present": "Only the legal guardian can consent, in writing."
+   }
+  },
+  {
+   "id": "asmt-q058",
+   "author": "claude",
+   "why": {
+    "Have the client complete a full new intake form, as at every visit": "A full new form is needed only every 6 to 12 months; a short verbal update covers each visit.",
+    "Repeat last week's plan, since the chart shows no changes": "The chart can't show changes since last week; the therapist must ask.",
+    "Read last week's notes and begin without asking questions": "Notes don't capture new health changes or medications."
+   }
+  },
+  {
+   "id": "asmt-q059",
+   "author": "claude",
+   "why": {
+    "Massage gently and avoid the lumbar area": "Red flags call for prompt medical referral, not modified massage.",
+    "Proceed with the session and reassess next week": "Waiting delays care for a possible serious nerve problem.",
+    "Apply heat to the low back and refer if it does not help": "Red flags need referral now, not a trial of treatment."
+   }
+  },
+  {
+   "id": "asmt-q060",
+   "author": "claude",
+   "why": {
+    "Massage everything except the left leg": "With a possible deep vein thrombosis, even avoiding the area is risky; defer the whole session.",
+    "Use only light strokes on the calf": "Any massage on a possible clot is unsafe.",
+    "Elevate the leg and continue with the full session": "These signs need medical attention now, not a session."
+   }
+  },
+  {
+   "id": "asmt-q061",
+   "author": "claude",
+   "why": {
+    "It lets the therapist adjust the prescription if needed": "Adjusting medication is outside scope.",
+    "It is needed to calculate the session fee": "Medication details have no bearing on fees.",
+    "It allows the therapist to confirm the client's diagnosis": "Therapists don't diagnose or confirm diagnoses."
+   }
+  },
+  {
+   "id": "asmt-q062",
+   "author": "claude",
+   "why": {
+    "Nothing more; the signed form completes the intake": "A form is a starting point; the interview adds follow-up questions.",
+    "Ask the client to fill out the same form again on paper": "Repeating the form adds nothing; talking it through does.",
+    "Skip the interview to save session time": "Skipping the interview can miss contraindications."
+   }
+  },
+  {
+   "id": "asmt-q063",
+   "author": "claude",
+   "why": {
+    "Give a lighter massage focused on the neck": "Fever and night sweats are red flags that need medical evaluation first.",
+    "Massage as planned and recommend fluids": "Proceeding ignores possible infection or serious disease.",
+    "Ask the client to rate the pain and proceed if it is mild": "Mild pain doesn't cancel out the red flags."
+   }
+  },
+  {
+   "id": "asmt-q064",
+   "author": "claude",
+   "why": {
+    "The client's employer and job title": "Not on AMTA's minimum intake list.",
+    "The client's insurance policy number": "A billing detail, not part of the minimum health intake.",
+    "Which other massage therapists the client has seen": "Not part of AMTA's minimum intake."
+   }
+  }
+ ]
 }

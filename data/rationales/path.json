@@ -1,0 +1,391 @@
+{
+ "area": "path",
+ "rationales": [
+  {
+   "id": "path-q001",
+   "author": "claude",
+   "why": {
+    "Light effleurage toward the heart": "Any massage on a possible clot could dislodge it.",
+    "Apply heat and proceed": "Heat and massage could worsen or dislodge a clot.",
+    "Massage only the other leg": "Possible DVT calls for prompt referral, not a modified session."
+   }
+  },
+  {
+   "id": "path-q002",
+   "author": "claude",
+   "why": {
+    "Deeper pressure": "Deep pressure raises bruising and bleeding risk on an anticoagulant.",
+    "Cold packs only": "Cold isn't the needed change; pressure is.",
+    "No change": "Anticoagulants call for lighter pressure."
+   }
+  },
+  {
+   "id": "path-q003",
+   "author": "claude",
+   "why": {
+    "Back of the knee": "That is the popliteal fossa.",
+    "Front of the elbow": "That is the antecubital fossa.",
+    "Side of the neck": "That is the anterior or posterior triangle of the neck."
+   }
+  },
+  {
+   "id": "path-q004",
+   "author": "claude",
+   "why": {
+    "Fever": "Fever is a general contraindication: no massage this session.",
+    "Influenza": "Contagious illness is a general contraindication.",
+    "Severe uncontrolled hypertension": "Uncontrolled high blood pressure affects the whole body, not one area."
+   }
+  },
+  {
+   "id": "path-q005",
+   "author": "claude",
+   "why": {
+    "A fungal infection": "Ringworm and athlete's foot are fungal; impetigo is bacterial.",
+    "An autoimmune disease": "Impetigo is an infection, not autoimmune.",
+    "A type of arthritis": "Impetigo affects the skin, not the joints."
+   }
+  },
+  {
+   "id": "path-q006",
+   "author": "claude",
+   "why": {
+    "Deep pressure to stimulate the nerves": "The client may not feel overwork; deep pressure risks injury.",
+    "No massage anywhere": "Massage can continue with lighter pressure and skin checks."
+   }
+  },
+  {
+   "id": "path-q007",
+   "author": "claude",
+   "why": {
+    "Popliteal fossa": "The popliteal fossa is behind the knee.",
+    "Axilla": "The axilla is the armpit.",
+    "Antecubital fossa (inner elbow)": "The antecubital fossa is at the front of the elbow."
+   }
+  },
+  {
+   "id": "path-q008",
+   "author": "claude",
+   "why": {
+    "The kidneys": "The kidneys are in the lower back, not the neck.",
+    "The ulnar nerve": "The ulnar nerve is most exposed at the medial elbow.",
+    "The popliteal artery and tibial nerve": "These pass behind the knee."
+   }
+  },
+  {
+   "id": "path-q009",
+   "author": "claude",
+   "why": {
+    "Deep, specific thumb pressure": "Specific pressure can compress vessels and nerves at endangerment sites.",
+    "Avoid the whole leg": "Endangerment sites aren't no-touch zones; adjust pressure instead.",
+    "Brisk tapotement": "Percussion is too forceful over exposed structures."
+   }
+  },
+  {
+   "id": "path-q010",
+   "author": "claude",
+   "why": {
+    "Use lighter pressure and continue": "Fever is a general contraindication regardless of pressure.",
+    "Massage the back only": "Fever affects the whole body.",
+    "Apply hot packs to help them sweat it out": "Heat adds to fever and isn't appropriate care."
+   }
+  },
+  {
+   "id": "path-q011",
+   "author": "claude",
+   "why": {
+    "Wear a mask and keep all appointments": "A mask lowers but doesn't remove the risk.",
+    "See only clients who say they don't mind": "Clients can't consent away infection risk.",
+    "Shorten each session to 30 minutes": "Shorter sessions still expose clients."
+   }
+  },
+  {
+   "id": "path-q012",
+   "author": "claude",
+   "why": {
+    "Use lymphatic strokes to move the swelling": "Unexplained inflammation needs a medical cause first.",
+    "Apply ice, then deep friction": "Friction on inflamed tissue can worsen it.",
+    "Apply heat to increase circulation": "Heat adds to inflammation."
+   }
+  },
+  {
+   "id": "path-q013",
+   "author": "claude",
+   "why": {
+    "Bacterium": "Impetigo and cellulitis are bacterial; ringworm is fungal.",
+    "Virus": "Cold sores and shingles are viral.",
+    "Mite": "Scabies is caused by a mite."
+   }
+  },
+  {
+   "id": "path-q014",
+   "author": "claude",
+   "why": {
+    "Massage the face wearing gloves": "The face should be avoided, not just touched with gloves.",
+    "Use friction on the lesion to dry it out": "Touching the lesion spreads the virus.",
+    "No change; cold sores are not contagious": "Cold sores are contagious."
+   }
+  },
+  {
+   "id": "path-q015",
+   "author": "claude",
+   "why": {
+    "Fungus": "Ringworm is fungal.",
+    "Virus": "Viral skin conditions include cold sores and shingles.",
+    "Bacterium": "Impetigo and cellulitis are bacterial."
+   }
+  },
+  {
+   "id": "path-q016",
+   "author": "claude",
+   "why": {
+    "Scabies": "Scabies is a contagious mite infestation.",
+    "Impetigo": "Impetigo is a contagious bacterial infection.",
+    "Ringworm": "Ringworm is a contagious fungal infection."
+   }
+  },
+  {
+   "id": "path-q017",
+   "author": "claude",
+   "why": {
+    "Herpes simplex virus 1": "HSV-1 causes cold sores.",
+    "Human papillomavirus": "HPV causes warts.",
+    "Influenza virus": "Influenza causes the flu."
+   }
+  },
+  {
+   "id": "path-q018",
+   "author": "claude",
+   "why": {
+    "Use effleurage toward the heart": "Massage could spread infection or dislodge a clot.",
+    "Massage around the red area only": "Fever makes this a general contraindication.",
+    "Apply a cold pack and continue": "These signs need referral, not a modified session."
+   }
+  },
+  {
+   "id": "path-q019",
+   "author": "claude",
+   "why": {
+    "Use deep stripping strokes to empty them": "Deep pressure on varicose veins can damage them.",
+    "Use tapotement over them": "Percussion over fragile veins is unsafe.",
+    "Use cross-fiber friction on them": "Friction over the veins is unsafe."
+   }
+  },
+  {
+   "id": "path-q020",
+   "author": "claude",
+   "why": {
+    "Plaque in the arteries": "That is atherosclerosis, an arterial problem.",
+    "Removal of lymph nodes": "That leads to lymphedema risk.",
+    "Chronic muscle spasm": "Muscle spasm doesn't cause valve failure."
+   }
+  },
+  {
+   "id": "path-q021",
+   "author": "claude",
+   "why": {
+    "Refuse; hypertension is an absolute contraindication": "Controlled hypertension isn't a contraindication.",
+    "Suggest they stop the medication since massage lowers blood pressure": "Medication advice is outside scope.",
+    "Offer only seated massage": "No positional restriction is needed for controlled blood pressure."
+   }
+  },
+  {
+   "id": "path-q022",
+   "author": "claude",
+   "why": {
+    "The skin springs back at once": "That is nonpitting.",
+    "The swelling feels hard and leaves no mark": "That describes nonpitting swelling.",
+    "The area is red and hot": "Those are signs of inflammation."
+   }
+  },
+  {
+   "id": "path-q023",
+   "author": "claude",
+   "why": {
+    "Do lymphatic drainage on both legs": "Undiagnosed edema with breathlessness needs a referral first.",
+    "Elevate the legs and use deep effleurage": "This could add load to a possibly failing heart.",
+    "Use contrast hydrotherapy on the ankles": "Treating before diagnosis could be unsafe."
+   }
+  },
+  {
+   "id": "path-q024",
+   "author": "claude",
+   "why": {
+    "Apply deep compression on the spinous processes": "Fragile vertebrae can fracture under compression.",
+    "Suggest an automated massage chair instead": "A machine can't adjust pressure safely for fragile bones.",
+    "Give full deep tissue work as requested": "Deep work can fracture fragile bones."
+   }
+  },
+  {
+   "id": "path-q025",
+   "author": "claude",
+   "why": {
+    "The common flexor tendon at the medial elbow": "That is medial epicondylitis (golfer's elbow).",
+    "The biceps tendon": "The biceps tendon is at the front of the elbow.",
+    "The ulnar nerve": "The ulnar nerve runs at the medial elbow."
+   }
+  },
+  {
+   "id": "path-q026",
+   "author": "claude",
+   "why": {
+    "Only after a long run": "Activity can build pain, but it's typically worst with the first steps.",
+    "Only at night in bed": "Resting the foot usually eases it.",
+    "Only while sitting": "Sitting is rest; the first steps after are painful."
+   }
+  },
+  {
+   "id": "path-q027",
+   "author": "claude",
+   "why": {
+    "Ligament": "Ligament injury is a sprain.",
+    "Tendon sheath": "Inflammation of a tendon sheath is tenosynovitis.",
+    "Nerve root": "Nerve root irritation is radiculopathy."
+   }
+  },
+  {
+   "id": "path-q028",
+   "author": "claude",
+   "why": {
+    "Autoimmune destruction of joint cartilage": "That describes rheumatoid arthritis.",
+    "Loss of myelin in the central nervous system": "That describes multiple sclerosis.",
+    "A contagious muscle infection": "Fibromyalgia isn't an infection."
+   }
+  },
+  {
+   "id": "path-q029",
+   "author": "claude",
+   "why": {
+    "Varicose veins": "Varicose veins don't compress the sciatic nerve.",
+    "Osteoporosis of the femur": "Osteoporosis weakens bone; it isn't the usual cause of sciatica.",
+    "Thoracic outlet syndrome": "TOS affects the neck and arm."
+   }
+  },
+  {
+   "id": "path-q030",
+   "author": "claude",
+   "why": {
+    "The median nerve at the wrist": "That is carpal tunnel syndrome.",
+    "The sciatic nerve in the buttock": "That is sciatica or piriformis syndrome.",
+    "The spinal cord in the neck": "That is cervical myelopathy."
+   }
+  },
+  {
+   "id": "path-q031",
+   "author": "claude",
+   "why": {
+    "Use vigorous tapotement to reduce spasticity": "Vigorous work can trigger spasms.",
+    "Use hot stones throughout": "Many people with MS are heat sensitive.",
+    "Use deep, fast strokes": "Deep or fast work can trigger spasms."
+   }
+  },
+  {
+   "id": "path-q032",
+   "author": "claude",
+   "why": {
+    "One-sided facial paralysis": "That is Bell palsy.",
+    "Widespread pain and fatigue": "That is fibromyalgia.",
+    "Sudden loss of speech": "Sudden speech loss is a stroke sign."
+   }
+  },
+  {
+   "id": "path-q033",
+   "author": "claude",
+   "why": {
+    "Let them rest, then continue": "Stroke needs emergency care at once.",
+    "Give them juice and continue": "Juice treats low blood sugar; these are stroke signs.",
+    "Reposition them and use lighter pressure": "Continuing delays emergency care."
+   }
+  },
+  {
+   "id": "path-q034",
+   "author": "claude",
+   "why": {
+    "Trigeminal nerve (cranial nerve V)": "The trigeminal nerve carries facial sensation and chewing.",
+    "Vagus nerve (cranial nerve X)": "The vagus nerve serves the throat and organs.",
+    "Hypoglossal nerve (cranial nerve XII)": "The hypoglossal nerve moves the tongue."
+   }
+  },
+  {
+   "id": "path-q035",
+   "author": "claude",
+   "why": {
+    "Both feet": "The feet need care with neuropathy, but the injection site is the local contraindication.",
+    "The whole abdomen": "Only the recent injection site is avoided.",
+    "The hands": "Hands aren't usual injection sites."
+   }
+  },
+  {
+   "id": "path-q036",
+   "author": "claude",
+   "why": {
+    "Continue with lighter pressure": "Low blood sugar needs fast-acting sugar now.",
+    "Give water and continue": "Water doesn't raise blood sugar.",
+    "Have them breathe deeply, then continue": "Breathing won't correct hypoglycemia."
+   }
+  },
+  {
+   "id": "path-q037",
+   "author": "claude",
+   "why": {
+    "Massage raises blood sugar": "Massage may lower it.",
+    "Massage cancels the insulin": "Massage doesn't cancel insulin.",
+    "Massage causes high blood pressure": "Unrelated to the timing concern."
+   }
+  },
+  {
+   "id": "path-q038",
+   "author": "claude",
+   "why": {
+    "Permanent destruction of the alveoli from smoking": "That describes emphysema (COPD).",
+    "A bacterial infection of the lungs": "That describes bacterial pneumonia.",
+    "Fluid build-up in the legs": "That is edema."
+   }
+  },
+  {
+   "id": "path-q039",
+   "author": "claude",
+   "why": {
+    "Work deeply around the port to improve circulation": "Deep work near a port risks dislodging or damaging it.",
+    "Massage directly over the port": "The port itself must be avoided.",
+    "Refuse; massage is never safe with cancer": "With precautions, massage can be supportive care."
+   }
+  },
+  {
+   "id": "path-q040",
+   "author": "claude",
+   "why": {
+    "Normal deep work, since it was years ago": "The lymphedema risk is lifelong.",
+    "Vigorous friction to stimulate drainage": "Vigorous work can trigger lymphedema.",
+    "Hot packs before massage": "Heat can increase lymph load."
+   }
+  },
+  {
+   "id": "path-q041",
+   "author": "claude",
+   "why": {
+    "Massaged with deep friction": "Irradiated skin is fragile and sensitive.",
+    "Warmed with hot packs": "Heat can damage irradiated skin.",
+    "Exfoliated": "Exfoliating damages fragile skin."
+   }
+  },
+  {
+   "id": "path-q042",
+   "author": "claude",
+   "why": {
+    "Hemostasis": "Hemostasis is clotting, the first step.",
+    "Inflammation": "Inflammation clears debris before new tissue forms.",
+    "Remodeling": "Remodeling reorganizes collagen after proliferation."
+   }
+  },
+  {
+   "id": "path-q043",
+   "author": "claude",
+   "why": {
+    "Pallor": "Inflammation causes redness, not paleness.",
+    "Coldness": "Inflammation causes heat.",
+    "Numbness": "Inflammation causes pain, not numbness."
+   }
+  }
+ ]
+}
