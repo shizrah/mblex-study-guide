@@ -26,7 +26,7 @@ REG = ROOT / "dashboard" / "agents.json"
 OUT = ROOT / "dist" / "agents.html"
 AREAS = ["asmt", "eth", "ben", "prac", "path", "kin", "ap"]
 PR_KEYS = ["number", "title", "state", "html_url", "created_at", "updated_at", "closed_at", "merged_at"]
-RUN_KEYS = ["id", "name", "status", "conclusion", "head_branch", "event", "display_title",
+RUN_KEYS = ["id", "name", "status", "conclusion", "head_branch", "head_sha", "event", "display_title",
             "html_url", "created_at", "updated_at", "run_started_at"]
 
 
@@ -94,8 +94,10 @@ def snapshot(reg):
             record = json.load(r)
     except Exception:  # no deploy yet, or offline
         pass
+    hist = ROOT / "dist" / "history.json"  # run scripts/build_history.py first to include it
+    history = json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else None
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"taken": now, "record": record, "pulls": pulls, "runs": runs, "site": site, "jobs": jobs, "ann": ann,
+    return {"taken": now, "record": record, "history": history, "pulls": pulls, "runs": runs, "site": site, "jobs": jobs, "ann": ann,
             "content": {"at": None, "targets": targets, "diagrams": len(diagrams), "areas": areas}}
 
 
