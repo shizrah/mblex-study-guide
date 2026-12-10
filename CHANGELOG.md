@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- OpenStax put on hold for agents (its pages now show CC BY-NC-SA and restrict AI use): no new reading or images until the licence is clarified; runbooks and `docs/sources-and-citations.md` point to StatPearls, NIH/CDC, Gray's Anatomy (PD) and Wikimedia PD/CC BY instead.
+
 ### Added
 - Anatomy & physiology (`ap`) at target: 35 questions (+27), 70 flashcards (+59), 9 study-note topics (+8) covering planes and cavities, tissues and homeostasis, skin, bones, muscle tissue, nervous system, heart, blood and lymph, breathing, digestion, hormones and kidneys. 29 new OpenStax Anatomy and Physiology 2e sources, each claim checked against the section text.
 - Benefits & effects (`ben`) at target: 45 questions (+37), 55 flashcards (+43), 8 study-note topics (+7). Covers mechanical vs reflexive effects, stress response and research evidence, hot and cold, session flow and stroke variations, clinical and stretching techniques (MFR, MLD, PNF, MET, counterstrain), Eastern and energy approaches, and adapting for athletes, older adults and cancer. The last 3 unsourced `ben` items are now cited. 23 new sources.

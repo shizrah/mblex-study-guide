@@ -12,8 +12,9 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
 
 ## Where realistic art comes from, in order of preference
 
+**OpenStax is on hold** (2026-12-10): its pages now show CC BY-NC-SA and restrict feeding content into AI tools without permission. Until the owner confirms the licence, don't read OpenStax pages for new content and don't use OpenStax images. Existing citations stay as they are.
+
 1. **Licensed realistic images**, embedded in the SVG with labels drawn on top:
-   - OpenStax *Anatomy and Physiology 2e* figures (CC BY 4.0). Credit: "OpenStax, Anatomy and Physiology 2e, Fig. X.Y, CC BY 4.0", with "modified: labels" if you relabel.
    - *Gray's Anatomy* (1918) plates on Wikimedia Commons (public domain).
    - Servier Medical Art (smart.servier.com, CC BY 4.0).
    - Other Wikimedia Commons files only if marked public domain, CC0 or CC BY. Skip CC BY-SA, NC and ND files.
@@ -30,7 +31,7 @@ The owner asked (2026-12-10) for all diagrams and interactive components to look
    - Also skip any diagram whose SVG or registry entry an open PR changes. Ids listed under `reserved` in `visual-backlog.json` are being upgraded by another thread; the queue already leaves them out.
    - `kind: "upgrade"`: redraw that existing diagram realistically. Keep the same `id`, the same file name and **every existing `data-label`** (questions use them as `highlight`); you may add labels. For stepped animated diagrams (a `steps` list in `diagrams.json`), keep the SVG root class (`an an-xx`) and the `sN` step classes, since the app toggles `stN` classes on the root to play the steps.
    - `kind: "new"`: draw it from the backlog idea in `visual-backlog.json`. Skip it if a diagram covering the same idea already exists under another id.
-3. **Facts first.** Find and open sources for every label, number and arrow (OpenStax, StatPearls, CDC, NIH, AMTA or ABMP). Add new sources to `data/sources.json`.
+3. **Facts first.** Find and open sources for every label, number and arrow (StatPearls, CDC, NIH, AMTA or ABMP; not OpenStax while it is on hold). Add new sources to `data/sources.json`.
 4. **Make the SVG** at `data/diagrams/<id>.svg`:
    - Keep the house basics: `viewBox`, `<title>`, an inline `<style>`, the font stack from `scripts/make_diagrams.py`, and accessible contrast for label text (use a white halo or label plates over images).
    - Labels are `<g class="lbl" data-label="Name"><circle class="dot" .../><text ...>Name</text></g>` so the label quiz and `highlight` work.
