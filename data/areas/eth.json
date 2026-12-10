@@ -388,6 +388,28 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-f09",
+      "text": "Selling products to clients creates a dual relationship; never pressure a client to buy or tell them they need something you sell.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-f10",
+      "text": "Self-assertion sets a boundary in a calm, neutral tone that names what is and isn't acceptable; if the client keeps crossing it, stop seeing that client.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1102,6 +1124,84 @@
       "sources": [
         {
           "id": "fsmtb-model-practice-act"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c051",
+      "front": "Therapist is going through a hard time. Vent to a sympathetic regular client?",
+      "back": "No. The client may feel they must care for you; get support outside the client relationship.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c052",
+      "front": "Why is selling products to clients a boundary issue?",
+      "back": "It creates a dual relationship and can exploit the power differential.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c053",
+      "front": "Self-assertion (boundary setting)?",
+      "back": "A neutral, non-defensive statement of what is and isn't OK, without attack or anger.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c054",
+      "front": "Client asks an invasive personal question. Sample reply?",
+      "back": "\"I like to keep my personal life separate from my work.\"",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c055",
+      "front": "Client shares deep emotional struggles every session?",
+      "back": "Listen without counselling, gently set a boundary, and refer to a psychotherapist when appropriate.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        },
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c056",
+      "front": "Social media and clients?",
+      "back": "Keep separate business and personal accounts; personal accounts for friends and family only.",
+      "sources": [
+        {
+          "id": "abmp-sexual-assault-2026"
         }
       ],
       "status": "draft",
@@ -2138,6 +2238,129 @@
       "author": "claude",
       "diagram": "eth-scope-flow",
       "highlight": "No or unsure: don't do it"
+    },
+    {
+      "id": "eth-q049",
+      "stem": "A therapist going through a divorce finds that a regular client is a sympathetic listener. What is most appropriate?",
+      "options": [
+        "Keep the session focused on the client and seek support outside the client relationship",
+        "Share the details, since the client asked how the therapist is doing",
+        "Talk about it only if the session time is not shortened",
+        "Share once, then ask the client for advice next session"
+      ],
+      "answer": 0,
+      "explanation": "Using a client for emotional support exploits the relationship: the client may feel they need to take care of the therapist, when they are paying to be cared for.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q050",
+      "stem": "A therapist also sells supplements. During a massage the client mentions feeling tired. What should the therapist do?",
+      "options": [
+        "Keep the session on the massage and avoid promoting products",
+        "Explain which supplement the client needs for energy",
+        "Offer a discount if the client buys before leaving",
+        "Add a free sample to encourage a later purchase"
+      ],
+      "answer": 0,
+      "explanation": "Selling creates a dual relationship. ABMP advises never pressuring a client to buy, never telling them they need a product, and avoiding product talk in the treatment room. Recommending supplements for symptoms is also outside scope.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q051",
+      "stem": "While on the table, a client asks the therapist, \"So, are you seeing anyone?\" What is the best response?",
+      "options": [
+        "\"I like to keep my personal life separate from my work.\"",
+        "Answer briefly to build rapport",
+        "Say nothing and keep working",
+        "End the session immediately"
+      ],
+      "answer": 0,
+      "explanation": "A calm, neutral statement sets the boundary without insulting the client. Ending the session is for continued or sexual behaviour, not a first personal question.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q052",
+      "stem": "Which response is an example of self-assertion when a client tells an offensive joke?",
+      "options": [
+        "In a firm, neutral tone: \"That type of joke is inappropriate. Please stop.\"",
+        "Raising your voice so the client knows you are angry",
+        "Laughing it off to keep the mood light",
+        "Making a sarcastic comment back"
+      ],
+      "answer": 0,
+      "explanation": "Self-assertion is non-defensive and non-aggressive and states clearly what is not OK. Anger or attack escalates; ignoring it leaves the boundary unclear.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q053",
+      "stem": "A client asks the therapist out to dinner at every session, even after the therapist has clearly declined and restated the boundary each time. What is the next step?",
+      "options": [
+        "Tell the client the therapist can no longer see them if it continues, and follow through",
+        "Accept once so the client stops asking",
+        "Keep declining politely at every session indefinitely",
+        "Ask a coworker to take the client without explaining why"
+      ],
+      "answer": 0,
+      "explanation": "When a client keeps crossing a stated boundary, the boundary that remains is to stop seeing that client.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q054",
+      "stem": "A new client sends a friend request to the therapist's personal social media account. What is the best practice?",
+      "options": [
+        "Keep the personal account for friends and family and point the client to the business page",
+        "Accept it, since it helps retain the client",
+        "Accept it but don't post about work",
+        "Block the client and cancel future appointments"
+      ],
+      "answer": 0,
+      "explanation": "Separate personal and business accounts help keep the relationship professional and avoid a dual relationship.",
+      "sources": [
+        {
+          "id": "abmp-sexual-assault-2026"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }
