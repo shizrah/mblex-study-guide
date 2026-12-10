@@ -2353,6 +2353,38 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK559006/",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-heart-anatomy",
+      "title": "Anatomy, Thorax, Heart (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470256/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-great-vessels",
+      "title": "Anatomy, Thorax, Heart Great Vessels (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK547680/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-lymphatic-system",
+      "title": "Anatomy, Lymphatic System (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK513247/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-lymph-nodes",
+      "title": "Anatomy, Lymph Nodes (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557717/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }

@@ -6,12 +6,16 @@
    "area": "ap",
    "title": "Anatomical position and directional terms",
    "file": "diagrams/ap-directional.svg",
-   "alt": "Front view of a figure in anatomical position with arrows for superior, inferior, medial, lateral, proximal and distal.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "A public-domain anterior muscle plate of a man in anatomical position with a dashed midline and orange arrows: up for superior, down for inferior, toward and away from the midline at the thigh for medial and lateral, and toward the shoulder and the hand along the arm for proximal and distal.",
+   "credit": "Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; arrows and labels added for this project.",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
      "note": "directional terms, anatomical position"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
     }
    ],
    "style": "realistic"
@@ -59,12 +63,20 @@
    "area": "path",
    "title": "Endangerment sites, front and back",
    "file": "diagrams/path-endangerment.svg",
-   "alt": "Front and back body outlines with red markers on common endangerment sites.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "Front and back muscle plates of the human body with pulsing red zones over ten endangerment sites: the anterior and posterior triangles of the neck, axilla, antecubital fossa, xiphoid process and femoral triangle in front; the base of the skull, kidney area, cubital tunnel at the elbow and popliteal fossa behind.",
+   "credit": "Muscle plates: Mikael Häggström (front) and Häggström after Gray's Anatomy (back), public domain, via Wikimedia Commons; zones, labels and covering of printed text added for this project.",
    "sources": [
     {
      "id": "abmp-endangerment-sites-2020",
      "note": "sites by location"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
+    },
+    {
+     "id": "wikimedia-muscles-back",
+     "note": "base image"
     }
    ],
    "style": "realistic"
@@ -414,6 +426,70 @@
     "A sensory (afferent) neuron carries the signal to the spinal cord through the dorsal root. Its cell body sits in the dorsal root ganglion.",
     "In the spinal cord it synapses directly on an alpha motor neuron in the anterior horn. One synapse, so the reflex is monosynaptic.",
     "The motor (efferent) neuron makes the quadriceps contract against the stretch, and the knee kicks. An interneuron inhibits the opposing hamstrings at the same time."
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "prac-hand-hygiene",
+   "area": "prac",
+   "title": "Handwashing: the CDC's five steps (animated)",
+   "file": "diagrams/prac-hand-hygiene.svg",
+   "alt": "Five shaded scenes at a sink: hands under running water, hands lathering beside a soap pump, hands scrubbing in foam with a 20-second timer ring, hands rinsing as foam washes away, and hands drying in a towel.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "cdc-handwashing",
+     "note": "five steps"
+    }
+   ],
+   "steps": [
+    "Wet your hands with clean, running water (warm or cold), turn off the tap, and apply soap.",
+    "Lather by rubbing your hands together with the soap: backs of the hands, between the fingers and under the nails.",
+    "Scrub for at least 20 seconds. Humming Happy Birthday twice is about right.",
+    "Rinse your hands well under clean, running water.",
+    "Dry with a clean towel or air dry."
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ben-lymph-flow",
+   "area": "ben",
+   "title": "Superficial lymph flow toward the terminus (animated)",
+   "file": "diagrams/ben-lymph-flow.svg",
+   "alt": "A faded public-domain muscle plate of the body with green node clusters at the neck, armpits and groin and moving dashed lines carrying lymph from the hands and feet to the nodes and up to two blue points at the base of the neck where lymph returns to the veins.",
+   "credit": "Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; faded, with original nodes, flow lines and labels (MIT).",
+   "sources": [
+    {
+     "id": "statpearls-lymphatic-system",
+     "note": "right lymphatic duct and thoracic duct territories"
+    },
+    {
+     "id": "statpearls-lymph-nodes",
+     "note": "jugulovenous angles; axillary and inguinal drainage"
+    },
+    {
+     "id": "wikimedia-muscles-front",
+     "note": "base image"
+    }
+   ],
+   "style": "realistic"
+  },
+  {
+   "id": "ap-heart-flow",
+   "area": "ap",
+   "title": "Blood flow through the heart (animated)",
+   "file": "diagrams/ap-heart-flow.svg",
+   "alt": "A shaded front section of the heart between two lungs. Blue vessels and chambers on the viewer's left carry low-oxygen blood from the vena cavae through the right atrium and right ventricle to the pulmonary artery and lungs; red pulmonary veins bring oxygen-rich blood to the left atrium and left ventricle, which pumps it into the aorta. Moving dots show the direction of flow.",
+   "credit": "Original shaded animated drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "statpearls-heart-anatomy",
+     "note": "chambers and flow"
+    },
+    {
+     "id": "statpearls-great-vessels",
+     "note": "vena cavae, pulmonary vessels, aorta"
+    }
    ],
    "style": "realistic"
   }

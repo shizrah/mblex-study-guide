@@ -6,8 +6,13 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ### Added
 - Diagrams tab: new **Find it** mode. The labels disappear and the app asks "Tap the axilla"; tap the structure on the diagram itself. A wrong tap names what you hit, "show me" reveals the answer, and the right structure is ringed after each question. Hit areas use a structure outline when the SVG has one (`<path class="reg" data-for="Label">`), otherwise the nearest label anchor. Works with zoom and pan, by keyboard (Tab to each spot, Enter), and saves the best score per diagram in this browser.
+- Three new animated, realistic diagrams from the illustrator backlog: handwashing in the CDC's five steps (shaded hands at a sink, 20-second timer), superficial lymph flow on a faded public-domain muscle plate, and blood flow through a shaded heart section. Four StatPearls sources added for heart and lymph labels.
 
 ### Changed
+- Realism redo, part 2: endangerment sites and directional terms now sit on real public-domain muscle plates (Häggström, after Gray's Anatomy) instead of drawn outlines; endangerment zones pulse gently. Every redrawn diagram carries `reg` hit areas for the Diagrams tab's Find it mode.
+
+### Changed
+- Builder may extend `scripts/smoke_test.mjs` for its own features. Illustrator queue adds `outline` tasks: diagrams whose labels lack `<path class="reg" data-for>` hit areas for Find it (all 21 today, queued once the realism redo releases its reserved ids).
 - Realism redo, part 1: the Swedish strokes, movement terms, planes-of-motion animation and three ethics diagrams (transference, scope decision, confidentiality) are redrawn as shaded scenes with people, hands and a draped client, from a new shared drawing kit (`scripts/art_kit.py`, `scripts/draw_realistic.py`). Strokes animate gently when motion is allowed.
 
 ### Changed
