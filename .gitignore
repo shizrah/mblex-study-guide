@@ -25,3 +25,4 @@ node_modules/
 *.local.*
 .claude/settings.local.json
 research/_scratch/
+scripts/.live_smoke_test.mjs
