@@ -29,7 +29,7 @@
       "id": "fsmtb-study-tools",
       "title": "MBLEx Study Tools",
       "publisher": "FSMTB",
-      "url": "https://fsmtb.org/mblex-study-tools/",
+      "url": "https://fsmtb.org/mblex/mblex-study-tools/",
       "tier": "official",
       "accessed": "2026-12-10"
     },
@@ -45,7 +45,7 @@
       "id": "abmp-2018-outline-change",
       "title": "FSMTB Announces Upcoming Changes to MBLEx Content",
       "publisher": "ABMP",
-      "url": "https://www.abmp.com/updates/news/fsmtb-announces-upcoming-changes-mblex-content",
+      "url": "https://www.abmp.com/news/fsmtb-announces-upcoming-changes-to-mblex-content",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -69,7 +69,7 @@
       "id": "mea-mblex-2027",
       "title": "Tips for Passing the 2027 MBLEx",
       "publisher": "Massage Exam Academy",
-      "url": "https://www.massageexamacademy.com/mblex-2026/",
+      "url": "https://www.massageexamacademy.com/mblex/",
       "tier": "third-party",
       "accessed": "2026-12-10"
     },
@@ -221,7 +221,7 @@
       "id": "sherman-2006-massage-taxonomy",
       "title": "Development of a taxonomy to describe massage treatments for musculoskeletal pain (BMC Complement Altern Med 2006)",
       "publisher": "BMC via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1544351/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1544351/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -253,7 +253,7 @@
       "id": "physiocan-2010-epa-contraindications",
       "title": "Electrophysical Agents: Contraindications and Precautions (Physiotherapy Canada 2010)",
       "publisher": "Physiotherapy Canada via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3031347/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3031347/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -269,7 +269,7 @@
       "id": "buckley-2009-mld-review",
       "title": "Systematic Review of Efficacy for Manual Lymphatic Drainage Techniques in Sports Medicine and Rehabilitation (J Man Manip Ther 2009)",
       "publisher": "JMMT via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2755111/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755111/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -517,7 +517,7 @@
       "id": "ijspt-2018-roller-massage",
       "title": "Roller Massage: A Commentary on Clinical Standards and Survey of Physical Therapy Professionals, Part 1 (Int J Sports Phys Ther 2018), Tables 1-2",
       "publisher": "IJSPT via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6088127/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6088127/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -525,7 +525,7 @@
       "id": "wjm-2001-massage-therapies",
       "title": "Massage therapies (West J Med 2001;175(3):202), safety section",
       "publisher": "Vickers, Zollman, Reinish via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1071543/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1071543/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -1269,7 +1269,7 @@
       "id": "meier-2020-massage-relaxation",
       "title": "Standardized massage interventions as protocols for the induction of psychophysiological relaxation (Sci Rep 2020)",
       "publisher": "Meier et al., via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7479151/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479151/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -1285,7 +1285,7 @@
       "id": "amber-2017-abdominal-massage",
       "title": "Abdominal massage for neurogenic bowel dysfunction in MS (AMBER trial protocol, Trials 2017)",
       "publisher": "via PubMed Central",
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5372315/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5372315/",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -1533,7 +1533,7 @@
       "id": "sba-business-plan",
       "title": "Write your business plan",
       "publisher": "SBA",
-      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
+      "url": "https://www.sba.gov/counseling/plan-your-business/#business-plan",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
@@ -1541,7 +1541,7 @@
       "id": "sba-market-research",
       "title": "Market research and competitive analysis",
       "publisher": "SBA",
-      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "url": "https://www.sba.gov/counseling/plan-your-business/#market-research",
       "tier": "professional",
       "accessed": "2026-12-10"
     },
