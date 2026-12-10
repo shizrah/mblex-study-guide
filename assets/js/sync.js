@@ -2,7 +2,7 @@
  * Optional Google Drive sync of study progress (docs/drive-sync.md).
  *
  * Progress stays in localStorage, as before. When the person connects Google
- * Drive, this module copies the three progress keys into one JSON file,
+ * Drive, this module copies the progress keys into one JSON file,
  * mblex-progress.json, in a Drive folder they choose once with the Google
  * Picker (their MBLEX folder). It uses the narrow drive.file scope, so the app
  * can only see files it created or that the person picked, never the rest of
@@ -13,7 +13,8 @@
  * changes made on either side since then both survive, and deletions (a missed
  * question answered correctly, a card moved back to "still learning") carry
  * over. When both sides changed the same value: best scores keep the higher,
- * matching-game times keep the lower, anything else keeps this device's value.
+ * matching-game times keep the lower, a flashcard schedule or question record
+ * keeps whichever was reviewed last, anything else keeps this device's value.
  */
 (() => {
 const CFG = window.MBLEX_SYNC_CONFIG || {};
@@ -21,7 +22,7 @@ const box = document.getElementById('sync');
 if (!box || !CFG.clientId) return; // not configured: stay hidden, nothing loads from Google
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1' };
+const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1' };
 const MK = 'mblex-sync-v1'; // this device's sync record: file id, folder name, last synced copy
 const FILE = 'mblex-progress.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
@@ -44,6 +45,8 @@ const merge3 = (base, a, b, path = []) => {
   if (same(a, b)) return a;
   if (same(a, base)) return b;
   if (same(b, base)) return a;
+  // a flashcard's schedule (srs.c.<id>) or a question's answer record (stats.q.<id>) is one unit: the more recent review wins whole
+  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q'))) return (b.t || 0) > (a.t || 0) ? b : a;
   if (isObj(a) && isObj(b)) {
     const o = {}, bs = isObj(base) ? base : {};
     new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => {

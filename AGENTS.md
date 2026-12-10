@@ -25,6 +25,7 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 | `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals). `steps` (2 to 8 captions) makes a diagram animated: elements with class `sN` appear at step N | Builders; licensed images need a credit and a source |
 | `data/images/<origin>/` | Licensed third-party art (CC BY, CC BY-SA or public domain only), embedded in a wrapper SVG via `<image href="data/images/...">`; the build inlines it | Builders; credit names author, licence and changes, plus a `sources.json` entry |
 | `data/atlas/` | Anatomy atlas: bones, muscles, nerves (`*.json`) and plates (`plates.json`: an image from `data/images/` + marker positions); see `docs/atlas.md` | Builders; every structure cites sources, every image has a credit and a source |
+| `data/rationales/<id>.json` | Why each wrong option is wrong, keyed by question id and option text; inherits the question's sources (see `docs/rationales.md`) | Builders and reviewers |
 | `data/sources.json` | Registry of citable sources | Add a source here before citing it |
 | `data/study-plan.json` | Phases of the Dec 2026 to Apr 2027 plan | When the plan changes |
 | `data/schema/area.schema.json` | JSON Schema for area files | When the data shape changes |

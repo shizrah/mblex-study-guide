@@ -15,6 +15,8 @@ async function loadData() {
   const index = await get('data/areas.json');
   const areas = await Promise.all(index.areas.map(async a => ({ ...a, ...(await get('data/' + a.file)) })));
   const plan = await get('data/study-plan.json');
+  // why each wrong option is wrong: data/rationales/<area>.json, keyed by question id and option text
+  await Promise.all(areas.map(async a => { try { a.rationales = (await get(`data/rationales/${a.id}.json`)).rationales; } catch (e) { a.rationales = []; } }));
   let diagrams = [];
   try {
     const reg = await get('data/diagrams.json');
@@ -33,12 +35,13 @@ catch (e) {
 const art = window.MBLEX_ART;
 const live = x => x.status !== 'retired';
 const DG = {}; (DATA.diagrams || []).forEach(d => { DG[d.id] = d; });
+const RN = {}; DATA.areas.forEach(a => (a.rationales || []).forEach(r => { RN[r.id] = r.why || {}; }));
 const D = DATA.areas.slice().sort((a, b) => b.weight - a.weight || a.order - b.order).map(a => ({
   id: a.id, n: esc(a.name), s: esc(a.short), w: a.weight, c: esc(a.color),
   t: (a.topics || []).filter(live).map(x => ({ ...x, title: esc(x.title), body: (x.body || []).map(esc) })),
   f: a.facts.filter(live).map(x => esc(x.text)),
   k: a.flashcards.filter(live).map(x => ({ id: x.id, f: esc(x.front), b: esc(x.back), dg: x.diagram, hl: x.highlight })),
-  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight })),
+  q: a.questions.filter(live).map(x => ({ id: x.id, stem: esc(x.stem), options: x.options.map(esc), notes: x.options.map(o => RN[x.id]?.[o] ? esc(RN[x.id][o]) : ''), answer: x.answer, why: esc(x.explanation), dg: x.diagram, hl: x.highlight })),
   g: (DATA.diagrams || []).filter(d => d.area === a.id)
 }));
 const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
@@ -59,9 +62,17 @@ const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const 
 const svg = (d, cls) => `<svg viewBox="0 0 200 150" role="img" aria-label="${d.s} illustration"${cls ? ` class="${cls}"` : ''}>${art[d.id] ? art[d.id](d.c) : ''}</svg>`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-const mkQ = (d, q) => ({ d, id: q.id, text: q.stem, dg: q.dg, hl: q.hl, o: sh(q.options.map((t, i) => ({ t, ok: i === q.answer }))), why: q.why });
+const mkQ = (d, q) => ({ d, id: q.id, text: q.stem, dg: q.dg, hl: q.hl, o: sh(q.options.map((t, i) => ({ t, ok: i === q.answer, n: q.notes?.[i] || '' }))), why: q.why });
+// after answering: each option shows why it is right or wrong (rationale text is escaped at load)
+// a: chosen index, -1 not answered yet (options live), -2 not answered but show the key (answer review)
+const optsHTML = (q, a) => q.o.map((o, j) => `<button class="opt${a === -1 ? '' : o.ok ? ' right' : j === a ? ' wrong' : ''}" data-o="${j}"${a === -1 ? '' : ' disabled'}>${o.t}${a !== -1 && o.n && !o.ok ? `<span class="on"><b>${j === a ? 'Why this is wrong' : 'Why not'}:</b> ${o.n}</span>` : ''}</button>`).join('');
+// answer history for weak-area targeting and the readiness estimate (assets/js/study.js reads it)
+const SK = 'mblex-stats-v1';
+const stats = () => { let x; try { x = JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { x = {}; } x.q = x.q || {}; x.mocks = x.mocks || {}; return x; };
+const saveStats = x => { try { localStorage.setItem(SK, JSON.stringify(x)); } catch (e) {} };
+const logAnswer = (id, ok) => { const x = stats(), r = x.q[id] || { n: 0, r: 0 }; r.n++; if (ok) r.r++; r.ok = ok ? 1 : 0; r.t = Date.now(); x.q[id] = r; saveStats(x); };
 const missCount = d => d ? d.q.filter(q => S.miss[q.id]).length : Object.keys(S.miss).filter(id => byId[id]).length;
-const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); if (!T && !MQ) tview(); };
+const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); logAnswer(q.id, ok); document.dispatchEvent(new CustomEvent('mblex:answer')); if (!T && !MQ) tview(); };
 
 // diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
 // 'tap' (find it: "Tap the axilla" on the bare art), 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
@@ -262,7 +273,7 @@ const quizHTML = (qz, d) => {
   if (qz.i >= qz.qs.length) { const p = Math.round(qz.right / qz.qs.length * 100);
     return `<p class="q">You scored ${qz.right} of ${qz.qs.length} (${p}%).</p>${d && !qz.misses ? `<p class="mut">Best so far: ${S.best[d.id] ?? p}%</p>` : ''}<div class="row"><button class="btn pri" data-a="retry">Try again</button>${missCount(d) ? `<button class="btn" data-a="misses">Review misses (${missCount(d)})</button>` : ''}${d ? '<button class="btn" data-a="tocards">Review flashcards</button>' : ''}</div>`; }
   const q = qz.qs[qz.i], a = qz.ans;
-  return `<p class="mut">${qz.misses ? 'Reviewing misses · ' : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${a < 0 ? '' : o.ok ? ' right' : j === a ? ' wrong' : ''}" data-o="${j}"${a < 0 ? '' : ' disabled'}>${o.t}</button>`).join('')}</div>
+  return `<p class="mut">${qz.misses ? 'Reviewing misses · ' : ''}Question ${qz.i + 1} of ${qz.qs.length}${qz.misses ? ` · ${q.d.s}` : ''}</p>${q.dg ? fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, a)}</div>
   ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row"><span class="sp"></span><button class="btn pri" data-a="next">${qz.i + 1 < qz.qs.length ? 'Next question' : 'See score'}</button></div>`}`;
 };
 const newQuiz = (qs, misses) => ({ qs, misses, i: 0, right: 0, ans: -1 });
@@ -366,14 +377,17 @@ const tview = () => {
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
     el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>`; return; }
-  if (T.done) { const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
-    el.innerHTML = `<div class="test"><p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs.</p><div class="row"><button class="btn pri" data-a="reset">Done</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
+  if (T.done) { if (T.rev) { el.innerHTML = `<div class="test"><p class="q">Answer review</p><p class="mut">Every question from this test, with why each option is right or wrong.</p><ol class="rev">${T.qs.map((q, i) => `<li style="--c:${q.d.c}"><p class="mut">${q.d.s}${T.a[i] === undefined ? ' · not answered' : q.o[T.a[i]].ok ? ' · correct' : ' · missed'}</p>${q.dg ? fig(q.dg, 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, T.a[i] ?? -2)}</div><div class="why">${q.why}</div></li>`).join('')}</ol><div class="row"><button class="btn pri" data-a="revclose">Back to results</button></div></div>`; return; }
+    const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
+    el.innerHTML = `<div class="test"><p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs.${T.full ? ' This result feeds the readiness estimate under Today.' : ''}</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
   const q = T.qs[T.i], s = Math.max(0, T.end - Date.now()) / 1000 | 0;
   el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span><span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span></div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row"><span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
 };
-const finish = out => { clearInterval(tick); T.done = true; T.out = out; T.score = T.qs.reduce((s, q, i) => { const ok = T.a[i] !== undefined && q.o[T.a[i]].ok; if (T.a[i] !== undefined) record(q, ok); return s + (ok ? 1 : 0); }, 0); const t = today(); S.last = `${T.score}/${T.qs.length} on ${t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; save(); prog(); tview(); };
-const begin = qs => { T = { qs, i: 0, a: [], end: Date.now() + qs.length * PER * 1000 }; tick = setInterval(() => { const s = Math.max(0, T.end - Date.now()) / 1000 | 0; const m = $('tm'); if (m) m.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) finish(true); }, 1000); tview(); };
+const finish = out => { clearInterval(tick); T.done = true; T.out = out; T.score = T.qs.reduce((s, q, i) => { const ok = T.a[i] !== undefined && q.o[T.a[i]].ok; if (T.a[i] !== undefined) record(q, ok); return s + (ok ? 1 : 0); }, 0); const t = today();
+  if (T.full) { const x = stats(), a = {}; T.qs.forEach((q, i) => { const r = a[q.d.id] = a[q.d.id] || [0, 0]; r[1]++; if (T.a[i] !== undefined && q.o[T.a[i]].ok) r[0]++; }); x.mocks[Date.now()] = { s: T.score, n: T.qs.length, a, out: out ? 1 : 0 }; saveStats(x); }
+  document.dispatchEvent(new CustomEvent('mblex:progress')); S.last = `${T.score}/${T.qs.length} on ${t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; save(); prog(); tview(); };
+const begin = (qs, full) => { T = { qs, full, i: 0, a: [], end: Date.now() + qs.length * PER * 1000 }; tick = setInterval(() => { const s = Math.max(0, T.end - Date.now()) / 1000 | 0; const m = $('tm'); if (m) m.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; if (s <= 0) finish(true); }, 1000); tview(); };
 const startMisses = () => { MQ = newQuiz(sh(Object.keys(S.miss).filter(id => byId[id]).map(id => mkQ(...byId[id]))), true); tview(); };
 $('test').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
   if (MQ) {
@@ -383,7 +397,8 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
     if (a === 'mdone') { MQ = null; prog(); }
     tview(); return;
   }
-  if (a === 'start') { begin(weighted()); return; }
+  if (a === 'start') { begin(weighted(), true); return; }
+  if (a === 'review' || a === 'revclose') { T.rev = a === 'review'; tview(); $('test').scrollIntoView({ block: 'start' }); return; }
   if (a === 'startall') { begin(sh(D.flatMap(d => d.q.map(q => mkQ(d, q))))); return; }
   if (a === 'mreview') { T = null; startMisses(); return; }
   if (b.dataset.o !== undefined) { T.a[T.i] = +b.dataset.o; tview(); return; }
@@ -395,4 +410,7 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.map(p => { const now = t >= pd(p.start) && t <= pd(p.end); return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
 
 pick(0); prog(); tview(); plan();
+// a small API for assets/js/study.js (Today, spaced repetition, smart practice, day-by-day plan)
+window.MBLEX_APP = { D, S, save, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); if (tab === 'cards') panel(); } };
+document.dispatchEvent(new CustomEvent('mblex:ready'));
 })();

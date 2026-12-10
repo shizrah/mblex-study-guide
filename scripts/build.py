@@ -37,6 +37,8 @@ def main():
     areas = []
     for a in index["areas"]:
         body = json.loads((DATA / a["file"]).read_text(encoding="utf-8"))
+        rat = DATA / "rationales" / f"{a['id']}.json"  # why each wrong option is wrong, merged by question id
+        body["rationales"] = json.loads(rat.read_text(encoding="utf-8"))["rationales"] if rat.exists() else []
         areas.append({**a, **body})
     plan = json.loads((DATA / "study-plan.json").read_text(encoding="utf-8"))
     diagrams = []
@@ -54,6 +56,7 @@ def main():
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
     bodymap = (ROOT / "assets/js/bodymap.js").read_text(encoding="utf-8")
+    study = (ROOT / "assets/js/study.js").read_text(encoding="utf-8")
     sync_cfg = (ROOT / "assets/js/sync-config.js").read_text(encoding="utf-8")
     sync_js = (ROOT / "assets/js/sync.js").read_text(encoding="utf-8")
 
@@ -63,6 +66,7 @@ def main():
         '<script src="assets/js/art.js"></script>': f"<script>\n{art}</script>",
         '<script src="assets/js/app.js"></script>': f"<script>\n{app}</script>",
         '<script src="assets/js/bodymap.js"></script>': f"<script>\n{bodymap}</script>",
+        '<script src="assets/js/study.js"></script>': f"<script>\n{study}</script>",
         '<script src="assets/js/sync-config.js"></script>': f"<script>\n{sync_cfg}</script>",
         '<script src="assets/js/sync.js"></script>': f"<script>\n{sync_js}</script>",
     }

@@ -191,9 +191,44 @@ let syncOk = false;
     else syncOk = true;
     const mt = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { guide: { mt: { a: 40 }, best: { a: 60 } } }, { guide: { mt: { a: 30 }, best: { a: 80 } } }));
     if (mt.guide.mt.a !== 30 || mt.guide.best.a !== 80) { problems.push('sync: conflict rules wrong (match time should keep lower, best keep higher)'); syncOk = false; }
+    const sr = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { srs: { c: { x: { i: 30, e: 2.6, t: 1 } } } }, { srs: { c: { x: { i: 1, e: 1.9, t: 2 } } } }));
+    if (sr.srs.c.x.i !== 1 || sr.srs.c.x.e !== 1.9) { problems.push('sync: a flashcard schedule should come whole from the latest review'); syncOk = false; }
   }
   if (!auth) problems.push('sync: a Drive call went out without the access token');
   await ctx.close();
+}
+
+// Today: SM-2 flashcards, smart practice with option rationales, readiness, day-by-day plan and .ics
+let todayOk = false;
+{
+  const sm2 = await page.evaluate(() => { const f = window.MBLEX_STUDY.sm2, a = f(null, 4), b = f(a, 4), c = f(b, 4), d = f(c, 1); return [a.i, b.i, c.i, d.i, d.n, f(null, 1).e]; });
+  if (JSON.stringify(sm2) !== '[1,6,15,1,0,1.96]') problems.push(`today: SM-2 intervals wrong ${JSON.stringify(sm2)}`);
+  await page.click('#today [data-s="cards"]');
+  await page.click('#today .flip');
+  await page.click('#today [data-r="4"]');
+  const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}'));
+  if (Object.values(srs.c || {}).filter(r => r.t).length !== 1) problems.push('today: rating a card did not schedule it');
+  await a11y('today flashcards');
+  await page.click('#today [data-s="close"]');
+  await page.click('#today [data-s="sp"]:not([data-area])');
+  const nq = await page.$$eval('#today .td-work .opt', b => b.length);
+  if (nq < 3) problems.push('today: smart practice shows no question');
+  await page.click('#today .td-work .opt');
+  if (!(await page.$('#today .td-work .why'))) problems.push('today: answering smart practice shows no explanation');
+  await a11y('smart practice');
+  const st = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').q || {}).length);
+  if (st < 1) problems.push('today: answer not logged for readiness');
+  // a wrong answer with a rationale shows it: asmt-q001 has one in data/rationales/asmt.json
+  const why = await page.evaluate(() => { const A = window.MBLEX_APP, d = A.D.find(x => x.id === 'asmt'), q = d && d.q.find(x => x.id === 'asmt-q001'); if (!q) return 'skip';
+    const m = A.mkQ(d, q), j = m.o.findIndex(o => !o.ok && o.n); return j < 0 ? '' : A.optsHTML(m, j); });
+  if (why !== 'skip' && !/Why this is wrong/.test(why)) problems.push('rationales: wrong option shows no reason');
+  const plan = await page.evaluate(() => ({ n: document.querySelectorAll('#dayplan .dp > li').length, ics: window.MBLEX_STUDY.ics(), href: document.querySelector('#dayplan a[download]')?.getAttribute('href') || '' }));
+  if (plan.n < 10) problems.push(`plan: only ${plan.n} days listed`);
+  if (!/^BEGIN:VCALENDAR\r\n/.test(plan.ics) || !/SUMMARY:MBLEx exam day/.test(plan.ics) || (plan.ics.match(/BEGIN:VEVENT/g) || []).length < 10) problems.push('plan: .ics file malformed');
+  if (plan.ics.split('\r\n').some(l => l.length > 75)) problems.push('plan: .ics has unfolded long lines');
+  if (!plan.href.startsWith('blob:')) problems.push('plan: no .ics download link');
+  await a11y('day plan');
+  todayOk = !problems.some(p => /^(today|plan|rationales)/.test(p));
 }
 
 const start = await page.$('#test button');
@@ -206,4 +241,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, Drive sync ${syncOk ? 'merges' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);

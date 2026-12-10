@@ -153,6 +153,60 @@ def check_diagram_ref(where, item, diagrams):
         err(f"{where}: highlight '{hl}' is not a label in diagram '{ref}'")
 
 
+def check_rationales(index):
+    """data/rationales/<area>.json: why each wrong option is wrong, keyed by question id and option text.
+
+    They inherit the question's sources. A key that no longer matches an option (the option was
+    reworded) is an error, so a rationale can never sit beside the wrong option.
+    """
+    rdir = DATA / "rationales"
+    if not rdir.exists():
+        return
+    known = {a["id"] for a in index["areas"]}
+    for f in sorted(rdir.glob("*.json")):
+        rel = f.relative_to(ROOT)
+        if f.stem not in known:
+            err(f"{rel}: no area with id '{f.stem}'")
+            continue
+        r = load(f)
+        area = load(DATA / next(a["file"] for a in index["areas"] if a["id"] == f.stem))
+        if r is None or area is None:
+            continue
+        if set(r) - {"area", "rationales"} or r.get("area") != f.stem:
+            err(f"{rel}: expected keys 'area' (= '{f.stem}') and 'rationales'")
+        qs = {q["id"]: q for q in area.get("questions", [])}
+        seen = set()
+        for i, e in enumerate(r.get("rationales", [])):
+            qid = e.get("id", f"#{i}")
+            where = f"{rel} {qid}"
+            if set(e) - {"id", "why", "author", "reviewedBy"}:
+                err(f"{where}: unexpected keys {sorted(set(e) - {'id', 'why', 'author', 'reviewedBy'})}")
+            if qid in seen:
+                err(f"{where}: duplicate entry")
+            seen.add(qid)
+            q = qs.get(qid)
+            if not q:
+                err(f"{where}: no such question in {area.get('id')}")
+                continue
+            why = e.get("why")
+            if not isinstance(why, dict) or not why:
+                err(f"{where}: 'why' must map option text to a reason")
+                continue
+            opts = q.get("options", [])
+            correct = opts[q["answer"]] if isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(opts) else None
+            for opt, reason in why.items():
+                if opt not in opts:
+                    err(f"{where}: option '{opt}' not found (was the option reworded?)")
+                elif opt == correct:
+                    err(f"{where}: the correct option is explained by 'explanation', not here")
+                if not isinstance(reason, str) or not reason.strip():
+                    err(f"{where}: empty reason for '{opt}'")
+                elif re.search(r"<[a-zA-Z/!]", reason):
+                    err(f"{where}: plain text only, no markup")
+            if not e.get("author"):
+                err(f"{where}: author is required")
+
+
 def main():
     strict = "--strict" in sys.argv
     sources = load(DATA / "sources.json") or {"sources": []}
@@ -233,6 +287,8 @@ def main():
                 if key in seen_text:
                     warn(f"{where}: same text as {seen_text[key]}")
                 seen_text[key] = iid
+
+    check_rationales(index)
 
     plan = load(DATA / "study-plan.json")
     if plan:

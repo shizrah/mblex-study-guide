@@ -25,6 +25,12 @@
   <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"></div>
 </div></header>
 
+<section class="band alt" id="today-band"><div class="wrap">
+  <h2>Today</h2>
+  <p class="mut">Your daily stack: flashcards that are due (spaced repetition), practice aimed at your weakest areas, and how ready you look for the exam.</p>
+  <div id="today"><p class="mut">Loading…</p></div>
+</div></section>
+
 <section class="band"><div class="wrap main">
   <nav class="nav" id="nav" aria-label="Content areas"></nav>
   <div class="panel" id="panel"><p class="mut">Loading study content…</p></div>
@@ -44,8 +50,8 @@
 
 <section class="band alt"><div class="wrap two">
   <div>
-    <h2>Timed practice test</h2>
-    <p>A full exam drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. Missed questions are saved for review.</p>
+    <h2>Full mock exam</h2>
+    <p>100 questions in 110 minutes, drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. You get a report by content area, an answer review that explains every option, and an updated readiness estimate.</p>
     <div id="test"></div>
   </div>
   <div>
@@ -57,9 +63,10 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Study plan to April 2027</h2>
-  <p class="mut">About 6 to 8 hours a week. The current phase is highlighted.</p>
+  <h2>Study plan to your exam</h2>
+  <p class="mut">About 6 to 8 hours a week. The current phase is highlighted, and the day-by-day calendar below follows the exam date you set at the top.</p>
   <ol class="plan" id="plan"></ol>
+  <div id="dayplan"></div>
 </div></section>
 
 <footer class="band alt"><div class="wrap">
@@ -71,6 +78,7 @@
 <script src="assets/js/app.js"></script>
 <!-- build:atlas-data -->
 <script src="assets/js/atlas.js"></script>
+<script src="assets/js/study.js"></script>
 <script src="assets/js/bodymap.js"></script>
 <script src="assets/js/sync-config.js"></script>
 <script src="assets/js/sync.js"></script>
