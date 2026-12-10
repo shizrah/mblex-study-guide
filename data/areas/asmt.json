@@ -1114,7 +1114,7 @@
           "note": "Subjective Data; pain-scale example"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1135,7 +1135,7 @@
           "note": "Objective Data: visual and palpation assessments"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1157,7 +1157,7 @@
           "note": "postural abnormalities associated with UCS"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1183,7 +1183,7 @@
           "note": "5.02(1)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1204,7 +1204,7 @@
           "note": "Introduction: anterior pelvic tilt"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1229,7 +1229,7 @@
           "note": "5.03(4)(a)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1253,8 +1253,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q008",
@@ -1275,8 +1277,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q009",
@@ -1299,8 +1303,10 @@
           "note": "Client Assessment A-B"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q010",
@@ -1318,8 +1324,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q011",
@@ -1337,8 +1345,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q012",
@@ -1356,8 +1366,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q013",
@@ -1375,8 +1387,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q014",
@@ -1394,8 +1408,10 @@
           "id": "abmp-informed-consent"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q015",
@@ -1418,8 +1434,10 @@
           "note": "subsequent sessions record changes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q016",
@@ -1437,8 +1455,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q017",
@@ -1456,8 +1476,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q018",
@@ -1475,8 +1497,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q019",
@@ -1488,14 +1512,16 @@
         "Only the first session"
       ],
       "answer": 0,
-      "explanation": "Even wellness-focused sessions should be documented, with less detail if needed.",
+      "explanation": "ABMP advises documenting every session, even wellness-focused ones, with less detail if needed. Legal minimums vary by state.",
       "sources": [
         {
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q020",
@@ -1514,8 +1540,10 @@
           "note": "numeric rating scale"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q021",
@@ -1534,8 +1562,10 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q022",
@@ -1554,10 +1584,12 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "asmt-plumb",
-      "highlight": "Greater trochanter"
+      "highlight": "Greater trochanter",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q023",
@@ -1576,8 +1608,10 @@
           "note": "lateral plumb line"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q024",
@@ -1596,8 +1630,10 @@
           "note": "kyphosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q025",
@@ -1616,10 +1652,12 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "asmt-spine-curves",
-      "highlight": "Scoliosis"
+      "highlight": "Scoliosis",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q026",
@@ -1638,8 +1676,10 @@
           "note": "scoliosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q027",
@@ -1677,8 +1717,10 @@
           "id": "statpearls-kyphosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q029",
@@ -1696,8 +1738,10 @@
           "id": "statpearls-kyphosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q030",
@@ -1716,8 +1760,10 @@
           "note": "curves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q031",
@@ -1735,8 +1781,10 @@
           "id": "chang-2023-ucs-review"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q032",
@@ -1754,8 +1802,10 @@
           "id": "ghaffari-2026-lcs-rct"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q033",
@@ -1773,8 +1823,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q034",
@@ -1792,10 +1844,12 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "asmt-gait",
-      "highlight": "Toe-off"
+      "highlight": "Toe-off",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q035",
@@ -1813,8 +1867,10 @@
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q036",
@@ -1826,14 +1882,16 @@
         "Biceps femoris"
       ],
       "answer": 0,
-      "explanation": "This is Trendelenburg gait, usually from weak hip abductors on the stance side.",
+      "explanation": "This is Trendelenburg gait (\"sound side sags\"): weak hip abductors, mainly gluteus medius, on the stance leg let the pelvis drop on the swing side.",
       "sources": [
         {
           "id": "racgp-2021-gait"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q037",
@@ -1851,8 +1909,10 @@
           "id": "abmp-soap-charting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q038",
@@ -1875,8 +1935,10 @@
           "note": "local contraindications"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q039",
@@ -1895,8 +1957,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q040",
@@ -1915,8 +1979,10 @@
           "note": "passive, active, resisted"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "asmt-q041",
