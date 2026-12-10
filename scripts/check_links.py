@@ -37,6 +37,10 @@ TIMEOUT = 25
 NOT_FOUND = re.compile(r"<title>[^<]*(page not found|404|not found|no longer available)[^<]*</title>", re.I)
 CAPTCHA = re.compile(r"recaptcha|captcha|cf-challenge|challenge-platform|access denied|are you a robot", re.I)
 
+# Hosts that answer automated clients with a 404 even when the page exists (seen on GitHub runners).
+# A 404 from these is reported as "couldn't check", not broken. Confirm such links by hand.
+BOT_404_HOSTS = {"www.ftc.gov", "ftc.gov"}
+
 _host_locks = defaultdict(lambda: threading.Semaphore(2))
 
 
@@ -100,6 +104,8 @@ def check(src):
             return {**res, "result": "blocked", "detail": f"no response: {str(getattr(last, 'reason', last))[:80]}"}
         time.sleep(0.5)
     res["status"] = code
+    if code == 404 and host.lower() in BOT_404_HOSTS:
+        return {**res, "result": "blocked", "detail": "HTTP 404 (site hides pages from bots)"}
     if code in (404, 410):
         return {**res, "result": "broken", "detail": f"HTTP {code}", "final": final}
     if code in (401, 403, 429) or code >= 500:
