@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Ethics (`eth`) at target: 48 questions (+42), 50 flashcards (+40), 9 study-note topics (+8) and 4 new diagrams (professional boundaries, transference and countertransference, scope-of-practice decision flow, confidentiality). Covers boundaries, dual relationships, power differential, consent and draping, confidentiality and HIPAA, scope, reporting and business ethics. 2 new sources (HHS HIPAA covered entities, StatPearls medical ethics).
 - Assessment (`asmt`) at target: 51 questions (+43), 55 flashcards (+45), 9 study-note topics (+8) and 5 new diagrams (session flow, plumb line, spinal curves, gait cycle, active/passive/resisted ROM). Covers session organization, informed consent, intake and pain scales, SOAP goals, posture, spinal curves, gait, palpation, ROM and end feel, and clinical reasoning. 5 new sources (StatPearls vertebral column, kyphosis and pain assessment; Open RN musculoskeletal assessment; Physiopedia end feel).
 - Research agent now merges its own research PRs once the `validate` check passes, only when every change is under `research/`.
 - Research agent: `docs/research-agent.md` (the procedure a scheduled or on-demand Claude run follows), `scripts/research_queue.py` (ranks gaps: needs-source items, exam-facts recheck, stale sources, under-target topics) and `research/targets.json` (targets and topic list). The agent only writes research notes and opens PRs; it never edits `data/` or merges.

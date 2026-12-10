@@ -944,6 +944,22 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK556098/",
       "tier": "textbook",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "hhs-hipaa-covered-entities",
+      "title": "Covered Entities and Business Associates",
+      "publisher": "U.S. Department of Health and Human Services",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-medical-ethics",
+      "title": "Medical Ethics (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535361/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
     }
   ]
 }
