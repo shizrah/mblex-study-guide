@@ -18,6 +18,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 - OpenStax put on hold for agents (its pages now show CC BY-NC-SA and restrict AI use): no new reading or images until the licence is clarified; runbooks and `docs/sources-and-citations.md` point to StatPearls, NIH/CDC, Gray's Anatomy (PD) and Wikimedia PD/CC BY instead.
 
 ### Added
+- Illustrator: realistic redraws of range of motion (shaded arm on a table; the forearm bends and straightens in the active and passive panels, push arrows pulse in the resisted panel) and professional boundaries (a treatment-room scene with each boundary labelled where it applies). Labels unchanged.
 - Kinesiology to target: 8 new study-note topics (joints, contraction, muscle roles, shoulder, hip and thigh, leg and foot, trunk/neck/jaw, arm and forearm), flashcards 12 to 90, questions 10 to 36, all checked against 18 new StatPearls sources.
 - Realism pass, part 3: a posable, shaded side-view figure (`side_figure()` in `scripts/make_diagrams.py`) redraws the plumb-line posture (landmarks computed from the figure's joints), the gait cycle (a walking figure at each of the five events above the stance/swing bar) and body mechanics (bow stance with a draped table, horse stance from the front). All three are `"style": "realistic"`; reservations released.
 - Review: 39 assessment questions (asmt-q001 to q040, except q027) passed the checklist with a Perplexity cold-answer and source check and are now `reviewed`; q027 (swayback) flagged as ambiguous. Report in `research/reviews/2026-12-10-asmt.md`.
