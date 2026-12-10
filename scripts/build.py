@@ -54,6 +54,8 @@ def main():
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
     bodymap = (ROOT / "assets/js/bodymap.js").read_text(encoding="utf-8")
+    sync_cfg = (ROOT / "assets/js/sync-config.js").read_text(encoding="utf-8")
+    sync_js = (ROOT / "assets/js/sync.js").read_text(encoding="utf-8")
 
     replacements = {
         '<link rel="stylesheet" href="assets/css/styles.css">': f"<style>\n{css}</style>",
@@ -61,6 +63,8 @@ def main():
         '<script src="assets/js/art.js"></script>': f"<script>\n{art}</script>",
         '<script src="assets/js/app.js"></script>': f"<script>\n{app}</script>",
         '<script src="assets/js/bodymap.js"></script>': f"<script>\n{bodymap}</script>",
+        '<script src="assets/js/sync-config.js"></script>': f"<script>\n{sync_cfg}</script>",
+        '<script src="assets/js/sync.js"></script>': f"<script>\n{sync_js}</script>",
     }
     for old, new in replacements.items():
         if old not in html:

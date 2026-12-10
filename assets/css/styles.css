@@ -183,3 +183,9 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 @media(max-width:860px){.bm{grid-template-columns:minmax(0,1fr)}.bm-info{position:static;max-height:none}}
 @media(max-width:480px){.bm-figs{gap:6px}.bm-figs .dg{padding:46px 4px 6px}.bm-figs .dg figcaption{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.bm-r polygon{transition:fill .2s ease,stroke .2s ease}.bm-s{transition:fill .2s ease}}
+/* Google Drive sync panel */
+.sync{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sync p{margin:0 0 6px}
+.sync .row{margin-top:8px}
+.sync .btn:disabled{opacity:.6;cursor:default}
+.sync-msg:empty{display:none}
