@@ -38,9 +38,11 @@ See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 |---|---|---|
 | Official | fsmtb.org (handbook, exam content, Model Practice Act), state massage board sites | Exam facts (required), laws and scope |
 | Professional and government | AMTA, ABMP, NCBTMB, CDC, NIH (MedlinePlus, NCCIH, NIAMS, NHLBI, NIDDK), NCBI Bookshelf / StatPearls, PubMed abstracts | Clinical, safety, ethics, benefits |
-| Open textbooks | OpenStax Anatomy and Physiology 2e (CC BY 4.0), Open RN | Anatomy, physiology, kinesiology |
-| Open images | OpenStax A&P 2e figures (CC BY 4.0), Gray's Anatomy 1918 plates (public domain), Servier Medical Art (CC BY 4.0), other Wikimedia Commons files marked public domain, CC0 or CC BY (record author, licence and file page) | Realistic diagrams with our own labels, or references for tracing |
+| Open textbooks | Open RN; StatPearls and NCBI Bookshelf (see professional row). OpenStax is on hold, see below | Anatomy, physiology, kinesiology |
+| Open images | Gray's Anatomy 1918 plates (public domain), Servier Medical Art (CC BY 4.0), other Wikimedia Commons files marked public domain, CC0 or CC BY (record author, licence and file page) | Realistic diagrams with our own labels, or references for tracing |
 | Leads only | Prep company blogs, YouTube, forums | Finding primary sources; never cited alone |
 | Never | Paywalled textbook text, third-party question banks, "recalled" MBLEx questions, Quizlet sets | Not used at all |
+
+> **OpenStax is on hold** (2026-12-10): its pages now show CC BY-NC-SA and restrict feeding content into AI tools without permission. Until the owner confirms the licence, don't read OpenStax pages for new content and don't use OpenStax images. Existing citations stay as they are.
 
 Search with the Perplexity connector (`perplexity_search` with domain filters works best), read pages with `perplexity_context` or a direct fetch, and use web search as a fallback.
