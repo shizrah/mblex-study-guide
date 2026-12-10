@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Research agent: `docs/research-agent.md` (the procedure a scheduled or on-demand Claude run follows), `scripts/research_queue.py` (ranks gaps: needs-source items, exam-facts recheck, stale sources, under-target topics) and `research/targets.json` (targets and topic list). The agent only writes research notes and opens PRs; it never edits `data/` or merges.
+
 ### Changed
 - Sourced all 25 Professional practice (`prac`) items: 16 new sources (CDC, IRS, SBA, AMTA, ABMP, Open RN, NCBI Bookshelf). Draping question now keys "genitals"; table height follows AMTA; disinfection wording follows CDC. Research note: `research/prac/2026-12-10-source-check.md`.
 - Sourced all 26 Pathology (`path`) items: 21 new sources (MedlinePlus, NHLBI, NIAMS, NIDDK, StatPearls, AMTA, ABMP, peer-reviewed reviews). Endangerment sites now framed as "broad, light pressure" rather than no-go; pregnancy positioning uses the 20-week threshold; corticosteroid card no longer claims fragile bones. Research note: `research/path/2026-12-10-source-check.md`.
