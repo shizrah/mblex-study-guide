@@ -1,16 +1,16 @@
 # The agent team
 
-Six agents keep the study guide growing. Each one is a Claude run that follows its own runbook in this folder, does one small job, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks) or on demand ("run the reviewer agent").
+Six agents keep the study guide growing. Each one is a Claude run that follows its own runbook in this folder, does one small job, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks, staggered two hours apart so the writer follows the researcher) or on demand ("run the reviewer agent").
 
 There is no separate software. An agent is Claude plus a runbook plus tools (Perplexity, web fetch, git, GitHub, a headless browser). Change an agent's behaviour by editing its runbook; every run reads it fresh from `main`.
 
 | Agent | Runbook | Does each run | Writes | Default schedule (UTC) |
 |---|---|---|---|---|
-| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon, Wed, Fri 03:38 |
-| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue, Thu, Sat 03:44 |
-| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | Wed 03:47 |
-| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Mon, Thu, Sat 03:41 |
-| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | Fri 03:52 |
+| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | every 12 h: 00:08, 12:08 |
+| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | every 12 h: 02:14, 14:14 |
+| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | every 12 h: 04:17, 16:17 |
+| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | every 12 h: 06:23, 18:23 |
+| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | every 12 h: 08:29, 20:29 |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 
 See what each agent would pick next: `python3 scripts/agent_queue.py status`.
