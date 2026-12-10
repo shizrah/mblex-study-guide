@@ -125,8 +125,12 @@
           "note": "Other Issues: curves"
         },
         {
-          "id": "statpearls-kyphosis",
-          "note": "definition; postural vs structural"
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Introduction, Pathophysiology: sagittal-plane curve; postural kyphosis is reversible"
+        },
+        {
+          "id": "statpearls-scheuermann",
+          "note": "History and Physical: structural kyphosis stays rigid lying prone or supine"
         },
         {
           "id": "openrn-nursing-skills-msk",
@@ -768,7 +772,8 @@
           "note": "kyphosis"
         },
         {
-          "id": "statpearls-kyphosis"
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Introduction: kyphosis is a sagittal-plane curve"
         }
       ],
       "status": "draft",
@@ -810,7 +815,8 @@
       "back": "Kyphosis: sagittal. Scoliosis: frontal",
       "sources": [
         {
-          "id": "statpearls-kyphosis"
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Introduction: kyphosis sagittal, scoliosis coronal (frontal)"
         }
       ],
       "status": "draft",
@@ -822,7 +828,12 @@
       "back": "Postural is flexible and straightens lying supine; structural stays rigid",
       "sources": [
         {
-          "id": "statpearls-kyphosis"
+          "id": "statpearls-scheuermann",
+          "note": "Introduction, History and Physical: rigid vs flexible postural kyphosis"
+        },
+        {
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Etiology: functional curves are reversible"
         }
       ],
       "status": "draft",
@@ -1714,7 +1725,8 @@
       "explanation": "Kyphosis and lordosis are sagittal-plane curves; scoliosis is a frontal-plane curve.",
       "sources": [
         {
-          "id": "statpearls-kyphosis"
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Introduction: kyphosis sagittal, scoliosis coronal (frontal)"
         }
       ],
       "status": "reviewed",
@@ -1735,7 +1747,12 @@
       "explanation": "A postural kyphosis is flexible and straightens lying down; a structural one stays rigid.",
       "sources": [
         {
-          "id": "statpearls-kyphosis"
+          "id": "statpearls-scheuermann",
+          "note": "History and Physical: structural curve does not resolve lying supine"
+        },
+        {
+          "id": "statpearls-kyphoscoliosis",
+          "note": "Etiology: postural curves are reversible"
         }
       ],
       "status": "reviewed",

@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Freshness check 2026-12-10: the archived StatPearls Kyphosis chapter is replaced in six assessment items (asmt-t05, c030, c033, c034, q028, q029) by current StatPearls Kyphoscoliosis and Scheuermann Disease chapters (citations only, wording unchanged). FSMTB exam facts unchanged.
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added
