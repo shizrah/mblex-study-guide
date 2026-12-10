@@ -28,9 +28,12 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 | `data/schema/area.schema.json` | JSON Schema for area files | When the data shape changes |
 | `research/` | Research notes (mostly from Perplexity) waiting to become content | Researchers |
 | `docs/` | Study guide export, workflow, review checklist, citation rules | As needed |
+| `docs/agents/`, `docs/research-agent.md` | Runbooks for the six scheduled agents, shared rules, visual and app backlogs | Owner; agents tick backlogs |
 | `index.html`, `assets/` | The app (HTML, CSS, vanilla JS, SVG art) | Builders |
 | `scripts/validate.py` | Content checks (stdlib Python) | Builders |
 | `scripts/build.py` | Bundles everything into `dist/mblex-study-guide.html` | Builders |
+| `scripts/agent_queue.py`, `scripts/research_queue.py` | Pick each agent's next job (read-only) | Builders |
+| `scripts/smoke_test.mjs` | Headless-browser check of the built page (`node scripts/smoke_test.mjs`) | Builders |
 
 Area ids: `asmt` assessment 17%, `eth` ethics 16%, `ben` benefits & effects 15%, `prac` professional practice 15%, `path` pathology 14%, `kin` kinesiology 12%, `ap` anatomy & physiology 11%.
 

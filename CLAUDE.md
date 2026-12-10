@@ -19,6 +19,8 @@ Claude is the **builder and editor**: turning research notes into valid JSON con
 python3 scripts/validate.py           # must print OK
 python3 scripts/validate.py --strict  # also fails on warnings (use before tagging a release)
 python3 scripts/build.py              # writes dist/mblex-study-guide.html
+node scripts/smoke_test.mjs           # headless check of the built page (Playwright)
+python3 scripts/agent_queue.py status # what each agent would do next (docs/agents/)
 python3 -m http.server 8000           # then open http://localhost:8000
 ```
 
