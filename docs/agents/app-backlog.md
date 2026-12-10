@@ -2,6 +2,9 @@
 
 The builder agent (`docs/agents/builder.md`) takes the first unchecked item, builds it, and ticks it in the same PR. Add, remove or reorder items freely. Keep each item small enough for one PR.
 
+- [ ] Zoom and pan for diagrams (pinch, scroll wheel, buttons, keyboard), so detailed realistic art is readable on phones.
+- [ ] Tap-a-structure quiz: "Tap the supraspinatus" on a realistic diagram, with hit areas that follow the structure's outline and the right answer outlined afterwards.
+- [ ] Interactive body map: a realistic front and back figure (from the illustrator's realistic diagrams) where tapping a region shows its muscles, endangerment sites and related flashcards.
 - [ ] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
 - [ ] Drag-and-drop label quiz: drag each label name onto its marker on a diagram; keyboard alternative (select label, then select marker).
 - [ ] Spaced repetition for flashcards (Leitner boxes 1 to 5, due dates in localStorage, a "Due today" count per area).

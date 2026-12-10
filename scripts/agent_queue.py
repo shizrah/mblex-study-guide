@@ -57,13 +57,22 @@ def reviewer(skip):
     return best
 
 
+# Anatomy-heavy areas first: realism matters most where the picture is the body.
+REALISM_ORDER = ["ap", "kin", "path", "ben", "asmt", "prac", "eth"]
+
+
 def illustrator(skip):
-    """Backlog diagrams not yet in data/diagrams.json, in backlog order."""
-    have = {d["id"] for d in rq.load(DATA / "diagrams.json").get("diagrams", [])}
-    titles = {d.get("title", "").lower() for d in rq.load(DATA / "diagrams.json").get("diagrams", [])}
-    items = rq.load(AGENTS / "visual-backlog.json")["items"]
-    return [i for i in items if i["id"] not in have and i["title"].lower() not in titles
-            and i["area"] not in skip]
+    """Realism upgrades of existing diagrams first, then new backlog diagrams."""
+    reg = rq.load(DATA / "diagrams.json").get("diagrams", [])
+    upgrades = sorted(
+        ({"kind": "upgrade", "id": d["id"], "area": d["area"], "title": d["title"]}
+         for d in reg if d.get("style") != "realistic" and d["area"] not in skip),
+        key=lambda d: REALISM_ORDER.index(d["area"]) if d["area"] in REALISM_ORDER else 99)
+    have = {d["id"] for d in reg}
+    titles = {d.get("title", "").lower() for d in reg}
+    new = [{"kind": "new", **i} for i in rq.load(AGENTS / "visual-backlog.json")["items"]
+           if i["id"] not in have and i["title"].lower() not in titles and i["area"] not in skip]
+    return upgrades + new
 
 
 def builder(_skip):
@@ -97,6 +106,8 @@ def summary(name, res):
         label = first
     else:
         label = first.get("path") or first.get("title") or first.get("topic")
+        if first.get("kind") in ("upgrade", "new"):
+            label = f"{first['kind']} {label}"
         label = f"{first.get('area', '')} {label}".strip()
     return f"{len(res)} waiting; next: {label}"
 

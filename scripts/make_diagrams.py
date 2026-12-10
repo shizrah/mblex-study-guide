@@ -391,6 +391,16 @@ b.append(lbl("Records: store securely; NCBTMB says keep at least 4 years, then d
 b.append(lbl("HIPAA applies only to covered entities, such as providers who bill health plans electronically", 20, 320, anchor="start", size=13))
 D["eth-confidentiality"] = svg(800, 340, "\n".join(b), "Confidentiality and its exceptions")
 
+# Diagrams the illustrator agent has redrawn in a realistic style are maintained
+# by hand (see docs/agents/illustrator.md); never overwrite them from here.
+import json
+_reg = Path(__file__).resolve().parent.parent / "data" / "diagrams.json"
+KEEP = {d["id"] for d in json.loads(_reg.read_text(encoding="utf-8"))["diagrams"]
+        if d.get("style") == "realistic"} if _reg.exists() else set()
+written = 0
 for k, v in D.items():
+    if k in KEEP:
+        continue
     (OUT / f"{k}.svg").write_text(v, encoding="utf-8")
-print("wrote", len(D))
+    written += 1
+print("wrote", written, "skipped (realistic, hand-maintained):", len(KEEP & set(D)))

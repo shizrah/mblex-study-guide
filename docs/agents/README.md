@@ -9,7 +9,7 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 | Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon 03:38 |
 | Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue 03:44 |
 | Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | Wed 03:47 |
-| Illustrator | [`illustrator.md`](illustrator.md) | Draws one diagram (often animated) from the visual backlog | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Thu 03:41 |
+| Illustrator | [`illustrator.md`](illustrator.md) | Redraws one existing diagram realistically, or draws one new realistic (often animated) diagram | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Thu 03:41 |
 | Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | Fri 03:52 |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 
@@ -33,7 +33,7 @@ See what each agent would pick next: `python3 scripts/agent_queue.py status`.
 | Official | fsmtb.org (handbook, exam content, Model Practice Act), state massage board sites | Exam facts (required), laws and scope |
 | Professional and government | AMTA, ABMP, NCBTMB, CDC, NIH (MedlinePlus, NCCIH, NIAMS, NHLBI, NIDDK), NCBI Bookshelf / StatPearls, PubMed abstracts | Clinical, safety, ethics, benefits |
 | Open textbooks | OpenStax Anatomy and Physiology 2e (CC BY 4.0), Open RN | Anatomy, physiology, kinesiology |
-| Open images | Wikimedia Commons files marked public domain, CC0, CC BY or CC BY-SA (record author, licence and file page) | Reference for original drawings, or a credited image |
+| Open images | OpenStax A&P 2e figures (CC BY 4.0), Gray's Anatomy 1918 plates (public domain), Servier Medical Art (CC BY 4.0), other Wikimedia Commons files marked public domain, CC0 or CC BY (record author, licence and file page) | Realistic diagrams with our own labels, or references for tracing |
 | Leads only | Prep company blogs, YouTube, forums | Finding primary sources; never cited alone |
 | Never | Paywalled textbook text, third-party question banks, "recalled" MBLEx questions, Quizlet sets | Not used at all |
 
