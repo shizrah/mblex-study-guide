@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 515" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Plumb line landmarks, side view</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="640" height="515" fill="#fff"/>
+<ellipse cx="200" cy="60" rx="24" ry="28" fill="#ead7c5"/>
+<path d="M188,84 L206,84 L210,104 L184,104 Z" fill="#ead7c5"/>
+<path d="M180,100 Q214,96 222,120 Q228,170 214,206 Q206,232 214,256 L178,262 Q172,232 178,206 Q170,160 180,100 Z" fill="#ead7c5"/>
+<polyline points="196,116 198,190 204,252" fill="none" stroke="#dcc6b2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="196,250 200,350 194,438" fill="none" stroke="#ead7c5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180,440 L232,440 Q240,452 230,456 L180,456 Z" fill="#ead7c5"/>
+<line x1="194" y1="20" x2="194" y2="470" stroke="#2b59c3" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M188,470 L200,470 L194,482 Z" fill="#2b59c3"/>
+<circle cx="194" cy="62" r="4" fill="#2b59c3"/>
+<g class="lbl" data-label="Earlobe"><line x1="196" y1="62" x2="330" y2="62" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="62" r="6"/><text x="340" y="66" text-anchor="start" font-size="13">Earlobe</text></g>
+<circle cx="194" cy="118" r="4" fill="#2b59c3"/>
+<g class="lbl" data-label="Shoulder joint"><line x1="196" y1="118" x2="330" y2="118" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="118" r="6"/><text x="340" y="122" text-anchor="start" font-size="13">Shoulder joint</text></g>
+<circle cx="194" cy="252" r="4" fill="#2b59c3"/>
+<g class="lbl" data-label="Greater trochanter"><line x1="196" y1="252" x2="330" y2="252" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="252" r="6"/><text x="340" y="256" text-anchor="start" font-size="13">Greater trochanter</text></g>
+<circle cx="194" cy="350" r="4" fill="#2b59c3"/>
+<g class="lbl" data-label="Slightly in front of the knee joint"><line x1="196" y1="350" x2="330" y2="350" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="350" r="6"/><text x="340" y="354" text-anchor="start" font-size="13">Slightly in front of the knee joint</text></g>
+<circle cx="194" cy="436" r="4" fill="#2b59c3"/>
+<g class="lbl" data-label="Slightly in front of the lateral malleolus"><line x1="196" y1="436" x2="330" y2="436" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="436" r="6"/><text x="340" y="440" text-anchor="start" font-size="13">Slightly in front of the lateral malleolus</text></g>
+<text x="20" y="500" text-anchor="start" font-size="12" font-weight="400" fill="#555">Side view of ideal standing posture: the plumb line falls through these landmarks.</text>
+</svg>

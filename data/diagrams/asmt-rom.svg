@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 305" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Active, passive and resisted range of motion</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="790" height="305" fill="#fff"/>
+<rect x="15" y="15" width="240" height="250" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>
+<line x1="85" y1="105" x2="85" y2="175" stroke="#ead7c5" stroke-width="16" stroke-linecap="round"/>
+<line x1="85" y1="175" x2="155" y2="125" stroke="#ead7c5" stroke-width="14" stroke-linecap="round"/>
+<circle cx="85" cy="175" r="8" fill="#c9b29d"/>
+<g class="ac"><path d="M144.1,164.6 L143.4,161.4 L142.6,158.2 L141.6,155.1 L140.4,152.0 L139.1,149.1 L137.6,146.1 L136.0,143.3 L134.1,140.6 L132.2,138.0 L130.1,135.4 L127.9,133.0 L125.5,130.8 L123.1,128.6 L120.5,126.6 L117.8,124.8 L115.0,123.0" fill="none" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M115.0,123.0 L124.9,124.0 L120.4,131.5 Z"/></g>
+<g class="lbl" data-label="Active"><circle class="dot" cx="35" cy="40" r="6"/><text x="45" y="44" text-anchor="start" font-size="16">Active</text><text class="sub" x="45" y="66" text-anchor="start" font-size="12" font-weight="400" fill="#555">Client moves the joint alone</text></g>
+<text x="35" y="205" text-anchor="start" font-size="12" font-weight="400" fill="#555">Shows functional range</text>
+<text x="35" y="223" text-anchor="start" font-size="12" font-weight="400" fill="#555">(what the client can do)</text>
+<rect x="270" y="15" width="240" height="250" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>
+<line x1="340" y1="105" x2="340" y2="175" stroke="#ead7c5" stroke-width="16" stroke-linecap="round"/>
+<line x1="340" y1="175" x2="410" y2="125" stroke="#ead7c5" stroke-width="14" stroke-linecap="round"/>
+<circle cx="340" cy="175" r="8" fill="#c9b29d"/>
+<path d="M400,105 q22,-6 30,14 l0,26 q-8,10 -26,4 z" fill="#8fb3c9"/>
+<g class="ac"><path d="M399.1,164.6 L398.4,161.4 L397.6,158.2 L396.6,155.1 L395.4,152.0 L394.1,149.1 L392.6,146.1 L391.0,143.3 L389.1,140.6 L387.2,138.0 L385.1,135.4 L382.9,133.0 L380.5,130.8 L378.1,128.6 L375.5,126.6 L372.8,124.8 L370.0,123.0" fill="none" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M370.0,123.0 L379.9,124.0 L375.4,131.5 Z"/></g>
+<g class="lbl" data-label="Passive"><circle class="dot" cx="290" cy="40" r="6"/><text x="300" y="44" text-anchor="start" font-size="16">Passive</text><text class="sub" x="300" y="66" text-anchor="start" font-size="12" font-weight="400" fill="#555">Therapist moves it; client relaxed</text></g>
+<text x="290" y="205" text-anchor="start" font-size="12" font-weight="400" fill="#555">Shows inert tissue</text>
+<text x="290" y="223" text-anchor="start" font-size="12" font-weight="400" fill="#555">(ligament, capsule) and end feel</text>
+<rect x="525" y="15" width="240" height="250" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>
+<line x1="595" y1="105" x2="595" y2="175" stroke="#ead7c5" stroke-width="16" stroke-linecap="round"/>
+<line x1="595" y1="175" x2="665" y2="125" stroke="#ead7c5" stroke-width="14" stroke-linecap="round"/>
+<circle cx="595" cy="175" r="8" fill="#c9b29d"/>
+<path d="M663,89 q22,-6 30,14 l0,26 q-8,10 -26,4 z" fill="#8fb3c9"/>
+<g class="ac"><line x1="635" y1="155" x2="657" y2="131" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M657.0,131.0 L654.1,140.6 L647.7,134.7 Z"/></g><g class="ac"><line x1="707" y1="83" x2="687" y2="105" stroke-width="3" stroke-linecap="round"/><path class="hd" d="M687.0,105.0 L689.8,95.4 L696.3,101.3 Z"/></g>
+<g class="lbl" data-label="Resisted"><circle class="dot" cx="545" cy="40" r="6"/><text x="555" y="44" text-anchor="start" font-size="16">Resisted</text><text class="sub" x="555" y="66" text-anchor="start" font-size="12" font-weight="400" fill="#555">Client pushes; therapist holds still</text></g>
+<text x="545" y="205" text-anchor="start" font-size="12" font-weight="400" fill="#555">Shows contractile tissue</text>
+<text x="545" y="223" text-anchor="start" font-size="12" font-weight="400" fill="#555">(muscle, tendon) and strength</text>
+<text x="15" y="290" text-anchor="start" font-size="12" font-weight="400" fill="#555">Blue hand = the therapist. If a movement reproduces the client's pain, the tissues it loads are likely involved.</text>
+</svg>

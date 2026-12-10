@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 285" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>The gait cycle</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="800" height="285" fill="#fff"/>
+<g transform="translate(25,0)"><rect x="30" y="80" width="420" height="40" rx="6" class="acf" fill-opacity=".85"/>
+<rect x="450" y="80" width="280" height="40" rx="6" fill="#c9b29d"/>
+<g class="lbl" data-label="Stance phase (about 60%): foot on the ground"><circle class="dot" cx="30" cy="50" r="6"/><text x="40" y="54" text-anchor="start" font-size="14">Stance phase (about 60%): foot on the ground</text></g>
+<g class="lbl" data-label="Swing phase (about 40%): foot moving forward"><circle class="dot" cx="450" cy="50" r="6"/><text x="460" y="54" text-anchor="start" font-size="14">Swing phase (about 40%): foot moving forward</text></g>
+<line x1="30" y1="120" x2="30" y2="152" stroke="#555"/>
+<g class="lbl" data-label="Heel strike"><circle class="dot" cx="30" cy="160" r="6"/><text x="30" y="184" text-anchor="middle" font-size="13">Heel strike</text></g>
+<line x1="150" y1="120" x2="150" y2="192" stroke="#555"/>
+<g class="lbl" data-label="Foot flat"><circle class="dot" cx="150" cy="200" r="6"/><text x="150" y="224" text-anchor="middle" font-size="13">Foot flat</text></g>
+<line x1="270" y1="120" x2="270" y2="152" stroke="#555"/>
+<g class="lbl" data-label="Midstance"><circle class="dot" cx="270" cy="160" r="6"/><text x="270" y="184" text-anchor="middle" font-size="13">Midstance</text></g>
+<line x1="450" y1="120" x2="450" y2="192" stroke="#555"/>
+<g class="lbl" data-label="Toe-off"><circle class="dot" cx="450" cy="200" r="6"/><text x="450" y="224" text-anchor="middle" font-size="13">Toe-off</text></g>
+<line x1="590" y1="120" x2="590" y2="152" stroke="#555"/>
+<g class="lbl" data-label="Mid-swing"><circle class="dot" cx="590" cy="160" r="6"/><text x="590" y="184" text-anchor="middle" font-size="13">Mid-swing</text></g>
+<text x="30" y="250" text-anchor="start" font-size="12" font-weight="400" fill="#555">Observe from the front, back and side. Antalgic gait (a limp) shortens stance on the painful side.</text>
+<text x="30" y="270" text-anchor="start" font-size="12" font-weight="400" fill="#555">Trendelenburg gait: the pelvis drops on the swing side, usually from weak hip abductors (gluteus medius).</text></g>
+</svg>

@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Assessment (`asmt`) at target: 51 questions (+43), 55 flashcards (+45), 9 study-note topics (+8) and 5 new diagrams (session flow, plumb line, spinal curves, gait cycle, active/passive/resisted ROM). Covers session organization, informed consent, intake and pain scales, SOAP goals, posture, spinal curves, gait, palpation, ROM and end feel, and clinical reasoning. 5 new sources (StatPearls vertebral column, kyphosis and pain assessment; Open RN musculoskeletal assessment; Physiopedia end feel).
 - Expansion plan (`docs/expansion-plan.md`): targets of 300 questions, 450 flashcards and 36 diagrams, scaled by exam weight, delivered in five batches.
 - Study notes tab: per-area topics (`topics` in area files) with an embedded diagram each; key facts now sit under the notes.
 - Diagrams tab with a label quiz (labels hidden, tap a marker to reveal; show/hide all). Seven original SVG diagrams: directional terms, body planes, movement terms, endangerment sites, SOAP notes, Swedish strokes, body mechanics (`data/diagrams/`, `data/diagrams.json`, `scripts/make_diagrams.py`).

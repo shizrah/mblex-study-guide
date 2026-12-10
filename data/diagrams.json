@@ -112,6 +112,92 @@
           "note": "lunge and squat stances"
         }
       ]
+    },
+    {
+      "id": "asmt-session-flow",
+      "area": "asmt",
+      "title": "How a massage session is organized",
+      "file": "diagrams/asmt-session-flow.svg",
+      "alt": "Six boxes in a loop: intake and health history, informed consent, assessment, treatment, reassessment, document and plan.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "obtaining consent; sample form session description"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "subsequent sessions record changes"
+        },
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Client Assessment A-G"
+        }
+      ]
+    },
+    {
+      "id": "asmt-plumb",
+      "area": "asmt",
+      "title": "Plumb line landmarks, side view",
+      "file": "diagrams/asmt-plumb.svg",
+      "alt": "Side view of a standing figure with a vertical plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral-view plumb line"
+        }
+      ]
+    },
+    {
+      "id": "asmt-spine-curves",
+      "area": "asmt",
+      "title": "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis",
+      "file": "diagrams/asmt-spine-curves.svg",
+      "alt": "Four spines: a normal S-shaped side view, an exaggerated thoracic curve, an exaggerated lumbar curve, and a back view with a sideways curve.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "normal curves; kyphosis, lordosis, scoliosis"
+        },
+        {
+          "id": "statpearls-kyphosis",
+          "note": "sagittal vs frontal plane"
+        }
+      ]
+    },
+    {
+      "id": "asmt-gait",
+      "area": "asmt",
+      "title": "The gait cycle",
+      "file": "diagrams/asmt-gait.svg",
+      "alt": "A bar split into stance phase, about 60 percent, and swing phase, about 40 percent, with heel strike, foot flat, midstance, toe-off and mid-swing marked.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "racgp-2021-gait",
+          "note": "stance and swing phases; antalgic and Trendelenburg gait"
+        }
+      ]
+    },
+    {
+      "id": "asmt-rom",
+      "area": "asmt",
+      "title": "Active, passive and resisted range of motion",
+      "file": "diagrams/asmt-rom.svg",
+      "alt": "Three panels: the client moving a joint alone, the therapist moving it while the client relaxes, and the client pushing against the therapist's still hand.",
+      "credit": "Original drawing for this project (MIT)",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        },
+        {
+          "id": "abmp-assessment-biomechanics-2019",
+          "note": "movement reproducing pain"
+        }
+      ]
     }
   ]
 }

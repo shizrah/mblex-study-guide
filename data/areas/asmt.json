@@ -22,6 +22,224 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "asmt-t02",
+      "title": "Organizing a session",
+      "diagram": "asmt-session-flow",
+      "body": [
+        "A session runs in order: intake and health history, informed consent, assessment, treatment, reassessment, then documentation and a plan.",
+        "Review the intake form with the client in private and discuss their goals before any touch.",
+        "Informed consent means the client understands the plan, its benefits, limits and risks, and agrees to it voluntarily. A parent or legal guardian consents for a minor.",
+        "The client may end the session at any time. Stop and check in whenever they ask.",
+        "At every return visit, ask what changed since last time and update the health history."
+      ],
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "obtaining consent; client rights; sample form"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "subsequent sessions record changes"
+        },
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Client Assessment A"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t03",
+      "title": "Intake: interview and health history",
+      "body": [
+        "The health history form and verbal interview gather conditions, medications, injuries, surgeries, symptoms and the client's goals.",
+        "For each symptom, ask about location, onset, duration, frequency and intensity. Record pain on a 0 to 10 scale, where 0 is no pain and 10 is the worst pain imaginable.",
+        "Ask how the problem limits daily activities such as sleeping, working, cooking or exercise. These functional limitations make good goals.",
+        "If you're unsure massage is safe, you can ask for a note from the client's physician. Massage therapists do not diagnose."
+      ],
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Subjective data: health history, symptoms, functional limitations"
+        },
+        {
+          "id": "statpearls-pain-assessment",
+          "note": "numeric rating scale"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form: physician note; therapists do not diagnose"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t04",
+      "title": "Postural assessment: the plumb line",
+      "diagram": "asmt-plumb",
+      "body": [
+        "Observe the client standing, from the front, back and side, looking for asymmetry such as uneven shoulders or hips.",
+        "From the side, an ideal plumb line falls through the earlobe, shoulder joint and greater trochanter, slightly in front of the knee joint and slightly in front of the lateral malleolus.",
+        "Upper crossed pattern: forward head and rounded shoulders, with tight pectorals, upper trapezius and levator scapulae, and weak deep neck flexors, lower trapezius and rhomboids.",
+        "Lower crossed pattern: anterior pelvic tilt, with tight hip flexors and lumbar erectors, and weak abdominals and gluteals."
+      ],
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        },
+        {
+          "id": "openrn-nursing-skills-msk",
+          "note": "inspection for postural abnormalities"
+        },
+        {
+          "id": "chang-2023-ucs-review",
+          "note": "upper crossed"
+        },
+        {
+          "id": "ghaffari-2026-lcs-rct",
+          "note": "lower crossed"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t05",
+      "title": "Spinal curves",
+      "diagram": "asmt-spine-curves",
+      "body": [
+        "A healthy adult spine has gentle curves: cervical lordosis, thoracic kyphosis and lumbar lordosis.",
+        "Hyperkyphosis is an increased forward rounding of the thoracic spine (seen in the sagittal plane). It is linked with poor posture and osteoporosis, especially in older adults.",
+        "A postural kyphosis is flexible and straightens when the client lies supine; a structural one stays rigid.",
+        "Hyperlordosis (swayback) is an increased inward curve of the low back, often with weak anterior trunk muscles, late pregnancy or obesity.",
+        "Scoliosis is a sideways curve in the frontal plane, often seen as uneven shoulders and hips."
+      ],
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "Other Issues: curves"
+        },
+        {
+          "id": "statpearls-kyphosis",
+          "note": "definition; postural vs structural"
+        },
+        {
+          "id": "openrn-nursing-skills-msk",
+          "note": "scoliosis: uneven shoulders and hips"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t06",
+      "title": "Gait assessment",
+      "diagram": "asmt-gait",
+      "body": [
+        "The gait cycle has a stance phase (foot on the ground, about 60%) and a swing phase (foot moving forward, about 40%).",
+        "Stance begins with heel strike and ends with toe-off.",
+        "Watch from the front, back and side. Look at step length, base width, cadence, trunk shift and symmetry.",
+        "Antalgic gait is a limp: stance is shortened on the painful side.",
+        "Trendelenburg gait: the pelvis drops on the opposite (swing) side, usually from weak hip abductors such as gluteus medius."
+      ],
+      "sources": [
+        {
+          "id": "racgp-2021-gait",
+          "note": "gait cycle; antalgic; Trendelenburg; systematic observation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t07",
+      "title": "Palpation",
+      "body": [
+        "Palpation assesses tissue texture, tone, temperature and hydration.",
+        "Compare sides and note tender areas, taut bands, swelling, and areas that are warmer or cooler than the surrounding tissue.",
+        "Palpation findings belong in the Objective section of a SOAP note.",
+        "Local heat and swelling after a recent injury suggest acute inflammation: avoid direct work on the area."
+      ],
+      "sources": [
+        {
+          "id": "abmp-soap-charting",
+          "note": "Objective data: palpation"
+        },
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "local contraindications"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "local contraindications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t08",
+      "title": "Range of motion and end feel",
+      "diagram": "asmt-rom",
+      "body": [
+        "Active range of motion: the client moves the joint. It shows their functional range.",
+        "Passive range of motion: the therapist moves the joint while the client relaxes. It shows inert tissue such as ligaments and joint capsule, and lets you feel the end feel.",
+        "Resisted range of motion: the client pushes against the therapist's hand without moving the joint. It shows contractile tissue (muscle and tendon) and strength.",
+        "If a movement reproduces the client's main pain, the tissues that movement loads are likely involved.",
+        "Normal end feels: hard (bone to bone, as in elbow extension), soft tissue approximation (as in knee flexion) and firm tissue stretch. An empty end feel means pain stops the movement before any resistance is felt.",
+        "If you feel resistance or the client reports pain, stop and check in."
+      ],
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted; honor the end"
+        },
+        {
+          "id": "abmp-assessment-biomechanics-2019",
+          "note": "movement reproducing pain"
+        },
+        {
+          "id": "physiopedia-end-feel",
+          "note": "normal and abnormal end feels"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-t09",
+      "title": "Clinical reasoning and goals",
+      "body": [
+        "First rule out contraindications. Then set goals with the client, choose techniques, treat, reassess and adjust.",
+        "Good goals are measurable and tied to function, such as standing to cook for 30 minutes within six weeks of weekly sessions.",
+        "Compare each session's results with earlier ones. If progress stalls, change the approach or refer.",
+        "Refer the client to a health care provider when a finding is outside your scope or training. Never diagnose."
+      ],
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "G. Clinical reasoning"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "Assessment data: functional goals"
+        },
+        {
+          "id": "ma-269-cmr-5",
+          "note": "referral beyond scope"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "therapists do not diagnose"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -300,6 +518,582 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-c011",
+      "front": "Order of a massage session?",
+      "back": "Intake and health history, informed consent, assessment, treatment, reassessment, document and plan",
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Client Assessment A"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "sample form"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c012",
+      "front": "Two conditions for valid informed consent?",
+      "back": "The client is competent to decide, and consent is voluntary",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c013",
+      "front": "Who consents for a minor?",
+      "back": "A parent or legal guardian",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c014",
+      "front": "Can a client end a session early?",
+      "back": "Yes, at any time",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c015",
+      "front": "Informed consent covers what about massage?",
+      "back": "What it is, its benefits, limits, risks and contraindications, and the client's rights",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c016",
+      "front": "Therapist unsure massage is safe for a condition?",
+      "back": "Ask for a note from the client's physician; don't diagnose",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c017",
+      "front": "Five things to ask about any symptom?",
+      "back": "Location, onset, duration, frequency, intensity",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c018",
+      "front": "What is a functional limitation?",
+      "back": "A daily activity the problem limits, such as sleeping, cooking or working",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c019",
+      "front": "Numeric pain scale range?",
+      "back": "0 = no pain, 10 = worst possible pain",
+      "sources": [
+        {
+          "id": "statpearls-pain-assessment",
+          "note": "numeric rating scale"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c020",
+      "front": "Most reliable measure of pain intensity?",
+      "back": "The client's own report",
+      "sources": [
+        {
+          "id": "statpearls-pain-assessment",
+          "note": "numeric rating scale"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c021",
+      "front": "What goes in the A section of a SOAP note?",
+      "back": "Progress toward measurable functional goals and how well treatment worked",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c022",
+      "front": "What goes in the P section?",
+      "back": "Recommendations: frequency, focus of next sessions, self-care",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c023",
+      "front": "Must relaxation-only sessions be documented?",
+      "back": "Yes, every session",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c024",
+      "front": "At a return visit, the S section records?",
+      "back": "Changes since the last session and the status of current concerns",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c025",
+      "front": "Example of a measurable goal?",
+      "back": "Stand to cook for 30 minutes without pain rising, within six weeks of weekly sessions",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c026",
+      "front": "Plumb line at the head?",
+      "back": "Through the earlobe",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c027",
+      "front": "Plumb line at the hip?",
+      "back": "Through the greater trochanter",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c028",
+      "front": "Plumb line at the knee and ankle?",
+      "back": "Slightly in front of the knee joint and slightly in front of the lateral malleolus",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c029",
+      "front": "Normal adult spinal curves?",
+      "back": "Cervical lordosis, thoracic kyphosis, lumbar lordosis",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c030",
+      "front": "Hyperkyphosis?",
+      "back": "Increased forward rounding of the thoracic spine",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "kyphosis"
+        },
+        {
+          "id": "statpearls-kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c031",
+      "front": "Hyperlordosis?",
+      "back": "Increased inward curve of the low back (swayback)",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c032",
+      "front": "Scoliosis?",
+      "back": "A sideways curve of the spine, often with uneven shoulders and hips",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "scoliosis"
+        },
+        {
+          "id": "openrn-nursing-skills-msk",
+          "note": "scoliosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c033",
+      "front": "Kyphosis vs scoliosis: which planes?",
+      "back": "Kyphosis: sagittal. Scoliosis: frontal",
+      "sources": [
+        {
+          "id": "statpearls-kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c034",
+      "front": "Postural vs structural kyphosis?",
+      "back": "Postural is flexible and straightens lying supine; structural stays rigid",
+      "sources": [
+        {
+          "id": "statpearls-kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c035",
+      "front": "Hyperlordosis is often linked with?",
+      "back": "Weak anterior trunk muscles, late pregnancy, obesity",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c036",
+      "front": "Upper crossed: which muscles are weak?",
+      "back": "Deep neck flexors, lower trapezius, rhomboids",
+      "sources": [
+        {
+          "id": "chang-2023-ucs-review"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c037",
+      "front": "Lower crossed: posture?",
+      "back": "Anterior pelvic tilt with increased lumbar curve",
+      "sources": [
+        {
+          "id": "ghaffari-2026-lcs-rct"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c038",
+      "front": "Share of the gait cycle in stance?",
+      "back": "About 60% (swing about 40%)",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c039",
+      "front": "Event that starts the stance phase?",
+      "back": "Heel strike",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c040",
+      "front": "Event that ends the stance phase?",
+      "back": "Toe-off",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c041",
+      "front": "Antalgic gait?",
+      "back": "A limp: shortened stance on the painful side",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c042",
+      "front": "Trendelenburg gait usually comes from?",
+      "back": "Weak hip abductors (gluteus medius); the pelvis drops on the swing side",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c043",
+      "front": "Views for observing gait?",
+      "back": "Front, back and side",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c044",
+      "front": "Where do palpation findings go in SOAP?",
+      "back": "Objective",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c045",
+      "front": "Active ROM shows?",
+      "back": "The client's functional range",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c046",
+      "front": "Passive ROM shows?",
+      "back": "Inert tissue (ligament, joint capsule) and end feel",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c047",
+      "front": "Resisted ROM shows?",
+      "back": "Contractile tissue (muscle, tendon) and strength",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c048",
+      "front": "In resisted testing, does the joint move?",
+      "back": "No; the client pushes against the therapist's hand",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c049",
+      "front": "Movement reproduces the client's pain. Meaning?",
+      "back": "Tissues loaded by that movement are likely involved",
+      "sources": [
+        {
+          "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c050",
+      "front": "Normal end feel of elbow extension?",
+      "back": "Hard (bone to bone)",
+      "sources": [
+        {
+          "id": "physiopedia-end-feel"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c051",
+      "front": "Normal end feel of knee flexion?",
+      "back": "Soft tissue approximation",
+      "sources": [
+        {
+          "id": "physiopedia-end-feel"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c052",
+      "front": "Empty end feel?",
+      "back": "Pain stops the movement before any tissue resistance is felt",
+      "sources": [
+        {
+          "id": "physiopedia-end-feel"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c053",
+      "front": "HOPRS assessment?",
+      "back": "History, observation, palpation, range of motion and resistance testing, special tests",
+      "sources": [
+        {
+          "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c054",
+      "front": "When to refer out?",
+      "back": "When findings are beyond your scope or training, or progress stalls",
+      "sources": [
+        {
+          "id": "ma-269-cmr-5",
+          "note": "referral"
+        },
+        {
+          "id": "fsmtb-content-outline",
+          "note": "clinical reasoning"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c055",
+      "front": "Who sets treatment goals?",
+      "back": "The therapist and client together",
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "client treatment goal setting"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "discuss your goals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -479,6 +1273,880 @@
         },
         {
           "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q009",
+      "stem": "A new client arrives for a first appointment. What should the therapist do first?",
+      "options": [
+        "Review the health history form and interview the client",
+        "Start with light effleurage to help the client relax",
+        "Palpate the area of complaint",
+        "Choose a technique from the client's job"
+      ],
+      "answer": 0,
+      "explanation": "Intake comes first: the health history and interview screen for contraindications and set goals before any touch.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "consent at first health intake"
+        },
+        {
+          "id": "fsmtb-content-outline",
+          "note": "Client Assessment A-B"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q010",
+      "stem": "For a client's informed consent to be valid, the client must be:",
+      "options": [
+        "Competent to decide and agreeing voluntarily",
+        "Over 21 years old",
+        "Carrying a physician's referral",
+        "Paid in advance for the session"
+      ],
+      "answer": 0,
+      "explanation": "Valid consent needs a competent client who agrees voluntarily after being informed.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q011",
+      "stem": "A 15-year-old books a massage. Who gives informed consent?",
+      "options": [
+        "A parent or legal guardian",
+        "The minor alone",
+        "The therapist's supervisor",
+        "No consent is needed for minors"
+      ],
+      "answer": 0,
+      "explanation": "Parents or legal guardians consent for minors and for others who can't consent on their own.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q012",
+      "stem": "Midway through a session a client says, \"Please stop.\" What should the therapist do?",
+      "options": [
+        "Stop right away and check in with the client",
+        "Finish the current area first",
+        "Switch to lighter pressure without asking",
+        "Explain why continuing would help"
+      ],
+      "answer": 0,
+      "explanation": "Clients may end a session at any time. Stopping and checking in respects that right.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q013",
+      "stem": "During intake a client describes a condition and the therapist is unsure massage is safe. Best action?",
+      "options": [
+        "Ask for a note from the client's physician before treating",
+        "Decide what the condition is and treat it",
+        "Massage with deep pressure to test the area",
+        "Proceed and watch for a reaction"
+      ],
+      "answer": 0,
+      "explanation": "When safety is uncertain, request a physician's note. Therapists don't diagnose.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q014",
+      "stem": "Which belongs in the informed consent discussion?",
+      "options": [
+        "Benefits, limits, risks and contraindications of massage",
+        "A guarantee that symptoms will resolve",
+        "The therapist's personal medical history",
+        "Other clients' results"
+      ],
+      "answer": 0,
+      "explanation": "Consent is informed only when the client hears benefits, limits, risks and contraindications.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q015",
+      "stem": "A returning client mentions they started a new medication. What should the therapist do?",
+      "options": [
+        "Ask about it and update the health history before treating",
+        "Ignore it; medications don't affect massage",
+        "Tell the client to stop taking it",
+        "Cancel all future sessions"
+      ],
+      "answer": 0,
+      "explanation": "Clients should give complete medication details; update the record and consider any adjustments before treating.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "provide complete details of medical conditions and medications"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "subsequent sessions record changes"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q016",
+      "stem": "Which treatment goal is best written?",
+      "options": [
+        "Stand to cook for 30 minutes without pain rising, within six weeks",
+        "Feel better",
+        "Be more relaxed",
+        "Have less tight muscles"
+      ],
+      "answer": 0,
+      "explanation": "Good goals are measurable, functional and time-bound.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q017",
+      "stem": "\"Can only stand for 15 minutes before low back pain increases\" belongs in which SOAP section?",
+      "options": [
+        "Subjective",
+        "Objective",
+        "Assessment",
+        "Plan"
+      ],
+      "answer": 0,
+      "explanation": "Functional limitations the client reports are subjective data.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q018",
+      "stem": "Which details should be recorded for a client's symptom?",
+      "options": [
+        "Location, onset, duration, frequency and intensity",
+        "Only the area the client wants massaged",
+        "The client's favorite pressure",
+        "The cost of the session"
+      ],
+      "answer": 0,
+      "explanation": "ABMP lists location, onset, duration, frequency and intensity for symptoms.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q019",
+      "stem": "A therapist sees only relaxation clients. Should sessions be documented?",
+      "options": [
+        "Yes, every session should be documented",
+        "No, notes are only for medical massage",
+        "Only if the client complains",
+        "Only the first session"
+      ],
+      "answer": 0,
+      "explanation": "Even wellness-focused sessions should be documented, with less detail if needed.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q020",
+      "stem": "On a 0 to 10 numeric pain scale, what does 0 mean?",
+      "options": [
+        "No pain",
+        "Mild pain",
+        "Moderate pain",
+        "The worst possible pain"
+      ],
+      "answer": 0,
+      "explanation": "The numeric rating scale runs from 0 (no pain) to 10 (worst possible pain).",
+      "sources": [
+        {
+          "id": "statpearls-pain-assessment",
+          "note": "numeric rating scale"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q021",
+      "stem": "Which landmark should an ideal side-view plumb line pass through at the head?",
+      "options": [
+        "Earlobe",
+        "Tip of the nose",
+        "Back of the skull",
+        "Chin"
+      ],
+      "answer": 0,
+      "explanation": "From the side, the plumb line falls through the earlobe, shoulder joint and greater trochanter.",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q022",
+      "stem": "Which landmark is marked on the plumb line?",
+      "options": [
+        "Greater trochanter",
+        "Iliac crest",
+        "Lateral malleolus",
+        "Acromion of the shoulder"
+      ],
+      "answer": 0,
+      "explanation": "At the hip, the ideal plumb line passes through the greater trochanter.",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "asmt-plumb",
+      "highlight": "Greater trochanter"
+    },
+    {
+      "id": "asmt-q023",
+      "stem": "In ideal posture, where does the plumb line fall at the ankle?",
+      "options": [
+        "Slightly in front of the lateral malleolus",
+        "Through the heel",
+        "Through the toes",
+        "Behind the Achilles tendon"
+      ],
+      "answer": 0,
+      "explanation": "It falls slightly in front of the lateral malleolus.",
+      "sources": [
+        {
+          "id": "peterson-1997-jospt",
+          "note": "lateral plumb line"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q024",
+      "stem": "An older client has an increased rounding of the upper back. This is:",
+      "options": [
+        "Hyperkyphosis",
+        "Hyperlordosis",
+        "Scoliosis",
+        "Lateral flexion"
+      ],
+      "answer": 0,
+      "explanation": "Kyphosis is an increased forward (anterior) curvature of the thoracic spine.",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q025",
+      "stem": "Which spinal curve is marked?",
+      "options": [
+        "Scoliosis",
+        "Hyperkyphosis",
+        "Hyperlordosis",
+        "Normal curves"
+      ],
+      "answer": 0,
+      "explanation": "Scoliosis is a sideways curve, seen from behind.",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "asmt-spine-curves",
+      "highlight": "Scoliosis"
+    },
+    {
+      "id": "asmt-q026",
+      "stem": "A client's shoulders and hips are uneven when viewed from behind. This most suggests:",
+      "options": [
+        "Scoliosis",
+        "Hyperlordosis",
+        "Upper crossed syndrome",
+        "Antalgic gait"
+      ],
+      "answer": 0,
+      "explanation": "Scoliosis often shows as uneven shoulders and hips.",
+      "sources": [
+        {
+          "id": "openrn-nursing-skills-msk",
+          "note": "scoliosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q027",
+      "stem": "Swayback posture is another name for:",
+      "options": [
+        "Hyperlordosis",
+        "Hyperkyphosis",
+        "Scoliosis",
+        "Flat back"
+      ],
+      "answer": 0,
+      "explanation": "Lordosis (swayback) is an increased inward curve of the lumbar spine.",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q028",
+      "stem": "Scoliosis is a curve seen mainly in which plane?",
+      "options": [
+        "Frontal (coronal)",
+        "Sagittal",
+        "Transverse",
+        "Oblique"
+      ],
+      "answer": 0,
+      "explanation": "Kyphosis and lordosis are sagittal-plane curves; scoliosis is a frontal-plane curve.",
+      "sources": [
+        {
+          "id": "statpearls-kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q029",
+      "stem": "A client's rounded upper back straightens when they lie supine. This suggests:",
+      "options": [
+        "A flexible, postural kyphosis",
+        "A rigid, structural kyphosis",
+        "Scoliosis",
+        "Hyperlordosis"
+      ],
+      "answer": 0,
+      "explanation": "A postural kyphosis is flexible and straightens lying down; a structural one stays rigid.",
+      "sources": [
+        {
+          "id": "statpearls-kyphosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q030",
+      "stem": "Which spinal curves are normal in a healthy adult?",
+      "options": [
+        "Cervical lordosis, thoracic kyphosis, lumbar lordosis",
+        "Cervical kyphosis, thoracic lordosis, lumbar kyphosis",
+        "A completely straight spine",
+        "Thoracic scoliosis"
+      ],
+      "answer": 0,
+      "explanation": "The adult spine curves gently: lordosis in the neck and low back, kyphosis in the thoracic spine.",
+      "sources": [
+        {
+          "id": "statpearls-vertebral-column",
+          "note": "curves"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q031",
+      "stem": "In upper crossed syndrome, which muscles tend to be weak?",
+      "options": [
+        "Deep neck flexors, lower trapezius and rhomboids",
+        "Pectorals and upper trapezius",
+        "Hip flexors and lumbar erectors",
+        "Hamstrings and calves"
+      ],
+      "answer": 0,
+      "explanation": "Upper crossed pairs tight pectorals and upper trapezius with weak deep neck flexors, lower trapezius and rhomboids.",
+      "sources": [
+        {
+          "id": "chang-2023-ucs-review"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q032",
+      "stem": "In lower crossed syndrome, which muscles tend to be tight?",
+      "options": [
+        "Hip flexors and lumbar erectors",
+        "Abdominals and gluteals",
+        "Deep neck flexors",
+        "Rhomboids"
+      ],
+      "answer": 0,
+      "explanation": "Lower crossed pairs tight hip flexors and lumbar erectors with weak abdominals and gluteals.",
+      "sources": [
+        {
+          "id": "ghaffari-2026-lcs-rct"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q033",
+      "stem": "About how much of the normal gait cycle is spent in the stance phase?",
+      "options": [
+        "60%",
+        "40%",
+        "25%",
+        "90%"
+      ],
+      "answer": 0,
+      "explanation": "About 60% of the cycle is stance and 40% swing.",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q034",
+      "stem": "Which event ends the stance phase of gait?",
+      "options": [
+        "Toe-off",
+        "Heel strike",
+        "Mid-swing",
+        "Foot flat"
+      ],
+      "answer": 0,
+      "explanation": "Stance begins at heel strike and ends at toe-off.",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "asmt-gait",
+      "highlight": "Toe-off"
+    },
+    {
+      "id": "asmt-q035",
+      "stem": "A client limps, spending less time on the painful leg. This is called:",
+      "options": [
+        "Antalgic gait",
+        "Trendelenburg gait",
+        "Parkinsonian gait",
+        "Steppage gait"
+      ],
+      "answer": 0,
+      "explanation": "Antalgic gait shortens the stance phase on the painful side.",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q036",
+      "stem": "While walking, a client's pelvis drops on the side of the leg that is swinging. Which muscle is most likely weak?",
+      "options": [
+        "Gluteus medius (hip abductors)",
+        "Rectus abdominis",
+        "Gastrocnemius",
+        "Biceps femoris"
+      ],
+      "answer": 0,
+      "explanation": "This is Trendelenburg gait, usually from weak hip abductors on the stance side.",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q037",
+      "stem": "Which is an objective palpation finding?",
+      "options": [
+        "A taut band in the right upper trapezius",
+        "\"My neck hurts when I drive\"",
+        "Pain rated 6/10 by the client",
+        "The client wants to relax"
+      ],
+      "answer": 0,
+      "explanation": "Palpation findings (texture, tone, temperature, hydration) are objective data; the others are what the client reports.",
+      "sources": [
+        {
+          "id": "abmp-soap-charting"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q038",
+      "stem": "Palpation of a recently sprained ankle finds it hot and swollen. Best action?",
+      "options": [
+        "Avoid direct work on the area and massage elsewhere",
+        "Use deep friction to break up swelling",
+        "Apply heat and massage it",
+        "Cancel massage everywhere"
+      ],
+      "answer": 0,
+      "explanation": "Acute injury and inflammation are local contraindications: avoid the area, work the rest.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "local contraindications"
+        },
+        {
+          "id": "wjm-2001-massage-therapies",
+          "note": "local contraindications"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q039",
+      "stem": "The therapist moves the client's relaxed shoulder through its range. What does this mainly show?",
+      "options": [
+        "Inert tissue such as ligaments and joint capsule",
+        "Muscle strength",
+        "The client's willingness to move",
+        "Skin temperature"
+      ],
+      "answer": 0,
+      "explanation": "Passive ROM, with the client relaxed, reveals inert tissue and end feel.",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q040",
+      "stem": "The client pushes against the therapist's hand without the joint moving. This tests:",
+      "options": [
+        "Contractile tissue and strength",
+        "Ligament laxity",
+        "Joint capsule end feel",
+        "Skin hydration"
+      ],
+      "answer": 0,
+      "explanation": "Resisted testing loads muscle and tendon and gives information about strength.",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q041",
+      "stem": "Which type of range of motion is shown in the marked panel?",
+      "options": [
+        "Resisted",
+        "Active",
+        "Passive",
+        "Circumduction"
+      ],
+      "answer": 0,
+      "explanation": "In resisted testing the client pushes while the therapist holds still.",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude",
+      "diagram": "asmt-rom",
+      "highlight": "Resisted"
+    },
+    {
+      "id": "asmt-q042",
+      "stem": "During passive range of motion the therapist feels resistance. What should they do?",
+      "options": [
+        "Stop and check in with the client",
+        "Push past it quickly",
+        "Ask the client to hold their breath",
+        "Switch to joint manipulation"
+      ],
+      "answer": 0,
+      "explanation": "Honor the end of range: stop pushing and check in.",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021",
+          "note": "passive, active, resisted"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q043",
+      "stem": "Elbow extension normally stops with which end feel?",
+      "options": [
+        "Hard (bone to bone)",
+        "Soft tissue approximation",
+        "Empty",
+        "Springy block"
+      ],
+      "answer": 0,
+      "explanation": "The olecranon meeting its fossa gives a hard, painless end feel.",
+      "sources": [
+        {
+          "id": "physiopedia-end-feel"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q044",
+      "stem": "An empty end feel means:",
+      "options": [
+        "Pain stops the movement before any tissue resistance is felt",
+        "The joint moves farther than normal with no pain",
+        "Bone meets bone at end range",
+        "Muscle bulk stops the movement"
+      ],
+      "answer": 0,
+      "explanation": "An empty end feel has no mechanical stop; pain prevents the movement, as with acute bursitis.",
+      "sources": [
+        {
+          "id": "physiopedia-end-feel"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q045",
+      "stem": "Active shoulder abduction reproduces the client's main pain. What does this suggest?",
+      "options": [
+        "Tissues loaded by that movement are likely involved",
+        "The client has a fracture",
+        "Massage is contraindicated everywhere",
+        "The pain is imaginary"
+      ],
+      "answer": 0,
+      "explanation": "If a movement reproduces the primary complaint, tissues it stresses are likely involved; cross-check with other movements.",
+      "sources": [
+        {
+          "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q046",
+      "stem": "A client asks the therapist to tell them what is causing their back pain. Best response?",
+      "options": [
+        "Explain that therapists don't diagnose and suggest seeing a physician",
+        "Name the most likely condition",
+        "Recommend a medication",
+        "Order an X-ray"
+      ],
+      "answer": 0,
+      "explanation": "Massage therapists don't diagnose; refer for a medical evaluation.",
+      "sources": [
+        {
+          "id": "abmp-informed-consent",
+          "note": "therapists do not diagnose"
+        },
+        {
+          "id": "ma-269-cmr-5",
+          "note": "referral"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q047",
+      "stem": "After four weekly sessions a client shows no progress toward their goal. What should the therapist do?",
+      "options": [
+        "Reassess and change the plan, or refer",
+        "Keep the same plan indefinitely",
+        "Increase pressure until it hurts",
+        "Stop documenting the sessions"
+      ],
+      "answer": 0,
+      "explanation": "Clinical reasoning compares results with goals and changes strategy or refers when progress stalls.",
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "evaluation of response; treatment strategy"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "reveals progress"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q048",
+      "stem": "Who should set treatment goals?",
+      "options": [
+        "The therapist and client together",
+        "The therapist alone",
+        "The client's employer",
+        "The insurance company"
+      ],
+      "answer": 0,
+      "explanation": "Goals are set with the client, based on their concerns and functional limits.",
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "client treatment goal setting"
+        },
+        {
+          "id": "abmp-informed-consent",
+          "note": "discuss your goals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q049",
+      "stem": "Which step comes right after treatment in a well-organized session?",
+      "options": [
+        "Reassessment",
+        "Informed consent",
+        "Intake interview",
+        "Booking the next client"
+      ],
+      "answer": 0,
+      "explanation": "After treatment, reassess to see how the client and tissues responded, then document.",
+      "sources": [
+        {
+          "id": "fsmtb-content-outline",
+          "note": "evaluation of response"
+        },
+        {
+          "id": "abmp-soap-charting",
+          "note": "immediate treatment response"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q050",
+      "stem": "Which is the most reliable way to measure a client's pain intensity?",
+      "options": [
+        "Ask the client to rate it",
+        "Judge it from their facial expression",
+        "Estimate it from palpation",
+        "Use the therapist's own experience"
+      ],
+      "answer": 0,
+      "explanation": "Pain is subjective; the client's self-report, such as a 0 to 10 rating, is the standard.",
+      "sources": [
+        {
+          "id": "statpearls-pain-assessment",
+          "note": "numeric rating scale"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q051",
+      "stem": "When observing a client's gait, the therapist should watch from:",
+      "options": [
+        "The front, back and side",
+        "The front only",
+        "Above, with the client lying down",
+        "Behind only"
+      ],
+      "answer": 0,
+      "explanation": "A systematic gait observation uses anterior, posterior and lateral views.",
+      "sources": [
+        {
+          "id": "racgp-2021-gait"
         }
       ],
       "status": "draft",
