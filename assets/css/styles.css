@@ -189,3 +189,8 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .sync .row{margin-top:8px}
 .sync .btn:disabled{opacity:.6;cursor:default}
 .sync-msg:empty{display:none}
+/* review status badge and flag link */
+.rvb{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);vertical-align:1px;margin-left:6px;white-space:nowrap}
+.rvb.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.flg{font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:2px;margin-left:8px;white-space:nowrap}
+.flg:hover,.flg:focus-visible{color:var(--ink)}
