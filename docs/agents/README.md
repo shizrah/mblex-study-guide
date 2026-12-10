@@ -1,0 +1,40 @@
+# The agent team
+
+Six agents keep the study guide growing. Each one is a Claude run that follows its own runbook in this folder, does one small job, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks) or on demand ("run the reviewer agent").
+
+There is no separate software. An agent is Claude plus a runbook plus tools (Perplexity, web fetch, git, GitHub, a headless browser). Change an agent's behaviour by editing its runbook; every run reads it fresh from `main`.
+
+| Agent | Runbook | Does each run | Writes | Default schedule (UTC) |
+|---|---|---|---|---|
+| Researcher | [`../research-agent.md`](../research-agent.md) | Researches one topic with verified sources and writes a research note | `research/` | Mon 03:38 |
+| Writer | [`writer.md`](writer.md) | Turns one merged research note into flashcards, questions, facts and study notes | `data/areas/`, `data/sources.json`, the note's status | Tue 03:44 |
+| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 20 draft items against the checklist and fixes or promotes them | `data/areas/`, `research/reviews/` | Wed 03:47 |
+| Illustrator | [`illustrator.md`](illustrator.md) | Draws one diagram (often animated) from the visual backlog | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | Thu 03:41 |
+| Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` | Fri 03:52 |
+| Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
+
+See what each agent would pick next: `python3 scripts/agent_queue.py status`.
+
+## Rules every agent follows
+
+1. **Read first.** `AGENTS.md` (hard rules), then the agent's runbook. The hard rules always win.
+2. **One job per run, one PR per run.** Start from the latest `main`. Branch `agent/<agent>/<yyyy-mm-dd>-<slug>`, or the branch the session is required to use.
+3. **Don't collide.** List open PRs first (`gh api 'repos/shizrah/mblex-study-guide/pulls?state=open'` plus each PR's `/files`). Skip any area whose `data/areas/<id>.json` an open PR changes (pass `--skip-area <id>` to `scripts/agent_queue.py`). The builder stops if an open PR touches `index.html` or `assets/`. Never edit another agent's open branch.
+4. **Sources.** Use only sources that can be verified and cited (below). Open every URL before citing it. Add each new source to `data/sources.json` with today's access date. Never cite a Perplexity or chat link.
+5. **Checks before merging.** `python3 scripts/validate.py` prints `OK`; `python3 scripts/build.py` succeeds; `node scripts/smoke_test.mjs` prints `OK` (any run that touches `data/`, `index.html` or `assets/`). Add a line under `Unreleased` in `CHANGELOG.md`.
+6. **Merge policy.** The owner asked (2026-12-10) for PRs to merge without asking. An agent merges its own PR once the `validate` check passes on GitHub and its local checks passed, **only if every changed file is in that agent's "Writes" column above** (plus `CHANGELOG.md`). Otherwise, or if any check fails, leave the PR open and say why in the PR body and the run summary. Merge with `gh api -X PUT repos/shizrah/mblex-study-guide/pulls/<n>/merge -f merge_method=squash`. Never push to `main` directly. If the merge is refused for a conflict, merge `main` into the branch (keep both sides of `CHANGELOG.md`), re-run the checks, and try once more.
+7. **Report.** End every run with three lines: what was done, the PR link and whether it merged, and anything needing the owner's judgement.
+8. **Stop rather than guess.** If a needed tool (for example the Perplexity connector) is missing, a check fails twice, or the job would break a hard rule, stop and report.
+
+## Sources agents may use
+
+| Kind | Examples | Use for |
+|---|---|---|
+| Official | fsmtb.org (handbook, exam content, Model Practice Act), state massage board sites | Exam facts (required), laws and scope |
+| Professional and government | AMTA, ABMP, NCBTMB, CDC, NIH (MedlinePlus, NCCIH, NIAMS, NHLBI, NIDDK), NCBI Bookshelf / StatPearls, PubMed abstracts | Clinical, safety, ethics, benefits |
+| Open textbooks | OpenStax Anatomy and Physiology 2e (CC BY 4.0), Open RN | Anatomy, physiology, kinesiology |
+| Open images | Wikimedia Commons files marked public domain, CC0, CC BY or CC BY-SA (record author, licence and file page) | Reference for original drawings, or a credited image |
+| Leads only | Prep company blogs, YouTube, forums | Finding primary sources; never cited alone |
+| Never | Paywalled textbook text, third-party question banks, "recalled" MBLEx questions, Quizlet sets | Not used at all |
+
+Search with the Perplexity connector (`perplexity_search` with domain filters works best), read pages with `perplexity_context` or a direct fetch, and use web search as a fallback.

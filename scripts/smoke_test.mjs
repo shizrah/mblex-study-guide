@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// Smoke test for the built single-file guide. Run after `python3 scripts/build.py`.
+//
+//   node scripts/smoke_test.mjs [dist/mblex-study-guide.html]
+//
+// Opens the page in headless Chromium (Playwright), clicks every content area
+// and every tab inside it, starts the timed test, and fails on any page error,
+// console error, or an area panel that renders empty. Agents run this before
+// merging any change to the app or to data/.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const file = resolve(process.argv[2] || 'dist/mblex-study-guide.html');
+const problems = [];
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+page.on('pageerror', e => problems.push(`page error: ${e.message}`));
+page.on('console', m => {
+  // The page links Google Fonts; a blocked font request is not an app bug.
+  if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text() + (m.location()?.url || ''))) {
+    problems.push(`console error: ${m.text()}`);
+  }
+});
+
+await page.goto(pathToFileURL(file).href);
+await page.waitForSelector('#nav button', { timeout: 10000 });
+const areas = await page.$$('#nav button');
+if (areas.length !== 7) problems.push(`expected 7 area buttons, found ${areas.length}`);
+
+for (let i = 0; i < areas.length; i++) {
+  await page.click(`#nav button[data-i="${i}"]`);
+  const tabs = await page.$$eval('#panel .tabs button', bs => bs.map(b => b.dataset.t));
+  if (!tabs.length) problems.push(`area ${i}: no tabs rendered`);
+  for (const t of tabs) {
+    await page.click(`#panel .tabs button[data-t="${t}"]`);
+    const text = (await page.textContent('#panel .pb')) || '';
+    const hasSvg = await page.$('#panel .pb svg');
+    if (!text.trim() && !hasSvg) problems.push(`area ${i} tab ${t}: empty panel`);
+  }
+}
+
+const start = await page.$('#test button');
+if (start) await start.click();
+else problems.push('timed test: no start button');
+
+await browser.close();
+if (problems.length) {
+  console.error(problems.map(p => `FAIL ${p}`).join('\n'));
+  process.exit(1);
+}
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, no errors`);

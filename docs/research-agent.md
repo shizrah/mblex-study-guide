@@ -2,7 +2,7 @@
 
 The research agent is a Claude Code run that finds the next gap in the study guide, researches it with cited sources, and opens a pull request with a research note, then merges it once checks pass (you chose this on 2026-12-10). It never edits `data/`, so a merged note changes nothing in the study guide until someone applies it.
 
-It can run three ways, all following this file:
+It is one of six agents; see [`agents/README.md`](agents/README.md) for the team, the shared rules and the merge policy. It can run three ways, all following this file:
 
 - **On demand:** in any Claude session on this repo, say "run the research agent" (or use the `mblex-research-agent` skill if you saved it).
 - **On a schedule:** a Claude Code scheduled task that starts a fresh cloud session with the prompt "Follow docs/research-agent.md for one run."
@@ -21,8 +21,8 @@ There is no separate program running in the background. An agent is a model give
 | Pick the gap | `scripts/research_queue.py` | nothing |
 | Research and verify sources | research agent (Claude + Perplexity connector) | `research/<area>/<date>-<topic>.md` |
 | Review the note | you, after the fact (research PRs merge once checks pass) | comments or a follow-up PR |
-| Apply the note to content | Claude, on request ("apply research note X") | `data/`, `CHANGELOG.md` |
-| Cross-review items | the model that didn't draft them, then you | `reviewedBy`, `status` |
+| Apply the note to content | writer agent (`docs/agents/writer.md`) | `data/`, `CHANGELOG.md` |
+| Cross-review items | reviewer agent (`docs/agents/reviewer.md`), then you | `reviewedBy`, `status` |
 
 Keeping the agent to `research/` means it can't collide with content work on `data/` in other branches, and nothing reaches the study guide until a note is applied.
 
@@ -30,7 +30,7 @@ Keeping the agent to `research/` means it can't collide with content work on `da
 
 1. **Sync.** Start from the latest `main`. Run `python3 scripts/validate.py`; if it doesn't print `OK`, stop and report that instead of researching.
 2. **Check what's in flight.** List open PRs (`gh api repos/shizrah/mblex-study-guide/pulls?state=open`). Treat any topic slug that appears in an open PR's branch name or changed `research/` files as taken.
-3. **Pick the task.** Run `python3 scripts/research_queue.py --json`. Take the first task that isn't taken. If the run was given a specific area/topic, use that instead. Don't re-research anything listed under `pendingNotes`.
+3. **Pick the task.** Run `python3 scripts/research_queue.py --json`. Take the first task that isn't taken, skipping tasks of kind `exam-facts` and `stale-sources` (the freshness agent owns those). If the run was given a specific area/topic, use that instead. Don't re-research anything listed under `pendingNotes`.
 4. **Research.** Aim for 10 to 20 proposed items on one topic.
    - Prefer `perplexity_search` restricted to good domains (for example `openstax.org`, `ncbi.nlm.nih.gov`, `medlineplus.gov`, `niams.nih.gov`, `cdc.gov`, `nccih.nih.gov`, `amtamassage.org`, `abmp.com`, `ncbtmb.org`, `fsmtb.org`, state board sites). Use `perplexity_reason` only to summarise what the verified sources say.
    - Source tiers are in `docs/sources-and-citations.md`. Third-party prep sites are leads only.
