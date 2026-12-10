@@ -1,5 +1,9 @@
 # Agent schedule, run budget, pause and resume
 
+## Sprint, Dec 10 to Dec 20, 2026
+
+The owner approved a 10-day sprint to finish content: separate area threads are bringing ap, kin, path, ben and prac to target in parallel. Those areas are listed under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. On Dec 21 a one-time task wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish. The 6-runs-a-day cap doesn't cover the sprint threads.
+
 ## Run budget
 
 The owner capped the agents at **6 runs a day** in total (2026-12-10), because Claude can't read the plan's usage meter and so can't pause itself at a usage threshold. Each session has a fixed start-up cost (reading the repo, runbook and sources), so agents run once a day and do a batch of work per run. The schedule stays within the cap: 5 runs on odd days (6 on the 1st, with freshness), 6 on even days.

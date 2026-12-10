@@ -1,5 +1,5 @@
 {
-  "_comment": "Source registry. Content items cite sources by id. Add new sources here first. tier: official = FSMTB or a state board; professional = AMTA, ABMP, peer-reviewed or government health sources; textbook = a named massage textbook (give edition and page in the item's citation note); third-party = prep companies, blogs (use only to find leads, never as the sole source for a fact).",
+  "_comment": "Source registry. Content items cite sources by id. Add new sources here first. tier: official = FSMTB or a state board; professional = AMTA, ABMP, peer-reviewed or government health sources; textbook = a named massage textbook (give edition and page in the item's citation note); third-party = prep companies, blogs (use only to find leads, never as the sole source for a fact). image = a licensed illustration used as a plate or diagram (licence and author in the title).",
   "sources": [
     {
       "id": "fsmtb-handbook-2026",
@@ -754,6 +754,126 @@
       "accessed": "2026-12-10"
     },
     {
+      "id": "openstax-ap2e-6-2",
+      "title": "Anatomy and Physiology 2e, 6.2 Bone Classification (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-2-bone-classification",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-7-2",
+      "title": "Anatomy and Physiology 2e, 7.2 The Skull (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-7-3",
+      "title": "Anatomy and Physiology 2e, 7.3 The Vertebral Column (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-7-4",
+      "title": "Anatomy and Physiology 2e, 7.4 The Thoracic Cage (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-8-1",
+      "title": "Anatomy and Physiology 2e, 8.1 The Pectoral Girdle (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-8-2",
+      "title": "Anatomy and Physiology 2e, 8.2 Bones of the Upper Limb (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-8-3",
+      "title": "Anatomy and Physiology 2e, 8.3 The Pelvic Girdle and Pelvis (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-8-4",
+      "title": "Anatomy and Physiology 2e, 8.4 Bones of the Lower Limb (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openstax-ap2e-14-1",
+      "title": "Anatomy and Physiology 2e, 14.1 Sensory Perception (CC BY 4.0)",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-skeleton-front",
+      "title": "Human skeleton front en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-skeleton-back",
+      "title": "Human skeleton back en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_back_en.svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-skull-side",
+      "title": "Human skull side simplified (bones).svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Human_skull_side_simplified_(bones).svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-skull-front",
+      "title": "Human skull front simplified (bones).svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Human_skull_front_simplified_(bones).svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-hand-bones",
+      "title": "Scheme human hand bones-en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Scheme_human_hand_bones-en.svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wikimedia-foot-bones",
+      "title": "Ospied-en.svg (CC BY-SA 3.0, Wikimedia Commons contributors after VonTasha)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ospied-en.svg",
+      "tier": "image",
+      "accessed": "2026-12-10"
+    },
+    {
       "id": "openstax-ap2e-4-1",
       "title": "Anatomy and Physiology 2e, 4.1 Types of Tissues (CC BY 4.0)",
       "publisher": "OpenStax",
@@ -975,6 +1095,158 @@
       "publisher": "StatPearls Publishing (NCBI Bookshelf)",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK562238/",
       "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-keeping-clients-safe-2021",
+      "title": "Keeping Clients Safe: Part Two (Massage & Bodywork, Jul/Aug 2021)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2021/keeping-clients-safe-part-two-how-avoid-violating-client-boundaries",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-side-lying",
+      "title": "The Benefits of Using Side-Lying Positioning (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/side-lying-position/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-hand-self-care",
+      "title": "Self-Care: Your Massage Therapy Career is in Your Hands (Massage Therapy Journal, 2017)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/self-care-for-your-hands/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-self-care-sidelined",
+      "title": "Don't Get Sidelined: Self-Care for Massage Therapists (Massage Therapy Journal, 2012)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/self-care-for-massage-therapists/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "pmc-2024-mt-ergonomics",
+      "title": "Ergonomic Considerations for Practicing Massage Therapists (2024)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11329285/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-fainting-mystery-2014",
+      "title": "The Fainting Mystery (Massage & Bodywork, Jan/Feb 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2014/fainting-mystery",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-why-people-faint-2025",
+      "title": "Why People Faint (Massage & Bodywork, Autumn 2025)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2025/why-people-faint",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-unconsciousness",
+      "title": "Unconsciousness - first aid (MedlinePlus Medical Encyclopedia)",
+      "publisher": "MedlinePlus (NLM)",
+      "url": "https://www.medlineplus.gov/ency/article/000022.htm",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-first-aid",
+      "title": "First Aid (MedlinePlus health topic)",
+      "publisher": "MedlinePlus (NLM)",
+      "url": "https://medlineplus.gov/firstaid.html",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-hot-stone",
+      "title": "(Don't) Feel the Burn: Hot Stone Massage (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/hot-stone-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-liability-coverage",
+      "title": "What Does AMTA Liability Insurance Cover?",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/massage-insurance/what-does-amta-liability-insurance-cover/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-insurance-faq",
+      "title": "ABMP Membership & Insurance FAQs",
+      "publisher": "ABMP",
+      "url": "https://seven.abmp.com/application-faqs",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-prevention-policy-2022",
+      "title": "Prevention Is the Best Policy (Massage & Bodywork, Mar/Apr 2022)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2022/prevention-best-policy",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-record-retention",
+      "title": "How long should I keep records?",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "irs-self-employment-tax",
+      "title": "Self-employment tax (Social Security and Medicare taxes)",
+      "publisher": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-business-plan",
+      "title": "Write your business plan",
+      "publisher": "SBA",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "sba-market-research",
+      "title": "Market research and competitive analysis",
+      "publisher": "SBA",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "eeoc-prohibited-practices",
+      "title": "Prohibited Employment Policies/Practices",
+      "publisher": "EEOC",
+      "url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ftc-advertising-faq",
+      "title": "Advertising FAQ's: A Guide for Small Business",
+      "publisher": "FTC",
+      "url": "https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business",
+      "tier": "professional",
       "accessed": "2026-12-10"
     },
     {

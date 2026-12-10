@@ -1,0 +1,659 @@
+{
+ "_comment": "Atlas plates: a licensed image plus marker positions (x, y as percent of width and height) for each structure id. Images live in data/images/ORIGIN/ (shared convention with data/diagrams).",
+ "plates": [
+  {
+   "id": "skel-front",
+   "system": "bones",
+   "title": "Front",
+   "image": "data/images/wikimedia/skeleton-front.webp",
+   "width": 560,
+   "height": 1082,
+   "alt": "Full human skeleton seen from the front, in anatomical position.",
+   "credit": "Skeleton: Mariana Ruiz Villarreal (LadyofHats), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-skeleton-front"
+    }
+   ],
+   "markers": {
+    "bone-frontal": [
+     [
+      46,
+      5
+     ]
+    ],
+    "bone-parietal": [
+     [
+      52.5,
+      4.3
+     ]
+    ],
+    "bone-temporal": [
+     [
+      39.3,
+      9.5
+     ]
+    ],
+    "bone-zygomatic": [
+     [
+      42.5,
+      10.7
+     ]
+    ],
+    "bone-maxilla": [
+     [
+      44.8,
+      12
+     ]
+    ],
+    "bone-mandible": [
+     [
+      46,
+      14.2
+     ]
+    ],
+    "bone-nasal": [
+     [
+      46.6,
+      8.4
+     ]
+    ],
+    "bone-clavicle": [
+     [
+      36,
+      17.4
+     ]
+    ],
+    "bone-sternum": [
+     [
+      46.5,
+      24.5
+     ]
+    ],
+    "bone-true-ribs": [
+     [
+      38,
+      23.5
+     ]
+    ],
+    "bone-false-ribs": [
+     [
+      36,
+      30.5
+     ]
+    ],
+    "bone-humerus": [
+     [
+      23,
+      28
+     ]
+    ],
+    "bone-radius": [
+     [
+      16,
+      43
+     ]
+    ],
+    "bone-ulna": [
+     [
+      20.5,
+      41
+     ]
+    ],
+    "bone-metacarpals": [
+     [
+      17.5,
+      53
+     ]
+    ],
+    "bone-hand-proximal-phalanges": [
+     [
+      16.3,
+      55.3
+     ]
+    ],
+    "bone-hand-distal-phalanges": [
+     [
+      17.8,
+      58
+     ]
+    ],
+    "bone-lumbar-vertebrae": [
+     [
+      47,
+      36
+     ]
+    ],
+    "bone-sacrum": [
+     [
+      46.5,
+      42.5
+     ]
+    ],
+    "bone-hip-bone": [
+     [
+      34,
+      41
+     ]
+    ],
+    "bone-femur": [
+     [
+      34,
+      57
+     ]
+    ],
+    "bone-patella": [
+     [
+      37.5,
+      68.5
+     ]
+    ],
+    "bone-tibia": [
+     [
+      40.5,
+      78
+     ]
+    ],
+    "bone-fibula": [
+     [
+      35.5,
+      82
+     ]
+    ],
+    "bone-talus": [
+     [
+      39.5,
+      90.5
+     ]
+    ],
+    "bone-metatarsals": [
+     [
+      36.5,
+      94.5
+     ]
+    ],
+    "bone-foot-distal-phalanges": [
+     [
+      32.5,
+      97.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "skel-back",
+   "system": "bones",
+   "title": "Back",
+   "image": "data/images/wikimedia/skeleton-back.webp",
+   "width": 560,
+   "height": 1082,
+   "alt": "Full human skeleton seen from behind.",
+   "credit": "Skeleton: Mariana Ruiz Villarreal (LadyofHats), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-skeleton-back"
+    }
+   ],
+   "markers": {
+    "bone-parietal": [
+     [
+      46,
+      6
+     ]
+    ],
+    "bone-occipital": [
+     [
+      50,
+      11
+     ]
+    ],
+    "bone-atlas": [
+     [
+      50,
+      13.8
+     ]
+    ],
+    "bone-axis": [
+     [
+      50,
+      15
+     ]
+    ],
+    "bone-c3-c6": [
+     [
+      50,
+      16.5
+     ]
+    ],
+    "bone-c7": [
+     [
+      50,
+      18.2
+     ]
+    ],
+    "bone-thoracic-vertebrae": [
+     [
+      50,
+      27
+     ]
+    ],
+    "bone-lumbar-vertebrae": [
+     [
+      50,
+      38
+     ]
+    ],
+    "bone-sacrum": [
+     [
+      50,
+      45.5
+     ]
+    ],
+    "bone-coccyx": [
+     [
+      50,
+      48.5
+     ]
+    ],
+    "bone-scapula": [
+     [
+      36,
+      25
+     ]
+    ],
+    "bone-clavicle": [
+     [
+      31,
+      19
+     ]
+    ],
+    "bone-floating-ribs": [
+     [
+      37.5,
+      33.5
+     ]
+    ],
+    "bone-humerus": [
+     [
+      23,
+      30
+     ]
+    ],
+    "bone-radius": [
+     [
+      19,
+      44
+     ]
+    ],
+    "bone-ulna": [
+     [
+      23,
+      42
+     ]
+    ],
+    "bone-hip-bone": [
+     [
+      38,
+      43
+     ]
+    ],
+    "bone-femur": [
+     [
+      36,
+      60
+     ]
+    ],
+    "bone-tibia": [
+     [
+      43,
+      82
+     ]
+    ],
+    "bone-fibula": [
+     [
+      38.5,
+      80
+     ]
+    ],
+    "bone-calcaneus": [
+     [
+      42,
+      96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "skull-side",
+   "system": "bones",
+   "title": "Skull (side)",
+   "image": "data/images/wikimedia/skull-side.webp",
+   "width": 893,
+   "height": 673,
+   "alt": "Left side of the skull with each bone in its own colour.",
+   "credit": "Skull: Mariana Ruiz Villarreal (LadyofHats), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-skull-side"
+    }
+   ],
+   "markers": {
+    "bone-frontal": [
+     [
+      30,
+      22
+     ]
+    ],
+    "bone-parietal": [
+     [
+      62,
+      22
+     ]
+    ],
+    "bone-temporal": [
+     [
+      52,
+      45
+     ]
+    ],
+    "bone-occipital": [
+     [
+      82,
+      52
+     ]
+    ],
+    "bone-sphenoid": [
+     [
+      37,
+      45
+     ]
+    ],
+    "bone-ethmoid": [
+     [
+      30,
+      45.5
+     ]
+    ],
+    "bone-lacrimal": [
+     [
+      27.5,
+      48
+     ]
+    ],
+    "bone-nasal": [
+     [
+      21,
+      43
+     ]
+    ],
+    "bone-zygomatic": [
+     [
+      33,
+      56
+     ]
+    ],
+    "bone-maxilla": [
+     [
+      22,
+      60
+     ]
+    ],
+    "bone-mandible": [
+     [
+      36,
+      82
+     ]
+    ]
+   }
+  },
+  {
+   "id": "skull-front",
+   "system": "bones",
+   "title": "Skull (front)",
+   "image": "data/images/wikimedia/skull-front.webp",
+   "width": 633,
+   "height": 874,
+   "alt": "Front of the skull with each bone in its own colour.",
+   "credit": "Skull: Mariana Ruiz Villarreal (LadyofHats), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-skull-front"
+    }
+   ],
+   "markers": {
+    "bone-frontal": [
+     [
+      50,
+      18
+     ]
+    ],
+    "bone-parietal": [
+     [
+      5,
+      27
+     ]
+    ],
+    "bone-temporal": [
+     [
+      6,
+      42
+     ]
+    ],
+    "bone-sphenoid": [
+     [
+      28,
+      43
+     ]
+    ],
+    "bone-ethmoid": [
+     [
+      59.5,
+      48
+     ]
+    ],
+    "bone-lacrimal": [
+     [
+      41,
+      45
+     ]
+    ],
+    "bone-nasal": [
+     [
+      50,
+      44
+     ]
+    ],
+    "bone-zygomatic": [
+     [
+      87,
+      51
+     ]
+    ],
+    "bone-maxilla": [
+     [
+      38,
+      62
+     ]
+    ],
+    "bone-mandible": [
+     [
+      50,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hand",
+   "system": "bones",
+   "title": "Hand and wrist",
+   "image": "data/images/wikimedia/hand-bones.webp",
+   "width": 615,
+   "height": 925,
+   "alt": "Bones of the right hand seen from the palm side: carpals, metacarpals and phalanges.",
+   "credit": "Hand: Mariana Ruiz Villarreal (LadyofHats), public domain, via Wikimedia Commons; labels removed, markers added.",
+   "sources": [
+    {
+     "id": "wikimedia-hand-bones"
+    }
+   ],
+   "markers": {
+    "bone-pisiform": [
+     [
+      30,
+      88
+     ]
+    ],
+    "bone-hamate": [
+     [
+      37,
+      84
+     ]
+    ],
+    "bone-triquetrum": [
+     [
+      33,
+      93
+     ]
+    ],
+    "bone-capitate": [
+     [
+      48,
+      86
+     ]
+    ],
+    "bone-trapezoid": [
+     [
+      57.5,
+      85
+     ]
+    ],
+    "bone-trapezium": [
+     [
+      65,
+      85.5
+     ]
+    ],
+    "bone-lunate": [
+     [
+      40,
+      94
+     ]
+    ],
+    "bone-scaphoid": [
+     [
+      54,
+      93
+     ]
+    ],
+    "bone-metacarpals": [
+     [
+      46,
+      65
+     ]
+    ],
+    "bone-hand-proximal-phalanges": [
+     [
+      46.5,
+      38
+     ]
+    ],
+    "bone-hand-middle-phalanges": [
+     [
+      44,
+      20
+     ]
+    ],
+    "bone-hand-distal-phalanges": [
+     [
+      43.5,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "foot",
+   "system": "bones",
+   "title": "Foot",
+   "image": "data/images/wikimedia/foot-bones.webp",
+   "width": 365,
+   "height": 906,
+   "alt": "Bones of the right foot seen from above: tarsals, metatarsals and phalanges.",
+   "credit": "Foot: Ospied-en.svg, CC BY-SA 3.0, Wikimedia Commons contributors (after an original by VonTasha); labels removed, markers added. This image is shared under CC BY-SA 3.0.",
+   "sources": [
+    {
+     "id": "wikimedia-foot-bones"
+    }
+   ],
+   "markers": {
+    "bone-foot-distal-phalanges": [
+     [
+      12,
+      8
+     ]
+    ],
+    "bone-foot-proximal-phalanges": [
+     [
+      17,
+      19
+     ]
+    ],
+    "bone-foot-middle-phalanges": [
+     [
+      37.5,
+      11.5
+     ]
+    ],
+    "bone-metatarsals": [
+     [
+      20,
+      38
+     ]
+    ],
+    "bone-medial-cuneiform": [
+     [
+      22.4,
+      55.2
+     ]
+    ],
+    "bone-intermediate-cuneiform": [
+     [
+      36.8,
+      55.2
+     ]
+    ],
+    "bone-lateral-cuneiform": [
+     [
+      55.3,
+      56.4
+     ]
+    ],
+    "bone-cuboid": [
+     [
+      63,
+      63.5
+     ]
+    ],
+    "bone-navicular": [
+     [
+      31.6,
+      62
+     ]
+    ],
+    "bone-calcaneus": [
+     [
+      68,
+      74.6
+     ]
+    ],
+    "bone-talus": [
+     [
+      39.5,
+      80
+     ]
+    ]
+   }
+  }
+ ]
+}

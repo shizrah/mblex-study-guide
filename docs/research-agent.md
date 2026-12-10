@@ -44,6 +44,7 @@ Keeping the agent to `research/` means it can't collide with content work on `da
    - Corrections to existing items, if the research shows one is wrong.
    - A short **Cross-check** line: ask `perplexity_ask` to answer each proposed question cold and note any disagreement with the keyed answer.
 7. **Special task kinds.**
+   - `depth`: the area is already at its target, so read its existing topics, cards and questions in `data/areas/<area>.json` first and propose only items that add something new (harder scenarios, edge cases, corrections). Fewer, better items beat near-duplicates.
    - `source-items`: find support for the listed item ids; put results in the Corrections table.
    - `exam-facts`: open the current FSMTB candidate handbook and exam-content page; report only what changed (fees, timing, outline weights, policies) with the page and date. Changes to `data/areas.json` weights need your approval.
    - `stale-sources`: reopen each listed URL; list which still work, which moved (with the new URL) and which are gone.

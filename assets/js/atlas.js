@@ -1,0 +1,234 @@
+/*
+ * Anatomy atlas: bones, muscles and nerves on realistic, properly licensed plates.
+ * Data: data/atlas/*.json (structures) and data/atlas/plates.json (images + marker positions).
+ * The single-file build inlines everything as window.MBLEX_ATLAS_DATA; in dev it is fetched.
+ * Progress is saved in this browser under its own key, so it never collides with the main app.
+ */
+(async () => {
+const root = document.getElementById('atlas');
+if (!root) return;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+async function load() {
+  if (window.MBLEX_ATLAS_DATA) return window.MBLEX_ATLAS_DATA;
+  const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
+  const idx = await get('data/atlas/index.json');
+  const systems = await Promise.all(idx.systems.map(async s => ({ ...s, ...(await get('data/atlas/' + s.file)) })));
+  const plates = (await get('data/atlas/plates.json')).plates;
+  const src = (await get('data/sources.json')).sources;
+  return { systems, plates, sources: src };
+}
+let A;
+try { A = await load(); } catch (e) { root.innerHTML = `<p class="mut">The atlas couldn't load (${esc(e.message)}). Run a local server or open the built file.</p>`; return; }
+
+const SRC = {}; (A.sources || []).forEach(s => { SRC[s.id] = s; });
+const SYS = A.systems.map(s => {
+  const items = (s.items || []).filter(x => x.status !== 'retired');
+  const groups = s.groups || [];
+  const G = {}; groups.forEach(g => { G[g.id] = g; });
+  return { ...s, items, groups, G, I: Object.fromEntries(items.map(x => [x.id, x])) };
+});
+const PL = A.plates.map(p => ({ ...p, sys: SYS.find(s => s.id === p.system) })).filter(p => p.sys);
+
+// saved state
+const K = 'mblex-atlas-v1';
+let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
+S.known = S.known || {}; S.best = S.best || {}; S.miss = S.miss || {};
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+
+// view state
+let sys = SYS[0], plate = PL.find(p => p.sys === sys), mode = 'explore', q = '', grp = '', sel = null, labels = false;
+let quiz = null, drag = null, card = null;
+
+const platesFor = s => PL.filter(p => p.sys === s);
+const onPlate = (p, id) => !!(p.markers && p.markers[id]);
+const match = x => {
+  if (grp && x.group !== grp && x.division !== grp && x.type !== grp && !(x.tags || []).includes(grp)) return false;
+  if (!q) return true;
+  const t = (x.name + ' ' + (x.aka || []).join(' ') + ' ' + (x.landmarks || []).join(' ') + ' ' + (sys.G[x.group]?.name || '')).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => t.includes(w));
+};
+const pool = () => sys.items.filter(x => onPlate(plate, x.id) && match(x));
+
+// field display per system: [key, label]
+const FIELDS = {
+  bones: [['count', 'Number in the body'], ['division', 'Skeleton division'], ['group', 'Group'], ['type', 'Bone type'], ['location', 'Where'], ['landmarks', 'Landmarks to know']],
+  muscles: [['group', 'Group'], ['origin', 'Origin'], ['insertion', 'Insertion'], ['action', 'Action'], ['innervation', 'Innervation'], ['notes', 'Massage notes']],
+  nerves: [['division', 'Division'], ['group', 'Group'], ['kind', 'Type'], ['roots', 'Roots / origin'], ['supplies', 'Supplies'], ['function', 'Function'], ['notes', 'Massage notes']]
+};
+const val = (x, k) => {
+  let v = x[k];
+  if (k === 'group') v = sys.G[v]?.name || v;
+  if (k === 'division' && sys.id === 'bones') v = sys.G[x.group]?.division;
+  if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return '';
+  if (Array.isArray(v)) return v.map(esc).join('; ');
+  return esc(String(v).replace(/^./, c => c.toUpperCase()));
+};
+const details = x => {
+  const rows = (FIELDS[sys.id] || []).map(([k, l]) => { const v = val(x, k); return v ? `<dt>${l}</dt><dd>${v}</dd>` : ''; }).join('');
+  const src = (x.sources || []).map(s => { const r = SRC[s.id]; return r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher ? r.publisher + ': ' : '')}${esc(r.title)}</a>${s.note ? ` <span class="mut">(${esc(s.note)})</span>` : ''}` : esc(s.id); }).join('<br>');
+  const other = platesFor(sys).filter(p => p !== plate && onPlate(p, x.id));
+  return `<div class="at-card"><h3>${esc(x.name)}</h3>${x.aka?.length ? `<p class="mut">Also called ${x.aka.map(esc).join(', ')}</p>` : ''}<dl>${rows}</dl>
+  ${other.length ? `<div class="row">${other.map(p => `<button class="btn" data-plate="${p.id}">See on ${esc(p.title)}</button>`).join('')}</div>` : ''}
+  <div class="row"><button class="btn${S.known[x.id] ? ' pri' : ''}" data-a="known" data-id="${x.id}" aria-pressed="${!!S.known[x.id]}">${S.known[x.id] ? 'Marked as known' : 'Mark as known'}</button></div>
+  <p class="mut at-src">${x.status === 'needs-source' ? 'Needs a source. ' : ''}Sources: ${src || 'none yet'}</p></div>`;
+};
+
+// figure: plate image with an SVG overlay of markers
+const fig = (p, opts = {}) => {
+  const W = p.width, H = p.height, r = Math.max(W, H) * 0.0085;
+  const ids = Object.keys(p.markers).filter(id => p.sys.I[id]);
+  const vis = new Set((opts.only || ids));
+  const marks = ids.map(id => {
+    const x = p.sys.I[id];
+    return p.markers[id].map(([mx, my], k) => {
+      const cx = mx / 100 * W, cy = my / 100 * H;
+      const cls = ['mk', vis.has(id) ? '' : 'dim', sel === id || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
+      const showLbl = (opts.labels && vis.has(id)) || opts.done?.[id];
+      const lx = mx < 50 ? cx - r * 1.8 : cx + r * 1.8;
+      return `<g class="${cls}" data-id="${id}" tabindex="${k === 0 && !opts.noTab ? 0 : -1}" role="button" aria-label="${opts.hideNames ? 'Marker' : esc(x.name)}"><circle class="hit" cx="${cx}" cy="${cy}" r="${r * 2.2}"/><circle class="dot" cx="${cx}" cy="${cy}" r="${r}"/>${showLbl ? `<text x="${lx}" y="${cy + r * 0.6}" font-size="${r * 2}" text-anchor="${mx < 50 ? 'end' : 'start'}">${esc(x.name)}</text>` : ''}${opts.hideNames ? '' : `<title>${esc(x.name)}</title>`}</g>`;
+    }).join('');
+  }).join('');
+  return `<figure class="at-fig"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/>${marks}</svg><figcaption>${esc(p.credit)}</figcaption></figure>`;
+};
+
+const bar = () => {
+  const sysBtns = SYS.map(s => `<button class="btn" data-sys="${s.id}" aria-pressed="${s === sys}"${s.items.length ? '' : ' disabled'}>${esc(s.label)}${s.items.length ? '' : ' (coming soon)'}</button>`).join('');
+  const pBtns = platesFor(sys).map(p => `<button class="btn" data-plate="${p.id}" aria-pressed="${p === plate}">${esc(p.title)}</button>`).join('');
+  const modes = [['explore', 'Explore'], ['name', 'Name it'], ['find', 'Find it'], ['drag', 'Drag labels'], ['cards', 'Flashcards']];
+  const gopts = [['', `All ${sys.label.toLowerCase()}`], ...(sys.filters || []).map(f => [f.id, f.name]), ...sys.groups.map(g => [g.id, g.name])];
+  return `<div class="at-bar"><div class="tabs" aria-label="System">${sysBtns}</div><div class="tabs" aria-label="View">${pBtns}</div>
+  <div class="tabs" aria-label="Mode">${modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join('')}</div>
+  <div class="at-filt"><label><span class="mut">Search</span><input type="search" id="at-q" value="${esc(q)}" placeholder="e.g. scapula, tarsal, landmark"></label>
+  <label><span class="mut">Filter</span><select id="at-g">${gopts.map(([v, l]) => `<option value="${v}"${v === grp ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label></div></div>`;
+};
+
+const list = items => {
+  const by = {}; sys.groups.forEach(g => { by[g.id] = []; }); items.forEach(x => { (by[x.group] = by[x.group] || []).push(x); });
+  return Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `<details open><summary>${esc(sys.G[g]?.name || g)} <span class="mut">(${xs.length})</span></summary><ul>${xs.map(x => `<li><button class="at-li${sel === x.id ? ' on' : ''}${S.known[x.id] ? ' kn' : ''}${onPlate(plate, x.id) ? '' : ' off'}" data-pick="${x.id}">${esc(x.name)}${x.count > 1 ? ` <span class="mut">×${x.count}</span>` : ''}</button></li>`).join('')}</ul></details>`).join('');
+};
+
+// quizzes
+const newQuiz = kind => { const items = sh(pool()); return { kind, items, i: 0, right: 0, ans: -1, opts: null, wrong: null }; };
+const optsFor = x => {
+  const same = sys.items.filter(y => y.id !== x.id && y.group === x.group);
+  const rest = sys.items.filter(y => y.id !== x.id && y.group !== x.group);
+  const d = sh(same).slice(0, 3); if (d.length < 3) d.push(...sh(rest).slice(0, 3 - d.length));
+  return sh([x, ...d]);
+};
+const finishQuiz = () => { const k = `${sys.id}:${quiz.kind}`, p = Math.round(quiz.right / quiz.items.length * 100); S.best[k] = Math.max(S.best[k] || 0, p); save(); };
+const record = (id, ok) => { if (ok) delete S.miss[id]; else S.miss[id] = 1; save(); };
+
+const quizView = () => {
+  if (!quiz.items.length) return `<p class="mut">Nothing matches on this view. Clear the search or filter, or pick another view.</p>`;
+  if (quiz.i >= quiz.items.length) return `<p class="q">You scored ${quiz.right} of ${quiz.items.length} (${Math.round(quiz.right / quiz.items.length * 100)}%).</p><div class="row"><button class="btn pri" data-a="again">Try again</button></div>`;
+  const x = quiz.items[quiz.i];
+  const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : 'Tap the marker for this structure'} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
+  if (quiz.kind === 'name') {
+    quiz.opts = quiz.opts || optsFor(x);
+    return head + `<div class="opts">${quiz.opts.map((o, j) => `<button class="opt${quiz.ans < 0 ? '' : o.id === x.id ? ' right' : j === quiz.ans ? ' wrong' : ''}" data-o="${j}"${quiz.ans < 0 ? '' : ' disabled'}>${esc(o.name)}</button>`).join('')}</div>${quiz.ans < 0 ? '' : after(x)}`;
+  }
+  return head + `<p class="q">${esc(x.name)}</p>${quiz.ans < 0 ? (quiz.wrong ? `<p class="mut">Not that one (that's ${esc(sys.I[quiz.wrong].name)}). Try again or <button class="lnk" data-a="reveal">show me</button>.</p>` : '') : after(x)}`;
+};
+const after = x => `<div class="why"><strong>${quiz.ok ? 'Correct.' : 'Not quite.'}</strong> ${esc(x.name)}: ${val(x, sys.id === 'bones' ? 'location' : sys.id === 'muscles' ? 'action' : 'function')}</div><div class="row"><span class="sp"></span><button class="btn pri" data-a="next">${quiz.i + 1 < quiz.items.length ? 'Next' : 'See score'}</button></div>`;
+
+const newDrag = () => { const items = sh(pool()).slice(0, 6); return { items, done: {}, pick: null, bad: null, tries: 0 }; };
+const dragView = () => {
+  if (!drag.items.length) return `<p class="mut">Nothing matches on this view.</p>`;
+  const left = drag.items.filter(x => !drag.done[x.id]);
+  if (!left.length) return `<p class="q">All ${drag.items.length} placed with ${drag.tries} wrong ${drag.tries === 1 ? 'try' : 'tries'}.</p><div class="row"><button class="btn pri" data-a="again">New set</button></div>`;
+  return `<p class="mut">Drag each name onto its marker. No mouse? Select a name, then select a marker.</p><div class="at-tray">${left.map(x => `<button class="chip${drag.pick === x.id ? ' on' : ''}" draggable="true" data-chip="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+};
+
+const newCards = () => ({ items: sh(pool()), i: 0, flip: false });
+const cardView = () => {
+  if (!card.items.length) return `<p class="mut">Nothing matches on this view.</p>`;
+  const x = card.items[card.i];
+  return `<button class="flip${card.flip ? ' back' : ''}" data-a="flip" aria-live="polite">${card.flip ? `<span>${esc(x.name)}<small style="display:block;text-align:left">${(FIELDS[sys.id] || []).filter(([k]) => k !== 'group').map(([k, l]) => { const v = val(x, k); return v ? `<b>${l}:</b> ${v}` : ''; }).filter(Boolean).join('<br>')}</small></span>` : `What is the highlighted structure?<small>Tap to flip</small>`}</button>
+  <div class="row"><span class="mut">Card ${card.i + 1} of ${card.items.length}</span><span class="sp"></span><button class="btn" data-a="cnext" data-k="0">Still learning</button><button class="btn pri" data-a="cnext" data-k="1">Got it</button></div>`;
+};
+
+const progress = () => SYS.filter(s => s.items.length).map(s => {
+  const k = s.items.filter(x => S.known[x.id]).length, best = ['name', 'find'].map(m => S.best[`${s.id}:${m}`]).filter(v => v !== undefined);
+  return `<div class="pr" style="--c:${s.color}"><span class="nm">${esc(s.label)}</span><div class="bar"><span class="track" style="flex:1"><i style="width:${Math.round(k / s.items.length * 100)}%"></i></span><em>${k}/${s.items.length} known${best.length ? ` · best quiz ${Math.max(...best)}%` : ''}</em></div></div>`;
+}).join('');
+
+const render = () => {
+  const items = pool();
+  let side = '', hl = null, opts = { labels, only: items.map(x => x.id) };
+  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap a marker to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
+  if (mode === 'name' || mode === 'find') {
+    const x = quiz.items[quiz.i];
+    opts = { only: items.map(y => y.id), hideNames: true, noTab: mode === 'name' };
+    if (x && mode === 'name') opts.hl = x.id;
+    if (x && mode === 'find' && quiz.ans >= 0) opts.hl = x.id;
+    if (mode === 'find') opts.bad = quiz.wrong;
+    side = quizView();
+  }
+  if (mode === 'drag') { opts = { only: drag.items.map(x => x.id), hideNames: true, done: drag.done, bad: drag.bad }; side = dragView(); }
+  if (mode === 'cards') { const x = card.items[card.i]; opts = { only: x ? [x.id] : [], hl: x?.id, hideNames: !card.flip }; side = cardView(); }
+  const missed = Object.keys(S.miss).filter(id => sys.I[id]).length;
+  root.innerHTML = `${bar()}<div class="at-main" style="--c:${sys.color}"><div class="at-stage">${fig(plate, opts)}</div><div class="at-side">${side}</div></div>
+  <div class="at-prog"><h3>Atlas progress</h3><p class="mut">Saved in this browser only.${missed ? ` ${missed} ${sys.label.toLowerCase()} missed in quizzes; they come up first next time.` : ''}</p><div class="prog">${progress()}</div></div>`;
+};
+
+const reset = () => {
+  const missFirst = a => [...a.filter(x => S.miss[x.id]), ...a.filter(x => !S.miss[x.id])];
+  if (mode === 'name' || mode === 'find') { quiz = newQuiz(mode); quiz.items = missFirst(quiz.items); }
+  if (mode === 'drag') drag = newDrag();
+  if (mode === 'cards') { card = newCards(); card.items = missFirst(card.items); }
+};
+const go = () => { reset(); render(); };
+
+const pick = id => {
+  if (mode === 'explore') { sel = sel === id ? null : id; render(); return; }
+  if (mode === 'find' && quiz.ans < 0) {
+    const x = quiz.items[quiz.i]; if (!x) return;
+    if (id === x.id) { quiz.ans = 1; quiz.ok = !quiz.wrong; if (quiz.ok) quiz.right++; record(x.id, quiz.ok); }
+    else { quiz.wrong = id; }
+    if (quiz.ans >= 0 && quiz.i + 1 >= quiz.items.length) finishQuiz();
+    render(); return;
+  }
+  if (mode === 'drag' && drag.pick) place(drag.pick, id);
+};
+const place = (chip, id) => {
+  if (chip === id) { drag.done[id] = 1; drag.bad = null; record(id, true); }
+  else { drag.tries++; drag.bad = id; record(chip, false); }
+  drag.pick = null; render();
+};
+
+root.addEventListener('click', e => {
+  const b = e.target.closest('button, g.mk'); if (!b) return;
+  const d = b.dataset;
+  if (d.sys) { sys = SYS.find(s => s.id === d.sys); plate = platesFor(sys)[0]; sel = null; grp = ''; q = ''; go(); return; }
+  if (d.plate) { plate = PL.find(p => p.id === d.plate); go(); return; }
+  if (d.mode) { mode = d.mode; go(); return; }
+  if (d.pick) { const x = sys.I[d.pick]; if (!onPlate(plate, x.id)) plate = platesFor(sys).find(p => onPlate(p, x.id)) || plate; sel = x.id; mode = 'explore'; render(); root.querySelector('.at-stage')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if (d.id && b.matches('g.mk')) { pick(d.id); return; }
+  if (d.chip) { drag.pick = drag.pick === d.chip ? null : d.chip; render(); return; }
+  if (d.o !== undefined && quiz && quiz.ans < 0) { const x = quiz.items[quiz.i]; quiz.ans = +d.o; quiz.ok = quiz.opts[quiz.ans].id === x.id; if (quiz.ok) quiz.right++; record(x.id, quiz.ok); if (quiz.i + 1 >= quiz.items.length) finishQuiz(); render(); return; }
+  const a = d.a;
+  if (a === 'known') { if (S.known[d.id]) delete S.known[d.id]; else S.known[d.id] = 1; save(); render(); }
+  if (a === 'labels') { labels = !labels; render(); }
+  if (a === 'next') { quiz.i++; quiz.ans = -1; quiz.opts = null; quiz.wrong = null; quiz.ok = undefined; render(); }
+  if (a === 'again') go();
+  if (a === 'reveal') { const x = quiz.items[quiz.i]; quiz.ans = 0; quiz.ok = false; record(x.id, false); if (quiz.i + 1 >= quiz.items.length) finishQuiz(); render(); }
+  if (a === 'flip') { card.flip = !card.flip; render(); }
+  if (a === 'cnext') { const x = card.items[card.i]; if (d.k === '1') { S.known[x.id] = 1; delete S.miss[x.id]; } else { delete S.known[x.id]; S.miss[x.id] = 1; } save(); card.i = (card.i + 1) % card.items.length; card.flip = false; render(); }
+});
+root.addEventListener('keydown', e => { const g = e.target.closest?.('g.mk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } });
+root.addEventListener('mouseover', e => { const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
+root.addEventListener('input', e => {
+  if (e.target.id === 'at-q') { q = e.target.value; const pos = e.target.selectionStart; reset(); render(); const i = document.getElementById('at-q'); i.focus(); i.setSelectionRange(pos, pos); }
+});
+root.addEventListener('change', e => { if (e.target.id === 'at-g') { grp = e.target.value; go(); } });
+// drag and drop for label chips
+root.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-chip]'); if (c) { e.dataTransfer.setData('text/plain', c.dataset.chip); drag.pick = c.dataset.chip; } });
+root.addEventListener('dragover', e => { if (e.target.closest?.('g.mk')) e.preventDefault(); });
+root.addEventListener('drop', e => { const g = e.target.closest?.('g.mk'); if (!g || mode !== 'drag') return; e.preventDefault(); place(e.dataTransfer.getData('text/plain') || drag.pick, g.dataset.id); });
+
+// expose a tiny API for other modules (e.g. a future global search)
+window.MBLEX_ATLAS = { systems: SYS.map(s => ({ id: s.id, label: s.label, count: s.items.length })), progress: () => progress() };
+go();
+})();
