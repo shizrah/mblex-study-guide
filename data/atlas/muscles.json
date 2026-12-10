@@ -1,5 +1,2125 @@
 {
- "_comment": "Coming in a later batch.",
- "groups": [],
- "items": []
+  "_comment": "Atlas: skeletal muscles commonly covered in massage and MBLEx study, by region. origin, insertion, action and innervation are in plain words. Marker positions are in plates.json.",
+  "groups": [
+    {
+      "id": "face",
+      "name": "Facial expression"
+    },
+    {
+      "id": "jaw",
+      "name": "Mastication (chewing)"
+    },
+    {
+      "id": "neck",
+      "name": "Neck"
+    },
+    {
+      "id": "back",
+      "name": "Back and spine"
+    },
+    {
+      "id": "scapula",
+      "name": "Muscles that move the scapula"
+    },
+    {
+      "id": "shoulder",
+      "name": "Muscles that move the arm (shoulder)"
+    },
+    {
+      "id": "arm",
+      "name": "Arm (elbow)"
+    },
+    {
+      "id": "forearm-flex",
+      "name": "Forearm flexors and pronators"
+    },
+    {
+      "id": "forearm-ext",
+      "name": "Forearm extensors and supinator"
+    },
+    {
+      "id": "hand",
+      "name": "Hand (intrinsic)"
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing"
+    },
+    {
+      "id": "abdomen",
+      "name": "Abdominal wall"
+    },
+    {
+      "id": "hip",
+      "name": "Hip and gluteal"
+    },
+    {
+      "id": "thigh-ant",
+      "name": "Anterior thigh"
+    },
+    {
+      "id": "thigh-med",
+      "name": "Medial thigh (adductors)"
+    },
+    {
+      "id": "thigh-post",
+      "name": "Posterior thigh (hamstrings)"
+    },
+    {
+      "id": "leg-ant",
+      "name": "Anterior leg"
+    },
+    {
+      "id": "leg-lat",
+      "name": "Lateral leg"
+    },
+    {
+      "id": "leg-post",
+      "name": "Posterior leg (calf)"
+    }
+  ],
+  "filters": [
+    {
+      "id": "rotator-cuff",
+      "name": "Rotator cuff (SITS)"
+    },
+    {
+      "id": "quadriceps",
+      "name": "Quadriceps"
+    },
+    {
+      "id": "hamstrings",
+      "name": "Hamstrings"
+    },
+    {
+      "id": "hip-flexors",
+      "name": "Hip flexors"
+    },
+    {
+      "id": "deep-rotators",
+      "name": "Deep lateral hip rotators"
+    },
+    {
+      "id": "erector-spinae",
+      "name": "Erector spinae and deep back"
+    },
+    {
+      "id": "pes-anserinus",
+      "name": "Pes anserinus"
+    }
+  ],
+  "items": [
+    {
+      "id": "mus-occipitofrontalis",
+      "name": "Occipitofrontalis",
+      "group": "face",
+      "origin": "Frontal belly: galea aponeurotica; occipital belly: occipital bone and mastoid area",
+      "insertion": "Skin of the eyebrows and forehead; galea aponeurotica",
+      "action": "Raises the eyebrows and wrinkles the forehead; moves the scalp",
+      "innervation": "Facial nerve (CN VII)",
+      "aka": [
+        "frontalis"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-orbicularis-oculi",
+      "name": "Orbicularis oculi",
+      "group": "face",
+      "origin": "Medial orbital margin and medial palpebral ligament",
+      "insertion": "Skin around the orbit and the eyelids",
+      "action": "Closes the eyelids (blinking, squinting)",
+      "innervation": "Facial nerve (CN VII)",
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-orbicularis-oris",
+      "name": "Orbicularis oris",
+      "group": "face",
+      "origin": "Maxilla and mandible near the midline, and nearby facial muscles",
+      "insertion": "Skin and mucous membrane of the lips",
+      "action": "Closes and purses the lips",
+      "innervation": "Facial nerve (CN VII)",
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-buccinator",
+      "name": "Buccinator",
+      "group": "face",
+      "origin": "Alveolar processes of the maxilla and mandible near the molars; pterygomandibular raphe",
+      "insertion": "Orbicularis oris at the angle of the mouth",
+      "action": "Presses the cheek against the teeth; keeps food between the teeth while chewing",
+      "innervation": "Facial nerve (CN VII)",
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-zygomaticus-major",
+      "name": "Zygomaticus major",
+      "group": "face",
+      "origin": "Zygomatic bone",
+      "insertion": "Angle of the mouth",
+      "action": "Draws the corner of the mouth up and out (smiling)",
+      "innervation": "Facial nerve (CN VII)",
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-platysma",
+      "name": "Platysma",
+      "group": "face",
+      "origin": "Fascia over the upper pectoralis major and deltoid",
+      "insertion": "Lower border of the mandible and skin of the lower face",
+      "action": "Tenses the skin of the neck; pulls the lower lip and corners of the mouth down",
+      "innervation": "Facial nerve (CN VII)",
+      "sources": [
+        {
+          "id": "statpearls-facial-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-masseter",
+      "name": "Masseter",
+      "group": "jaw",
+      "origin": "Zygomatic arch and maxilla",
+      "insertion": "Angle and lateral ramus of the mandible",
+      "action": "Elevates the mandible (closes the jaw)",
+      "innervation": "Mandibular division of the trigeminal nerve (CN V3)",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-temporalis",
+      "name": "Temporalis",
+      "group": "jaw",
+      "origin": "Temporal fossa of the skull",
+      "insertion": "Coronoid process and anterior ramus of the mandible",
+      "action": "Elevates and retracts the mandible",
+      "innervation": "Mandibular division of the trigeminal nerve (CN V3)",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-medial-pterygoid",
+      "name": "Medial pterygoid",
+      "group": "jaw",
+      "origin": "Lateral pterygoid plate of the sphenoid and the maxilla",
+      "insertion": "Medial surface of the ramus and angle of the mandible",
+      "action": "Elevates and protracts the mandible; side-to-side grinding",
+      "innervation": "Mandibular division of the trigeminal nerve (CN V3)",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-lateral-pterygoid",
+      "name": "Lateral pterygoid",
+      "group": "jaw",
+      "origin": "Greater wing and lateral pterygoid plate of the sphenoid",
+      "insertion": "Neck of the mandibular condyle and the TMJ disc",
+      "action": "Protracts the mandible and opens the jaw; side-to-side grinding",
+      "innervation": "Mandibular division of the trigeminal nerve (CN V3)",
+      "sources": [
+        {
+          "id": "statpearls-mastication",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-sternocleidomastoid",
+      "name": "Sternocleidomastoid",
+      "group": "neck",
+      "origin": "Manubrium of the sternum and medial clavicle",
+      "insertion": "Mastoid process of the temporal bone and superior nuchal line",
+      "action": "One side: laterally flexes the neck to the same side and rotates the head to the opposite side. Both sides: flex the neck",
+      "innervation": "Accessory nerve (CN XI)",
+      "aka": [
+        "SCM"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-scm",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-scalenes",
+      "name": "Scalenes (anterior, middle, posterior)",
+      "group": "neck",
+      "origin": "Transverse processes of the cervical vertebrae",
+      "insertion": "Anterior and middle: first rib; posterior: second rib",
+      "action": "Elevate the first two ribs in breathing; laterally flex the neck",
+      "innervation": "Ventral rami of the cervical spinal nerves",
+      "tags": [
+        "breathing"
+      ],
+      "sources": [],
+      "status": "needs-source",
+      "author": "claude"
+    },
+    {
+      "id": "mus-splenius-capitis",
+      "name": "Splenius capitis",
+      "group": "neck",
+      "origin": "Nuchal ligament and spinous processes of C7 to T3",
+      "insertion": "Mastoid process and lateral superior nuchal line",
+      "action": "Both sides: extend the head and neck. One side: laterally flexes and rotates the head to the same side",
+      "innervation": "Dorsal rami of the cervical spinal nerves",
+      "sources": [
+        {
+          "id": "statpearls-back-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-levator-scapulae",
+      "name": "Levator scapulae",
+      "group": "scapula",
+      "origin": "Transverse processes of C1 to C4",
+      "insertion": "Superior angle and upper medial border of the scapula",
+      "action": "Elevates and downwardly rotates the scapula; laterally flexes the neck",
+      "innervation": "Dorsal scapular nerve, often with branches of cervical nerves C3 and C4",
+      "sources": [
+        {
+          "id": "statpearls-back-extrinsic",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-trapezius",
+      "name": "Trapezius",
+      "group": "scapula",
+      "origin": "Occipital bone, nuchal ligament and spinous processes of C7 to T12",
+      "insertion": "Lateral third of the clavicle, acromion and spine of the scapula",
+      "action": "Upper fibres elevate and upwardly rotate the scapula; middle fibres retract it; lower fibres depress it; extends the neck",
+      "innervation": "Accessory nerve (CN XI), with sensory fibres from C3 and C4",
+      "sources": [
+        {
+          "id": "statpearls-back-extrinsic",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-rhomboid-major",
+      "name": "Rhomboid major",
+      "group": "scapula",
+      "origin": "Spinous processes of T2 to T5",
+      "insertion": "Medial border of the scapula below the spine",
+      "action": "Retracts, elevates and downwardly rotates the scapula",
+      "innervation": "Dorsal scapular nerve",
+      "sources": [
+        {
+          "id": "statpearls-back-extrinsic",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-rhomboid-minor",
+      "name": "Rhomboid minor",
+      "group": "scapula",
+      "origin": "Nuchal ligament and spinous processes of C7 and T1",
+      "insertion": "Medial border of the scapula at the root of the spine",
+      "action": "Retracts, elevates and downwardly rotates the scapula",
+      "innervation": "Dorsal scapular nerve",
+      "sources": [
+        {
+          "id": "statpearls-back-extrinsic",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-serratus-anterior",
+      "name": "Serratus anterior",
+      "group": "scapula",
+      "origin": "Outer surfaces of ribs 1 to 8 or 9",
+      "insertion": "Anterior surface of the medial border of the scapula",
+      "action": "Protracts and upwardly rotates the scapula; holds it against the rib cage",
+      "innervation": "Long thoracic nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-pectoralis-minor",
+      "name": "Pectoralis minor",
+      "group": "scapula",
+      "origin": "Ribs 3 to 5",
+      "insertion": "Coracoid process of the scapula",
+      "action": "Depresses and protracts the scapula; raises the ribs in forced inhalation",
+      "innervation": "Medial pectoral nerve",
+      "tags": [
+        "breathing"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-subclavius",
+      "name": "Subclavius",
+      "group": "scapula",
+      "origin": "First rib and its costal cartilage",
+      "insertion": "Underside of the clavicle",
+      "action": "Depresses and steadies the clavicle",
+      "innervation": "Nerve to subclavius",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-pectoralis-major",
+      "name": "Pectoralis major",
+      "group": "shoulder",
+      "origin": "Medial clavicle, sternum, costal cartilages of ribs 1 to 6 and the external oblique aponeurosis",
+      "insertion": "Lateral lip of the intertubercular groove of the humerus",
+      "action": "Adducts and medially rotates the arm; clavicular part flexes it",
+      "innervation": "Medial and lateral pectoral nerves",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-latissimus-dorsi",
+      "name": "Latissimus dorsi",
+      "group": "shoulder",
+      "origin": "Spinous processes of T7 to T12, thoracolumbar fascia, iliac crest and lower ribs",
+      "insertion": "Floor of the intertubercular groove of the humerus",
+      "action": "Extends, adducts and medially rotates the arm",
+      "innervation": "Thoracodorsal nerve",
+      "sources": [
+        {
+          "id": "statpearls-back-extrinsic",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-deltoid",
+      "name": "Deltoid",
+      "group": "shoulder",
+      "origin": "Lateral third of the clavicle, acromion and spine of the scapula",
+      "insertion": "Deltoid tuberosity of the humerus",
+      "action": "Abducts the arm; front fibres flex and medially rotate it; back fibres extend and laterally rotate it",
+      "innervation": "Axillary nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-supraspinatus",
+      "name": "Supraspinatus",
+      "group": "shoulder",
+      "origin": "Supraspinous fossa of the scapula",
+      "insertion": "Greater tubercle of the humerus (top facet)",
+      "action": "Starts abduction of the arm; steadies the shoulder joint",
+      "innervation": "Suprascapular nerve",
+      "tags": [
+        "rotator-cuff"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-infraspinatus",
+      "name": "Infraspinatus",
+      "group": "shoulder",
+      "origin": "Infraspinous fossa of the scapula",
+      "insertion": "Greater tubercle of the humerus (middle facet)",
+      "action": "Laterally rotates the arm; steadies the shoulder joint",
+      "innervation": "Suprascapular nerve",
+      "tags": [
+        "rotator-cuff"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-teres-minor",
+      "name": "Teres minor",
+      "group": "shoulder",
+      "origin": "Upper lateral border of the scapula",
+      "insertion": "Greater tubercle of the humerus (lower facet)",
+      "action": "Laterally rotates the arm; steadies the shoulder joint",
+      "innervation": "Axillary nerve",
+      "tags": [
+        "rotator-cuff"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-subscapularis",
+      "name": "Subscapularis",
+      "group": "shoulder",
+      "origin": "Subscapular fossa of the scapula",
+      "insertion": "Lesser tubercle of the humerus",
+      "action": "Medially rotates the arm; steadies the shoulder joint",
+      "innervation": "Upper and lower subscapular nerves",
+      "tags": [
+        "rotator-cuff"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-rotator-cuff",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-teres-major",
+      "name": "Teres major",
+      "group": "shoulder",
+      "origin": "Inferior angle of the scapula",
+      "insertion": "Medial lip of the intertubercular groove of the humerus",
+      "action": "Medially rotates, adducts and extends the arm",
+      "innervation": "Lower subscapular nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-coracobrachialis",
+      "name": "Coracobrachialis",
+      "group": "shoulder",
+      "origin": "Coracoid process of the scapula",
+      "insertion": "Middle of the medial shaft of the humerus",
+      "action": "Flexes and adducts the arm",
+      "innervation": "Musculocutaneous nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-biceps-brachii",
+      "name": "Biceps brachii",
+      "group": "arm",
+      "origin": "Short head: coracoid process; long head: supraglenoid tubercle of the scapula",
+      "insertion": "Radial tuberosity and bicipital aponeurosis",
+      "action": "Flexes the elbow and supinates the forearm; helps flex the shoulder",
+      "innervation": "Musculocutaneous nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-brachialis",
+      "name": "Brachialis",
+      "group": "arm",
+      "origin": "Lower half of the front of the humerus",
+      "insertion": "Coronoid process and tuberosity of the ulna",
+      "action": "Flexes the elbow (main elbow flexor)",
+      "innervation": "Musculocutaneous nerve (a small part from the radial nerve)",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-brachioradialis",
+      "name": "Brachioradialis",
+      "group": "arm",
+      "origin": "Lateral supracondylar ridge of the humerus",
+      "insertion": "Styloid process of the radius",
+      "action": "Flexes the elbow, strongest with the forearm half-turned",
+      "innervation": "Radial nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-triceps-brachii",
+      "name": "Triceps brachii",
+      "group": "arm",
+      "origin": "Long head: infraglenoid tubercle; lateral and medial heads: back of the humerus",
+      "insertion": "Olecranon of the ulna",
+      "action": "Extends the elbow; long head also extends and adducts the arm",
+      "innervation": "Radial nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-anconeus",
+      "name": "Anconeus",
+      "group": "arm",
+      "origin": "Lateral epicondyle of the humerus",
+      "insertion": "Lateral olecranon and upper back of the ulna",
+      "action": "Assists elbow extension",
+      "innervation": "Radial nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-pronator-teres",
+      "name": "Pronator teres",
+      "group": "forearm-flex",
+      "origin": "Medial epicondyle of the humerus and coronoid process of the ulna",
+      "insertion": "Middle of the lateral radius",
+      "action": "Pronates the forearm; assists elbow flexion",
+      "innervation": "Median nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-pronator-quadratus",
+      "name": "Pronator quadratus",
+      "group": "forearm-flex",
+      "origin": "Lower front of the ulna",
+      "insertion": "Lower front of the radius",
+      "action": "Pronates the forearm",
+      "innervation": "Median nerve (anterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-carpi-radialis",
+      "name": "Flexor carpi radialis",
+      "group": "forearm-flex",
+      "origin": "Medial epicondyle of the humerus",
+      "insertion": "Bases of the 2nd and 3rd metacarpals",
+      "action": "Flexes the wrist and abducts it (radial deviation)",
+      "innervation": "Median nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-palmaris-longus",
+      "name": "Palmaris longus",
+      "group": "forearm-flex",
+      "origin": "Medial epicondyle of the humerus",
+      "insertion": "Flexor retinaculum and palmar aponeurosis",
+      "action": "Flexes the wrist; tenses the palmar fascia (absent in some people)",
+      "innervation": "Median nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-carpi-ulnaris",
+      "name": "Flexor carpi ulnaris",
+      "group": "forearm-flex",
+      "origin": "Medial epicondyle of the humerus, olecranon and back of the ulna",
+      "insertion": "Pisiform, hook of the hamate and base of the 5th metacarpal",
+      "action": "Flexes the wrist and adducts it (ulnar deviation)",
+      "innervation": "Ulnar nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-digitorum-superficialis",
+      "name": "Flexor digitorum superficialis",
+      "group": "forearm-flex",
+      "origin": "Medial epicondyle, coronoid process of the ulna and front of the radius",
+      "insertion": "Middle phalanges of fingers 2 to 5",
+      "action": "Flexes the fingers at the middle (PIP) joints, and the knuckles and wrist",
+      "innervation": "Median nerve",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-digitorum-profundus",
+      "name": "Flexor digitorum profundus",
+      "group": "forearm-flex",
+      "origin": "Front and medial ulna and the interosseous membrane",
+      "insertion": "Distal phalanges of fingers 2 to 5",
+      "action": "Flexes the fingertips (DIP joints), and helps flex the fingers and wrist",
+      "innervation": "Median nerve (anterior interosseous) to fingers 2 and 3; ulnar nerve to fingers 4 and 5",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-pollicis-longus",
+      "name": "Flexor pollicis longus",
+      "group": "forearm-flex",
+      "origin": "Front of the radius and the interosseous membrane",
+      "insertion": "Distal phalanx of the thumb",
+      "action": "Flexes the thumb",
+      "innervation": "Median nerve (anterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-supinator",
+      "name": "Supinator",
+      "group": "forearm-ext",
+      "origin": "Lateral epicondyle of the humerus and supinator crest of the ulna",
+      "insertion": "Upper lateral radius",
+      "action": "Supinates the forearm",
+      "innervation": "Radial nerve (deep branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-carpi-radialis-longus",
+      "name": "Extensor carpi radialis longus",
+      "group": "forearm-ext",
+      "origin": "Lateral supracondylar ridge of the humerus",
+      "insertion": "Base of the 2nd metacarpal",
+      "action": "Extends the wrist and abducts it (radial deviation)",
+      "innervation": "Radial nerve",
+      "sources": [
+        {
+          "id": "statpearls-arm-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-carpi-radialis-brevis",
+      "name": "Extensor carpi radialis brevis",
+      "group": "forearm-ext",
+      "origin": "Lateral epicondyle of the humerus",
+      "insertion": "Base of the 3rd metacarpal",
+      "action": "Extends and abducts the wrist",
+      "innervation": "Radial nerve (deep branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-digitorum",
+      "name": "Extensor digitorum",
+      "group": "forearm-ext",
+      "origin": "Lateral epicondyle of the humerus",
+      "insertion": "Extensor expansions of fingers 2 to 5",
+      "action": "Extends the fingers and the wrist",
+      "innervation": "Radial nerve (posterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-carpi-ulnaris",
+      "name": "Extensor carpi ulnaris",
+      "group": "forearm-ext",
+      "origin": "Lateral epicondyle of the humerus and back of the ulna",
+      "insertion": "Base of the 5th metacarpal",
+      "action": "Extends the wrist and adducts it (ulnar deviation)",
+      "innervation": "Radial nerve (posterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-abductor-pollicis-longus",
+      "name": "Abductor pollicis longus",
+      "group": "forearm-ext",
+      "origin": "Back of the radius and ulna and the interosseous membrane",
+      "insertion": "Base of the 1st metacarpal",
+      "action": "Abducts and extends the thumb",
+      "innervation": "Radial nerve (posterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-pollicis-brevis",
+      "name": "Extensor pollicis brevis",
+      "group": "forearm-ext",
+      "origin": "Back of the radius and the interosseous membrane",
+      "insertion": "Base of the proximal phalanx of the thumb",
+      "action": "Extends the thumb at its knuckle",
+      "innervation": "Radial nerve (posterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-pollicis-longus",
+      "name": "Extensor pollicis longus",
+      "group": "forearm-ext",
+      "origin": "Back of the ulna and the interosseous membrane",
+      "insertion": "Base of the distal phalanx of the thumb",
+      "action": "Extends the thumb",
+      "innervation": "Radial nerve (posterior interosseous branch)",
+      "sources": [
+        {
+          "id": "statpearls-forearm-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-abductor-pollicis-brevis",
+      "name": "Abductor pollicis brevis",
+      "group": "hand",
+      "origin": "Flexor retinaculum, scaphoid and trapezium",
+      "insertion": "Base of the proximal phalanx of the thumb",
+      "action": "Abducts the thumb",
+      "innervation": "Median nerve (recurrent branch)",
+      "tags": [
+        "thenar"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-pollicis-brevis",
+      "name": "Flexor pollicis brevis",
+      "group": "hand",
+      "origin": "Flexor retinaculum and trapezium",
+      "insertion": "Base of the proximal phalanx of the thumb",
+      "action": "Flexes the thumb at its knuckle",
+      "innervation": "Recurrent branch of the median nerve (deep head often ulnar nerve)",
+      "tags": [
+        "thenar"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-opponens-pollicis",
+      "name": "Opponens pollicis",
+      "group": "hand",
+      "origin": "Flexor retinaculum and trapezium",
+      "insertion": "Lateral side of the 1st metacarpal",
+      "action": "Opposes the thumb (brings it across the palm)",
+      "innervation": "Median nerve (recurrent branch)",
+      "tags": [
+        "thenar"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-adductor-pollicis",
+      "name": "Adductor pollicis",
+      "group": "hand",
+      "origin": "Capitate and bases and shaft of the 2nd and 3rd metacarpals",
+      "insertion": "Base of the proximal phalanx of the thumb",
+      "action": "Adducts the thumb",
+      "innervation": "Ulnar nerve (deep branch)",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-abductor-digiti-minimi-hand",
+      "name": "Abductor digiti minimi (hand)",
+      "group": "hand",
+      "origin": "Pisiform",
+      "insertion": "Base of the proximal phalanx of the little finger",
+      "action": "Abducts the little finger",
+      "innervation": "Ulnar nerve",
+      "tags": [
+        "hypothenar"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-lumbricals-hand",
+      "name": "Lumbricals (hand)",
+      "group": "hand",
+      "origin": "Tendons of flexor digitorum profundus",
+      "insertion": "Extensor expansions of fingers 2 to 5",
+      "action": "Flex the knuckles (MCP joints) while extending the finger joints",
+      "innervation": "Median nerve (lateral two) and ulnar nerve (medial two)",
+      "sources": [
+        {
+          "id": "statpearls-hand-compartments",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-dorsal-interossei-hand",
+      "name": "Dorsal interossei (hand)",
+      "group": "hand",
+      "origin": "Adjacent sides of the metacarpals",
+      "insertion": "Proximal phalanges and extensor expansions of fingers 2 to 4",
+      "action": "Abduct the fingers (spread them; DAB)",
+      "innervation": "Ulnar nerve (deep branch)",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-palmar-interossei",
+      "name": "Palmar interossei",
+      "group": "hand",
+      "origin": "Metacarpals 2, 4 and 5",
+      "insertion": "Proximal phalanges and extensor expansions of the same fingers",
+      "action": "Adduct the fingers (bring them together; PAD)",
+      "innervation": "Ulnar nerve (deep branch)",
+      "sources": [
+        {
+          "id": "statpearls-upper-limb-muscles",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-diaphragm",
+      "name": "Diaphragm",
+      "group": "breathing",
+      "origin": "Xiphoid process, inner surfaces of the lower six ribs and costal cartilages, and upper lumbar vertebrae (crura)",
+      "insertion": "Central tendon",
+      "action": "Main muscle of inhalation; flattens to enlarge the chest",
+      "innervation": "Phrenic nerve (C3 to C5)",
+      "sources": [
+        {
+          "id": "statpearls-diaphragm",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-external-intercostals",
+      "name": "External intercostals",
+      "group": "breathing",
+      "origin": "Lower border of each rib",
+      "insertion": "Upper border of the rib below",
+      "action": "Elevate the ribs in inhalation",
+      "innervation": "Intercostal nerves",
+      "sources": [
+        {
+          "id": "statpearls-ribs",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-internal-intercostals",
+      "name": "Internal intercostals",
+      "group": "breathing",
+      "origin": "Upper border of each rib",
+      "insertion": "Lower border of the rib above",
+      "action": "Pull the ribs down in forced exhalation",
+      "innervation": "Intercostal nerves",
+      "sources": [
+        {
+          "id": "statpearls-ribs",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-rectus-abdominis",
+      "name": "Rectus abdominis",
+      "group": "abdomen",
+      "origin": "Pubic crest and pubic symphysis",
+      "insertion": "Xiphoid process and costal cartilages of ribs 5 to 7",
+      "action": "Flexes the trunk; compresses the abdomen; tilts the pelvis back",
+      "innervation": "Thoracoabdominal (lower intercostal) nerves T7 to T11 and subcostal nerve T12",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-abdominal-wall-nerves",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-external-oblique",
+      "name": "External oblique",
+      "group": "abdomen",
+      "origin": "Outer surfaces of ribs 5 to 12",
+      "insertion": "Linea alba, pubic tubercle and front of the iliac crest",
+      "action": "One side: bends the trunk to the same side and rotates it to the opposite side. Both sides: flex the trunk and compress the abdomen",
+      "innervation": "Thoracoabdominal nerves T7 to T11 and subcostal nerve T12",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-abdominal-wall-nerves",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-internal-oblique",
+      "name": "Internal oblique",
+      "group": "abdomen",
+      "origin": "Thoracolumbar fascia, front of the iliac crest and inguinal ligament",
+      "insertion": "Lower ribs 10 to 12, linea alba and pubis",
+      "action": "One side: bends and rotates the trunk to the same side. Both sides: flex the trunk and compress the abdomen",
+      "innervation": "Thoracoabdominal nerves T7 to T11, subcostal nerve, iliohypogastric and ilioinguinal nerves (L1)",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-abdominal-wall-nerves",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-transversus-abdominis",
+      "name": "Transversus abdominis",
+      "group": "abdomen",
+      "origin": "Lower six costal cartilages, thoracolumbar fascia, iliac crest and inguinal ligament",
+      "insertion": "Linea alba and pubic crest",
+      "action": "Compresses the abdomen; stabilizes the trunk",
+      "innervation": "Thoracoabdominal nerves T7 to T11, subcostal nerve, iliohypogastric and ilioinguinal nerves (L1)",
+      "sources": [
+        {
+          "id": "statpearls-abdominal-wall",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-abdominal-wall-nerves",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-erector-spinae",
+      "name": "Erector spinae (iliocostalis, longissimus, spinalis)",
+      "group": "back",
+      "origin": "Common tendon from the back of the iliac crest, sacrum and lumbar spinous processes",
+      "insertion": "Ribs, transverse and spinous processes of the vertebrae, and the mastoid process",
+      "action": "Both sides: extend the spine. One side: bends the spine to the same side",
+      "innervation": "Dorsal rami of the spinal nerves",
+      "tags": [
+        "erector-spinae"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-back-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-multifidus",
+      "name": "Multifidus",
+      "group": "back",
+      "origin": "Sacrum, posterior iliac spine and transverse processes of the vertebrae",
+      "insertion": "Spinous processes two to four vertebrae above",
+      "action": "Stabilizes the vertebrae; extends and rotates the spine",
+      "innervation": "Dorsal rami of the spinal nerves",
+      "tags": [
+        "erector-spinae"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-back-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-quadratus-lumborum",
+      "name": "Quadratus lumborum",
+      "group": "back",
+      "origin": "Inner lip of the iliac crest and iliolumbar ligament",
+      "insertion": "12th rib and transverse processes of L1 to L4",
+      "action": "Bends the trunk to the same side; hikes the hip; steadies the 12th rib in breathing; both sides extend the low back",
+      "innervation": "Ventral rami of T12 to L4",
+      "aka": [
+        "QL"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-ribs",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-psoas-major",
+      "name": "Psoas major",
+      "group": "hip",
+      "origin": "Bodies and transverse processes of T12 to L5",
+      "insertion": "Lesser trochanter of the femur",
+      "action": "Flexes the hip (with iliacus as the iliopsoas); flexes the lumbar spine",
+      "innervation": "Ventral rami of L1 to L3",
+      "aka": [
+        "iliopsoas"
+      ],
+      "tags": [
+        "hip-flexors"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-posterior-abdominal-nerves",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-iliacus",
+      "name": "Iliacus",
+      "group": "hip",
+      "origin": "Iliac fossa",
+      "insertion": "Lesser trochanter of the femur (with the psoas tendon)",
+      "action": "Flexes the hip",
+      "innervation": "Femoral nerve",
+      "aka": [
+        "iliopsoas"
+      ],
+      "tags": [
+        "hip-flexors"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-femur",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-gluteus-maximus",
+      "name": "Gluteus maximus",
+      "group": "hip",
+      "origin": "Back of the ilium, sacrum and coccyx, and sacrotuberous ligament",
+      "insertion": "Iliotibial tract and gluteal tuberosity of the femur",
+      "action": "Extends and laterally rotates the hip",
+      "innervation": "Inferior gluteal nerve",
+      "sources": [
+        {
+          "id": "statpearls-gluteus-maximus",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-gluteus-medius",
+      "name": "Gluteus medius",
+      "group": "hip",
+      "origin": "Outer surface of the ilium",
+      "insertion": "Lateral greater trochanter",
+      "action": "Abducts and medially rotates the hip; keeps the pelvis level when walking",
+      "innervation": "Superior gluteal nerve",
+      "sources": [
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-gluteus-minimus",
+      "name": "Gluteus minimus",
+      "group": "hip",
+      "origin": "Outer surface of the ilium, below the gluteus medius",
+      "insertion": "Front of the greater trochanter",
+      "action": "Abducts and medially rotates the hip",
+      "innervation": "Superior gluteal nerve",
+      "sources": [
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-tensor-fasciae-latae",
+      "name": "Tensor fasciae latae",
+      "group": "hip",
+      "origin": "Anterior superior iliac spine and front of the iliac crest",
+      "insertion": "Iliotibial tract",
+      "action": "Flexes, abducts and medially rotates the hip; steadies the knee",
+      "innervation": "Superior gluteal nerve",
+      "aka": [
+        "TFL"
+      ],
+      "tags": [
+        "hip-flexors"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-gluteus-medius",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-piriformis",
+      "name": "Piriformis",
+      "group": "hip",
+      "origin": "Front of the sacrum",
+      "insertion": "Top of the greater trochanter",
+      "action": "Laterally rotates the hip; abducts the flexed hip",
+      "innervation": "Nerve to piriformis (S1, S2)",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "nerve supply"
+        },
+        {
+          "id": "statpearls-femur",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-superior-gemellus",
+      "name": "Superior gemellus",
+      "group": "hip",
+      "origin": "Ischial spine",
+      "insertion": "Greater trochanter, with the obturator internus tendon",
+      "action": "Laterally rotates the hip",
+      "innervation": "Nerve to obturator internus",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-obturator-internus",
+      "name": "Obturator internus",
+      "group": "hip",
+      "origin": "Inner surface of the obturator membrane and surrounding bone",
+      "insertion": "Medial greater trochanter",
+      "action": "Laterally rotates the hip",
+      "innervation": "Nerve to obturator internus",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-inferior-gemellus",
+      "name": "Inferior gemellus",
+      "group": "hip",
+      "origin": "Upper ischial tuberosity",
+      "insertion": "Greater trochanter, with the obturator internus tendon",
+      "action": "Laterally rotates the hip",
+      "innervation": "Nerve to quadratus femoris",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-quadratus-femoris",
+      "name": "Quadratus femoris",
+      "group": "hip",
+      "origin": "Lateral ischial tuberosity",
+      "insertion": "Intertrochanteric crest of the femur",
+      "action": "Laterally rotates the hip",
+      "innervation": "Nerve to quadratus femoris",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-lumbosacral-trunk",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-obturator-externus",
+      "name": "Obturator externus",
+      "group": "hip",
+      "origin": "Outer surface of the obturator membrane and surrounding bone",
+      "insertion": "Trochanteric fossa of the femur",
+      "action": "Laterally rotates the hip",
+      "innervation": "Obturator nerve",
+      "tags": [
+        "deep-rotators"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-hip",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-sartorius",
+      "name": "Sartorius",
+      "group": "thigh-ant",
+      "origin": "Anterior superior iliac spine",
+      "insertion": "Upper medial tibia (pes anserinus)",
+      "action": "Flexes, abducts and laterally rotates the hip; flexes the knee",
+      "innervation": "Femoral nerve",
+      "tags": [
+        "hip-flexors",
+        "pes-anserinus"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-rectus-femoris",
+      "name": "Rectus femoris",
+      "group": "thigh-ant",
+      "origin": "Anterior inferior iliac spine and just above the acetabulum",
+      "insertion": "Tibial tuberosity via the patella and patellar ligament",
+      "action": "Extends the knee; flexes the hip",
+      "innervation": "Femoral nerve",
+      "tags": [
+        "quadriceps",
+        "hip-flexors"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-vastus-lateralis",
+      "name": "Vastus lateralis",
+      "group": "thigh-ant",
+      "origin": "Greater trochanter and lateral lip of the linea aspera",
+      "insertion": "Tibial tuberosity via the patella and patellar ligament",
+      "action": "Extends the knee",
+      "innervation": "Femoral nerve",
+      "tags": [
+        "quadriceps"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-vastus-medialis",
+      "name": "Vastus medialis",
+      "group": "thigh-ant",
+      "origin": "Intertrochanteric line and medial lip of the linea aspera",
+      "insertion": "Tibial tuberosity via the patella and patellar ligament",
+      "action": "Extends the knee; steadies the patella",
+      "innervation": "Femoral nerve",
+      "tags": [
+        "quadriceps"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-vastus-intermedius",
+      "name": "Vastus intermedius",
+      "group": "thigh-ant",
+      "origin": "Front and side of the femoral shaft",
+      "insertion": "Tibial tuberosity via the patella and patellar ligament",
+      "action": "Extends the knee",
+      "innervation": "Femoral nerve",
+      "tags": [
+        "quadriceps"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-pectineus",
+      "name": "Pectineus",
+      "group": "thigh-med",
+      "origin": "Superior ramus of the pubis",
+      "insertion": "Pectineal line of the femur",
+      "action": "Adducts and flexes the hip",
+      "innervation": "Femoral nerve (sometimes also obturator)",
+      "tags": [
+        "hip-flexors"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-adductor-longus",
+      "name": "Adductor longus",
+      "group": "thigh-med",
+      "origin": "Body of the pubis",
+      "insertion": "Middle third of the linea aspera",
+      "action": "Adducts and flexes the hip",
+      "innervation": "Obturator nerve",
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-adductor-brevis",
+      "name": "Adductor brevis",
+      "group": "thigh-med",
+      "origin": "Body and inferior ramus of the pubis",
+      "insertion": "Pectineal line and upper linea aspera",
+      "action": "Adducts the hip",
+      "innervation": "Obturator nerve",
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-adductor-magnus",
+      "name": "Adductor magnus",
+      "group": "thigh-med",
+      "origin": "Inferior pubic ramus, ischial ramus and ischial tuberosity",
+      "insertion": "Linea aspera and adductor tubercle of the femur",
+      "action": "Adducts the hip; front part flexes and back (hamstring) part extends it",
+      "innervation": "Obturator nerve (adductor part) and tibial part of the sciatic nerve (hamstring part)",
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-gracilis",
+      "name": "Gracilis",
+      "group": "thigh-med",
+      "origin": "Body and inferior ramus of the pubis",
+      "insertion": "Upper medial tibia (pes anserinus)",
+      "action": "Adducts the hip; flexes the knee",
+      "innervation": "Obturator nerve",
+      "tags": [
+        "pes-anserinus"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-biceps-femoris",
+      "name": "Biceps femoris",
+      "group": "thigh-post",
+      "origin": "Long head: ischial tuberosity; short head: linea aspera",
+      "insertion": "Head of the fibula",
+      "action": "Flexes the knee; long head extends the hip",
+      "innervation": "Sciatic nerve: tibial part (long head) and common fibular part (short head)",
+      "tags": [
+        "hamstrings"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-semitendinosus",
+      "name": "Semitendinosus",
+      "group": "thigh-post",
+      "origin": "Ischial tuberosity",
+      "insertion": "Upper medial tibia (pes anserinus)",
+      "action": "Flexes the knee; extends the hip; medially rotates the flexed knee",
+      "innervation": "Sciatic nerve (tibial part)",
+      "tags": [
+        "hamstrings",
+        "pes-anserinus"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-semimembranosus",
+      "name": "Semimembranosus",
+      "group": "thigh-post",
+      "origin": "Ischial tuberosity",
+      "insertion": "Back of the medial condyle of the tibia",
+      "action": "Flexes the knee; extends the hip; medially rotates the flexed knee",
+      "innervation": "Sciatic nerve (tibial part)",
+      "tags": [
+        "hamstrings"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-thigh-muscles",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-tibialis-anterior",
+      "name": "Tibialis anterior",
+      "group": "leg-ant",
+      "origin": "Lateral condyle and upper lateral tibia, and the interosseous membrane",
+      "insertion": "Medial cuneiform and base of the 1st metatarsal",
+      "action": "Dorsiflexes and inverts the foot",
+      "innervation": "Deep fibular (peroneal) nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-digitorum-longus",
+      "name": "Extensor digitorum longus",
+      "group": "leg-ant",
+      "origin": "Lateral condyle of the tibia, front of the fibula and the interosseous membrane",
+      "insertion": "Middle and distal phalanges of toes 2 to 5",
+      "action": "Extends toes 2 to 5; dorsiflexes the foot",
+      "innervation": "Deep fibular (peroneal) nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-extensor-hallucis-longus",
+      "name": "Extensor hallucis longus",
+      "group": "leg-ant",
+      "origin": "Middle front of the fibula and the interosseous membrane",
+      "insertion": "Distal phalanx of the big toe",
+      "action": "Extends the big toe; dorsiflexes the foot",
+      "innervation": "Deep fibular (peroneal) nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-fibularis-longus",
+      "name": "Fibularis (peroneus) longus",
+      "group": "leg-lat",
+      "origin": "Head and upper lateral fibula",
+      "insertion": "Medial cuneiform and base of the 1st metatarsal, under the foot",
+      "action": "Everts and plantarflexes the foot; supports the arches",
+      "innervation": "Superficial fibular (peroneal) nerve",
+      "aka": [
+        "peroneus longus"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-fibularis-brevis",
+      "name": "Fibularis (peroneus) brevis",
+      "group": "leg-lat",
+      "origin": "Lower lateral fibula",
+      "insertion": "Base of the 5th metatarsal",
+      "action": "Everts the foot; assists plantarflexion",
+      "innervation": "Superficial fibular (peroneal) nerve",
+      "aka": [
+        "peroneus brevis"
+      ],
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-gastrocnemius",
+      "name": "Gastrocnemius",
+      "group": "leg-post",
+      "origin": "Medial and lateral condyles of the femur",
+      "insertion": "Calcaneus via the calcaneal (Achilles) tendon",
+      "action": "Plantarflexes the ankle; flexes the knee",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-soleus",
+      "name": "Soleus",
+      "group": "leg-post",
+      "origin": "Head and upper back of the fibula and soleal line of the tibia",
+      "insertion": "Calcaneus via the calcaneal (Achilles) tendon",
+      "action": "Plantarflexes the ankle; key posture muscle in standing",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-plantaris",
+      "name": "Plantaris",
+      "group": "leg-post",
+      "origin": "Lateral supracondylar line of the femur",
+      "insertion": "Calcaneus",
+      "action": "Weakly assists plantarflexion and knee flexion",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-popliteus",
+      "name": "Popliteus",
+      "group": "leg-post",
+      "origin": "Lateral condyle of the femur",
+      "insertion": "Back of the tibia above the soleal line",
+      "action": "Unlocks the extended knee by rotating it; assists knee flexion",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-tibialis-posterior",
+      "name": "Tibialis posterior",
+      "group": "leg-post",
+      "origin": "Back of the tibia and fibula and the interosseous membrane",
+      "insertion": "Navicular, cuneiforms, cuboid and bases of metatarsals 2 to 4",
+      "action": "Inverts and plantarflexes the foot; supports the medial arch",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-digitorum-longus",
+      "name": "Flexor digitorum longus",
+      "group": "leg-post",
+      "origin": "Back of the tibia",
+      "insertion": "Distal phalanges of toes 2 to 5",
+      "action": "Flexes toes 2 to 5; assists plantarflexion",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "mus-flexor-hallucis-longus",
+      "name": "Flexor hallucis longus",
+      "group": "leg-post",
+      "origin": "Lower back of the fibula",
+      "insertion": "Distal phalanx of the big toe",
+      "action": "Flexes the big toe; assists plantarflexion; supports the medial arch",
+      "innervation": "Tibial nerve",
+      "sources": [
+        {
+          "id": "statpearls-sciatic-nerve",
+          "note": "nerve supply"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    }
+  ]
 }
