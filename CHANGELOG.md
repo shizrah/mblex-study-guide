@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
+
 ### Added
 - Nine more realistic diagrams finish the illustrator backlog: contraction types, rotator cuff, synovial joint types (animated), pitting edema grades, clean/sanitize/disinfect/sterilize, autonomic balance, breathing, DVT warning signs and boundary types. Labels checked against StatPearls, CDC, NHLBI, Open RN and NCBTMB; four sources added. Each label has a Find it hit area.
 
