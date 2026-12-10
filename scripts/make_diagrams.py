@@ -38,25 +38,70 @@ def lbl(text, tx, ty, px=None, py=None, anchor="start", size=13, sub=None, sdx=0
             f'<text x="{tx+dx}" y="{ty+dy+4}" text-anchor="{anchor}" font-size="{size}">{text}</text>'
             + (f'<text class="sub" x="{tx+dx+sdx}" y="{ty+dy+4+sdy}" text-anchor="{anchor}" font-size="12" font-weight="400" fill="#555">{sub}</text>' if sub else '') + '</g>')
 
-def figure(cx=200, top=30, s=1.0, back=False):
-    """Simple original human figure in anatomical position (front or back view)."""
-    def X(x): return cx + (x - 200) * s
-    def Y(y): return top + (y - 30) * s
-    p = []
-    p.append(f'<ellipse cx="{X(200)}" cy="{Y(52)}" rx="{22*s}" ry="{26*s}" fill="{SKIN}"/>')
-    p.append(f'<rect x="{X(191)}" y="{Y(74)}" width="{18*s}" height="{18*s}" fill="{SKIN}"/>')
-    p.append(f'<path d="M{X(152)},{Y(96)} Q{X(200)},{Y(84)} {X(248)},{Y(96)} L{X(242)},{Y(170)} Q{X(238)},{Y(200)} {X(246)},{Y(232)} L{X(154)},{Y(232)} Q{X(162)},{Y(200)} {X(158)},{Y(170)} Z" fill="{SKIN}"/>')
-    for sg in (-1, 1):
-        def M(x): return X(200 + sg * (x - 200))
-        p.append(f'<polyline points="{M(160)},{Y(104)} {M(142)},{Y(178)} {M(134)},{Y(246)}" fill="none" stroke="{SKIN}" stroke-width="{19*s}" stroke-linecap="round" stroke-linejoin="round"/>')
-        p.append(f'<ellipse cx="{M(132)}" cy="{Y(262)}" rx="{9*s}" ry="{14*s}" fill="{SKIN}"/>')
-        p.append(f'<polyline points="{M(178)},{Y(226)} {M(174)},{Y(318)} {M(172)},{Y(392)}" fill="none" stroke="{SKIN}" stroke-width="{28*s}" stroke-linecap="round" stroke-linejoin="round"/>')
-        p.append(f'<ellipse cx="{M(169 if not back else 174)}" cy="{Y(404)}" rx="{14*s}" ry="{7*s}" fill="{SKIN}"/>')
+def _smooth(pts, closed=True):
+    """Catmull-Rom spline through pts as a cubic Bezier path."""
+    n = len(pts); d = [f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"]
+    rng = range(n) if closed else range(n - 1)
+    for i in rng:
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        if not closed:
+            p0 = pts[max(i - 1, 0)]; p3 = pts[min(i + 2, n - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d.append(f"C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}")
+    return " ".join(d) + (" Z" if closed else "")
+
+# Right half of the body outline (viewer's right), anatomical position, base coords centred on x=200.
+_HALF = [(200, 25), (213, 28), (221, 38), (223, 52), (221, 66), (215, 76), (207, 82), (209, 90), (212, 95),
+         (228, 99), (243, 104), (253, 112), (257, 126), (257, 145), (255, 163), (254, 180), (258, 202), (263, 225),
+         (267, 243), (274, 252), (277, 266), (272, 281), (263, 287), (256, 281), (254, 266), (252, 249), (246, 226),
+         (240, 201), (238, 180), (238, 160), (237, 138), (236, 150), (234, 168), (232, 184), (237, 203), (243, 223),
+         (243, 252), (239, 288), (233, 318), (234, 340), (234, 362), (229, 386), (226, 398), (233, 404), (231, 411),
+         (214, 411), (206, 405), (207, 392), (208, 368), (211, 346), (208, 320), (206, 288), (204, 256), (200, 238)]
+_BODY = _HALF + [(400 - x, y) for x, y in reversed(_HALF[1:-1])]
+
+def figure(cx=200, top=30, s=1.0, back=False, gid="sk"):
+    """Shaded human figure in anatomical position (front or back), draped at the pelvis."""
+    def P(x, y): return (cx + (x - 200) * s, top + (y - 30) * s)
+    def path(pts, closed=True): return _smooth([P(x, y) for x, y in pts], closed)
+    g = f"{gid}{'b' if back else 'f'}{int(cx)}"
+    out = [f'<defs><linearGradient id="{g}" x1="0" x2="1"><stop offset="0" stop-color="#cfa98b"/><stop offset=".22" stop-color="#ecd3bd"/>'
+           f'<stop offset=".5" stop-color="#f4e0cd"/><stop offset=".78" stop-color="#ecd3bd"/><stop offset="1" stop-color="#c9a283"/></linearGradient>'
+           f'<radialGradient id="{g}h" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f5e2d0"/><stop offset="1" stop-color="#d6b294"/></radialGradient></defs>']
+    fx, fy = P(200, 412)
+    out.append(f'<ellipse cx="{fx:.1f}" cy="{fy:.1f}" rx="{48*s:.1f}" ry="{6*s:.1f}" fill="#000" opacity=".08"/>')
+    out.append(f'<path d="{path(_BODY)}" fill="url(#{g})" stroke="#a9826a" stroke-width="{1.2*s:.2f}"/>')
+    hx, hy = P(200, 53)
+    out.append(f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{20*s:.1f}" ry="{26*s:.1f}" fill="url(#{g}h)" opacity=".9"/>')
+    line = lambda pts, w=1.1, op=.55: f'<path d="{path(pts, False)}" fill="none" stroke="#a9826a" stroke-width="{w*s:.2f}" stroke-linecap="round" opacity="{op}"/>'
+    mir = lambda pts: [(400 - x, y) for x, y in pts]
     if back:
-        p.append(f'<line x1="{X(200)}" y1="{Y(96)}" x2="{X(200)}" y2="{Y(226)}" stroke="#c9b29d" stroke-width="{2*s}" stroke-dasharray="{3*s} {4*s}"/>')
+        out.append(f'<path d="{path([(200, 24), (215, 28), (223, 44), (223, 62), (215, 76), (200, 80), (185, 76), (177, 62), (177, 44), (185, 28)])}" fill="#5b4334"/>')
+        for side in (lambda p: p, mir):
+            out.append(line(side([(208, 92), (226, 100), (243, 106)])))                     # trapezius edge
+            out.append(line(side([(214, 112), (230, 116), (233, 136), (220, 150)]), op=.45))  # scapula
+            out.append(line(side([(238, 186), (226, 194), (212, 198)]), op=.35))            # iliac crest
+            out.append(line(side([(222, 322), (214, 326), (210, 322)]), op=.6))             # popliteal crease
+            out.append(line(side([(245, 178), (252, 182)]), op=.5))                          # elbow
+        out.append(line([(200, 96), (200, 196)], w=1.4, op=.45))                              # spine groove
+        out.append(line([(200, 238), (214, 240), (230, 236)], op=.5) + line(mir([(214, 240), (230, 236)]), op=.5))
     else:
-        p.append(f'<circle cx="{X(192)}" cy="{Y(48)}" r="{2*s}" fill="#8a7563"/><circle cx="{X(208)}" cy="{Y(48)}" r="{2*s}" fill="#8a7563"/>')
-    return "\n".join(p)
+        out.append(f'<path d="{path([(200, 24), (216, 28), (225, 42), (224, 58), (220, 46), (208, 38), (192, 38), (180, 46), (176, 58), (175, 42), (184, 28)])}" fill="#5b4334"/>')
+        for side in (lambda p: p, mir):
+            ex, ey = P(*side([(208, 52)])[0]); out.append(f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="{2.6*s:.1f}" ry="{1.6*s:.1f}" fill="#5a4636"/>')
+            out.append(line(side([(204, 46), (213, 45)]), w=1.4, op=.7))                     # brow
+            out.append(line(side([(210, 98), (226, 101), (242, 106)])))                     # clavicle
+            out.append(line(side([(203, 128), (218, 136), (234, 130)]), op=.45))            # pectoral
+            out.append(line(side([(236, 196), (222, 214), (204, 232)]), op=.5))            # inguinal line
+            out.append(line(side([(214, 322), (222, 328), (230, 322)]), op=.45))            # patella
+            out.append(line(side([(242, 178), (249, 184)]), op=.5))                          # elbow crease
+        out.append(line([(200, 58), (198, 66), (202, 67)], op=.6) + line([(195, 72), (200, 73.5), (205, 72)], w=1.3, op=.7))
+        out.append(line([(200, 112), (200, 172)], op=.3))                                     # linea alba
+        nx, ny = P(200, 178); out.append(f'<ellipse cx="{nx:.1f}" cy="{ny:.1f}" rx="{1.8*s:.1f}" ry="{2.6*s:.1f}" fill="#b48c70"/>')
+    # drape (briefs)
+    drape = [(236, 196), (241, 214), (226, 226), (212, 236), (200, 240), (188, 236), (174, 226), (159, 214), (164, 196), (200, 199)]
+    out.append(f'<path d="{path(drape)}" fill="#7f97ad" stroke="#617b92" stroke-width="{s:.2f}"/>')
+    return "\n".join(out)
 
 def arrow(x1, y1, x2, y2, cls="ac", w=3):
     import math
@@ -97,17 +142,14 @@ b.append(cap(20, 470, "Anatomical position: standing, facing forward, arms at th
 b.append(cap(20, 490, "Anterior (ventral) = front. Posterior (dorsal) = back. Superficial = near the surface. Deep = farther in.", anchor="start"))
 D["ap-directional"] = svg(660, 505, "\n".join(b), "Anatomical position and directional terms", dx=70)
 
-# 2. Planes
-b = [figure(200, 40)]
-b.append('<path class="pl1" d="M150,20 L250,60 L250,470 L150,430 Z"/>')  # sagittal (perspective)
-b.append('<path class="pl2" d="M110,40 L290,40 L290,450 L110,450 Z"/>')  # frontal
-b.append('<path class="pl3" d="M80,215 L280,215 L320,245 L120,245 Z"/>')  # transverse
-b.append(figure(200, 40).replace(f'fill="{SKIN}"', f'fill="{SKIN}" fill-opacity=".55"').replace(f'stroke="{SKIN}"', f'stroke="{SKIN}" stroke-opacity=".55"'))
-b += [lbl("Sagittal plane: left and right", 250, 80, anchor="start", sub="Movements: flexion and extension", sdx=10),
-      lbl("Frontal (coronal) plane: front and back", 290, 420, anchor="start", sub="Movements: abduction, adduction, lateral flexion", sdx=10),
-      lbl("Transverse plane: upper and lower", 320, 245, anchor="start", sub="Movements: rotation (medial and lateral)", sdx=10)]
-b.append(cap(20, 495, "Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.", anchor="start"))
-D["kin-planes"] = svg(600, 510, "\n".join(b), "Body planes and the movements in each")
+# 2. Planes: OpenStax figure (CC BY 4.0, unlabelled version on Wikimedia Commons) with our labels
+b = ['<image href="data/images/openstax/planes-of-body-unlabeled.jpg" x="40" y="20" width="538" height="632"/>']
+b += [lbl("Sagittal plane: left and right", 620, 560, 406, 608, anchor="start", sub="Movements: flexion and extension", sdx=10),
+      lbl("Frontal (coronal) plane: front and back", 620, 420, 452, 515, anchor="start", sub="Movements: abduction, adduction, lateral flexion", sdx=10),
+      lbl("Transverse plane: upper and lower", 620, 250, 566, 270, anchor="start", sub="Movements: rotation (medial and lateral)", sdx=10)]
+b.append(cap(40, 680, "Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.", anchor="start"))
+b.append(cap(40, 698, "Figure: OpenStax Anatomy and Physiology (CC BY 4.0), labels added.", 11, anchor="start"))
+D["kin-planes"] = svg(930, 710, "\n".join(b), "Body planes and the movements in each")
 
 # 3. Movement terms: 8 panels
 panels = []
@@ -138,18 +180,18 @@ D["kin-movements"] = svg(760, 390, "\n".join(panels), "Movement terms at synovia
 # 4. Endangerment sites (front + back)
 b = [figure(260, 40), figure(540, 40, back=True), cap(260, 470, "Front", 13, weight="700"), cap(540, 470, "Back", 13, weight="700")]
 sites_front = [
-  ("Anterior triangle of the neck", 254, 94, 175, 60),
-  ("Posterior triangle of the neck", 236, 98, 175, 95),
-  ("Axilla", 222, 118, 175, 130),
-  ("Antecubital fossa (inner elbow)", 202, 182, 175, 175),
+  ("Anterior triangle of the neck", 253, 101, 175, 60),
+  ("Posterior triangle of the neck", 244, 108, 175, 95),
+  ("Axilla", 224, 146, 175, 135),
+  ("Antecubital fossa (inner elbow)", 214, 192, 175, 175),
   ("Xiphoid process", 260, 150, 175, 215),
-  ("Femoral triangle", 242, 240, 175, 255),
+  ("Femoral triangle", 232, 246, 175, 255),
 ]
 sites_back = [
-  ("Occipital nerves (below the skull)", 550, 76, 625, 60),
-  ("Kidney area (below the 12th rib)", 562, 196, 625, 195),
-  ("Cubital tunnel (ulnar nerve, elbow)", 488, 182, 625, 160),
-  ("Popliteal fossa (back of the knee)", 566, 330, 625, 330),
+  ("Occipital nerves (below the skull)", 546, 92, 625, 60),
+  ("Kidney area (below the 12th rib)", 556, 180, 625, 160),
+  ("Cubital tunnel (ulnar nerve, elbow)", 578, 190, 625, 195),
+  ("Popliteal fossa (back of the knee)", 560, 334, 625, 330),
 ]
 for name, x, y, tx, ty in sites_front:
     b.append(f'<circle cx="{x}" cy="{y}" r="7" fill="#d23b3b" fill-opacity=".85"/>')
@@ -258,43 +300,74 @@ b.append(cap(20, 500, "Side view of ideal standing posture: the plumb line falls
 D["asmt-plumb"] = svg(640, 515, "\n".join(b), "Plumb line landmarks, side view")
 
 # Spinal curves
-def spine(cx, pts, n=17, w=16):
+def spine(cx, pts, back=False, gid="vb"):
+    """Shaded vertebral column along a smooth path: 7 cervical, 12 thoracic, 5 lumbar, then the sacrum.
+    Side view faces right, so spinous processes point left (posterior). back=True draws a posterior view."""
     import math
-    out = []
-    # pts: list of (x,y) control points of a smooth path; sample with Catmull-Rom
     def cr(p0, p1, p2, p3, t):
         return tuple(0.5 * ((2 * p1[i]) + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t * t + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t ** 3) for i in range(2))
     P = [pts[0]] + pts + [pts[-1]]
     samples = []
     for i in range(1, len(P) - 2):
-        for k in range(12):
-            samples.append(cr(P[i - 1], P[i], P[i + 1], P[i + 2], k / 12))
+        for k in range(16):
+            samples.append(cr(P[i - 1], P[i], P[i + 1], P[i + 2], k / 16))
     samples.append(pts[-1])
     acc = [0.0]
     for a_, b_ in zip(samples, samples[1:]):
         acc.append(acc[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
-    for j in range(n):
-        target = acc[-1] * j / (n - 1)
-        k = min(range(len(acc)), key=lambda i: abs(acc[i] - target))
-        x, y = samples[k]
-        out.append(f'<rect x="{cx + x - w / 2:.1f}" y="{y - 6:.1f}" width="{w}" height="12" rx="4" fill="#e9dcc6" stroke="#bda98c"/>')
+    sizes = [8] * 7 + [11] * 12 + [15] * 5
+    weights = [s_ + 3 for s_ in sizes]
+    total = sum(weights) + 10
+    out = [f'<defs><linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="#d9c6a5"/><stop offset=".45" stop-color="#f6ecd9"/><stop offset="1" stop-color="#cdb893"/></linearGradient></defs>']
+    pos = 0
+    def at(frac):
+        t = acc[-1] * frac
+        k = min(range(len(acc)), key=lambda i: abs(acc[i] - t))
+        k2 = min(k + 1, len(samples) - 1); k1 = max(k - 1, 0)
+        ang = math.degrees(math.atan2(samples[k2][1] - samples[k1][1], samples[k2][0] - samples[k1][0])) - 90
+        return samples[k], ang
+    for j, sz in enumerate(sizes):
+        pos += weights[j] / 2
+        (x, y), ang = at(pos / total)
+        pos += weights[j] / 2
+        h = sz * 0.75 + 3; wv = sz * 1.5 + 6
+        g = [f'<g transform="translate({cx + x:.1f},{y:.1f}) rotate({ang:.1f})">']
+        if back:
+            g.append(f'<rect x="{-wv*0.95:.1f}" y="{-1.6:.1f}" width="{wv*1.9:.1f}" height="3.2" rx="1.6" fill="#d8c5a3" stroke="#a88f6c" stroke-width=".8"/>')
+            g.append(f'<rect x="{-wv/2:.1f}" y="{-h/2:.1f}" width="{wv:.1f}" height="{h:.1f}" rx="3" fill="url(#{gid})" stroke="#9e8461" stroke-width="1"/>')
+            g.append(f'<ellipse cx="0" cy="0" rx="{sz*0.22+1:.1f}" ry="{h*0.32:.1f}" fill="#cbb58f" stroke="#9e8461" stroke-width=".8"/>')
+        else:
+            g.append(f'<path d="M{-wv*0.35:.1f},{-h*0.3:.1f} L{-wv*0.35 - sz*1.1:.1f},{h*0.45:.1f} L{-wv*0.35 - sz*0.8:.1f},{h*0.75:.1f} L{-wv*0.2:.1f},{h*0.25:.1f} Z" fill="#e4d4b8" stroke="#9e8461" stroke-width=".9"/>')
+            g.append(f'<rect x="{-wv*0.3:.1f}" y="{-h/2:.1f}" width="{wv*0.8:.1f}" height="{h:.1f}" rx="3" fill="url(#{gid})" stroke="#9e8461" stroke-width="1"/>')
+        if j < len(sizes) - 1:
+            dx0 = -wv / 2 if back else -wv * 0.28
+            dw = wv if back else wv * 0.76
+            g.append(f'<rect x="{dx0:.1f}" y="{h/2:.1f}" width="{dw:.1f}" height="2.4" rx="1.2" fill="#9fc3d6" opacity=".85"/>')
+        g.append('</g>')
+        out.append("".join(g))
+    (x, y), ang = at(1.0)
+    out.append(f'<g transform="translate({cx + x:.1f},{y - 6:.1f}) rotate({ang:.1f})"><path d="M-14,-6 L16,-6 Q14,14 2,26 Q-10,14 -14,-6 Z" fill="url(#{gid})" stroke="#9e8461"/></g>')
     return "".join(out)
 b = []
-cols = [("Normal curves", "gentle S-shape",
-         [(4, 45), (14, 75), (4, 105), (-14, 150), (-6, 200), (14, 245), (2, 290)]),
+cols = [("Normal curves", "gentle S-shape", None),
         ("Hyperkyphosis", "rounded upper back",
-         [(10, 45), (20, 75), (2, 105), (-34, 155), (-12, 210), (12, 250), (2, 290)]),
+         [(10, 45), (20, 85), (2, 125), (-34, 185), (-12, 250), (12, 300), (2, 345)]),
         ("Hyperlordosis", "swayback low back",
-         [(4, 45), (14, 75), (4, 105), (-12, 150), (6, 195), (34, 240), (4, 290)]),
+         [(4, 45), (14, 85), (4, 125), (-12, 180), (6, 235), (34, 290), (4, 345)]),
         ("Scoliosis", "sideways curve",
-         [(0, 45), (4, 80), (26, 130), (16, 180), (-20, 230), (-6, 265), (0, 290)])]
+         [(0, 45), (4, 95), (26, 155), (16, 215), (-20, 275), (-6, 315), (0, 345)])]
 for i, (t, sub, pts) in enumerate(cols):
     cx = 100 + i * 190
-    b.append(f'<rect x="{cx-85}" y="15" width="170" height="300" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
-    b.append(spine(cx, pts))
+    b.append(f'<rect x="{cx-85}" y="15" width="170" height="365" rx="12" fill="#f7f5f2" stroke="#e3ddd5"/>')
+    if pts is None:  # Gray's Anatomy plate (public domain), mirrored to face right like the other panels
+        b.append(f'<image href="data/images/wikimedia/gray-111-vertebral-column.png" x="{-(cx + 37)}" y="42" width="74" height="346" transform="scale(-1,1)" preserveAspectRatio="xMidYMid meet"/>')
+        b.append(cap(cx + 40, 60, "cervical", 10, anchor="start") + cap(cx + 46, 150, "thoracic", 10, anchor="start") + cap(cx + 32, 290, "lumbar", 10, anchor="start") + cap(cx + 30, 352, "sacrum", 10, anchor="start"))
+    else:
+        b.append(spine(cx, pts, back=(i == 3), gid=f"vb{i}"))
     b.append(cap(cx - 75, 32, "back view" if i == 3 else "side view, facing right", 10, anchor="start"))
-    b.append(lbl(t, cx, 336, anchor="middle", size=14, sub=sub, sdy=18).replace('y="360"', 'y="358"'))
-D["asmt-spine-curves"] = svg(780, 390, "\n".join(b), "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis")
+    b.append(lbl(t, cx, 400, anchor="middle", size=14, sub=sub, sdy=18))
+b.append(cap(20, 466, "Normal curves panel: Gray's Anatomy (1918), fig. 111, public domain, mirrored and labels removed. Other panels: original drawings.", 11, anchor="start"))
+D["asmt-spine-curves"] = svg(780, 478, "\n".join(b), "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis")
 
 # Gait cycle
 b = []
