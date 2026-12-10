@@ -3,11 +3,13 @@
 - Area: eth
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbtmb.org): 'massage therapist boundaries self-disclosure gifts social media dual relationship'; pages then opened with perplexity_context.
 
 ## Summary
+
+Applied 2026-12-10 by the writer agent: 14 items added (eth-f09..f10, eth-c051..c056, eth-q049..q054).
 
 The area already defines boundaries, the five types and the power differential, and covers gifts meant to influence decisions, so this note adds harder scenarios: the therapist venting to a sympathetic client, selling products, invasive personal questions, social media, and what to do when a client keeps crossing a boundary after it is stated. Sources are the NCBTMB code and standards plus ABMP articles; nothing here is state-specific.
 

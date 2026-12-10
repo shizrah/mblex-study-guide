@@ -1335,14 +1335,21 @@
       "publisher": "StatPearls via NCBI Bookshelf",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK558945/",
       "tier": "textbook",
-      "accessed": "2026-12-10",
-      "flag": "Reviewer (PR #36): StatPearls Kyphosis chapter is archived; replace with a current source and update the asmt items that cite it."
+      "accessed": "2026-12-10"
     },
     {
       "id": "statpearls-kyphoscoliosis",
       "title": "Kyphoscoliosis (StatPearls)",
       "publisher": "StatPearls via NCBI Bookshelf",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK562183/",
+      "tier": "textbook",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-scheuermann",
+      "title": "Scheuermann Disease (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499966/",
       "tier": "textbook",
       "accessed": "2026-12-10"
     },
@@ -2423,6 +2430,54 @@
       "title": "Nursing Skills (Open RN), Chapter 14 Integumentary Assessment: edema grading",
       "publisher": "Open RN / NCBI Bookshelf",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK593218/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-setting-boundaries-2022",
+      "title": "Setting Boundaries with Inappropriate Clients (Massage & Bodywork, Nov/Dec 2022, Ben E. Benjamin)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2022/setting-boundaries-inappropriate-clients",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-power-differential-2018",
+      "title": "The Client-Therapist Power Differential (Massage & Bodywork, Mar/Apr 2018, Laura Allen)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2018/client-therapist-power-differential",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-health-intake-2017",
+      "title": "Is Your Health Intake on the Mark? (Massage & Bodywork, Jul/Aug 2017, Cynthia Williams)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2017/your-health-intake-mark",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-superior-outcomes-2025",
+      "title": "Superior Outcomes (Massage & Bodywork, Winter 2025, Whitney Lowe)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/winter-2025/superior-outcomes",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-risky-business-2020",
+      "title": "Risky Business: From Daily Practice to COVID-19 (ABMP blog, 2020, Cal Cates)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/blog/risky-business-from-daily-practice-to-covid-19",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-keeping-clients-safe-p1-2021",
+      "title": "Keeping Clients Safe (Massage & Bodywork, May/Jun 2021, Ben E. Benjamin)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2021/keeping-clients-safe",
       "tier": "professional",
       "accessed": "2026-12-10"
     }

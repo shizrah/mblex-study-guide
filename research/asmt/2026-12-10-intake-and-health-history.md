@@ -3,11 +3,13 @@
 - Area: asmt
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbtmb.org): 'massage therapy client intake form health history interview update every session red flags'; pages then opened with perplexity_context.
 
 ## Summary
+
+Applied 2026-12-10 by the writer agent: 16 items added (asmt-f12..f14, asmt-c061..c066, asmt-q058..q064); asmt-q064 distractors and stem reworded.
 
 The area already covers what intake is and why it comes first, so this note adds edge cases: how often to update a returning client's history, why medication timing matters, red-flag findings that stop a session, and the ABMP guidance to defer the whole session (not just avoid the area) when a blood clot is suspected. Red-flag lists come from one ABMP clinical column (Whitney Lowe); they match standard teaching but a medical source (e.g. StatPearls on cauda equina) would strengthen them. How often to repeat a full intake is professional advice, not a legal rule; some states set their own record rules.
 

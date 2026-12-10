@@ -388,6 +388,28 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-f09",
+      "text": "Selling products to clients creates a dual relationship; never pressure a client to buy or tell them they need something you sell.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-f10",
+      "text": "Self-assertion sets a boundary in a calm, neutral tone that names what is and isn't acceptable; if the client keeps crossing it, stop seeing that client.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1106,6 +1128,84 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "eth-c051",
+      "front": "Therapist is going through a hard time. Vent to a sympathetic regular client?",
+      "back": "No. The client may feel they must care for you; get support outside the client relationship.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c052",
+      "front": "Why is selling products to clients a boundary issue?",
+      "back": "It creates a dual relationship and can exploit the power differential.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c053",
+      "front": "Self-assertion (boundary setting)?",
+      "back": "A neutral, non-defensive statement of what is and isn't OK, without attack or anger.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c054",
+      "front": "Client asks an invasive personal question. Sample reply?",
+      "back": "\"I like to keep my personal life separate from my work.\"",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c055",
+      "front": "Client shares deep emotional struggles every session?",
+      "back": "Listen without counselling, gently set a boundary, and refer to a psychotherapist when appropriate.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        },
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c056",
+      "front": "Social media and clients?",
+      "back": "Keep separate business and personal accounts; personal accounts for friends and family only.",
+      "sources": [
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -1130,14 +1230,14 @@
           "note": "IV"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q002",
-      "stem": "A client develops romantic feelings toward the therapist. This is:",
+      "stem": "A client develops romantic feelings toward the therapist, projecting unmet needs from other relationships onto them. This is:",
       "options": [
         "Transference",
         "Countertransference",
@@ -1151,7 +1251,7 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1173,7 +1273,7 @@
           "note": "definition of dual relationships"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1187,7 +1287,7 @@
         "Verbal permission by phone"
       ],
       "answer": 0,
-      "explanation": "Release of records requires written consent.",
+      "explanation": "Release of records requires the client's written consent (NCBTMB Code IX; ABMP Code 7).",
       "sources": [
         {
           "id": "ncbtmb-code-of-ethics",
@@ -1198,7 +1298,7 @@
           "note": "7"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1220,7 +1320,7 @@
           "note": "purpose: protect the health, safety and welfare of the public"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1245,7 +1345,7 @@
           "note": "V(d)"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
@@ -1270,8 +1370,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q008",
@@ -1294,8 +1396,10 @@
           "note": "commitment to do no harm"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q009",
@@ -1314,8 +1418,10 @@
           "note": "four principles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q010",
@@ -1337,8 +1443,10 @@
           "note": "I(l), V(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q011",
@@ -1357,8 +1465,10 @@
           "note": "III(c)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q012",
@@ -1379,8 +1489,10 @@
           "id": "abmp-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q013",
@@ -1403,10 +1515,12 @@
           "note": "XVII"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "eth-boundaries",
-      "highlight": "Financial"
+      "highlight": "Financial",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q014",
@@ -1429,8 +1543,10 @@
           "note": "relationship is my responsibility"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q015",
@@ -1448,8 +1564,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q016",
@@ -1467,8 +1585,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q017",
@@ -1486,8 +1606,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q018",
@@ -1505,10 +1627,12 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "diagram": "eth-transference",
-      "highlight": "Transference"
+      "highlight": "Transference",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q019",
@@ -1527,15 +1651,17 @@
           "note": "V(d); glossary: dual relationships"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q020",
       "stem": "A client offers to fix the therapist's car in exchange for massage. This is:",
       "options": [
         "A dual relationship that needs careful handling",
-        "Always required by law",
+        "Countertransference",
         "A form of transference",
         "Standard practice with no risks"
       ],
@@ -1547,8 +1673,10 @@
           "note": "glossary: dual relationships"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q021",
@@ -1569,8 +1697,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q022",
@@ -1592,8 +1722,10 @@
           "id": "abmp-sexual-assault-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q023",
@@ -1612,8 +1744,10 @@
           "note": "VI(b)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q024",
@@ -1632,8 +1766,10 @@
           "note": "glossary: sexual activity"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q025",
@@ -1656,8 +1792,10 @@
           "note": "I(k), I(l)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q026",
@@ -1680,8 +1818,10 @@
           "note": "refer when indicated"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q027",
@@ -1704,8 +1844,10 @@
           "note": "Section 104"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q028",
@@ -1728,8 +1870,10 @@
           "note": "IV(e)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q029",
@@ -1748,8 +1892,10 @@
           "note": "III(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q030",
@@ -1768,8 +1914,10 @@
           "note": "III(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q031",
@@ -1788,8 +1936,10 @@
           "note": "III(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q032",
@@ -1801,14 +1951,16 @@
         "None, ever"
       ],
       "answer": 0,
-      "explanation": "HIPAA applies to covered entities, including providers who send standard transactions such as claims electronically.",
+      "explanation": "HIPAA (Health Insurance Portability and Accountability Act) applies to covered entities, which include health care providers who send standard transactions such as claims to health plans electronically. A cash-only practice is usually not covered.",
       "sources": [
         {
           "id": "hhs-hipaa-covered-entities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q033",
@@ -1827,8 +1979,10 @@
           "note": "IX"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q034",
@@ -1846,8 +2000,10 @@
           "id": "fsmtb-model-practice-act"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q035",
@@ -1866,8 +2022,10 @@
           "note": "Section 210"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q036",
@@ -1886,12 +2044,14 @@
           "note": "grounds for discipline (12)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q037",
-      "stem": "License renewal in most states requires:",
+      "stem": "Under the FSMTB Model Practice Act, license renewal includes:",
       "options": [
         "Continuing education",
         "Retaking the MBLEx",
@@ -1899,15 +2059,17 @@
         "Nothing"
       ],
       "answer": 0,
-      "explanation": "Boards set continuing education requirements for renewal.",
+      "explanation": "The Model Practice Act has boards set continuing education requirements for renewal. Exact hours and rules vary by state.",
       "sources": [
         {
           "id": "fsmtb-model-practice-act",
           "note": "Sections 304-305"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q038",
@@ -1926,8 +2088,10 @@
           "note": "IV(k), IV(l)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q039",
@@ -1946,8 +2110,10 @@
           "note": "IV(d), IV(g), IV(h)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q040",
@@ -1966,8 +2132,10 @@
           "note": "V(h)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-10"
     },
     {
       "id": "eth-q041",
@@ -2138,6 +2306,129 @@
       "author": "claude",
       "diagram": "eth-scope-flow",
       "highlight": "No or unsure: don't do it"
+    },
+    {
+      "id": "eth-q049",
+      "stem": "A therapist going through a divorce finds that a regular client is a sympathetic listener. What is most appropriate?",
+      "options": [
+        "Keep the session focused on the client and seek support outside the client relationship",
+        "Share the details, since the client asked how the therapist is doing",
+        "Talk about it only if the session time is not shortened",
+        "Share once, then ask the client for advice next session"
+      ],
+      "answer": 0,
+      "explanation": "Using a client for emotional support exploits the relationship: the client may feel they need to take care of the therapist, when they are paying to be cared for.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q050",
+      "stem": "A therapist also sells supplements. During a massage the client mentions feeling tired. What should the therapist do?",
+      "options": [
+        "Keep the session on the massage and avoid promoting products",
+        "Explain which supplement the client needs for energy",
+        "Offer a discount if the client buys before leaving",
+        "Add a free sample to encourage a later purchase"
+      ],
+      "answer": 0,
+      "explanation": "Selling creates a dual relationship. ABMP advises never pressuring a client to buy, never telling them they need a product, and avoiding product talk in the treatment room. Recommending supplements for symptoms is also outside scope.",
+      "sources": [
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q051",
+      "stem": "While on the table, a client asks the therapist, \"So, are you seeing anyone?\" What is the best response?",
+      "options": [
+        "\"I like to keep my personal life separate from my work.\"",
+        "Answer briefly to build rapport",
+        "Say nothing and keep working",
+        "End the session immediately"
+      ],
+      "answer": 0,
+      "explanation": "A calm, neutral statement sets the boundary without insulting the client. Ending the session is for continued or sexual behaviour, not a first personal question.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q052",
+      "stem": "Which response is an example of self-assertion when a client tells an offensive joke?",
+      "options": [
+        "In a firm, neutral tone: \"That type of joke is inappropriate. Please stop.\"",
+        "Raising your voice so the client knows you are angry",
+        "Laughing it off to keep the mood light",
+        "Making a sarcastic comment back"
+      ],
+      "answer": 0,
+      "explanation": "Self-assertion is non-defensive and non-aggressive and states clearly what is not OK. Anger or attack escalates; ignoring it leaves the boundary unclear.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q053",
+      "stem": "A client asks the therapist out to dinner at every session, even after the therapist has clearly declined and restated the boundary each time. What is the next step?",
+      "options": [
+        "Tell the client the therapist can no longer see them if it continues, and follow through",
+        "Accept once so the client stops asking",
+        "Keep declining politely at every session indefinitely",
+        "Ask a coworker to take the client without explaining why"
+      ],
+      "answer": 0,
+      "explanation": "When a client keeps crossing a stated boundary, the boundary that remains is to stop seeing that client.",
+      "sources": [
+        {
+          "id": "abmp-setting-boundaries-2022"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q054",
+      "stem": "A new client sends a friend request to the therapist's personal social media account. What is the best practice?",
+      "options": [
+        "Keep the personal account for friends and family and point the client to the business page",
+        "Accept it, since it helps retain the client",
+        "Accept it but don't post about work",
+        "Block the client and cancel future appointments"
+      ],
+      "answer": 0,
+      "explanation": "Separate personal and business accounts help keep the relationship professional and avoid a dual relationship.",
+      "sources": [
+        {
+          "id": "abmp-sexual-assault-2026"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }
