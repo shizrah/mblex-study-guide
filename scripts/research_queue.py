@@ -61,6 +61,12 @@ def focus():
     return set(f.get("areas", [])), set(f.get("topics", []))
 
 
+def paused():
+    """Areas no agent may touch right now (docs/agents/focus.json pauseAreas)."""
+    p = ROOT / "docs" / "agents" / "focus.json"
+    return set((load(p) if p.exists() else {}).get("pauseAreas", []))
+
+
 def build(today):
     focus_areas, focus_topics = focus()
     index = load(DATA / "areas.json")
@@ -114,22 +120,27 @@ def build(today):
         if n["status"] == "new":
             pending.append(n)
     for cov in sorted(coverage, key=lambda c: -c["score"]):
-        if cov["score"] <= 0:
-            continue
+        # Areas at target still get their uncovered topics researched, ranked after
+        # every below-target area ("depth": more practice beyond the minimum).
+        depth = cov["score"] <= 0
+        base = cov["weight"] / 100 if depth else cov["score"]
         slugs = [n["slug"] for n in all_notes if n["area"] == cov["area"]]
         k = 0
         for slug, title in targets["areas"].get(cov["area"], {}).get("topics", []):
             if any(slug in s for s in slugs):
                 continue
-            tasks.append({"priority": 4, "kind": "new-content", "area": cov["area"],
+            tasks.append({"priority": 5 if depth else 4, "kind": "depth" if depth else "new-content",
+                          "area": cov["area"],
                           "topic": slug, "title": title,
                           # spread work across areas: each later topic in the same area ranks lower
-                          "score": round(cov["score"] / (k + 1)
+                          "score": round(base / (k + 1)
                                          * (10 if slug in focus_topics else 3 if cov["area"] in focus_areas else 1), 2),
                           "why": (f"{cov['area']} has {cov['questions']}/{cov['questionTarget']} questions, "
                                   f"{cov['flashcards']}/{cov['flashcardTarget']} flashcards")})
             k += 1
 
+    stop = paused()
+    tasks = [t for t in tasks if t["area"] not in stop]
     tasks.sort(key=lambda t: (t["priority"], -t.get("score", 0)))
     return {"today": today.isoformat(), "tasks": tasks, "pendingNotes": pending,
             "unreviewedDrafts": unreviewed, "coverage": coverage}
