@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- Illustrator queue skips diagram ids reserved by another thread (`reserved` in `docs/agents/visual-backlog.json`); runbook notes the stepped-animation classes to keep.
 - Researcher, writer, reviewer, illustrator and builder agents now run every 12 hours, staggered two hours apart; freshness stays monthly. The dashboard understands several runs a day (`hoursUTC`).
 - Interactive batch: 5 animated, step-by-step diagrams (sliding filament contraction, movement in the three planes, tissue healing phases, lymph flow, stretch reflex arc) with Back / Play / Next and captions; motion respects reduced-motion settings. Drag-and-drop labelling on every diagram (drag a name onto its marker, or tap a name and then a marker) alongside tap-to-reveal. New Match tab: pair 6 flashcard prompts with their answers, with best time per area. Licensed images can live in `data/images/` and are inlined by the build; `validate.py` checks image paths and animation steps. 2 new sources (OpenStax 10.3, StatPearls deep tendon reflexes).
 - Researcher, writer and illustrator agents now run three times a week; the agent dashboard understands multi-day schedules (`weekdaysUTC`).
