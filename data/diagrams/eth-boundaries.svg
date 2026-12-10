@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 455" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<title>Types of professional boundaries</title>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<rect class="bg" width="960" height="455" fill="#fff"/>
+<g transform="translate(80,0)"><circle cx="390" cy="230" r="78" class="acf" fill-opacity=".14"/><circle cx="390" cy="230" r="78" fill="none" class="acs" stroke-width="2"/>
+<text x="390" y="225" text-anchor="middle" font-size="15" font-weight="700" fill="#222">Therapeutic</text><text x="390" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#222">relationship</text>
+<line x1="390" y1="230" x2="390" y2="52" stroke="#bbb" stroke-dasharray="4 4"/>
+<line x1="390" y1="230" x2="640" y2="150" stroke="#bbb" stroke-dasharray="4 4"/>
+<line x1="390" y1="230" x2="600" y2="370" stroke="#bbb" stroke-dasharray="4 4"/>
+<line x1="390" y1="230" x2="240" y2="370" stroke="#bbb" stroke-dasharray="4 4"/>
+<line x1="390" y1="230" x2="210" y2="150" stroke="#bbb" stroke-dasharray="4 4"/>
+<g class="lbl" data-label="Physical"><circle class="dot" cx="390" cy="52" r="6"/><text x="390" y="76" text-anchor="middle" font-size="15">Physical</text><text class="sub" x="390" y="96" text-anchor="middle" font-size="12" font-weight="400" fill="#555">touch, draping, personal space</text></g>
+<g class="lbl" data-label="Emotional"><circle class="dot" cx="640" cy="150" r="6"/><text x="650" y="154" text-anchor="start" font-size="15">Emotional</text><text class="sub" x="660" y="176" text-anchor="start" font-size="12" font-weight="400" fill="#555">listen; don't counsel or overshare</text></g>
+<g class="lbl" data-label="Sexual"><circle class="dot" cx="600" cy="370" r="6"/><text x="610" y="374" text-anchor="start" font-size="15">Sexual</text><text class="sub" x="620" y="396" text-anchor="start" font-size="12" font-weight="400" fill="#555">never, in any form</text></g>
+<g class="lbl" data-label="Financial"><circle class="dot" cx="240" cy="370" r="6"/><text x="230" y="374" text-anchor="end" font-size="15">Financial</text><text class="sub" x="220" y="396" text-anchor="end" font-size="12" font-weight="400" fill="#555">fees set in advance; no gifts to influence</text></g>
+<g class="lbl" data-label="Informational"><circle class="dot" cx="210" cy="150" r="6"/><text x="200" y="154" text-anchor="end" font-size="15">Informational</text><text class="sub" x="190" y="176" text-anchor="end" font-size="12" font-weight="400" fill="#555">confidentiality; ask only what's relevant</text></g>
+<text x="20" y="440" text-anchor="start" font-size="12" font-weight="400" fill="#555">The therapist holds more power in the relationship, so keeping every boundary is the therapist's job.</text></g>
+</svg>
