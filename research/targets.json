@@ -1,0 +1,118 @@
+{
+  "_comment": "Targets and topic queue for the research agent (docs/research-agent.md). Question and flashcard targets match docs/expansion-plan.md. Topics are candidate research topics in plain words, not official FSMTB outline wording; a topic counts as covered once a research note's filename contains its slug. Edit freely.",
+  "staleDays": {"official": 90, "default": 365},
+  "examFactsRecheckDays": 60,
+  "areas": {
+    "asmt": {
+      "questions": 51, "flashcards": 55,
+      "topics": [
+        ["intake-and-health-history", "Intake forms, health history and client interview"],
+        ["informed-consent-process", "Informed consent before and during treatment"],
+        ["postural-assessment", "Postural assessment and common deviations"],
+        ["rom-testing", "Active, passive and resisted range-of-motion testing"],
+        ["gait-assessment", "Gait observation"],
+        ["palpation-assessment", "Palpation findings and what they suggest"],
+        ["soap-documentation", "SOAP notes and treatment documentation"],
+        ["treatment-planning-goals", "Treatment plans, goals and reassessment"],
+        ["medication-considerations", "Common medications and massage adjustments"],
+        ["positioning-and-bolstering", "Positioning and bolstering, including pregnancy"]
+      ]
+    },
+    "eth": {
+      "questions": 48, "flashcards": 50,
+      "topics": [
+        ["boundaries", "Professional boundaries: physical, emotional, financial, informational"],
+        ["transference-countertransference", "Transference, countertransference and the power differential"],
+        ["dual-relationships", "Dual relationships"],
+        ["confidentiality-hipaa", "Confidentiality, HIPAA and records"],
+        ["sexual-misconduct", "Sexual misconduct rules and reporting"],
+        ["scope-of-practice", "Scope of practice and referral"],
+        ["licensure-and-boards", "Licensure, state boards and the Model Practice Act"],
+        ["advertising-ethics", "Advertising and representation of credentials"],
+        ["mandatory-reporting", "Mandatory reporting of abuse"],
+        ["ethical-decision-making", "Ethical decision-making models"]
+      ]
+    },
+    "ben": {
+      "questions": 45, "flashcards": 55,
+      "topics": [
+        ["swedish-strokes", "Swedish strokes and their effects"],
+        ["physiological-effects", "Physiological effects of massage by body system"],
+        ["psychological-effects", "Psychological effects: stress, anxiety, mood"],
+        ["hydrotherapy-heat-cold", "Heat, cold and contrast hydrotherapy"],
+        ["lymphatic-drainage", "Manual lymphatic drainage basics"],
+        ["myofascial-trigger-point", "Myofascial release and trigger point therapy"],
+        ["sports-massage", "Pre-event, post-event and maintenance sports massage"],
+        ["stretching-techniques", "Stretching methods: PNF, MET, active isolated"],
+        ["special-populations", "Massage for pregnancy, older adults, infants and oncology clients"],
+        ["research-evidence", "What research shows about massage outcomes"]
+      ]
+    },
+    "prac": {
+      "questions": 45, "flashcards": 50,
+      "topics": [
+        ["body-mechanics", "Therapist body mechanics and self-care"],
+        ["infection-control", "Sanitation, disinfection and standard precautions"],
+        ["hand-hygiene", "Hand hygiene"],
+        ["draping", "Draping methods and rules"],
+        ["business-structures", "Business structures, licences and insurance"],
+        ["employee-vs-contractor", "Employee vs independent contractor"],
+        ["taxes-and-records", "Taxes, bookkeeping and record retention"],
+        ["client-communication", "Client communication and feedback during sessions"],
+        ["emergency-first-aid", "Emergencies, first aid and CPR in practice"],
+        ["equipment-and-environment", "Table, linens, lubricants and room setup"]
+      ]
+    },
+    "path": {
+      "questions": 42, "flashcards": 80,
+      "topics": [
+        ["contraindications-overview", "Absolute vs local contraindications and cautions"],
+        ["endangerment-sites", "Endangerment sites"],
+        ["cardiovascular-conditions", "Cardiovascular conditions: DVT, hypertension, varicose veins"],
+        ["musculoskeletal-conditions", "Musculoskeletal conditions: arthritis, tendinopathy, strains, sprains"],
+        ["nervous-system-conditions", "Nervous system conditions: MS, Parkinson, neuropathy, stroke"],
+        ["skin-conditions", "Skin conditions and infections"],
+        ["respiratory-conditions", "Respiratory conditions: asthma, COPD, infections"],
+        ["endocrine-conditions", "Diabetes and thyroid conditions"],
+        ["cancer-and-oncology", "Cancer and oncology massage considerations"],
+        ["inflammation-and-healing", "Inflammation and tissue healing"],
+        ["infectious-diseases", "Contagious conditions and when to reschedule"],
+        ["pharmacology-basics", "Medication classes and massage considerations"]
+      ]
+    },
+    "kin": {
+      "questions": 36, "flashcards": 90,
+      "topics": [
+        ["planes-and-axes", "Planes of motion and axes"],
+        ["movement-terms", "Movement terminology"],
+        ["joint-types", "Synovial joint types"],
+        ["muscle-structure", "Muscle structure and the sliding filament"],
+        ["contraction-types", "Contraction types and muscle roles"],
+        ["shoulder-muscles", "Shoulder girdle and rotator cuff muscles: origin, insertion, action"],
+        ["hip-muscles", "Hip and gluteal muscles"],
+        ["thigh-and-leg-muscles", "Thigh, leg and foot muscles"],
+        ["trunk-and-back-muscles", "Trunk, back and abdominal muscles"],
+        ["neck-and-head-muscles", "Neck, jaw and head muscles"],
+        ["forearm-and-hand-muscles", "Arm, forearm and hand muscles"],
+        ["proprioceptors", "Proprioceptors: muscle spindles and Golgi tendon organs"]
+      ]
+    },
+    "ap": {
+      "questions": 33, "flashcards": 70,
+      "topics": [
+        ["anatomical-terms", "Anatomical position, directional terms, regions"],
+        ["tissues", "Tissue types"],
+        ["skeletal-system", "Skeletal system: major bones and landmarks"],
+        ["integumentary-system", "Skin layers and receptors"],
+        ["nervous-system", "Nervous system organisation and reflexes"],
+        ["cardiovascular-system", "Heart and circulation"],
+        ["lymphatic-immune-system", "Lymphatic and immune system"],
+        ["respiratory-system", "Respiratory system"],
+        ["digestive-urinary-system", "Digestive and urinary systems"],
+        ["endocrine-system", "Endocrine system and hormones"],
+        ["fascia-and-connective-tissue", "Fascia and connective tissue"],
+        ["energetic-anatomy", "Traditional energetic concepts: meridians, chakras"]
+      ]
+    }
+  }
+}
