@@ -8,7 +8,8 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 |---|---|
 | `data/atlas/index.json` | The systems (id, label, file, colour) |
 | `data/atlas/bones.json` | Bone groups and every bone (`bone-*` ids). `count` is how many of that bone the body has; the total must be 206 |
-| `data/atlas/muscles.json`, `nerves.json` | Muscles (`mus-*`) and nerves (`nrv-*`), added in later batches |
+| `data/atlas/muscles.json` | 105 muscles (`mus-*`) in 19 regional groups, with origin, insertion, action and innervation; filters for named groups (rotator cuff, quadriceps, hamstrings, hip flexors, deep rotators, erector spinae, pes anserinus). Nerve supply checked against the cited StatPearls chapter (note "nerve supply") |
+| `data/atlas/nerves.json` | Nerves (`nrv-*`), added in a later batch |
 | `data/atlas/plates.json` | Each plate: image path, size, alt text, credit, sources, and `markers` (structure id to a list of `[x, y]` percentages of width and height) |
 | `data/images/ORIGIN/` | The images themselves, shared with `data/diagrams/`. Keep each small: the build inlines them |
 | `assets/js/atlas.js`, `assets/css/atlas.css` | The module. It saves progress under its own `localStorage` key (`mblex-atlas-v1`) |
@@ -26,3 +27,9 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 2. Add the plate to `plates.json` with `width` and `height` in pixels.
 3. Place markers by eye on a gridded copy of the image, then check them in the built page.
 4. Run `python3 scripts/validate.py`, `python3 scripts/build.py` and `node scripts/smoke_test.mjs`.
+
+## Licences
+
+The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the foot plate (`foot-bones.webp`, from Ospied-en.svg) is CC BY-SA 3.0, and our edited version is shared under the same licence; the other plates are public domain.
+
+Plates use only public-domain or CC BY / CC BY-SA art from Wikimedia Commons. Do not use OpenStax figures: OpenStax A&P 2e is now CC BY-NC-SA 4.0 and its terms forbid feeding the content into AI tools without permission. Existing OpenStax citations in `bones.json` stay as references; verify new atlas facts against StatPearls or other sources.
