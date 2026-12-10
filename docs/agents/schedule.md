@@ -6,6 +6,8 @@ The owner approved a 10-day sprint to finish content: separate area threads are 
 
 ## Run budget
 
+Every run logs itself as a comment on the [Agent run log](https://github.com/shizrah/mblex-study-guide/issues/78) issue (shared rule 9), and the dashboard's **Usage** panel charts runs per day against the cap and time per run.
+
 The owner capped the agents at **6 runs a day** in total (2026-12-10), because Claude can't read the plan's usage meter and so can't pause itself at a usage threshold. Each session has a fixed start-up cost (reading the repo, runbook and sources), so agents run once a day and do a batch of work per run. The schedule stays within the cap: 5 runs on odd days (6 on the 1st, with freshness), 6 on even days.
 
 | Agent | When (UTC) | Work per run | Scheduled task |
@@ -21,6 +23,12 @@ The owner capped the agents at **6 runs a day** in total (2026-12-10), because C
 Only the digest and freshness tasks send push notifications; the others run quietly and their results appear in the digest. Each run is a Claude session in a new thread of the project. A run that finds its previous PR unfinished spends the run finishing it rather than starting more work (shared rule 0 in `README.md`).
 
 To change the schedule, update this table, `docs/agents/README.md` and `dashboard/agents.json` in the same PR, and keep the daily total at 6 or fewer unless the owner raises the cap.
+
+## Pause, resume or run one agent from the dashboard
+
+The [agent dashboard](https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/)'s **Controls** panel opens a prefilled GitHub issue (label `agent-control`): `pause: <agent|all>`, `resume: <agent|all>` or `run-now: <agent>`. Agents read open control issues when each run starts (shared rule 0a in `README.md`): a paused agent's run stops at once, and a run-now request is done by the next scheduled run of any agent, in place of its own job, so the daily cap holds. The **Agent control** workflow (`.github/workflows/agent-control.yml`) acknowledges each request, closes the pause issues when a resume arrives, and closes requests from anyone but the owner.
+
+This is a soft pause: the scheduled tasks keep firing and each one exits within a minute. To stop the runs themselves, use "Pause all" below.
 
 ## Pause all
 

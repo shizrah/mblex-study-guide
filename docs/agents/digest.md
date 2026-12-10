@@ -13,5 +13,6 @@ Sends the owner one summary a day instead of a notification per pull request. It
    - Totals now: questions, flashcards, diagrams (realistic / all), items still `needs-source`.
    - Needs the owner: PRs left open with the reason (failed checks, FSMTB fact changes, answer changes), and anything an agent flagged.
    - Next up: the next job for each agent from `agent_queue.py status`.
+   - Runs in the last 24 hours against the cap of 6, from the comments on the run log issue (#78), and any open `agent-control` issues (paused agents, queued run-now requests).
    - If nothing merged in 24 hours, say so in one line and say whether agents are paused or stuck.
 6. Don't open a PR, don't merge, don't edit files.

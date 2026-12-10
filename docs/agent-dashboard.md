@@ -19,6 +19,26 @@ A single page that shows the agents working on this repo in close to real time: 
 
 Claude threads and scheduled runs can't be observed directly. An agent appears once it pushes a branch that triggers a check, or opens a pull request.
 
+## Controls
+
+Pause, Resume and Run now buttons, for all agents or one. They are links that open a prefilled GitHub issue labelled `agent-control` (`pause: writer`, `resume: all`, `run-now: reviewer`); you submit it on GitHub, so the page itself never needs a token. The panel lists the open requests.
+
+- Agents read open control issues at the start of every run (shared rule 0a in `docs/agents/README.md`) and only trust ones opened by the owner. A paused run stops at once; a run-now is done by the next scheduled run of any agent in place of its own job, so the cap of 6 runs a day holds. It is not instant: for an immediate run, ask Claude in the project.
+- The **Agent control** workflow (`.github/workflows/agent-control.yml`, `scripts/agent_control.py`) comments on each request, closes the pause issues when a resume arrives, closes duplicates, and closes requests from anyone else.
+- Pausing here is soft: scheduled tasks still fire and exit within a minute. "pause agents" in the project chat switches the tasks off instead (`docs/agents/schedule.md`).
+
+## Usage
+
+Runs per day for the last 7 days, stacked by agent, against the cap (`control.capPerDay`), with today's scheduled runs, the median run time and a time-per-run table. Every agent run ends by commenting one `agent-run {json}` line on the run log issue (`control.runLog`, #78; shared rule 9), including runs that were paused or found no work. Only comments by the owner's account count (scheduled runs act as the owner). Days before the first log entry fall back to agent pull requests, shown faded and labelled inferred; their times are PR open to merge, not run length.
+
+## Content coverage
+
+A heatmap with one row per outline area: questions and flashcards against `research/targets.json`, diagrams against a share of the ~36 target split by exam weight (`data/areas.json`), the share of items that are cited and reviewed, and the share of outline topics that have a research note. Below it, one square per outline topic coloured by its note's status. Topic status is computed when the page is built (`scripts/build_dashboard.py` embeds it), the counts live from `main`.
+
+## Deploy token
+
+In the Live site section: whether `SITE_DEPLOY_TOKEN` works (from the steps of the last Deploy site run: pushed, skipped because the secret is missing, or the site checkout refused), a countdown to the expiry date you record in `deploy.tokenExpires`, and any open `deploy-token` reminder issue. The **Deploy token reminder** workflow keeps that issue open while something needs doing (see `docs/site-deploy.md`).
+
 ## History replay
 
 Replays every pull request since the project began: one lane per agent, bars that grow while a PR is open, merges that drop into `main`, site deploys underneath, and the figures, growth chart and merged-PRs-by-agent bars climbing with the playhead. It plays once when you scroll to it; Play, Now, the speed buttons and the slider control it. At "now", PRs that are still open pulse.
@@ -42,7 +62,7 @@ Step details come from `GET /repos/{repo}/actions/runs/{id}/jobs` and annotation
 
 ## Rate limit
 
-Anonymous browsers get 60 GitHub API calls an hour per IP address. The page makes two to six calls per check (more on the first visit while it fills the CI history), spaces its checks to stay inside what's left (never more often than every 75 seconds), pauses while the tab is hidden, and shows a "paused until" time if the limit is hit. Content counts use `raw.githubusercontent.com`, which doesn't count against the limit.
+Anonymous browsers get 60 GitHub API calls an hour per IP address. The page makes two to six calls per check, plus one or two for control issues and the run log every third check and one for deploy runs every fifth (more on the first visit while it fills the CI history), spaces its checks to stay inside what's left (never more often than every 75 seconds), pauses while the tab is hidden, and shows a "paused until" time if the limit is hit. Content counts use `raw.githubusercontent.com`, which doesn't count against the limit.
 
 ## Adding or renaming an agent
 

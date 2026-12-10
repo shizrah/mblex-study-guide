@@ -27,12 +27,16 @@ The workflow needs permission to push to `shizrah_dev`. Create a fine-grained pe
 6. Open `shizrah/mblex-study-guide` → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
 7. **Name:** `SITE_DEPLOY_TOKEN`. **Secret:** paste the token. **Add secret**.
 
+8. Record the expiry date: edit [`dashboard/agents.json`](../dashboard/agents.json) and set `deploy.tokenExpires` to the date from step 2, as `"YYYY-MM-DD"`. GitHub never tells workflows when a token expires, so this is what the reminder works from.
+
 ### Check it works
 
 - Open **Actions → Deploy site → Run workflow** (branch `main`). The run should go green with a "Site deploy" summary, a new `mblex: deploy <commit>` commit should appear in `shizrah_dev`, and its Pages run should follow.
 - On the dashboard, the **Live site** steps should all turn green and say the site serves the latest commit.
 
 ### Risks and renewal
+
+- **Reminder:** the **Deploy token reminder** workflow (`.github/workflows/token-reminder.yml`, Mondays and whenever `dashboard/agents.json` changes on main) keeps one open issue labelled `deploy-token` while the secret is missing, the expiry date isn't recorded, or the token expires within `deploy.renewDays` (30) days, and closes it once that's fixed. GitHub emails you about new issues in your repo. The dashboard's **Deploy token** panel shows the same, plus whether the last deploy actually pushed.
 
 - The token can change files in `shizrah_dev` only. It can't touch other repos or settings. Secrets aren't passed to workflows from forks.
 - When the token expires, deploys fail at the checkout step and the dashboard shows main getting ahead of the live site. Generate a new token the same way and update the secret.

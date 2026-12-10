@@ -12,7 +12,32 @@
   },
   "deploy": {
     "workflow": "Deploy site",
-    "record": "mblex-study-guide/deploy.json"
+    "record": "mblex-study-guide/deploy.json",
+    "tokenSecret": "SITE_DEPLOY_TOKEN",
+    "tokenExpires": null,
+    "renewDays": 30,
+    "_tokenComment": "tokenExpires: the SITE_DEPLOY_TOKEN expiry date as YYYY-MM-DD, typed in by the owner when they create or renew the token. The dashboard counts down to it and .github/workflows/token-reminder.yml opens a deploy-token issue renewDays before it."
+  },
+  "control": {
+    "_comment": "Owner controls and run log (docs/agents/README.md rules 0a and 9). Control requests are issues labelled 'label' opened by 'owner'; agents comment once per run on issue 'runLog'.",
+    "label": "agent-control",
+    "owner": "shizrah",
+    "runLog": 78,
+    "capPerDay": 6,
+    "agents": [
+      "researcher",
+      "writer",
+      "reviewer",
+      "illustrator",
+      "builder",
+      "digest",
+      "freshness"
+    ]
+  },
+  "targets": {
+    "questions": 300,
+    "flashcards": 450,
+    "diagrams": 36
   },
   "agents": [
     {
