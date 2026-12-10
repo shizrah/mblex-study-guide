@@ -1,0 +1,30 @@
+name: Deploy token reminder
+
+# Keeps one open `deploy-token` issue while SITE_DEPLOY_TOKEN is missing,
+# expired, due for renewal (deploy.renewDays before deploy.tokenExpires in
+# dashboard/agents.json) or has no recorded expiry, and closes it when fixed.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"  # Mondays 13:17 UTC
+  push:
+    branches: [main]
+    paths: [dashboard/agents.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEPLOY_CONFIGURED: ${{ secrets.SITE_DEPLOY_TOKEN != '' }}
+        run: python3 scripts/token_reminder.py

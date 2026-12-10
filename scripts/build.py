@@ -10,7 +10,9 @@ Usage:
 """
 import base64
 import json
+import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +61,7 @@ def main():
     study = (ROOT / "assets/js/study.js").read_text(encoding="utf-8")
     sync_cfg = (ROOT / "assets/js/sync-config.js").read_text(encoding="utf-8")
     sync_js = (ROOT / "assets/js/sync.js").read_text(encoding="utf-8")
+    addons = {n: (ROOT / f"assets/js/{n}.js").read_text(encoding="utf-8") for n in ("stars", "speech", "search", "pwa")}
 
     replacements = {
         '<link rel="stylesheet" href="assets/css/styles.css">': f"<style>\n{css}</style>",
@@ -69,6 +72,10 @@ def main():
         '<script src="assets/js/study.js"></script>': f"<script>\n{study}</script>",
         '<script src="assets/js/sync-config.js"></script>': f"<script>\n{sync_cfg}</script>",
         '<script src="assets/js/sync.js"></script>': f"<script>\n{sync_js}</script>",
+        **{f'<script src="assets/js/{n}.js"></script>': f"<script>\n{js}</script>" for n, js in addons.items()},
+        # the favicon goes inline so the single file shows it anywhere (the live site also gets icons/ for installs)
+        '<link rel="icon" type="image/png" href="icons/favicon-32.png">': '<link rel="icon" type="image/png" href="data:image/png;base64,'
+        + base64.b64encode((ROOT / "icons/favicon-32.png").read_bytes()).decode("ascii") + '">',
     }
     for old, new in replacements.items():
         if old not in html:
@@ -77,15 +84,29 @@ def main():
 
     # Build stamp: the commit this page was built from. The nightly site health check
     # (scripts/site_health.py) reads it from the live page to tell whether the site is behind main.
-    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="mblex-build" content="{build_commit()}">', 1)
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="mblex-build" content="{build_commit()}">\n<meta name="mblex-built" content="{built}">', 1)
 
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
 
+    copy_pwa(build_commit())
+
     import changelog  # scripts/changelog.py: CHANGELOG.md plus every changes/*.md fragment
     (OUT.parent / "CHANGELOG.md").write_text(changelog.combined_text(), encoding="utf-8")
 
+
+
+def copy_pwa(version):
+    """Offline and install files that sit next to the page on the live site (assets/js/pwa.js loads them)."""
+    dist = OUT.parent
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    if "const VERSION = 'dev';" not in sw:
+        sys.exit("build: VERSION marker not found in sw.js")
+    (dist / "sw.js").write_text(sw.replace("const VERSION = 'dev';", f"const VERSION = '{version[:12]}';"), encoding="utf-8")
+    shutil.copyfile(ROOT / "manifest.webmanifest", dist / "manifest.webmanifest")
+    shutil.copytree(ROOT / "icons", dist / "icons", dirs_exist_ok=True)
 
 
 def build_commit():

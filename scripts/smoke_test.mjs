@@ -133,6 +133,44 @@ if (await page.$('#bodymap')) {
   await a11y('body map');
 }
 
+// Search and stars: a search finds a known muscle, a star shows up under Starred and on the flashcard,
+// a flashcard result opens its card in the study panel, and read-aloud controls draw on the Flashcards tab.
+let searchHits = 0;
+{
+  await page.fill('#find-q', 'psoas');
+  await page.waitForSelector('#find .hit', { timeout: 5000 }).catch(() => {});
+  searchHits = (await page.$$('#find .hit')).length;
+  if (!searchHits) problems.push('search: no results for "psoas"');
+  await a11y('search results');
+  await page.fill('#find-q', 'origin insertion nonsensewordxyz');
+  await page.waitForTimeout(300);
+  if (!/No matches/.test(await page.textContent('#find .find-st'))) problems.push('search: a nonsense query did not say "No matches"');
+  // a flashcard result: star it, open it
+  await page.fill('#find-q', 'tendon');
+  await page.waitForTimeout(300);
+  await page.waitForSelector('#find .hit', { timeout: 5000 }).catch(() => {});
+  await page.click('#find .find-f [data-t="card"]').catch(() => problems.push('search: no Flashcards filter for "tendon"'));
+  const cardBtn = await page.$('#find .hit [data-open^="card:"]');
+  if (cardBtn) {
+    const id = (await cardBtn.getAttribute('data-open')).split(':')[1];
+    await page.click(`#find .hit [data-star="${id}"]`);
+    if (!/Starred \(1\)/.test(await page.textContent('#find [data-f=starred]'))) problems.push('stars: the Starred count did not go to 1');
+    await cardBtn.click();
+    if (await page.getAttribute('#panel .tabs [data-t="cards"]', 'aria-pressed') !== 'true') problems.push('search: opening a flashcard result did not switch to Flashcards');
+    if (await page.getAttribute(`#panel [data-star="${id}"]`, 'aria-pressed') !== 'true') problems.push('stars: the opened card does not show as starred');
+    if (await page.evaluate(() => 'speechSynthesis' in window) && !(await page.$('#au [data-au="listen"]'))) problems.push('read aloud: no Listen button on the Flashcards tab');
+    await a11y('flashcards with read aloud');
+    await page.fill('#find-q', '');
+    await page.click('#find [data-f=starred]');
+    await page.waitForTimeout(300);
+    if ((await page.$$('#find .hit')).length !== 1) problems.push('stars: Starred does not list exactly the one starred card');
+    await a11y('starred list');
+    await page.click(`#find .hit [data-star="${id}"]`); // unstar: the list empties
+    if ((await page.$$('#find .hit')).length) problems.push('stars: unstarring did not remove the item from Starred');
+    await page.click('#find [data-f=starred]');
+  } else problems.push('search: no flashcard results for "tendon"');
+}
+
 // Google Drive sync, with Google mocked: no network, no real account.
 // Device A connects (picks the MBLEX folder, file created), then another device edits the file,
 // and Sync now merges both ways: higher best score kept, the other device's new card and
@@ -241,4 +279,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
