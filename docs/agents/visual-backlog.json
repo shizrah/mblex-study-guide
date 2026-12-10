@@ -114,5 +114,43 @@
       "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."
     }
   ],
-  "reserved": []
+  "reserved": {
+    "_comment": "Claimed 2026-12-10 by the 'Expand interactive MBLEx study guide' thread for a full realism redo (person asked to recreate every diagram, image and animation more realistically). The illustrator skips these until the list is cleared.",
+    "ids": [
+      "ap-directional",
+      "kin-planes",
+      "kin-movements",
+      "path-endangerment",
+      "asmt-soap",
+      "ben-strokes",
+      "prac-body-mechanics",
+      "asmt-session-flow",
+      "asmt-plumb",
+      "asmt-spine-curves",
+      "asmt-gait",
+      "asmt-rom",
+      "eth-boundaries",
+      "eth-transference",
+      "eth-scope-flow",
+      "eth-confidentiality",
+      "ap-sliding-filament",
+      "kin-planes-motion",
+      "path-healing-phases",
+      "ap-lymph-flow",
+      "kin-reflex-arc",
+      "kin-contraction-types",
+      "ap-heart-flow",
+      "ben-lymph-flow",
+      "ben-ans-balance",
+      "ap-breathing",
+      "path-dvt",
+      "prac-infection-ladder",
+      "prac-hand-hygiene",
+      "eth-boundary-types",
+      "kin-rotator-cuff",
+      "kin-joint-types",
+      "asmt-pitting-edema"
+    ],
+    "by": "claude (expand-guide thread)"
+  }
 }
