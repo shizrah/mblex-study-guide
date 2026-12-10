@@ -9,6 +9,10 @@
 | `textbook` | Werner *Pathology*, Biel *Trail Guide to the Body*, Fritz *Mosby's Fundamentals*, Salvo *Massage Therapy* | Good for anatomy, kinesiology, techniques; give edition and page in `note` |
 | `third-party` | Prep companies, blogs, forums, YouTube | Leads only. Never the sole source for a fact |
 
+## OpenStax on hold
+
+**OpenStax is on hold** (2026-12-10): its pages now show CC BY-NC-SA and restrict feeding content into AI tools without permission. Until the owner confirms the licence, don't read OpenStax pages for new content and don't use OpenStax images. Existing citations stay as they are. Prefer StatPearls / NCBI Bookshelf, NIH and CDC pages, public-domain *Gray's Anatomy* (1918), and Wikimedia Commons files marked public domain, CC0 or CC BY.
+
 ## Adding a source
 
 Add it to `data/sources.json` first:

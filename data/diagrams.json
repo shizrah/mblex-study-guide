@@ -22,7 +22,7 @@
    "title": "Body planes and the movements in each",
    "file": "diagrams/kin-planes.svg",
    "alt": "A standing figure in anatomical position cut by three translucent planes: a vertical sagittal plane through the midline, a vertical frontal plane from side to side, and a horizontal transverse plane at the waist.",
-   "credit": "Figure: OpenStax, Anatomy and Physiology, Planes of the Body (unlabelled version, Wikimedia Commons), CC BY 4.0; labels added",
+   "credit": "Figure: OpenStax College, Anatomy & Physiology (2013 CNX edition), Planes of the Body, unlabelled version via Wikimedia Commons, CC BY 4.0; labels added",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
@@ -291,7 +291,7 @@
    "title": "Sliding filament model (animated)",
    "file": "diagrams/ap-sliding-filament.svg",
    "alt": "One sarcomere: Z lines at each end with thin actin filaments, thick myosin filaments in the middle around the M line. In contraction the Z lines move toward the middle.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-10-3",
@@ -307,7 +307,8 @@
     "A motor neuron signal releases calcium (Ca++) from the sarcoplasmic reticulum into the muscle fiber.",
     "Calcium binds troponin, tropomyosin slides off the binding sites, and myosin heads attach to actin (cross-bridges).",
     "Power stroke: myosin heads pull actin toward the M line. The Z lines move closer, the I band shrinks and the A band stays the same width. ATP lets each head release and grab again."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-planes-motion",
@@ -338,7 +339,7 @@
    "title": "Phases of tissue healing (animated)",
    "file": "diagrams/path-healing-phases.svg",
    "alt": "Cross-section of skin with a wound that fills in over four phases: clot, inflammation, granulation tissue, and a remodelled scar, with a timeline of hemostasis, inflammation, proliferation and remodeling.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "statpearls-wound-healing",
@@ -354,7 +355,8 @@
     "Inflammation: vessels then widen, bringing redness, heat and swelling (edema) as white blood cells clear debris.",
     "Proliferation, starting about 3 to 10 days after injury: new vessels and granulation tissue fill the gap and new skin covers it.",
     "Remodeling, from about day 21 for up to a year: collagen reorganises and type III is replaced by stronger type I. The scar reaches only about 80% of the original strength."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "ap-lymph-flow",
@@ -362,7 +364,7 @@
    "title": "How lymph flows (animated)",
    "file": "diagrams/ap-lymph-flow.svg",
    "alt": "Fluid leaks from a blood capillary into the tissue, enters an open-ended lymphatic capillary, flows through a vessel with one-way valves and a lymph node, and drains through a duct into the subclavian vein.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "openstax-ap2e-21-1",
@@ -374,7 +376,8 @@
     "The fluid enters open-ended lymphatic capillaries between overlapping cells. Once inside, it is called lymph.",
     "Larger lymph vessels have one-way valves that keep lymph moving toward the heart, through lymph nodes that filter it.",
     "Lymph returns to the blood: the right lymphatic duct empties into the right subclavian vein and the thoracic duct into the left."
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "kin-reflex-arc",
@@ -382,7 +385,7 @@
    "title": "Stretch reflex arc (animated)",
    "file": "diagrams/kin-reflex-arc.svg",
    "alt": "A tap on the patellar tendon stretches the quadriceps; a sensory neuron runs from the muscle spindle through the dorsal root ganglion to the spinal cord, synapses on a motor neuron, and the motor neuron makes the quadriceps contract.",
-   "credit": "Original animated drawing for this project (MIT)",
+   "credit": "Original shaded, animated drawing for this project (MIT)",
    "sources": [
     {
      "id": "statpearls-deep-tendon-reflexes",
@@ -398,7 +401,8 @@
     "A sensory (afferent) neuron carries the signal to the spinal cord through the dorsal root. Its cell body sits in the dorsal root ganglion.",
     "In the spinal cord it synapses directly on an alpha motor neuron in the anterior horn. One synapse, so the reflex is monosynaptic.",
     "The motor (efferent) neuron makes the quadriceps contract against the stretch, and the knee kicks. An interneuron inhibits the opposing hamstrings at the same time."
-   ]
+   ],
+   "style": "realistic"
   }
  ]
 }
