@@ -2385,6 +2385,38 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK557717/",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-thorax-muscles",
+      "title": "Anatomy, Thorax, Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538321/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-respiratory-drive",
+      "title": "Physiology, Respiratory Drive (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482414/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "cdc-disinfection-glossary",
+      "title": "Guideline for Disinfection and Sterilization in Healthcare Facilities (2008): Glossary",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/glossary.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "openrn-integumentary-assessment",
+      "title": "Nursing Skills (Open RN), Chapter 14 Integumentary Assessment: edema grading",
+      "publisher": "Open RN / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK593218/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
     }
   ]
 }

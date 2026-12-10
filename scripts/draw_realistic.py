@@ -941,7 +941,443 @@ def ap_heart_flow():
     return svg(W, H, "\n".join(o), "Blood flow through the heart", defs=str(D), css=css)
 
 
-BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality, "path-endangerment": path_endangerment, "ap-directional": ap_directional, "prac-hand-hygiene": prac_hand_hygiene, "ben-lymph-flow": ben_lymph_flow, "ap-heart-flow": ap_heart_flow}
+# ================================================================ backlog batch (December 2026)
+BONE = ("#a8977a", "#cdbf9f", "#ebe2cc", "#fbf7ec")
+MUSC = ("#6e1c22", "#9b2f35", "#c4545a", "#e08a8c")
+
+
+def striations(D, d, cp_d, ang_pts, n=10, col="#6e1c22"):
+    cp = D.clip(cp_d)
+    (x0, y0), (x1, y1) = ang_pts
+    lines = "".join(f'<path d="M{x0:.1f},{y0 + k * 6:.1f} L{x1:.1f},{y1 + k * 6:.1f}" stroke="{col}" stroke-width=".7" opacity=".45"/>' for k in range(-n, n))
+    return f'<g clip-path="{cp}">{lines}</g>'
+
+
+def dumbbell(D, c, ang=0, s=1.0):
+    g = D.lin([(0, "#3a3f45", None), (.5, "#8d969f", None), (1, "#2c2f33", None)], 0, c[1] - 14 * s, 0, c[1] + 14 * s)
+    return (f'<g transform="rotate({ang:.1f} {c[0]:.1f} {c[1]:.1f})"><rect x="{c[0]-26*s:.1f}" y="{c[1]-3*s:.1f}" width="{52*s:.1f}" height="{6*s:.1f}" fill="#9aa1a8"/>'
+            f'<rect x="{c[0]-30*s:.1f}" y="{c[1]-14*s:.1f}" width="{12*s:.1f}" height="{28*s:.1f}" rx="3" fill="{g}"/><rect x="{c[0]+18*s:.1f}" y="{c[1]-14*s:.1f}" width="{12*s:.1f}" height="{28*s:.1f}" rx="3" fill="{g}"/></g>')
+
+
+def kin_contraction_types():
+    D = Defs("ct")
+    W, H = 960, 420
+    PW, PH = 296, 300
+    o = []
+    specs = [("Concentric", "muscle shortens: lifting", (10, 140), "up"),
+             ("Eccentric", "muscle lengthens under load: lowering", (140, 10), "down"),
+             ("Isometric", "tension, no change in length: holding", (90, 90), "hold")]
+    css = []
+    for i, (name, sub, (a0, a1), kind) in enumerate(specs):
+        x = 18 + i * 314; y = 16
+        cp, fr = panel_frame(D, x, y, PW, PH)
+        sh = (x + 90, y + 70); el = (sh[0] + 4, sh[1] + 110)
+        art = [side_bust(D, sh, .82)]
+        art.append(limb(D, [sh, (sh[0] + 6, sh[1] + 55), el], [34, 36, 24]))
+        # biceps belly: bulges more when short
+        bul = {"up": 14, "down": 7, "hold": 12}[kind]
+        bp = [(sh[0] + 8, sh[1] + 18), (sh[0] + 14 + bul, sh[1] + 52), (el[0] + 10, el[1] - 12), (el[0] + 2, el[1] - 10), (sh[0] + 2, sh[1] + 50)]
+        mg = D.lin([(0, MUSC[1], None), (.5, MUSC[3], None), (1, MUSC[0], None)], sh[0], 0, sh[0] + 26 + bul, 0)
+        art.append(f'<path d="{smooth(bp)}" fill="{mg}" stroke="{MUSC[0]}" stroke-width="1" opacity=".92"/>')
+        art.append(striations(D, "", smooth(bp), ((sh[0] - 10, sh[1] + 10), (el[0] + 30, el[1] - 20)), 14, "#5a1318"))
+        def fore(angle):
+            wr = (el[0] + 74 * m.sin(m.radians(angle)), el[1] + 74 * m.cos(m.radians(angle)))
+            hd = (wr[0] + 14 * m.sin(m.radians(angle)), wr[1] + 14 * m.cos(m.radians(angle)))
+            return (forearm(D, el, wr, .9) + hand(D, wr, _dir_ang(el, wr), .66, view="dorsal", curl=55, spread=.4)
+                    + dumbbell(D, hd, -angle, .9))
+        if kind != "hold":
+            art.append(f'<g opacity=".25">{fore(a0)}</g>')
+            art.append(fore(a1))
+            art.append(arc_arrow(el[0], el[1], 100, 90 - a0, 90 - a1))
+        else:
+            art.append(fore(90))
+            art.append(f'<rect x="{el[0]+40}" y="{el[1]-70}" width="70" height="22" rx="11" fill="#fff" stroke="#d8d1c7"/><text x="{el[0]+75}" y="{el[1]-55}" text-anchor="middle" font-size="11" fill="#444">held still</text>')
+        o.append(fr + f'<g clip-path="{cp}">{"".join(art)}</g>')
+        reg(name, rect_d(x, y, PW, PH))
+        o.append(lbl(name, x + PW / 2, y + PH + 8, anchor="middle", size=15, sub=sub))
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="12" fill="#555">Biceps brachii shown in red. Eccentric work acts as a brake, as when lowering a weight slowly.</text>')
+    return svg(W, H, "\n".join(o), "Concentric, eccentric and isometric contraction", defs=str(D), css=RM % "".join(css))
+
+
+def asmt_pitting_edema():
+    D = Defs("pe2")
+    W, H = 960, 400
+    PW, PH = 220, 260
+    grades = [("1+", "barely visible dent, immediate rebound", 4, "0 s"), ("2+", "deeper dent, slower rebound", 10, ""),
+              ("3+", "deeper still, slow rebound", 17, ""), ("4+", "deep dent, over 20 s to rebound", 26, "20+ s")]
+    o = []
+    for i, (g, sub, dep, t) in enumerate(grades):
+        x = 16 + i * 236; y = 16
+        cp, fr = panel_frame(D, x, y, PW, PH)
+        top = y + 150
+        skin = D.lin([(0, SKIN[3], None), (.25, SKIN[2], None), (1, "#e7b9a0", None)], 0, top - 10, 0, y + PH)
+        cx = x + PW / 2
+        surf = [(x - 10, top), (cx - 48 - dep, top), (cx - 26, top + dep * .6), (cx, top + dep), (cx + 26, top + dep * .6), (cx + 48 + dep, top), (x + PW + 10, top), (x + PW + 10, y + PH + 10), (x - 10, y + PH + 10)]
+        art = [f'<rect x="{x}" y="{y}" width="{PW}" height="{PH}" fill="#f3ede5"/>',
+               f'<path d="{smooth(surf)}" fill="{skin}" stroke="{OUTL}" stroke-width="1.2"/>']
+        art.append(f'<path d="M{x},{top+44} C{x+60},{top+38} {x+140},{top+50} {x+PW},{top+42}" stroke="#e4a58f" stroke-width="1.2" fill="none" opacity=".7"/>')
+        sh = D.rad([(0, "#b77d63", .5), (1, "#b77d63", 0)], cx, top + dep * .5, 30 + dep)
+        art.append(f'<ellipse cx="{cx}" cy="{top + dep*.5:.1f}" rx="{30+dep}" ry="{6+dep*.5:.1f}" fill="{sh}"/>')
+        # thumb lifting away from the dent
+        art.append(f'<g class="pe-t">' + limb(D, [(cx + 40, y - 20), (cx + 18, y + 60), (cx + 2, top - 30)], [34, 30, 26]) +
+                   f'<ellipse cx="{cx+3}" cy="{top-36}" rx="8" ry="11" fill="#f3d3c6" stroke="#c99a86" stroke-width=".8"/></g>')
+        art.append(f'<path d="M{cx-34},{top-14} q-10,-10 0,-22 M{cx+38},{top-14} q10,-10 0,-22" stroke="#d9772b" stroke-width="2" fill="none"/>')
+        if t:
+            art.append(f'<g transform="translate({x+34},{y+34})"><circle r="20" fill="#fff" stroke="#d8d1c7" stroke-width="2"/><circle r="15" fill="none" stroke="#d9772b" stroke-width="4" stroke-dasharray="{94*(1 if i == 3 else .06):.0f} 94" transform="rotate(-90)"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#333">{t}</text></g>')
+        o.append(fr + f'<g clip-path="{cp}">{"".join(art)}</g>')
+        reg(g, rect_d(x, top - 10, PW, 60))
+        o.append(lbl(g, cx, y + PH + 8, anchor="middle", size=16, sub=sub))
+    o.append(f'<text x="{W/2}" y="{H-28}" text-anchor="middle" font-size="12" fill="#555">Press over a bony area such as the shin, release, and note the depth of the dent and how long it takes to fill back in.</text>')
+    o.append(f'<text x="{W/2}" y="{H-10}" text-anchor="middle" font-size="11" fill="#777">Exact millimetres and seconds for 2+ and 3+ vary between sources. Pitting edema is a reason to ask about medical clearance.</text>')
+    css = RM % ".pe-t{animation:pet 3s ease-in-out infinite}@keyframes pet{0%,40%{transform:translateY(24px)}70%,100%{transform:translateY(0)}}"
+    return svg(W, H, "\n".join(o), "Pitting edema grades", defs=str(D), css=css)
+
+
+def microbes(x, y, w, h, n, seed):
+    import random
+    r = random.Random(seed); o = []
+    cols = ["#6c9a3a", "#8a5fb0", "#c7763a", "#3f86a8"]
+    for _ in range(n):
+        bx, by = x + r.uniform(8, w - 8), y + r.uniform(6, h - 6)
+        c = r.choice(cols)
+        if r.random() < .5:
+            o.append(f'<ellipse cx="{bx:.1f}" cy="{by:.1f}" rx="{r.uniform(4, 7):.1f}" ry="{r.uniform(2, 3):.1f}" fill="{c}" stroke="#2f2f2f" stroke-width=".4" opacity=".85" transform="rotate({r.uniform(0, 180):.0f} {bx:.1f} {by:.1f})"/>')
+        else:
+            o.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="{r.uniform(2, 3.5):.1f}" fill="{c}" stroke="#2f2f2f" stroke-width=".4" opacity=".85"/>')
+    return "".join(o)
+
+
+def prac_infection_ladder():
+    D = Defs("il")
+    W, H = 960, 470
+    steps = [("Cleaning", "removes visible soil, dirt and some germs", 40, "#bfa77f"),
+             ("Sanitizing", "lowers germs on surfaces to safe levels", 18, "#9fc3d6"),
+             ("Disinfection", "kills most germs, not all spores", 5, "#7fb59a"),
+             ("Sterilization", "destroys all microbial life", 0, "#c9b6e0")]
+    o = []
+    for i, (name, sub, n, c) in enumerate(steps):
+        x = 30 + i * 230; base = 380 - i * 60
+        st = D.lin([(0, "#ffffff", None), (1, "#e3dcd1", None)], 0, base - 60, 0, base)
+        o.append(f'<path d="M{x},{base} V{base-60} H{x+220} V{base} Z" fill="{st}" stroke="#cfc4b4"/><rect x="{x}" y="{base}" width="220" height="{400-base+20}" fill="#efe9e0" stroke="#cfc4b4"/>')
+        # a surface swatch magnified: fewer microbes at each step
+        sw = D.lin([(0, "#f7f4ef", None), (1, "#e6e0d6", None)], 0, base - 190, 0, base - 80)
+        sx, sy = x + 40, base - 196
+        o.append(f'<circle cx="{sx+70}" cy="{sy+60}" r="62" fill="{sw}" stroke="#9aa1a8" stroke-width="4"/>')
+        o.append(f'<circle cx="{sx+70}" cy="{sy+60}" r="62" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>')
+        cpp = D.clip(ell_d(sx + 70, sy + 60, 60, 60))
+        dirt = "".join(f'<circle cx="{sx+20+k*13}" cy="{sy+30+(k%3)*24}" r="{5+(k%2)*3}" fill="#8a6a44" opacity=".55"/>' for k in range(9)) if i == 0 else ""
+        o.append(f'<g clip-path="{cpp}">{dirt}{microbes(sx+10, sy+4, 120, 112, n, i)}</g>')
+        o.append(f'<path d="M{sx+114},{sy+104} l28,28" stroke="#6b737b" stroke-width="9" stroke-linecap="round"/>')
+        reg(name, ell_d(sx + 70, sy + 60, 62, 62))
+        o.append(lbl(name, x + 110, base - 50, anchor="middle", size=15, sub=sub))
+        if i < 3:
+            o.append(path_arrow([(x + 196, base - 84), (x + 236, base - 140)], w=2.5))
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="12" fill="#555">Magnified surfaces: each level removes more. Massage tables and tools are cleaned, then disinfected between clients; sterilization is rarely needed in a massage practice.</text>')
+    return svg(W, H, "\n".join(o), "Clean, sanitize, disinfect, sterilize", defs=str(D))
+
+
+def heart_icon(D, x, y, s=1.0):
+    g = D.rad([(0, "#f08a8a", None), (.6, "#c33a3f", None), (1, "#7d1f24", None)], x - 6 * s, y - 6 * s, 24 * s)
+    d = f"M{x},{y+18*s} C{x-30*s},{y-2*s} {x-22*s},{y-26*s} {x},{y-12*s} C{x+22*s},{y-26*s} {x+30*s},{y-2*s} {x},{y+18*s} Z"
+    return f'<path d="{d}" fill="{g}" stroke="#6e1a22"/>'
+
+
+def lungs_icon(D, x, y, s=1.0):
+    g = D.rad([(0, "#f9d4cf", None), (.7, "#e69b95", None), (1, "#b5655f", None)], x, y, 26 * s)
+    o = [f'<path d="M{x-2*s},{y-22*s} V{y-6*s}" stroke="#b5655f" stroke-width="{3*s:.1f}"/>']
+    for sg in (-1, 1):
+        o.append(f'<path d="{smooth([(x+sg*4*s, y-8*s), (x+sg*20*s, y-14*s), (x+sg*24*s, y+6*s), (x+sg*18*s, y+20*s), (x+sg*6*s, y+16*s)])}" fill="{g}" stroke="#a35a54"/>')
+    return "".join(o)
+
+
+def stomach_icon(D, x, y, s=1.0):
+    g = D.rad([(0, "#f5c6b0", None), (.7, "#e19a7c", None), (1, "#b06a4f", None)], x, y, 26 * s)
+    return f'<path d="{smooth([(x-6*s, y-22*s), (x+2*s, y-12*s), (x+20*s, y-8*s), (x+22*s, y+10*s), (x+6*s, y+20*s), (x-14*s, y+14*s), (x-12*s, y), (x-10*s, y-16*s)])}" fill="{g}" stroke="#8f553f"/>'
+
+
+def ben_ans_balance():
+    D = Defs("ab")
+    W, H = 960, 520
+    o = []
+    brass = D.lin([(0, "#8a6a2a", None), (.45, "#e8cf7a", None), (.6, "#c9a54a", None), (1, "#7a5a22", None)], 0, 0, 1, 0, user=False)
+    brassv = D.lin([(0, "#8a6a2a", None), (.5, "#e8cf7a", None), (1, "#7a5a22", None)], 0, 0, 0, 1, user=False)
+    o.append(f'<ellipse cx="480" cy="452" rx="110" ry="16" fill="#000" opacity=".12"/><path d="M400,450 Q480,420 560,450 Z" fill="{brassv}" stroke="#6a4c1a"/>')
+    o.append(f'<rect x="472" y="140" width="16" height="300" rx="5" fill="{brass}" stroke="#6a4c1a"/>')
+    beam = []
+    beam.append(f'<rect x="200" y="140" width="560" height="12" rx="6" fill="{brassv}" stroke="#6a4c1a"/><circle cx="480" cy="146" r="14" fill="{brassv}" stroke="#6a4c1a"/>')
+    pans = []
+    for sg, cx in ((-1, 220), (1, 740)):
+        p_ = [f'<path d="M{cx},152 L{cx-70},270 M{cx},152 L{cx+70},270" stroke="#7a6a50" stroke-width="1.6"/>',
+              f'<path d="M{cx-90},270 Q{cx},318 {cx+90},270 Z" fill="{brassv}" stroke="#6a4c1a"/>']
+        if sg < 0:
+            p_.append(heart_icon(D, cx - 44, 244, 1.1) + lungs_icon(D, cx + 2, 248, 1.0) + stomach_icon(D, cx + 48, 250, .9))
+        else:
+            p_.append(heart_icon(D, cx - 44, 248, .85) + lungs_icon(D, cx + 2, 250, .85) + stomach_icon(D, cx + 48, 248, 1.1))
+        pans.append(f'<g class="ab-p{0 if sg < 0 else 1}">' + "".join(p_) + "</g>")
+    o.append(f'<g class="ab-b">{"".join(beam)}{"".join(pans)}</g>')
+    o.append(f'<circle cx="480" cy="146" r="5" fill="#5a3f12"/>')
+    reg("Sympathetic: fight or flight", rect_d(120, 200, 200, 120))
+    reg("Parasympathetic: rest and digest", rect_d(640, 200, 200, 120))
+    o.append(lbl("Sympathetic: fight or flight", 220, 344, anchor="middle", size=15))
+    o.append(lbl("Parasympathetic: rest and digest", 740, 344, anchor="middle", size=15))
+    for k, t in enumerate(("heart rate rises", "breathing speeds up, airways open", "digestion slows")):
+        o.append(f'<text x="220" y="{388+k*18}" text-anchor="middle" font-size="12" fill="#444">{t}</text>')
+    for k, t in enumerate(("heart rate slows", "breathing slows", "digestion resumes")):
+        o.append(f'<text x="740" y="{388+k*18}" text-anchor="middle" font-size="12" fill="#444">{t}</text>')
+    o.append(f'<text x="480" y="60" text-anchor="middle" font-size="13" fill="#444">Moderate-pressure massage tips the balance toward rest and digest</text>')
+    o.append(path_arrow([(380, 84), (480, 74), (580, 84)], w=3))
+    o.append(f'<text x="{W/2}" y="{H-10}" text-anchor="middle" font-size="11" fill="#777">Both divisions of the autonomic nervous system are always active; the balance between them shifts.</text>')
+    css = RM % (".ab-b{transform-origin:480px 146px;animation:abb 5s ease-in-out infinite}@keyframes abb{0%,100%{transform:rotate(-6deg)}50%,80%{transform:rotate(6deg)}}"
+                ".ab-p0{transform-box:fill-box}.ab-p0,.ab-p1{transform-origin:center top}")
+    return svg(W, H, "\n".join(o), "Sympathetic and parasympathetic balance", defs=str(D), css=css)
+
+
+def rib_cage(D, cx, top, lift=0, s=1.0):
+    """Front view of the thorax: ribs (bone), external intercostal fibres, sternum. lift raises the ribs (deg)."""
+    o = []
+    bone = D.lin([(0, BONE[0], None), (.5, BONE[3], None), (1, BONE[1], None)], 0, 0, 0, 1, user=False)
+    for k in range(7):
+        y = top + 24 * s + k * 26 * s
+        for sg in (-1, 1):
+            droop = (30 - lift) * s + k * 2 * s
+            w = (70 + k * 10 - max(0, k - 4) * 18) * s
+            d = f"M{cx+sg*10*s:.1f},{y:.1f} C{cx+sg*w*.6:.1f},{y-12*s:.1f} {cx+sg*w:.1f},{y+droop*.2:.1f} {cx+sg*(w+8*s):.1f},{y+droop:.1f}"
+            o.append(f'<path d="{d}" stroke="{BONE[0]}" stroke-width="{11*s:.1f}" fill="none" stroke-linecap="round"/><path d="{d}" stroke="{BONE[2]}" stroke-width="{8*s:.1f}" fill="none" stroke-linecap="round"/>'
+                     f'<path d="{d}" stroke="{BONE[3]}" stroke-width="{2.5*s:.1f}" fill="none" stroke-linecap="round" transform="translate(0,-2)"/>')
+            if k < 6:
+                for f in range(5):
+                    fx = cx + sg * (24 + f * 12 + k * 2) * s
+                    o.append(f'<path d="M{fx:.1f},{y+5*s:.1f} l{sg*7*s:.1f},{14*s:.1f}" stroke="{MUSC[1]}" stroke-width="{3*s:.1f}" opacity=".75" class="ic"/>')
+    o.append(f'<rect x="{cx-9*s:.1f}" y="{top+10*s:.1f}" width="{18*s:.1f}" height="{170*s:.1f}" rx="{6*s:.1f}" fill="{bone}" stroke="{BONE[0]}"/>')
+    return "".join(o)
+
+
+def ap_breathing():
+    D = Defs("br")
+    W, H = 960, 520
+    o = []
+    for i, (title, dome, lift) in enumerate((("Inhale", 330, 14), ("Exhale", 286, 0))):
+        x0 = 20 + i * 470; cx = x0 + 220
+        cp, fr = panel_frame(D, x0, 16, 440, 420)
+        art = [f'<rect x="{x0}" y="16" width="440" height="420" fill="#f6f1ea"/>']
+        lg = D.rad([(0, "#f9d4cf", None), (.7, "#e69b95", None), (1, "#c8746f", None)], cx, 200, 170)
+        ls = 1.06 if i == 0 else .94
+        for sg in (-1, 1):
+            lp = [(cx + sg * 16, 80), (cx + sg * 70, 90), (cx + sg * 120 * ls, 180), (cx + sg * 130 * ls, dome - 12), (cx + sg * 30, dome - 30 + (12 if i == 0 else 0))]
+            art.append(f'<path d="{smooth(lp)}" fill="{lg}" stroke="#b5655f" stroke-width="1.4"/>')
+        art.append(rib_cage(D, cx, 70, lift, 1.0))
+        dg = D.lin([(0, MUSC[3], None), (.5, MUSC[2], None), (1, MUSC[0], None)], 0, dome - 60, 0, dome + 30)
+        dd = f"M{cx-150},{dome+40} C{cx-140},{dome-40 + (30 if i == 0 else 0)} {cx-40},{dome-60 + (40 if i == 0 else 0)} {cx},{dome-40 + (36 if i == 0 else 0)} C{cx+40},{dome-60 + (40 if i == 0 else 0)} {cx+140},{dome-40 + (30 if i == 0 else 0)} {cx+150},{dome+40} Z"
+        art.append(f'<path d="{dd}" fill="{dg}" stroke="{MUSC[0]}" stroke-width="1.4"/>')
+        art.append(f'<path d="M{cx-30},{dome-2 + (36 if i == 0 else 0) - 36} q30,-8 60,0" stroke="#f3e6d0" stroke-width="10" fill="none" opacity=".75"/>')
+        if i == 0:
+            art.append(path_arrow([(cx, dome - 20), (cx, dome + 20)], w=3.5))
+            art.append(path_arrow([(cx - 150, 200), (cx - 176, 180)], w=3)); art.append(path_arrow([(cx + 150, 200), (cx + 176, 180)], w=3))
+            art.append(f'<text x="{cx}" y="406" text-anchor="middle" font-size="12" fill="#444">diaphragm contracts and flattens; ribs lift; air flows in</text>')
+        else:
+            art.append(path_arrow([(cx, dome + 10), (cx, dome - 30)], w=3.5))
+            art.append(f'<text x="{cx}" y="406" text-anchor="middle" font-size="12" fill="#444">diaphragm relaxes and rises; ribs fall; air flows out (passive at rest)</text>')
+        art.append(f'<text x="{x0+20}" y="44" font-size="16" font-weight="700" fill="#333">{title}</text>')
+        o.append(fr + f'<g clip-path="{cp}">{"".join(art)}</g>')
+        if i == 0:
+            reg("Diaphragm", dd); reg("Lungs", rect_d(cx - 130, 84, 260, 120)); reg("External intercostals", rect_d(cx - 140, 96, 70, 150) + " " + rect_d(cx + 70, 96, 70, 150))
+            o.append(lbl("Lungs", x0 + 30, 470, px=cx - 96, py=150, plate=False))
+            o.append(lbl("External intercostals", x0 + 150, 470, px=cx + 110, py=170))
+            o.append(lbl("Diaphragm", x0 + 330, 470, px=cx + 100, py=dome + 10))
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="11" fill="#777">Front view. The diaphragm is the main muscle of breathing; the external intercostals lift the ribs.</text>')
+    return svg(W, H, "\n".join(o), "Diaphragm and breathing", defs=str(D))
+
+
+def path_dvt():
+    D = Defs("dv")
+    W, H = 960, 520
+    o = [f'<rect width="{W}" height="{H}" fill="#f6f1ea"/>']
+    # two lower legs seen from behind: left normal, right swollen
+    for sg, swell in ((-1, 0), (1, 1)):
+        cx = 330 + sg * 90
+        kn = (cx, 70); an = (cx + sg * 4, 380)
+        wds = [58, 66 + 18 * swell, 70 + 26 * swell, 56 + 16 * swell, 34 + 8 * swell, 26 + 6 * swell]
+        pts = [kn, (cx + sg * 2, 120), (cx + sg * 2, 170), (cx + sg * 3, 240), (cx + sg * 4, 320), an]
+        o.append(limb(D, pts, wds))
+        o.append(foot_back(D, an, 0, 1.4))
+        if swell:
+            rg = D.rad([(0, "#e0262b", .45), (.6, "#e0262b", .22), (1, "#e0262b", 0)], cx + 6, 190, 70)
+            o.append(f'<ellipse class="dv-g" cx="{cx+6}" cy="190" rx="50" ry="90" fill="{rg}"/>')
+            for k in range(3):
+                o.append(f'<path d="M{cx+58+k*8},{150+k*20} q10,10 0,20 q-10,10 0,20" stroke="#d9772b" stroke-width="2" fill="none" opacity=".8"/>')
+    o.append(f'<text x="240" y="460" text-anchor="middle" font-size="12" fill="#555">unaffected leg</text><text x="420" y="460" text-anchor="middle" font-size="12" fill="#555">affected leg</text>')
+    # inset: deep vein with a clot
+    ix, iy = 740, 210
+    vg = D.lin([(0, "#2a4a8a", None), (.5, "#5b7fc4", None), (1, "#24396a", None)], 0, iy - 40, 0, iy + 40)
+    o.append(f'<circle cx="{ix}" cy="{iy}" r="130" fill="#f4d9cc" stroke="#fff" stroke-width="6"/>')
+    icp = D.clip(ell_d(ix, iy, 128, 128))
+    inn = [f'<rect x="{ix-140}" y="{iy-140}" width="280" height="280" fill="#d98d80"/>']
+    inn += [f'<path d="M{ix-140},{iy-110+k*12} C{ix-40},{iy-118+k*12} {ix+40},{iy-100+k*12} {ix+140},{iy-112+k*12}" stroke="#a5473f" stroke-width="1" fill="none" opacity=".5"/>' for k in range(20)]
+    inn.append(f'<rect x="{ix-140}" y="{iy-34}" width="280" height="68" fill="{vg}" stroke="#1d2f5a"/>')
+    cg = D.rad([(0, "#a3343a", None), (.6, "#6e1a22", None), (1, "#3d0c10", None)], ix + 6, iy - 4, 34)
+    inn.append(f'<path d="{smooth([(ix-44, iy-6), (ix-20, iy-30), (ix+20, iy-28), (ix+50, iy-10), (ix+44, iy+22), (ix+4, iy+30), (ix-34, iy+20)])}" fill="{cg}" stroke="#2a0709"/>')
+    inn.append(f'<path d="M{ix-110},{iy} H{ix-60}" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/>')
+    o.append(f'<g clip-path="{icp}">{"".join(inn)}</g>')
+    o.append(f'<path d="M{430},{200} L{ix-128},{iy}" stroke="#888" stroke-width="1.2" stroke-dasharray="4 4"/>')
+    reg("Clot in a deep vein", ell_d(ix + 4, iy, 50, 32))
+    reg("Swelling", rect_d(370, 110, 110, 200)); reg("Redness or discoloration", ell_d(426, 190, 50, 90))
+    reg("Warmth", rect_d(470, 140, 40, 80)); reg("Pain or tenderness", ell_d(426, 200, 36, 50))
+    o.append(lbl("Clot in a deep vein", ix, iy + 150, anchor="middle", sub="can break loose and travel to the lungs"))
+    o.append(lbl("Swelling", 560, 70, px=470, py=140))
+    o.append(lbl("Redness or discoloration", 40, 60, px=410, py=170))
+    o.append(lbl("Warmth", 560, 104, px=512, py=170))
+    o.append(lbl("Pain or tenderness", 40, 100, px=420, py=220))
+    o.append(f'<rect x="40" y="474" width="880" height="34" rx="8" fill="#fbeeee" stroke="#c0392b"/><text x="480" y="496" text-anchor="middle" font-size="14" font-weight="700" fill="#8a1f1f">Signs of a DVT: do not massage the leg. Stop and refer the client for medical care right away.</text>')
+    css = RM % ".dv-g{animation:dvg 2.4s ease-in-out infinite}@keyframes dvg{50%{opacity:.55}}"
+    return svg(W, H, "\n".join(o), "Deep vein thrombosis warning signs", defs=str(D), css=css)
+
+
+def bone_fill(D, x0, y0, x1, y1):
+    return D.lin([(0, BONE[3], None), (.5, BONE[2], None), (1, BONE[0], None)], x0, y0, x1, y1)
+
+
+def muscle(D, pts, fib_a, fib_b, n=16):
+    d = smooth(pts)
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    g = D.lin([(0, MUSC[3], None), (.5, MUSC[2], None), (1, MUSC[0], None)], min(xs), min(ys), max(xs), max(ys))
+    cp = D.clip(d)
+    (ax, ay), (bx, by) = fib_a, fib_b
+    fib = "".join(f'<path d="M{ax:.0f},{ay + k * 7:.0f} L{bx:.0f},{by + k * 7:.0f}" stroke="#5a1318" stroke-width=".8" opacity=".45"/>' for k in range(-n, n))
+    return f'<path d="{d}" fill="{g}" stroke="{MUSC[0]}" stroke-width="1.2" opacity=".95"/><g clip-path="{cp}">{fib}</g>'
+
+
+def kin_rotator_cuff():
+    D = Defs("rc")
+    W, H = 960, 520
+    o = []
+    for side in (0, 1):
+        x0 = 20 + side * 470
+        cp, fr = panel_frame(D, x0, 16, 440, 430)
+        T = (lambda P: [(x0 + x, y) for x, y in P]) if side == 0 else (lambda P: [(x0 + 440 - x, y) for x, y in P])
+        art = [f'<rect x="{x0}" y="16" width="440" height="430" fill="#f6f1ea"/>']
+        hum = T([(318, 150), (350, 134), (382, 150), (390, 190), (378, 230), (372, 420), (344, 420), (340, 230)])
+        art.append(f'<path d="{smooth(hum)}" fill="{bone_fill(D, x0+300, 140, x0+400, 400)}" stroke="{BONE[0]}" stroke-width="1.4"/>')
+        sc = T([(120, 110), (170, 96), (250, 100), (300, 120), (318, 150), (316, 196), (290, 220), (230, 330), (200, 400), (186, 400), (150, 300), (118, 180)])
+        art.append(f'<path d="{smooth(sc)}" fill="{bone_fill(D, x0+120, 100, x0+320, 400)}" stroke="{BONE[0]}" stroke-width="1.4"/>')
+        if side == 0:
+            art.append(muscle(D, T([(128, 118), (170, 104), (250, 108), (300, 124), (352, 134), (360, 150), (300, 150), (200, 160), (130, 168)]), T([(120, 110)])[0], T([(360, 140)])[0]))
+            art.append(muscle(D, T([(126, 192), (220, 170), (300, 160), (370, 170), (372, 192), (320, 212), (250, 290), (204, 320), (150, 290), (128, 230)]), T([(120, 180)])[0], T([(370, 190)])[0]))
+            art.append(muscle(D, T([(206, 324), (260, 280), (330, 218), (376, 206), (372, 228), (320, 250), (240, 330), (212, 346)]), T([(200, 330)])[0], T([(376, 216)])[0], 10))
+            spine = T([(126, 172), (220, 156), (300, 140), (350, 120), (370, 118)])
+            art.append(f'<path d="{smooth(spine, False)}" stroke="{BONE[0]}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="{smooth(spine, False)}" stroke="{BONE[3]}" stroke-width="9" fill="none" stroke-linecap="round"/>')
+            art.append(f'<text x="{x0+20}" y="44" font-size="16" font-weight="700" fill="#333">Right shoulder, back view</text>')
+            regs = {"Supraspinatus": smooth(T([(128, 118), (250, 108), (360, 150), (200, 160)])), "Infraspinatus": smooth(T([(126, 192), (300, 160), (372, 192), (250, 290), (150, 290)])),
+                    "Teres minor": smooth(T([(206, 324), (330, 218), (376, 206), (320, 250), (212, 346)]))}
+            for name, (tx, ty), (px, py), sub in (("Supraspinatus", (x0 + 30, 80), T([(230, 128)])[0], "starts abduction (first ~15 degrees)"),
+                                                  ("Infraspinatus", (x0 + 30, 400), T([(240, 220)])[0], "lateral (external) rotation"),
+                                                  ("Teres minor", (x0 + 250, 400), T([(300, 262)])[0], "lateral (external) rotation")):
+                reg(name, regs[name])
+                art.append(lbl(name, tx, ty, px=px, py=py, sub=sub, plate=True))
+        else:
+            art.append(muscle(D, T([(126, 120), (250, 108), (300, 130), (330, 170), (340, 206), (318, 226), (250, 300), (200, 380), (160, 300), (124, 190)]), T([(120, 120)])[0], T([(340, 210)])[0], 22))
+            art.append(f'<ellipse cx="{T([(326, 176)])[0][0]}" cy="176" rx="10" ry="30" fill="#4a7fb0" opacity=".3"/>')
+            art.append(f'<text x="{x0+20}" y="44" font-size="16" font-weight="700" fill="#333">Right shoulder, front view</text>')
+            reg("Subscapularis", smooth(T([(126, 120), (300, 130), (340, 206), (250, 300), (200, 380), (124, 190)])))
+            art.append(lbl("Subscapularis", x0 + 30, 400, px=T([(220, 220)])[0][0], py=220, sub="medial (internal) rotation", plate=True))
+        o.append(fr + f'<g clip-path="{cp}">{"".join(art)}</g>')
+    o.append(f'<text x="{W/2}" y="{H-36}" text-anchor="middle" font-size="12" fill="#555">SITS: supraspinatus, infraspinatus and teres minor attach to the greater tubercle; subscapularis to the lesser tubercle.</text>')
+    o.append(f'<text x="{W/2}" y="{H-16}" text-anchor="middle" font-size="12" fill="#555">Together they hold the head of the humerus in the shallow glenoid fossa.</text>')
+    return svg(W, H, "\n".join(o), "Rotator cuff (SITS) muscles", defs=str(D))
+
+
+def kin_joint_types():
+    D = Defs("jt")
+    W, H = 960, 600
+    PW, PH = 296, 220
+    o = []
+    cart = "#dfeaf3"
+    def bone(d, x0, y0, x1, y1):
+        return f'<path d="{d}" fill="{bone_fill(D, x0, y0, x1, y1)}" stroke="{BONE[0]}" stroke-width="1.4"/>'
+    items = [("Ball-and-socket", "hip, shoulder: all directions"), ("Hinge", "elbow, knee: bend and straighten"), ("Pivot", "atlas on axis, radius on ulna: rotation"),
+             ("Saddle", "base of the thumb"), ("Condyloid", "wrist: two directions"), ("Plane (gliding)", "between carpal bones: slides")]
+    for i, (name, sub) in enumerate(items):
+        x = 18 + (i % 3) * 314; y = 16 + (i // 3) * 290
+        cp, fr = panel_frame(D, x, y, PW, PH)
+        cx, cy = x + PW / 2, y + PH / 2
+        a = [f'<rect x="{x}" y="{y}" width="{PW}" height="{PH}" fill="#f6f1ea"/>']
+        cls = f"jt{i}"
+        if i == 0:
+            a.append(bone(f"M{cx-120},{cy-90} C{cx-40},{cy-100} {cx+10},{cy-70} {cx+40},{cy-50} C{cx+10},{cy-20} {cx-10},{cy+10} {cx-30},{cy+20} C{cx-60},{cy+10} {cx-110},{cy-20} {cx-120},{cy-90} Z", cx - 120, cy - 100, cx + 40, cy + 20))
+            a.append(f'<g class="{cls}">' + bone(f"M{cx-12},{cy-36} a34,34 0 1,1 30,52 L{cx+70},{cy+90} L{cx+40},{cy+104} L{cx-4},{cy+30} Z", cx - 20, cy - 40, cx + 70, cy + 100) + f'<circle cx="{cx+2}" cy="{cy-4}" r="34" fill="{cart}" opacity=".35"/></g>')
+            a.append(arc_arrow(cx + 2, cy - 4, 62, 20, 300, ry=46))
+        elif i == 1:
+            a.append(bone(f"M{cx-130},{cy-50} L{cx-10},{cy-36} a26,26 0 1,1 0,52 L{cx-130},{cy+6} Z", cx - 130, cy - 50, cx + 20, cy + 16))
+            a.append(f'<g class="{cls}">' + bone(f"M{cx+4},{cy-30} a30,30 0 0,1 10,56 L{cx+130},{cy+40} L{cx+130},{cy+64} L{cx+4},{cy+30} Z", cx, cy - 30, cx + 130, cy + 64) + "</g>")
+            a.append(arc_arrow(cx + 10, cy - 10, 90, 20, -50))
+        elif i == 2:
+            a.append(f'<ellipse cx="{cx}" cy="{cy+20}" rx="110" ry="46" fill="{bone_fill(D, cx-110, cy-26, cx+110, cy+66)}" stroke="{BONE[0]}" stroke-width="1.4"/>')
+            a.append(f'<ellipse cx="{cx}" cy="{cy+20}" rx="70" ry="26" fill="#e9dcc4" stroke="{BONE[0]}"/>')
+            a.append(f'<g class="{cls}"><rect x="{cx-12}" y="{cy-70}" width="24" height="90" rx="10" fill="{bone_fill(D, cx-12, cy-70, cx+12, cy+20)}" stroke="{BONE[0]}"/><ellipse cx="{cx}" cy="{cy+20}" rx="14" ry="8" fill="{BONE[1]}"/></g>')
+            a.append(f'<path d="M{cx+18},{cy+20} q40,8 54,0" stroke="#7a6a50" stroke-width="5" fill="none" opacity=".4"/>')
+            a.append(arc_arrow(cx, cy - 50, 44, 200, 340, ry=14))
+        elif i == 3:
+            a.append(bone(f"M{cx-110},{cy+90} L{cx-60},{cy+10} C{cx-30},{cy-10} {cx+30},{cy-10} {cx+60},{cy+10} L{cx+110},{cy+90} Z", cx - 110, cy - 10, cx + 110, cy + 90))
+            a.append(f'<g class="{cls}">' + bone(f"M{cx-60},{cy-6} C{cx-30},{cy+14} {cx+30},{cy+14} {cx+60},{cy-6} L{cx+40},{cy-100} L{cx-40},{cy-100} Z", cx - 60, cy - 100, cx + 60, cy + 14) + "</g>")
+            a.append(path_arrow([(cx - 90, cy - 30), (cx - 120, cy - 30)], w=3)); a.append(path_arrow([(cx + 90, cy - 30), (cx + 120, cy - 30)], w=3))
+            a.append(path_arrow([(cx + 70, cy - 60), (cx + 70, cy - 90)], w=3)); a.append(path_arrow([(cx + 70, cy + 0), (cx + 70, cy + 30)], w=3))
+        elif i == 4:
+            a.append(bone(f"M{cx-120},{cy+90} L{cx-120},{cy+20} C{cx-60},{cy-10} {cx+60},{cy-10} {cx+120},{cy+20} L{cx+120},{cy+90} Z", cx - 120, cy - 10, cx + 120, cy + 90))
+            a.append(f'<g class="{cls}">' + bone(f"M{cx-80},{cy-90} L{cx-80},{cy-20} C{cx-50},{cy+14} {cx+50},{cy+14} {cx+80},{cy-20} L{cx+80},{cy-90} Z", cx - 80, cy - 90, cx + 80, cy + 14) + "</g>")
+            a.append(arc_arrow(cx, cy, 104, 210, 330, ry=40))
+            a.append(path_arrow([(cx + 110, cy - 50), (cx + 110, cy - 80)], w=3))
+        else:
+            a.append(bone(f"M{cx-110},{cy+10} h220 v70 h-220 Z", cx - 110, cy + 10, cx + 110, cy + 80))
+            a.append(f'<g class="{cls}">' + bone(f"M{cx-80},{cy-60} h160 v68 h-160 Z", cx - 80, cy - 60, cx + 80, cy + 8) + "</g>")
+            a.append(path_arrow([(cx - 30, cy - 76), (cx + 40, cy - 76)], w=3))
+        o.append(fr + f'<g clip-path="{cp}">{"".join(a)}</g>')
+        reg(name, rect_d(x, y, PW, PH))
+        o.append(lbl(name, cx, y + PH + 6, anchor="middle", size=15, sub=sub))
+    css = RM % (".jt0{transform-origin:" + f"{18+148}px {16+106}px" + ";animation:jtb 4s ease-in-out infinite}@keyframes jtb{25%{transform:rotate(18deg)}75%{transform:rotate(-14deg)}}"
+                ".jt1{transform-origin:" + f"{332+158}px {16+110}px" + ";animation:jth 3s ease-in-out infinite}@keyframes jth{50%{transform:rotate(-40deg)}}"
+                ".jt2{transform-box:fill-box;transform-origin:center;animation:jtp 3s ease-in-out infinite}@keyframes jtp{50%{transform:scaleX(-1)}}"
+                ".jt5{animation:jtg 2.4s ease-in-out infinite alternate}@keyframes jtg{to{transform:translateX(18px)}}")
+    return svg(W, H, "\n".join(o), "Synovial joint types in motion", defs=str(D), css=css)
+
+
+def eth_boundary_types():
+    D = Defs("bt")
+    W, H = 960, 580
+    PW, PH = 296, 190
+    o = []
+    items = [("Physical", "touch, draping and personal space, with consent"), ("Emotional", "listen with care; don't counsel or overshare"),
+             ("Sexual", "never, in any form, with a client"), ("Financial", "fees set in advance; no gifts or deals that influence care"),
+             ("Informational", "keep records and conversations confidential")]
+    pos = [(18, 16), (332, 16), (646, 16), (175, 300), (489, 300)]
+    for i, ((name, sub), (x, y)) in enumerate(zip(items, pos)):
+        cp, fr = panel_frame(D, x, y, PW, PH)
+        a = [room(D, PW, y + PH, y + PH - 30, x, y) if i in (1, 3, 4) else f'<rect x="{x}" y="{y}" width="{PW}" height="{PH}" fill="#f3ede5"/>' + table_top(x + 6, y + 12, PW - 12, PH - 24)]
+        cx = x + PW / 2
+        if i == 0:
+            back, lm = prone_back(D, x + 40, y + 100, .5)
+            a.append(back)
+            a.append(hand(D, (lm["mid"][0] - 10, lm["mid"][1] + 40), ang=-20, s=.6, view="dorsal"))
+        elif i == 1:
+            a.append(f'<g transform="translate({2*(x+200)},0) scale(-1,1)">' + side_bust(D, (x + 200, y + 110), .55, hair="#7b4b2a", long_hair=True) + "</g>")
+            a.append(side_bust(D, (x + 96, y + 110), .55, tone=SKIN2, shirt=PANTS, hair="#211a16"))
+            a.append(bubble(x + 150, y + 14, 120, 34, (x + 190, y + 66)) + f'<path d="M{x+162},{y+28} h96 M{x+162},{y+38} h70" stroke="#9aa1a8" stroke-width="1.6"/>')
+        elif i == 2:
+            back, lm = prone_back(D, x + 30, y + 96, .5)
+            a.append(back)
+            a.append(f'<path d="M{x+150},{y+60} q10,40 0,80" stroke="#7f97ad" stroke-width="4" fill="none" stroke-dasharray="2 4"/><circle cx="{x+250}" cy="{y+40}" r="18" fill="#fff" stroke="#c0392b" stroke-width="3"/><path d="M{x+237},{y+53} L{x+263},{y+27}" stroke="#c0392b" stroke-width="3"/>')
+        elif i == 3:
+            a.append(f'<rect x="{x+40}" y="{y+20}" width="120" height="100" rx="4" fill="#5c4632"/><rect x="{x+46}" y="{y+26}" width="108" height="88" fill="#fffdf8"/><text x="{x+100}" y="{y+44}" text-anchor="middle" font-size="11" font-weight="700" fill="#333">Session fees</text>'
+                     + "".join(f'<path d="M{x+56},{y+60+k*14} h60 M{x+126},{y+60+k*14} h20" stroke="#9aa1a8" stroke-width="1.5"/>' for k in range(4)))
+            a.append(f'<rect x="{x+190}" y="{y+90}" width="40" height="56" rx="6" fill="#3a3f45"/><rect x="{x+196}" y="{y+96}" width="28" height="14" rx="2" fill="#9fd3c7"/>' + "".join(f'<rect x="{x+198+(k%3)*9}" y="{y+116+(k//3)*9}" width="6" height="5" rx="1" fill="#8d959d"/>' for k in range(9)))
+        else:
+            a.append(cabinet(D, cx - 50, y + 26, 100, 130))
+        o.append(fr + f'<g clip-path="{cp}">{"".join(a)}</g>')
+        reg(name, rect_d(x, y, PW, PH))
+        o.append(lbl(name, cx, y + PH + 6, anchor="middle", size=15, sub=sub))
+    o.append(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-size="12" fill="#555">The therapist holds more power in the relationship, so keeping every boundary is the therapist\'s job.</text>')
+    return svg(W, H, "\n".join(o), "Types of professional boundaries", defs=str(D))
+
+
+BUILD = {"ben-strokes": ben_strokes, "kin-movements": kin_movements, "kin-planes-motion": kin_planes_motion, "eth-transference": eth_transference, "eth-scope-flow": eth_scope_flow, "eth-confidentiality": eth_confidentiality, "path-endangerment": path_endangerment, "ap-directional": ap_directional, "prac-hand-hygiene": prac_hand_hygiene, "ben-lymph-flow": ben_lymph_flow, "ap-heart-flow": ap_heart_flow, "kin-contraction-types": kin_contraction_types, "asmt-pitting-edema": asmt_pitting_edema, "prac-infection-ladder": prac_infection_ladder, "ben-ans-balance": ben_ans_balance, "ap-breathing": ap_breathing, "path-dvt": path_dvt, "kin-rotator-cuff": kin_rotator_cuff, "kin-joint-types": kin_joint_types, "eth-boundary-types": eth_boundary_types}
 
 if __name__ == "__main__":
     want = sys.argv[1:] or list(BUILD)
