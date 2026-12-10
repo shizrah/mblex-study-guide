@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Research queue adds `replace-sources` tasks for items citing OpenStax (129 today: 112 ap, 17 kin), picked up once those areas leave `pauseAreas`; the writer swaps in permitted sources.
 - OpenStax put on hold for agents (its pages now show CC BY-NC-SA and restrict AI use): no new reading or images until the licence is clarified; runbooks and `docs/sources-and-citations.md` point to StatPearls, NIH/CDC, Gray's Anatomy (PD) and Wikimedia PD/CC BY instead.
 
 ### Added
