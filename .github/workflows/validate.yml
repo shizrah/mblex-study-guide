@@ -11,6 +11,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,14 +39,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Smoke test the built page
-        id: smoke
-        env:
-          A11Y_REQUIRED: "1"   # also runs axe-core; fails on serious or critical axe-core (WCAG 2.2 AA) violations
+      - name: Install Playwright and Chromium
+        # Usually under a minute; a slow apt mirror once took 8 (2026-12-10), so cap it.
+        timeout-minutes: 12
         run: |
           npm install --no-save --no-package-lock playwright@1.49 axe-core@4
           npx playwright install --with-deps chromium
-          node scripts/smoke_test.mjs
+      - name: Smoke test the built page
+        id: smoke
+        timeout-minutes: 5
+        env:
+          A11Y_REQUIRED: "1"   # also runs axe-core; fails on serious or critical axe-core (WCAG 2.2 AA) violations
+        run: node scripts/smoke_test.mjs
       - name: Upload built guide
         uses: actions/upload-artifact@v4
         with:
