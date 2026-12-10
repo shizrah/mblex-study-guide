@@ -108,8 +108,8 @@
    "area": "prac",
    "title": "Body mechanics: bow and horse stances",
    "file": "diagrams/prac-body-mechanics.svg",
-   "alt": "Side view of a therapist in bow stance at the table and front view in horse stance.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Left: a therapist in a bow (lunge) stance leaning into a stroke along the table, back foot on the floor. Right: a therapist in horse stance facing the table with feet wide and knees soft.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "amta-body-mechanics",
@@ -119,7 +119,8 @@
      "id": "hk-common-massage-techniques",
      "note": "lunge and squat stances"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-session-flow",
@@ -149,14 +150,15 @@
    "area": "asmt",
    "title": "Plumb line landmarks, side view",
    "file": "diagrams/asmt-plumb.svg",
-   "alt": "Side view of a standing figure with a vertical plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Side view of a standing figure facing right with a dashed plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "peterson-1997-jospt",
      "note": "lateral-view plumb line"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-spine-curves",
@@ -186,14 +188,15 @@
    "area": "asmt",
    "title": "The gait cycle",
    "file": "diagrams/asmt-gait.svg",
-   "alt": "A bar split into stance phase, about 60 percent, and swing phase, about 40 percent, with heel strike, foot flat, midstance, toe-off and mid-swing marked.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Five side-view figures walking to the right at heel strike, foot flat, midstance, toe-off and mid-swing, above a bar split into stance (about 60%) and swing (about 40%) phases.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "racgp-2021-gait",
      "note": "stance and swing phases; antalgic and Trendelenburg gait"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "asmt-rom",
