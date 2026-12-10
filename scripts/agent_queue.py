@@ -88,7 +88,7 @@ def builder(_skip):
 def freshness(_skip):
     """Exam-facts recheck and stale sources, from the research queue rules."""
     r = rq.build(date.today())
-    return [t for t in r["tasks"] if t["kind"] in ("exam-facts", "stale-sources")]
+    return [t for t in r["tasks"] if t["kind"] in ("exam-facts", "flagged-sources", "stale-sources")]
 
 
 def researcher(skip):

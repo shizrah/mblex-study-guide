@@ -113,6 +113,13 @@ def build(today):
                       "topic": "exam-facts-recheck",
                       "why": f"outline and exam facts last checked {index.get('checked')} ({age} days ago)"})
 
+    # 2b. sources a reviewer flagged for replacement (archived, retracted, weak)
+    flagged = [x["id"] for x in sources if x.get("flag")]
+    if flagged:
+        tasks.append({"priority": 2, "kind": "flagged-sources", "area": "sources",
+                      "topic": "source-replace", "items": flagged,
+                      "why": f"{len(flagged)} source(s) flagged for replacement (see each source's 'flag')"})
+
     # 3. stale sources
     stale_cfg = targets.get("staleDays", {})
     stale = []

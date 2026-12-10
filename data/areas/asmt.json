@@ -116,7 +116,7 @@
         "A healthy adult spine has gentle curves: cervical lordosis, thoracic kyphosis and lumbar lordosis.",
         "Hyperkyphosis is an increased forward rounding of the thoracic spine (seen in the sagittal plane). It is linked with poor posture and osteoporosis, especially in older adults.",
         "A postural kyphosis is flexible and straightens when the client lies supine; a structural one stays rigid.",
-        "Hyperlordosis (swayback) is an increased inward curve of the low back, often with weak anterior trunk muscles, late pregnancy or obesity.",
+        "Hyperlordosis is an increased inward curve of the low back, often with weak anterior trunk muscles, late pregnancy or obesity.",
         "Scoliosis is a sideways curve in the frontal plane, often seen as uneven shoulders and hips."
       ],
       "sources": [
@@ -777,7 +777,7 @@
     {
       "id": "asmt-c031",
       "front": "Hyperlordosis?",
-      "back": "Increased inward curve of the low back (swayback)",
+      "back": "Increased inward (anterior) curve of the low back",
       "sources": [
         {
           "id": "statpearls-vertebral-column",
@@ -1683,7 +1683,7 @@
     },
     {
       "id": "asmt-q027",
-      "stem": "Swayback posture is another name for:",
+      "stem": "A client stands with an exaggerated inward (anterior) curve of the lumbar spine. Which postural deviation is this?",
       "options": [
         "Hyperlordosis",
         "Hyperkyphosis",
@@ -1691,7 +1691,7 @@
         "Flat back"
       ],
       "answer": 0,
-      "explanation": "Lordosis (swayback) is an increased inward curve of the lumbar spine.",
+      "explanation": "Hyperlordosis is an increased inward (anterior) curve of the lumbar spine. Hyperkyphosis is an increased outward curve of the thoracic spine, scoliosis is a sideways curve, and flat back is a reduced lumbar curve.",
       "sources": [
         {
           "id": "statpearls-vertebral-column",
