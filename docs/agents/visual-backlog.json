@@ -1,21 +1,117 @@
 {
   "_comment": "Backlog for the illustrator agent (docs/agents/illustrator.md). Realism upgrades of existing diagrams come first (scripts/agent_queue.py), then these, top to bottom. All in the realistic style the runbook describes. An entry is done once data/diagrams.json has a diagram with that id. 'animated' entries use CSS keyframes inside the SVG's <style>, wrapped in @media (prefers-reduced-motion: no-preference), and must still read correctly as a still image. Ideas only: every label still needs a verified source. Add, remove or reorder freely.",
   "items": [
-    {"id": "kin-sliding-filament", "area": "kin", "animated": true, "title": "Sliding filament: a sarcomere contracting", "idea": "Actin slides over myosin, Z lines move together, sarcomere shortens and relaxes in a loop. Labels: Z line, actin, myosin, sarcomere, H zone."},
-    {"id": "kin-contraction-types", "area": "kin", "animated": true, "title": "Concentric, eccentric and isometric contraction", "idea": "Three biceps panels: forearm lifting (muscle shortens), lowering (lengthens under load), holding (no length change)."},
-    {"id": "ap-reflex-arc", "area": "ap", "animated": true, "title": "Reflex arc: a signal travelling", "idea": "A pulse moves receptor, sensory neuron, spinal cord interneuron, motor neuron, effector. Labels for each."},
-    {"id": "ap-heart-flow", "area": "ap", "animated": true, "title": "Blood flow through the heart", "idea": "Flowing dots: vena cavae, right atrium, right ventricle, pulmonary artery, lungs, pulmonary veins, left atrium, left ventricle, aorta. Colour change at the lungs."},
-    {"id": "ben-lymph-flow", "area": "ben", "animated": true, "title": "Superficial lymph flow toward the terminus", "idea": "Dashed flow lines moving toward lymph node groups and the left and right venous angles (terminus). Labels: cervical, axillary, inguinal nodes, terminus."},
-    {"id": "ben-ans-balance", "area": "ben", "animated": true, "title": "Sympathetic vs parasympathetic", "idea": "A balance tilting from 'fight or flight' toward 'rest and digest' with heart rate, breathing and digestion icons changing."},
-    {"id": "ap-breathing", "area": "ap", "animated": true, "title": "Diaphragm and breathing", "idea": "Diaphragm flattens and ribs lift on inhalation, then reverse. Labels: diaphragm, external intercostals, lungs."},
-    {"id": "path-inflammation-timeline", "area": "path", "animated": true, "title": "Inflammation and tissue healing phases", "idea": "A timeline bar fills through hemostasis, inflammation, proliferation and remodelling, with typical day ranges from a cited source."},
-    {"id": "path-dvt", "area": "path", "animated": false, "title": "Deep vein thrombosis warning signs", "idea": "Lower leg with calf swelling, redness and warmth marked; a clot in a deep vein. Message: stop and refer."},
-    {"id": "prac-infection-ladder", "area": "prac", "animated": false, "title": "Clean, sanitise, disinfect, sterilise", "idea": "Four steps showing what each level removes, with CDC wording."},
-    {"id": "prac-hand-hygiene", "area": "prac", "animated": true, "title": "Handwashing steps", "idea": "Steps highlight in sequence with a 20-second timer ring, per CDC."},
-    {"id": "eth-scope-flow", "area": "eth", "animated": false, "title": "Scope of practice: proceed, modify, refer or stop", "idea": "Decision flow from client report to the four outcomes."},
-    {"id": "eth-boundary-types", "area": "eth", "animated": false, "title": "Types of professional boundaries", "idea": "Concentric rings or tiles: physical, emotional, sexual, financial, informational, with one example each."},
-    {"id": "kin-rotator-cuff", "area": "kin", "animated": false, "title": "Rotator cuff (SITS) muscles", "idea": "Posterior and anterior scapula outlines with supraspinatus, infraspinatus, teres minor, subscapularis and their actions."},
-    {"id": "kin-joint-types", "area": "kin", "animated": true, "title": "Synovial joint types in motion", "idea": "Six small joints each moving through its allowed motion: ball-and-socket, hinge, pivot, saddle, condyloid, plane."},
-    {"id": "asmt-pitting-edema", "area": "asmt", "animated": true, "title": "Pitting edema grades", "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."}
+    {
+      "id": "ap-sliding-filament",
+      "area": "ap",
+      "animated": true,
+      "title": "Sliding filament: a sarcomere contracting",
+      "idea": "Actin slides over myosin, Z lines move together, sarcomere shortens and relaxes in a loop. Labels: Z line, actin, myosin, sarcomere, H zone. (Done in the interactive batch as a stepped animation; a realism upgrade can replace it, keeping its id and labels.)"
+    },
+    {
+      "id": "kin-contraction-types",
+      "area": "kin",
+      "animated": true,
+      "title": "Concentric, eccentric and isometric contraction",
+      "idea": "Three biceps panels: forearm lifting (muscle shortens), lowering (lengthens under load), holding (no length change)."
+    },
+    {
+      "id": "kin-reflex-arc",
+      "area": "kin",
+      "animated": true,
+      "title": "Reflex arc: a signal travelling",
+      "idea": "A pulse moves receptor, sensory neuron, spinal cord interneuron, motor neuron, effector. Labels for each. (Done in the interactive batch as a stepped animation; a realism upgrade can replace it, keeping its id and labels.)"
+    },
+    {
+      "id": "ap-heart-flow",
+      "area": "ap",
+      "animated": true,
+      "title": "Blood flow through the heart",
+      "idea": "Flowing dots: vena cavae, right atrium, right ventricle, pulmonary artery, lungs, pulmonary veins, left atrium, left ventricle, aorta. Colour change at the lungs."
+    },
+    {
+      "id": "ben-lymph-flow",
+      "area": "ben",
+      "animated": true,
+      "title": "Superficial lymph flow toward the terminus",
+      "idea": "Dashed flow lines moving toward lymph node groups and the left and right venous angles (terminus). Labels: cervical, axillary, inguinal nodes, terminus."
+    },
+    {
+      "id": "ben-ans-balance",
+      "area": "ben",
+      "animated": true,
+      "title": "Sympathetic vs parasympathetic",
+      "idea": "A balance tilting from 'fight or flight' toward 'rest and digest' with heart rate, breathing and digestion icons changing."
+    },
+    {
+      "id": "ap-breathing",
+      "area": "ap",
+      "animated": true,
+      "title": "Diaphragm and breathing",
+      "idea": "Diaphragm flattens and ribs lift on inhalation, then reverse. Labels: diaphragm, external intercostals, lungs."
+    },
+    {
+      "id": "path-healing-phases",
+      "area": "path",
+      "animated": true,
+      "title": "Inflammation and tissue healing phases",
+      "idea": "A timeline bar fills through hemostasis, inflammation, proliferation and remodelling, with typical day ranges from a cited source. (Done in the interactive batch as a stepped animation; a realism upgrade can replace it, keeping its id and labels.)"
+    },
+    {
+      "id": "path-dvt",
+      "area": "path",
+      "animated": false,
+      "title": "Deep vein thrombosis warning signs",
+      "idea": "Lower leg with calf swelling, redness and warmth marked; a clot in a deep vein. Message: stop and refer."
+    },
+    {
+      "id": "prac-infection-ladder",
+      "area": "prac",
+      "animated": false,
+      "title": "Clean, sanitise, disinfect, sterilise",
+      "idea": "Four steps showing what each level removes, with CDC wording."
+    },
+    {
+      "id": "prac-hand-hygiene",
+      "area": "prac",
+      "animated": true,
+      "title": "Handwashing steps",
+      "idea": "Steps highlight in sequence with a 20-second timer ring, per CDC."
+    },
+    {
+      "id": "eth-scope-flow",
+      "area": "eth",
+      "animated": false,
+      "title": "Scope of practice: proceed, modify, refer or stop",
+      "idea": "Decision flow from client report to the four outcomes."
+    },
+    {
+      "id": "eth-boundary-types",
+      "area": "eth",
+      "animated": false,
+      "title": "Types of professional boundaries",
+      "idea": "Concentric rings or tiles: physical, emotional, sexual, financial, informational, with one example each."
+    },
+    {
+      "id": "kin-rotator-cuff",
+      "area": "kin",
+      "animated": false,
+      "title": "Rotator cuff (SITS) muscles",
+      "idea": "Posterior and anterior scapula outlines with supraspinatus, infraspinatus, teres minor, subscapularis and their actions."
+    },
+    {
+      "id": "kin-joint-types",
+      "area": "kin",
+      "animated": true,
+      "title": "Synovial joint types in motion",
+      "idea": "Six small joints each moving through its allowed motion: ball-and-socket, hinge, pivot, saddle, condyloid, plane."
+    },
+    {
+      "id": "asmt-pitting-edema",
+      "area": "asmt",
+      "animated": true,
+      "title": "Pitting edema grades",
+      "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."
+    }
   ]
 }

@@ -22,7 +22,8 @@ An interactive study guide for the **MBLEx** (Massage & Bodywork Licensing Exami
 |---|---|---|
 | `data/areas.json` | The 7 content areas: id, name, weight %, colour, file | Rarely; only when FSMTB changes the outline |
 | `data/areas/<id>.json` | Study-note topics, facts, flashcards, questions for one area | Most content work happens here |
-| `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals) | Builders; licensed images need a credit and a source |
+| `data/diagrams.json`, `data/diagrams/` | Diagram registry and labelled SVGs (`scripts/make_diagrams.py` regenerates the originals). `steps` (2 to 8 captions) makes a diagram animated: elements with class `sN` appear at step N | Builders; licensed images need a credit and a source |
+| `data/images/<origin>/` | Licensed third-party art (CC BY, CC BY-SA or public domain only), embedded in a wrapper SVG via `<image href="data/images/...">`; the build inlines it | Builders; credit names author, licence and changes, plus a `sources.json` entry |
 | `data/sources.json` | Registry of citable sources | Add a source here before citing it |
 | `data/study-plan.json` | Phases of the Dec 2026 to Apr 2027 plan | When the plan changes |
 | `data/schema/area.schema.json` | JSON Schema for area files | When the data shape changes |

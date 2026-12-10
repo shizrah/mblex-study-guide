@@ -17,10 +17,17 @@ STYLE = (".ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}
          ".pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}"
          ".pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}")
 
-def svg(w, h, body, title, dx=0):
+def svg(w, h, body, title, dx=0, steps=0, css="", cls=""):
+    """steps > 0 makes an animated, stepped diagram: elements with class sN appear at step N.
+    The file lists every step class on the root so it shows the full picture on its own;
+    the app removes them and steps through."""
     if dx: body = f'<g transform="translate({dx},0)">{body}</g>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">\n'
-            f'<title>{title}</title>\n<style>{STYLE}</style>\n<rect class="bg" width="{w}" height="{h}" fill="#fff"/>\n{body}\n</svg>\n')
+    root = ""
+    if steps:
+        root = f' class="an {cls} ' + " ".join(f"st{i}" for i in range(1, steps + 1)) + '"'
+        css = "".join(f".an .s{i}{{opacity:0;transition:opacity .6s}}.an.st{i} .s{i}{{opacity:1}}" for i in range(2, steps + 1)) + css
+    return (f'<svg xmlns="http://www.w3.org/2000/svg"{root} viewBox="0 0 {w} {h}" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">\n'
+            f'<title>{title}</title>\n<style>{STYLE}{css}</style>\n<rect class="bg" width="{w}" height="{h}" fill="#fff"/>\n{body}\n</svg>\n')
 
 def lbl(text, tx, ty, px=None, py=None, anchor="start", size=13, sub=None, sdx=0, sdy=22):
     """Label group: optional leader line from (px,py) to the dot at (tx,ty), text beside the dot."""
@@ -390,6 +397,177 @@ for i, (t, sub) in enumerate([("The client asks in writing", "a signed release n
 b.append(lbl("Records: store securely; NCBTMB says keep at least 4 years, then dispose securely", 20, 290, anchor="start", size=13))
 b.append(lbl("HIPAA applies only to covered entities, such as providers who bill health plans electronically", 20, 320, anchor="start", size=13))
 D["eth-confidentiality"] = svg(800, 340, "\n".join(b), "Confidentiality and its exceptions")
+
+# ---------------------------------------------------------------------------
+# Animated, stepped diagrams. Each has a unique root class (an-xx) so its CSS
+# doesn't leak into other inline SVGs on the page. Motion only runs when the
+# reader hasn't asked for reduced motion; static arcs/arrows carry the meaning.
+RM = "@media (prefers-reduced-motion:no-preference){%s}"
+
+# Sliding filament model
+ACT, MYO = "#2b8a8a", "#b5562b"
+def zgroup(cls, zx, x0, x1, lab):
+    g = [f'<g class="{cls}">', f'<rect x="{zx-6}" y="160" width="12" height="130" rx="3" fill="#444"/>']
+    for y in (180, 210, 240, 270):
+        g.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{ACT}" stroke-width="5" stroke-linecap="round"/>')
+    g.append(lab)
+    g.append('</g>')
+    return "".join(g)
+b = ['<rect x="100" y="150" width="600" height="150" rx="10" fill="#f7f1ed"/>']
+b.append('<line x1="400" y1="168" x2="400" y2="282" stroke="#777" stroke-width="2" stroke-dasharray="4 4"/>')
+for y in (195, 225, 255):
+    b.append(f'<line x1="250" y1="{y}" x2="550" y2="{y}" stroke="{MYO}" stroke-width="10" stroke-linecap="round"/>')
+xb = ['<g class="s3 sf-xb">']
+for y in (195, 225, 255):
+    for x in list(range(262, 380, 22)) + list(range(428, 545, 22)):
+        lean = 7 if x < 400 else -7
+        xb.append(f'<line x1="{x}" y1="{y-5}" x2="{x+lean}" y2="{y-12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
+        xb.append(f'<line x1="{x}" y1="{y+5}" x2="{x+lean}" y2="{y+12}" stroke="{MYO}" stroke-width="3" stroke-linecap="round"/>')
+xb.append('</g>')
+b.append("".join(xb))
+b.append(zgroup("sf-l", 120, 126, 330, lbl("Z line", 120, 135, anchor="start") + lbl("Actin (thin filament)", 190, 365, 190, 272, anchor="start")))
+b.append(zgroup("sf-r", 680, 470, 674, ""))
+b.append('<g class="s2">' + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#e3b505" stroke="#8a6d00"/>' for x, y in
+         [(160, 160), (210, 290), (300, 165), (350, 290), (450, 162), (520, 292), (600, 160), (640, 290), (380, 120), (420, 125)]) +
+         cap(560, 125, "Ca++ released", 13, weight="600", fill="#8a6d00") + '</g>')
+b.append('<g stroke="#333" stroke-width="1.5"><line x1="250" y1="146" x2="550" y2="146"/><line x1="250" y1="140" x2="250" y2="152"/><line x1="550" y1="140" x2="550" y2="152"/></g>')
+b.append(lbl("A band: same width when contracted", 250, 100, 300, 146, anchor="start"))
+b.append(lbl("M line", 400, 320, 400, 282, anchor="start"))
+b.append(lbl("Myosin (thick filament)", 560, 340, 540, 257, anchor="start"))
+b.append(cap(400, 400, "One sarcomere, the unit between two Z lines. In contraction the Z lines move closer and the I band and H zone shrink.", 12))
+css = (".an-sf .sf-l,.an-sf .sf-r{transition:transform 1.6s ease-in-out}.an-sf.st4 .sf-l{transform:translateX(64px)}.an-sf.st4 .sf-r{transform:translateX(-64px)}"
+       + RM % ".an-sf.st3 .sf-xb line{animation:sfx .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes sfx{50%{transform:rotate(25deg)}}")
+D["ap-sliding-filament"] = svg(800, 420, "\n".join(b), "Sliding filament model of muscle contraction", steps=4, css=css, cls="an-sf")
+
+# Movement in the three planes
+ARM = "#c9a58a"
+b = []
+b.append('<rect x="20" y="20" width="270" height="310" rx="14" class="pl1"/>')
+b.append('<g class="s2"><rect x="315" y="20" width="270" height="310" rx="14" class="pl2"/></g>')
+b.append('<g class="s3"><rect x="610" y="20" width="270" height="310" rx="14" class="pl3"/></g>')
+# side view, facing right
+p1 = [cap(155, 45, "Side view, facing right", 12),
+      f'<circle cx="150" cy="88" r="20" fill="{SKIN}"/><circle cx="170" cy="86" r="5" fill="{SKIN}"/>',
+      f'<line x1="150" y1="112" x2="150" y2="215" stroke="{SKIN}" stroke-width="30" stroke-linecap="round"/>',
+      f'<line x1="150" y1="215" x2="148" y2="310" stroke="{SKIN}" stroke-width="22" stroke-linecap="round"/>',
+      f'<line x1="150" y1="122" x2="232" y2="70" stroke="{ARM}" stroke-width="12" stroke-linecap="round" stroke-dasharray="3 5" opacity=".7"/>',
+      arc_arrow(150, 122, 98, 95, -25, w=2),
+      f'<g class="pm-a1"><line x1="150" y1="122" x2="150" y2="205" stroke="{ARM}" stroke-width="13" stroke-linecap="round"/></g>']
+b.append("".join(p1))
+p2 = ['<g class="s2">', cap(450, 45, "Front view", 12),
+      f'<circle cx="450" cy="88" r="20" fill="{SKIN}"/>',
+      f'<rect x="423" y="110" width="54" height="105" rx="14" fill="{SKIN}"/>',
+      f'<line x1="438" y1="212" x2="434" y2="310" stroke="{SKIN}" stroke-width="18" stroke-linecap="round"/><line x1="462" y1="212" x2="466" y2="310" stroke="{SKIN}" stroke-width="18" stroke-linecap="round"/>',
+      f'<line x1="424" y1="122" x2="416" y2="205" stroke="{ARM}" stroke-width="12" stroke-linecap="round"/>',
+      f'<line x1="477" y1="122" x2="555" y2="70" stroke="{ARM}" stroke-width="12" stroke-linecap="round" stroke-dasharray="3 5" opacity=".7"/>',
+      arc_arrow(477, 122, 92, 92, -32, w=2),
+      f'<g class="pm-a2"><line x1="477" y1="122" x2="484" y2="205" stroke="{ARM}" stroke-width="12" stroke-linecap="round"/></g>', '</g>']
+b.append("".join(p2))
+p3 = ['<g class="s3">', cap(745, 45, "Top view (looking down)", 12),
+      arc_arrow(745, 185, 98, 70, 125, w=2), arc_arrow(745, 185, 98, 110, 55, w=2),
+      '<g class="pm-a3">', f'<ellipse cx="745" cy="185" rx="70" ry="24" fill="{SKIN}"/>',
+      f'<circle cx="745" cy="185" r="24" fill="#dcc3ad"/><path d="M737,206 L745,222 L753,206 Z" fill="#dcc3ad"/>', '</g>',
+      cap(745, 290, "nose points forward (anterior)", 11), '</g>']
+b.append("".join(p3))
+b.append(lbl("Sagittal plane", 155, 350, anchor="middle", size=14, sub="flexion and extension"))
+b.append('<g class="s2">' + lbl("Frontal (coronal) plane", 450, 350, anchor="middle", size=14, sub="abduction and adduction") + '</g>')
+b.append('<g class="s3">' + lbl("Transverse plane", 745, 350, anchor="middle", size=14, sub="rotation") + '</g>')
+b.append(cap(450, 418, "In each view the page is the plane: the limb moves flat along it, turning about an axis that points out of the page.", 12))
+css = RM % (".an-pm .pm-a1{transform-origin:150px 122px;animation:pm1 4s ease-in-out infinite}@keyframes pm1{40%{transform:rotate(-115deg)}70%{transform:rotate(25deg)}}"
+            ".an-pm .pm-a2{transform-origin:477px 122px;animation:pm2 4s ease-in-out infinite}@keyframes pm2{45%{transform:rotate(-125deg)}}"
+            ".an-pm .pm-a3{transform-origin:745px 185px;animation:pm3 4s ease-in-out infinite}@keyframes pm3{25%{transform:rotate(35deg)}75%{transform:rotate(-35deg)}}")
+D["kin-planes-motion"] = svg(900, 430, "\n".join(b), "Movements in the three body planes", steps=3, css=css, cls="an-pm")
+
+# Tissue healing phases
+b = []
+b.append('<rect x="40" y="60" width="820" height="40" fill="#e9c9b0"/><rect x="40" y="100" width="820" height="110" fill="#f3dfd0"/>')
+b.append(cap(52, 85, "Epidermis", 12, anchor="start") + cap(52, 125, "Dermis", 12, anchor="start"))
+GAP = "M400,60 L500,60 L470,170 L430,170 Z"
+b.append(f'<path d="{GAP}" fill="#fff" stroke="#c9a68a"/>')
+b.append(f'<g class="hp-clot"><path d="M400,60 L500,60 L488,105 L412,105 Z" fill="#a52a2a" opacity=".85"/>{cap(560, 48, "clot", 12, fill="#a52a2a")}</g>')
+b.append('<g class="s2 hp-inf"><ellipse cx="450" cy="115" rx="150" ry="80" fill="#e53935" opacity=".16"/>'
+         + "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="#fff" stroke="#5c6bc0" stroke-width="2"/>' for x, y in [(430, 120), (455, 140), (470, 115), (445, 158)])
+         + cap(640, 48, "swelling, redness, heat; white cells clear debris", 12, fill="#b3261e") + '</g>')
+b.append('<g class="s3 hp-gran"><path d="M410,100 L490,100 L470,170 L430,170 Z" fill="#e88aa0"/>'
+         '<path d="M425,160 q12,-40 25,0 q12,-40 25,0" fill="none" stroke="#b3261e" stroke-width="2"/>'
+         '<path d="M403,72 L428,72 M472,72 L497,72" stroke="#d1a387" stroke-width="10"/>'
+         + cap(640, 48, "granulation tissue, new vessels, new skin", 12, fill="#a8325a") + '</g>')
+b.append('<g class="s4"><path d="M400,60 L500,60 L470,170 L430,170 Z" fill="#efe3d8" stroke="#c9a68a"/>'
+         + "".join(f'<line x1="{405+i*4}" y1="{66+i*10}" x2="{495-i*4}" y2="{66+i*10}" stroke="#b9967a" stroke-width="2"/>' for i in range(10))
+         + '</g>')
+b.append('<g class="s4">' + lbl("Scar: collagen reorganised along lines of stress", 500, 140, anchor="start") + '</g>')
+phases = [("Hemostasis", "immediately: a clot forms"), ("Inflammation", "within hours, first days"),
+          ("Proliferation", "from ~day 3 to 10, weeks"), ("Remodeling", "from ~day 21, up to 1 year")]
+for i, (t, sub) in enumerate(phases):
+    x = 40 + i * 207
+    st = f' class="s{i+1}"' if i else ''
+    b.append(f'<rect x="{x}" y="250" width="195" height="90" rx="10" fill="#f7f5f2" stroke="#d9d2c8"/>')
+    b.append(f'<g{st}><rect x="{x}" y="250" width="195" height="90" rx="10" class="acf" fill-opacity=".18" stroke="none"/></g>')
+    b.append(lbl(t, x + 97, 272, anchor="middle", size=14, sub=sub, sdy=22))
+    if i < 3: b.append(arrow(x + 197, 295, x + 205, 295, w=2))
+b.append(cap(450, 375, "The phases overlap. At 3 months a scar has only about 80% of the original tissue's strength.", 12))
+css = ".an-hp .hp-clot,.an-hp .hp-inf,.an-hp .hp-gran{transition:opacity .6s}.an-hp.st3 .hp-clot{opacity:0}.an-hp.st4 .hp-inf,.an-hp.st4 .hp-gran{opacity:0}" + \
+      RM % ".an-hp.st2:not(.st3) .hp-inf ellipse{animation:hpi 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hpi{50%{transform:scale(1.08)}}"
+D["path-healing-phases"] = svg(900, 395, "\n".join(b), "Phases of tissue healing", steps=4, css=css, cls="an-hp")
+
+# Lymph flow
+LY = "#2e8b57"
+b = ['<defs><linearGradient id="lf-grad" x1="0" x2="1"><stop offset="0" stop-color="#c0392b"/><stop offset="1" stop-color="#3b5fa8"/></linearGradient></defs>']
+b.append('<path d="M40,110 L390,110" stroke="url(#lf-grad)" stroke-width="26" stroke-linecap="round"/>')
+for x in (70, 150, 230, 310):
+    b.append(f'<rect x="{x}" y="160" width="58" height="44" rx="16" fill="#f1e4d6" stroke="#dccab6"/>')
+b.append('<g class="lf-fl">' + "".join(f'<circle cx="{x}" cy="{136}" r="4" fill="#4aa3df"/>' for x in (95, 140, 185, 250, 295, 345)) + '</g>')
+b.append(lbl("Blood capillary", 215, 60, 215, 98, anchor="start"))
+b.append(lbl("Interstitial fluid", 410, 150, 360, 140, anchor="start"))
+b.append('<g class="s2"><path d="M75,262 a18,18 0 0 1 0,-36 L390,226 L390,262 Z" fill="#d6efe0" stroke="' + LY + '" stroke-width="3"/>'
+         + '<g class="lf-in">' + "".join(f'<circle cx="{x}" cy="{214}" r="4" fill="#4aa3df"/>' for x in (110, 175, 245, 320)) + '</g>'
+         + lbl("Lymphatic capillary (open-ended, overlapping cells)", 120, 300, 120, 262, anchor="start") + '</g>')
+VES = "M390,244 C470,244 470,250 520,250 C560,250 560,250 590,250"
+b.append(f'<g class="s3"><path d="{VES}" fill="none" stroke="{LY}" stroke-width="14" stroke-linecap="round" opacity=".35"/>'
+         + "".join(f'<path d="M{x},238 L{x+10},250 L{x},262" fill="none" stroke="{LY}" stroke-width="3"/>' for x in (430, 500))
+         + f'<path class="lf-d1" d="{VES}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
+         + f'<ellipse cx="625" cy="250" rx="40" ry="26" fill="#a5d6a7" stroke="{LY}" stroke-width="3"/><path d="M640,232 q-14,18 0,36" fill="none" stroke="{LY}" stroke-width="2"/>'
+         + lbl("Valve", 500, 300, 505, 262, anchor="start") + lbl("Lymph node (filters lymph)", 625, 330, 625, 276, anchor="middle") + '</g>')
+DUCT = "M665,250 C720,250 740,200 760,96"
+b.append('<g class="s4"><path d="M600,82 L880,82" stroke="#3b5fa8" stroke-width="26" stroke-linecap="round"/>'
+         + f'<path d="{DUCT}" fill="none" stroke="{LY}" stroke-width="12" stroke-linecap="round" opacity=".35"/>'
+         + f'<path class="lf-d2" d="{DUCT}" fill="none" stroke="{LY}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>'
+         + lbl("Subclavian vein", 840, 40, 840, 70, anchor="end") + cap(790, 180, "thoracic duct (left) or", 12, anchor="start") + cap(790, 196, "right lymphatic duct", 12, anchor="start") + '</g>')
+b.append(cap(450, 385, "Lymph moves one way, toward the heart. The right lymphatic duct drains the right head, chest and arm; the thoracic duct drains the rest.", 12))
+css = RM % (".an-lf .lf-fl circle{animation:lff 2.2s linear infinite}@keyframes lff{from{transform:translateY(0);opacity:1}to{transform:translateY(16px);opacity:0}}"
+            ".an-lf .lf-in circle{animation:lfi 2.2s linear infinite}@keyframes lfi{from{transform:translateY(-6px);opacity:0}50%{opacity:1}to{transform:translateY(18px);opacity:0}}"
+            ".an-lf .lf-d1,.an-lf .lf-d2{animation:lfd 1s linear infinite}@keyframes lfd{to{stroke-dashoffset:-15}}")
+D["ap-lymph-flow"] = svg(900, 400, "\n".join(b), "How lymph flows back to the blood", steps=4, css=css, cls="an-lf")
+
+# Stretch reflex arc
+SEN, MOT = "#2b59c3", "#d9772b"
+b = []
+b.append('<ellipse cx="730" cy="160" rx="115" ry="85" fill="#f3ece4" stroke="#b8aa9a" stroke-width="2"/>')
+b.append('<path d="M730,110 C700,80 660,80 660,110 C660,135 700,140 712,160 C700,180 655,190 660,215 C665,240 705,232 730,205 C755,232 795,240 800,215 C805,190 760,180 748,160 C760,140 800,135 800,110 C800,80 760,80 730,110 Z" fill="#d9cde3" stroke="#a593b8"/>')
+b.append(cap(730, 62, "Spinal cord (cross-section)", 12) + cap(860, 105, "dorsal", 11) + cap(860, 225, "ventral", 11))
+b.append(f'<path d="M80,330 L380,330" stroke="{SKIN}" stroke-width="70" stroke-linecap="round"/>')
+b.append('<ellipse cx="225" cy="322" rx="125" ry="30" fill="#c97b6b"/>')
+b.append('<ellipse cx="225" cy="322" rx="30" ry="8" fill="#f1d28a" stroke="#8a6d00"/>')
+b.append(f'<g class="ra-leg"><path d="M392,340 L420,450" stroke="{SKIN}" stroke-width="56" stroke-linecap="round"/></g>')
+b.append('<path d="M350,318 L392,330" stroke="#e8e0d6" stroke-width="8" stroke-linecap="round"/>')
+b.append('<g class="ra-ham"><path d="M455,262 L420,300" stroke="#555" stroke-width="6" stroke-linecap="round"/><rect x="402" y="290" width="34" height="18" rx="5" fill="#666" transform="rotate(-42 419 299)"/></g>')
+SP = "M232,316 C300,200 470,90 590,95 C640,97 670,110 690,130"
+MP = "M720,210 C690,280 560,330 450,320 C390,315 330,310 290,322"
+b.append(f'<g class="s2"><path d="{SP}" fill="none" stroke="{SEN}" stroke-width="4"/><ellipse cx="590" cy="95" rx="18" ry="11" fill="#f1d28a" stroke="#8a6d00"/>'
+         f'<path class="ra-p" d="{SP}" pathLength="100" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 120"/></g>')
+b.append(f'<g class="s3"><circle cx="705" cy="172" r="7" fill="#7b5ea7"/><path d="M690,130 L703,166" stroke="{SEN}" stroke-width="4"/><path d="M709,178 L720,205" stroke="{MOT}" stroke-width="4"/><circle cx="722" cy="208" r="9" fill="{MOT}"/></g>')
+b.append(f'<g class="s4"><path d="{MP}" fill="none" stroke="{MOT}" stroke-width="4"/>'
+         f'<path class="ra-p2" d="{MP}" pathLength="100" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 120"/>'
+         + arc_arrow(392, 340, 120, 100, 65, w=2) + '</g>')
+b.append(lbl("Muscle spindle (senses stretch)", 225, 400, 225, 330, anchor="middle"))
+b.append(lbl("Patellar tendon", 480, 350, 385, 330, anchor="start"))
+b.append('<g class="s2">' + lbl("Sensory neuron (afferent)", 330, 160, 345, 205, anchor="end") + lbl("Dorsal root ganglion", 560, 40, 588, 85, anchor="end") + '</g>')
+b.append('<g class="s3">' + lbl("Synapse", 870, 160, 712, 172, anchor="start") + '</g>')
+b.append('<g class="s4">' + lbl("Motor neuron (efferent)", 560, 300, 560, 318, anchor="start") + lbl("Quadriceps (effector)", 40, 255, 120, 300, anchor="start") + '</g>')
+css = RM % (".an-ra .ra-p,.an-ra .ra-p2{animation:rap 1.6s linear infinite}@keyframes rap{from{stroke-dashoffset:4}to{stroke-dashoffset:-100}}"
+            ".an-ra .ra-ham{transform-origin:455px 262px;animation:rah 1.6s ease-in-out infinite}@keyframes rah{0%,30%,100%{transform:rotate(-20deg)}15%{transform:rotate(0)}}"
+            ".an-ra.st4 .ra-leg{transform-origin:392px 340px;animation:ral 1.6s ease-in-out infinite}@keyframes ral{0%,55%,100%{transform:rotate(0)}75%{transform:rotate(-22deg)}}")
+D["kin-reflex-arc"] = svg(950, 440, "\n".join(b), "Stretch (deep tendon) reflex arc", steps=4, css=css, cls="an-ra")
 
 # Diagrams the illustrator agent has redrawn in a realistic style are maintained
 # by hand (see docs/agents/illustrator.md); never overwrite them from here.
