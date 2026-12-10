@@ -1,36 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 710" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
 <title>Body planes and the movements in each</title>
 <style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
-<rect class="bg" width="600" height="510" fill="#fff"/>
-<ellipse cx="200.0" cy="62.0" rx="22.0" ry="26.0" fill="#ead7c5"/>
-<rect x="191.0" y="84.0" width="18.0" height="18.0" fill="#ead7c5"/>
-<path d="M152.0,106.0 Q200.0,94.0 248.0,106.0 L242.0,180.0 Q238.0,210.0 246.0,242.0 L154.0,242.0 Q162.0,210.0 158.0,180.0 Z" fill="#ead7c5"/>
-<polyline points="240.0,114.0 258.0,188.0 266.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="268.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
-<polyline points="222.0,236.0 226.0,328.0 228.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="231.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
-<polyline points="160.0,114.0 142.0,188.0 134.0,256.0" fill="none" stroke="#ead7c5" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="132.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5"/>
-<polyline points="178.0,236.0 174.0,328.0 172.0,402.0" fill="none" stroke="#ead7c5" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="169.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5"/>
-<circle cx="192.0" cy="58.0" r="2.0" fill="#8a7563"/><circle cx="208.0" cy="58.0" r="2.0" fill="#8a7563"/>
-<path class="pl1" d="M150,20 L250,60 L250,470 L150,430 Z"/>
-<path class="pl2" d="M110,40 L290,40 L290,450 L110,450 Z"/>
-<path class="pl3" d="M80,215 L280,215 L320,245 L120,245 Z"/>
-<ellipse cx="200.0" cy="62.0" rx="22.0" ry="26.0" fill="#ead7c5" fill-opacity=".55"/>
-<rect x="191.0" y="84.0" width="18.0" height="18.0" fill="#ead7c5" fill-opacity=".55"/>
-<path d="M152.0,106.0 Q200.0,94.0 248.0,106.0 L242.0,180.0 Q238.0,210.0 246.0,242.0 L154.0,242.0 Q162.0,210.0 158.0,180.0 Z" fill="#ead7c5" fill-opacity=".55"/>
-<polyline points="240.0,114.0 258.0,188.0 266.0,256.0" fill="none" stroke="#ead7c5" stroke-opacity=".55" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="268.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5" fill-opacity=".55"/>
-<polyline points="222.0,236.0 226.0,328.0 228.0,402.0" fill="none" stroke="#ead7c5" stroke-opacity=".55" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="231.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5" fill-opacity=".55"/>
-<polyline points="160.0,114.0 142.0,188.0 134.0,256.0" fill="none" stroke="#ead7c5" stroke-opacity=".55" stroke-width="19.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="132.0" cy="272.0" rx="9.0" ry="14.0" fill="#ead7c5" fill-opacity=".55"/>
-<polyline points="178.0,236.0 174.0,328.0 172.0,402.0" fill="none" stroke="#ead7c5" stroke-opacity=".55" stroke-width="28.0" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="169.0" cy="414.0" rx="14.0" ry="7.0" fill="#ead7c5" fill-opacity=".55"/>
-<circle cx="192.0" cy="58.0" r="2.0" fill="#8a7563"/><circle cx="208.0" cy="58.0" r="2.0" fill="#8a7563"/>
-<g class="lbl" data-label="Sagittal plane: left and right"><circle class="dot" cx="250" cy="80" r="6"/><text x="260" y="84" text-anchor="start" font-size="13">Sagittal plane: left and right</text><text class="sub" x="270" y="106" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: flexion and extension</text></g>
-<g class="lbl" data-label="Frontal (coronal) plane: front and back"><circle class="dot" cx="290" cy="420" r="6"/><text x="300" y="424" text-anchor="start" font-size="13">Frontal (coronal) plane: front and back</text><text class="sub" x="310" y="446" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: abduction, adduction, lateral flexion</text></g>
-<g class="lbl" data-label="Transverse plane: upper and lower"><circle class="dot" cx="320" cy="245" r="6"/><text x="330" y="249" text-anchor="start" font-size="13">Transverse plane: upper and lower</text><text class="sub" x="340" y="271" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: rotation (medial and lateral)</text></g>
-<text x="20" y="495" text-anchor="start" font-size="12" font-weight="400" fill="#555">Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.</text>
+<rect class="bg" width="930" height="710" fill="#fff"/>
+<image href="data/images/openstax/planes-of-body-unlabeled.jpg" x="40" y="20" width="538" height="632"/>
+<g class="lbl" data-label="Sagittal plane: left and right"><line x1="406" y1="608" x2="620" y2="560" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="620" cy="560" r="6"/><text x="630" y="564" text-anchor="start" font-size="13">Sagittal plane: left and right</text><text class="sub" x="640" y="586" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: flexion and extension</text></g>
+<g class="lbl" data-label="Frontal (coronal) plane: front and back"><line x1="452" y1="515" x2="620" y2="420" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="620" cy="420" r="6"/><text x="630" y="424" text-anchor="start" font-size="13">Frontal (coronal) plane: front and back</text><text class="sub" x="640" y="446" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: abduction, adduction, lateral flexion</text></g>
+<g class="lbl" data-label="Transverse plane: upper and lower"><line x1="566" y1="270" x2="620" y2="250" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="620" cy="250" r="6"/><text x="630" y="254" text-anchor="start" font-size="13">Transverse plane: upper and lower</text><text class="sub" x="640" y="276" text-anchor="start" font-size="12" font-weight="400" fill="#555">Movements: rotation (medial and lateral)</text></g>
+<text x="40" y="680" text-anchor="start" font-size="12" font-weight="400" fill="#555">Midsagittal (median) = equal halves. Parasagittal = unequal halves. Transverse sections are cross sections.</text>
+<text x="40" y="698" text-anchor="start" font-size="11" font-weight="400" fill="#555">Figure: OpenStax Anatomy and Physiology (CC BY 4.0), labels added.</text>
 </svg>
