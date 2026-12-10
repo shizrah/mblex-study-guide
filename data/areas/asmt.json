@@ -240,6 +240,38 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "asmt-t10",
+      "title": "Informed consent as an ongoing process",
+      "body": [
+        "Get informed consent before treatment and record it; it may be verbal or written.",
+        "Consent is to the session plan. A new technique or area means explaining it and asking again.",
+        "The client may refuse, change or stop any part of the session, whatever they agreed to earlier.",
+        "Ask specific permission before sensitive areas: gluteals, abdomen, upper chest, inner thigh. Never touch the genitals.",
+        "Clients who can't consent (minors, some adults with cognitive impairment) need prior written permission from a parent or legal guardian.",
+        "Under NCBTMB standards, therapeutic breast massage needs a plan of care, written consent, and a state law that permits it."
+      ],
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics",
+          "note": "X, XI"
+        },
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "6"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice",
+          "note": "III(b), VI(d), VI(h)"
+        },
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "draping and sensitive areas"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "facts": [
@@ -368,6 +400,84 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-f09",
+      "text": "Informed consent may be verbal or written but must be recorded, and it covers the session plan: when the plan changes, get consent for the change.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f10",
+      "text": "Under NCBTMB standards, therapeutic breast massage requires a plan of care, written informed consent, and a state law that permits it.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "amta-appropriate-guidelines"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f11",
+      "text": "Get specific permission before working near sensitive areas such as the gluteals, abdomen, upper chest or inner thigh, even if the client agreed to a full-body massage.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f12",
+      "text": "Returning clients get a short verbal health update every session, before they get on the table, and a full new intake form every 6 to 12 months.",
+      "sources": [
+        {
+          "id": "abmp-health-intake-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f13",
+      "text": "Intake records medication dose and timing, not just the name, because when a dose was taken can change how the client responds to massage.",
+      "sources": [
+        {
+          "id": "abmp-health-intake-2017"
+        },
+        {
+          "id": "abmp-keeping-clients-safe-p1-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f14",
+      "text": "Red flags (saddle numbness, new bowel or bladder problems, sudden nerve deficits, night pain that does not change with position, pain with unexplained fever, one-sided calf swelling) mean no massage and prompt medical referral.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1090,6 +1200,141 @@
         {
           "id": "abmp-informed-consent",
           "note": "discuss your goals"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c056",
+      "front": "Must informed consent be written?",
+      "back": "No. NCBTMB allows written or verbal consent, but it must be recorded.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c057",
+      "front": "Three NCBTMB conditions for therapeutic breast massage?",
+      "back": "In the plan of care; informed voluntary written consent; permitted by state law.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c058",
+      "front": "Undraping the gluteals?",
+      "back": "Only with the client's explicit permission, usually one side at a time.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c059",
+      "front": "Abdominal massage: what first?",
+      "back": "Explain the reason and get permission; keep hands at least 2 inches above the pubic bone.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c060",
+      "front": "Consent is given to what?",
+      "back": "The session plan. A new technique or area means new consent.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c061",
+      "front": "How often should a long-term client fill out a full new intake form?",
+      "back": "Every 6 to 12 months, plus a short verbal update at every session.",
+      "sources": [
+        {
+          "id": "abmp-health-intake-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c062",
+      "front": "What is a red flag at intake?",
+      "back": "A sign or symptom suggesting a serious condition outside scope; stop and refer promptly, don't wait and see.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c063",
+      "front": "Suspected undiagnosed blood clot: avoid the leg and massage the rest?",
+      "back": "No. Defer the whole session and send the client to their health care provider.",
+      "sources": [
+        {
+          "id": "abmp-risky-business-2020"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c064",
+      "front": "'Waiting for a diagnosis' principle?",
+      "back": "Treat a new, unexplained complaint as the suspected condition until a health care provider rules it out.",
+      "sources": [
+        {
+          "id": "abmp-risky-business-2020"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c065",
+      "front": "A client completed the health form online before arriving. Is intake done?",
+      "back": "No. Review it with the client face to face and ask follow-up questions.",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-p1-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c066",
+      "front": "Why ask when a client last took a pain reliever?",
+      "back": "It can dull pain feedback, so pressure reports are less reliable; work more gently.",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-p1-2021"
+        },
+        {
+          "id": "abmp-health-intake-2017"
         }
       ],
       "status": "draft",
@@ -2213,6 +2458,274 @@
       "sources": [
         {
           "id": "racgp-2021-gait"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q052",
+      "stem": "Midway through a full-body session, the therapist thinks the client's hip pain would respond to gluteal work that wasn't discussed at intake. What should the therapist do?",
+      "options": [
+        "Explain the reason and ask permission before working there",
+        "Proceed, since the client agreed to a full-body massage",
+        "Work through the drape without mentioning it",
+        "Undrape both gluteals to assess the area first"
+      ],
+      "answer": 0,
+      "explanation": "Consent covers the session plan, and the gluteals are a sensitive area. Undraping requires explicit permission, usually one side at a time.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics"
+        },
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q053",
+      "stem": "Under NCBTMB standards, which is required before a therapist provides therapeutic breast massage?",
+      "options": [
+        "It is in the plan of care, the client gives written informed consent, and state law permits it",
+        "The client gives verbal permission at the start of the session",
+        "A physician has diagnosed a breast condition",
+        "The client's partner is present in the room"
+      ],
+      "answer": 0,
+      "explanation": "NCBTMB Standard VI(h) requires all three: plan of care, informed voluntary written consent, and permission under state law. Many US states prohibit breast massage.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "amta-appropriate-guidelines"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q054",
+      "stem": "A therapist wants to try a technique with a returning client that they have never used with this client before. What should happen first?",
+      "options": [
+        "Describe the technique and what to expect, and get the client's consent",
+        "Use it briefly and ask afterward whether the client liked it",
+        "Nothing new is needed; consent was given at the first visit",
+        "Have the client sign a waiver releasing the therapist from liability"
+      ],
+      "answer": 0,
+      "explanation": "Consent is to the session plan. Clients must be fully informed of choices about their care before a change, not after it.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics"
+        },
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q055",
+      "stem": "Which statement best describes informed consent in massage therapy?",
+      "options": [
+        "An ongoing process that is renewed when the plan changes and can be withdrawn at any time",
+        "A one-time signature that stays valid for a year",
+        "An agreement given only after the first session is complete",
+        "A form that, once signed, the client cannot change"
+      ],
+      "answer": 0,
+      "explanation": "Consent is obtained before treatment, updated as the plan changes, and the client may refuse, modify or stop treatment regardless of prior consent.",
+      "sources": [
+        {
+          "id": "ncbtmb-code-of-ethics"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q056",
+      "stem": "A client agreed to abdominal massage, but when the therapist approaches the abdomen the client tenses and holds their breath. What should the therapist do?",
+      "options": [
+        "Pause, check in, and skip the area if the client prefers",
+        "Continue, since consent was already given",
+        "Use deeper pressure to help the muscles relax",
+        "Finish quickly to limit the client's discomfort"
+      ],
+      "answer": 0,
+      "explanation": "The client is always in charge and may withdraw consent at any point. Checking in respects their right to modify or stop the session.",
+      "sources": [
+        {
+          "id": "amta-appropriate-guidelines"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q057",
+      "stem": "An adult client with advanced dementia arrives with a caregiver who is their legal guardian. Who should give informed consent?",
+      "options": [
+        "The legal guardian, in writing, before the session",
+        "The client alone, since they are an adult",
+        "The therapist, based on professional judgment",
+        "Any family member who is present"
+      ],
+      "answer": 0,
+      "explanation": "Valid consent requires a competent client. For clients unable to give informed consent, NCBTMB requires prior written permission from a legal guardian.",
+      "sources": [
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "abmp-informed-consent"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q058",
+      "stem": "A client has seen the same therapist weekly for two years. What should the therapist do before this week's session starts?",
+      "options": [
+        "Ask briefly about any changes in health, medications and how the last session felt",
+        "Have the client complete a full new intake form, as at every visit",
+        "Repeat last week's plan, since the chart shows no changes",
+        "Read last week's notes and begin without asking questions"
+      ],
+      "answer": 0,
+      "explanation": "Returning clients need a short verbal health update every session before they get on the table; a full new intake form is needed only every 6 to 12 months.",
+      "sources": [
+        {
+          "id": "abmp-health-intake-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q059",
+      "stem": "During the interview, a client with low back pain mentions new numbness around the groin and trouble controlling their bladder. What should the therapist do?",
+      "options": [
+        "Not massage today and urge the client to seek medical care right away",
+        "Massage gently and avoid the lumbar area",
+        "Proceed with the session and reassess next week",
+        "Apply heat to the low back and refer if it does not help"
+      ],
+      "answer": 0,
+      "explanation": "Saddle numbness with new bladder dysfunction is a red flag for a serious nerve problem. Red flags call for prompt medical referral, not 'wait and see'.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q060",
+      "stem": "A client's left calf is swollen, warm and red. They plan to see their doctor next week. What is the safest choice?",
+      "options": [
+        "Defer the session and advise them to see their health care provider now",
+        "Massage everything except the left leg",
+        "Use only light strokes on the calf",
+        "Elevate the leg and continue with the full session"
+      ],
+      "answer": 0,
+      "explanation": "One-sided calf swelling, heat and redness may be a deep vein thrombosis (DVT). ABMP advises deferring the whole session and sending the client to their health care provider; massage while 'avoiding the area' is still risky.",
+      "sources": [
+        {
+          "id": "abmp-risky-business-2020"
+        },
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q061",
+      "stem": "Why should an intake form ask for medication dose and timing, not only the drug's name?",
+      "options": [
+        "The time of a dose relative to the session can change how the client responds",
+        "It lets the therapist adjust the prescription if needed",
+        "It is needed to calculate the session fee",
+        "It allows the therapist to confirm the client's diagnosis"
+      ],
+      "answer": 0,
+      "explanation": "ABMP notes that for conditions such as diabetes and Parkinson's disease, and for pain relievers, when a dose was taken matters. Therapists never adjust medication or diagnose.",
+      "sources": [
+        {
+          "id": "abmp-health-intake-2017"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q062",
+      "stem": "A new client completed a detailed health form online before arriving. What should the therapist still do?",
+      "options": [
+        "Review the form with the client and ask follow-up questions",
+        "Nothing more; the signed form completes the intake",
+        "Ask the client to fill out the same form again on paper",
+        "Skip the interview to save session time"
+      ],
+      "answer": 0,
+      "explanation": "A form is a starting point. The history is best taken face to face, with follow-up questions about pain, injuries, diagnoses and medications.",
+      "sources": [
+        {
+          "id": "abmp-keeping-clients-safe-p1-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q063",
+      "stem": "A client with neck pain says they have had a fever and night sweats for the past week. What should the therapist do?",
+      "options": [
+        "Refer the client for medical evaluation before giving massage",
+        "Give a lighter massage focused on the neck",
+        "Massage as planned and recommend fluids",
+        "Ask the client to rate the pain and proceed if it is mild"
+      ],
+      "answer": 0,
+      "explanation": "New pain with unexplained fever, chills or night sweats is a red flag that may signal infection or other serious disease, so the client needs medical evaluation first.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q064",
+      "stem": "Which question belongs on a minimum massage intake, according to AMTA?",
+      "options": [
+        "Allergies to products the therapist may use",
+        "The client's employer and job title",
+        "The client's insurance policy number",
+        "Which other massage therapists the client has seen"
+      ],
+      "answer": 0,
+      "explanation": "AMTA's minimum intake covers surgeries, medical conditions, current medications, injuries, pain, skin conditions, allergies to products the therapist uses, and sensitive areas.",
+      "sources": [
+        {
+          "id": "amta-appropriate-guidelines"
         }
       ],
       "status": "draft",
