@@ -19,6 +19,12 @@ A single page that shows the agents working on this repo in close to real time: 
 
 Claude threads and scheduled runs can't be observed directly. An agent appears once it pushes a branch that triggers a check, or opens a pull request.
 
+## History replay
+
+Replays every pull request since the project began: one lane per agent, bars that grow while a PR is open, merges that drop into `main`, site deploys underneath, and the figures, growth chart and merged-PRs-by-agent bars climbing with the playhead. It plays once when you scroll to it; Play, Now, the speed buttons and the slider control it. At "now", PRs that are still open pulse.
+
+The data is precomputed by `scripts/build_history.py` (every PR from the API, and question, flashcard, reviewed and diagram counts at each commit on main from git history). The Deploy site workflow runs it and publishes `mblex-study-guide/agents/history.json` beside the dashboard, so the replay costs no API calls. The page adds the newest PRs from its live polling on top.
+
 ## Live site section
 
 Follows the newest commit on `main` through five steps: merged, CI on main, build and push (`Deploy site` workflow), Pages deploy (in `shizrah_dev`) and live, with the time each step finished after the merge. "Live" compares the commit in the served `deploy.json` record (read from the site itself on github.io, or from the site repo elsewhere) with main, and warns when main is ahead. See `docs/site-deploy.md`.

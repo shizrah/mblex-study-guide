@@ -6,6 +6,9 @@ New entries are written as fragments in [`changes/`](changes/README.md), one fil
 
 ## [Unreleased]
 
+### Added
+- Optional **Google Drive sync** of progress (`assets/js/sync.js`, settings in `assets/js/sync-config.js`, setup in `docs/drive-sync.md`). Connect Google Drive under Your progress, pick your MBLEX folder once, and the guide keeps `mblex-progress.json` there, merged three ways so changes from each device survive (higher best score, faster matching time). Uses the narrow `drive.file` scope, runs in the browser with no server, and stays hidden until a client ID is set. The smoke test covers it with Google mocked.
+
 ### Research
 - Research notes (depth): postural assessment (four non-structural sagittal postures, flexible vs structural, scoliosis 10-degree line, replacement sources for the archived StatPearls Kyphosis chapter), transference and countertransference (signs, positive countertransference, supervision), and range-of-motion testing (resisted test interpretation, springy block and spasm end feels, strain pain pattern). 59 proposed items waiting for the writer.
 
@@ -17,6 +20,7 @@ New entries are written as fragments in [`changes/`](changes/README.md), one fil
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added
+- History replay on the agent dashboard: every pull request since the project began, animated per agent with merges dropping into main, a scrubber, growth chart (questions, flashcards, reviewed, diagrams) and merged-PRs-by-agent bars. `scripts/build_history.py` precomputes it from git history and the API; the Deploy site workflow publishes it as `agents/history.json`.
 - Automatic site deploy: the `Deploy site` workflow builds and pushes the guide and dashboard to the live site after CI passes on main, writing a deploy record (`scripts/deploy_site.py`, `docs/site-deploy.md`). The agent dashboard gets a Live site section that follows each commit from merge to live and warns when main is ahead of the site.
 - CI panel on the agent dashboard: live step pipeline with timings, 20-run history, a step-by-run pass/fail matrix, and validation counts per run. CI now ends with `scripts/ci_summary.py`, which writes a job summary and a `ci-summary` annotation the dashboard reads, and also builds the dashboard.
 - New **Body map** section: the atlas's realistic front and back muscle plates split into 21 tappable regions (head, neck, shoulder, chest and axilla, arms, abdomen, hip, thigh, knee and leg, foot; back of head and neck, upper and low back, buttock, hamstrings, calf). Choosing a region lists the atlas muscles marked there (action, origin, insertion, innervation), the endangerment sites inside it (taken from the endangerment-site diagram, drawn as red dashed zones on the plates) and related flashcards from every area. Works with zoom and pan, by keyboard (Tab to a region, Enter) and from a region list; remembers explored regions in this browser. The smoke test covers it.

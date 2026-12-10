@@ -9,6 +9,7 @@ be run by hand. Run scripts/build.py and scripts/build_dashboard.py first.
 Writes, inside the site checkout:
     mblex-study-guide/index.html          the guide, with a noindex robots meta added
     mblex-study-guide/agents/index.html   the agent dashboard
+    mblex-study-guide/agents/history.json the dashboard's history (if dist/history.json exists)
     mblex-study-guide/deploy.json         the deploy record the dashboard reads:
         {"commit", "short", "message", "builtAt", "ciRunUrl", "guideKB", "history": [...last 30]}
 Prints "changed" or "unchanged" (site files only, ignoring the record).
@@ -48,6 +49,9 @@ def main():
     dash_out.parent.mkdir(parents=True, exist_ok=True)
     guide_out.write_text(guide, encoding="utf-8")
     dash_out.write_text((ROOT / "dist" / "agents.html").read_text(encoding="utf-8"), encoding="utf-8")
+    hist = ROOT / "dist" / "history.json"
+    if hist.exists():  # from scripts/build_history.py; the dashboard's History replay reads it
+        (dash_out.parent / "history.json").write_text(hist.read_text(encoding="utf-8"), encoding="utf-8")
     changed = before != digest(guide_out) + digest(dash_out)
 
     old = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}

@@ -30,6 +30,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Quizzes** per area with instant feedback and explanations; best score saved.
 - **Timed practice test**: every question, shuffled, at the real pace of 66 seconds a question, no going back. Results show a Good / Borderline / Poor rating per area, mirroring FSMTB's fail report.
 - **Progress panel** and **exam countdown** (set your own date), saved in your browser's localStorage. Nothing leaves your device.
+- **Optional Google Drive sync**: connect your Google account and the guide keeps your progress in one file in a Drive folder you choose, so it follows you across devices. Off until configured; setup in [docs/drive-sync.md](docs/drive-sync.md).
 - **Study plan** from December 2026 to April 2027 with the current phase highlighted.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
