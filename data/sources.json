@@ -448,6 +448,174 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK36548/",
       "tier": "textbook",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-endangerment-sites-2020",
+      "title": "Take the Danger Out of Endangerment Sites (Massage & Bodywork, May/June 2020)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2020/take-the-danger-out-of-endangerment-sites",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-endangerment-course",
+      "title": "Taking the Danger Out of Endangerment Sites (CE course outline)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/learn/course/taking-danger-out-endangerment-sites",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "amta-massage-and-medication",
+      "title": "Massage and Medication (Massage Therapy Journal)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-and-medication/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-medications-matter-2014",
+      "title": "Medications Matter (Massage & Bodywork, July/August 2014)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2014/medications-matter",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-indications-contraindications-2018",
+      "title": "Understanding Indications and Contraindications (Massage & Bodywork, May/June 2018)",
+      "publisher": "Ruth Werner, ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2018/understanding-indications-and-contraindications",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-ethics-iq-3-2017",
+      "title": "What's Your Ethics IQ? Part 3 (Massage & Bodywork, March/April 2017)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2017/whats-your-ethics-iq-part-3",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-right-of-refusal-2025",
+      "title": "Right of Refusal: Just Say No (Massage & Bodywork, Autumn 2025)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/autumn-2025/right-refusal-just-say-no",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "abmp-moms-to-be-2015",
+      "title": "Massage for Moms-to-Be (Massage & Bodywork, November/December 2015)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2015/massage-moms-be-0",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "ijspt-2018-roller-massage",
+      "title": "Roller Massage: A Commentary on Clinical Standards and Survey of Physical Therapy Professionals, Part 1 (Int J Sports Phys Ther 2018), Tables 1-2",
+      "publisher": "IJSPT via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6088127/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "wjm-2001-massage-therapies",
+      "title": "Massage therapies (West J Med 2001;175(3):202), safety section",
+      "publisher": "Vickers, Zollman, Reinish via PubMed Central",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1071543/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-dvt",
+      "title": "Deep Vein Thrombosis (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/deepveinthrombosis.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "nhlbi-dvt",
+      "title": "Venous Thromboembolism: Deep Vein Thrombosis (DVT)",
+      "publisher": "NHLBI",
+      "url": "https://www.nhlbi.nih.gov/health/deep-vein-thrombosis",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-sprains-strains",
+      "title": "Sprains and Strains (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/sprainsandstrains.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-sports-injuries",
+      "title": "Sports Injuries: types (sprain, strain)",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/sports-injuries",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-supine-hypotension",
+      "title": "Supine Hypotensive Syndrome (Aortocaval Compression in Pregnancy) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430759/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "statpearls-autonomic-dysreflexia",
+      "title": "Autonomic Dysreflexia (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482434/",
+      "tier": "professional",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-carpal-tunnel",
+      "title": "Carpal Tunnel Syndrome",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/carpal-tunnel-syndrome",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-rheumatoid-arthritis",
+      "title": "Rheumatoid Arthritis",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/rheumatoid-arthritis",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niams-healthy-joints",
+      "title": "Healthy Joints Matter (osteoarthritis and rheumatoid arthritis)",
+      "publisher": "NIAMS",
+      "url": "https://www.niams.nih.gov/sites/default/files/catalog/files/HealthyJoints.pdf",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-impetigo",
+      "title": "Impetigo (MedlinePlus health topic)",
+      "publisher": "U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/impetigo.html",
+      "tier": "official",
+      "accessed": "2026-12-10"
+    },
+    {
+      "id": "niddk-peripheral-neuropathy",
+      "title": "Peripheral Neuropathy (diabetic neuropathies)",
+      "publisher": "NIDDK",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies/peripheral-neuropathy",
+      "tier": "official",
+      "accessed": "2026-12-10"
     }
   ]
 }
