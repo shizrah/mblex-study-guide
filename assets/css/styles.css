@@ -105,6 +105,8 @@ footer a{color:inherit}
 .chip.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-120%);box-shadow:0 6px 18px rgba(0,0,0,.25);border-style:solid}
 .chip.no{border-color:var(--bad)}
 .dg.drag .lbl.no .dot{fill:#b3261e}
+.dg .lbl:focus{outline:none}
+.dg .lbl:focus-visible .dot{stroke:#111;stroke-width:4}
 /* matching game */
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
 .mcol{display:grid;gap:8px;align-content:start}

@@ -71,6 +71,7 @@ const fig = (id, mode, hl) => {
   let raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="img" aria-label="${esc(g.alt)}" `);
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
+  if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`); }
   const cls = { quiz: 'quiz', drag: 'quiz drag', hl: 'hlm' }[mode] || '';
   const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>` : '';
   const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
@@ -114,7 +115,10 @@ document.addEventListener('pointerup', e => { if (!drag) return; const { c, move
   if (moved) { g.remove(); const f = figOf(c), l = f && nearLbl(f, e.clientX, e.clientY); if (l) place(c, l); return; }
   const on = sel !== c; document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = on ? c : null; if (on) c.setAttribute('aria-pressed', 'true'); });
 document.addEventListener('pointercancel', () => { if (drag?.g) drag.g.remove(); drag = null; });
-document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); } });
+document.addEventListener('keydown', e => { const l = e.target.closest?.('figure.quiz .lbl[tabindex]'); if (!l || !(e.key === 'Enter' || e.key === ' ')) return; e.preventDefault();
+  const f = l.closest('figure'); if (f.classList.contains('drag')) { if (sel && figOf(sel) === f) { const c = sel; place(c, l); if (l.classList.contains('show')) { const next = f.closest('.pb, .test')?.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); (next || l).focus(); } } else { const b = document.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); if (b) b.focus(); } }
+  else { l.classList.toggle('show'); reveal(f); } });
+document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); figOf(c)?.querySelector('.lbl:not(.show)')?.focus(); } });
 
 document.addEventListener('click', e => {
   const ab = e.target.closest('figure [data-an]');
@@ -288,7 +292,7 @@ $('panel').addEventListener('click', e => {
   if (a === 'tocards') { tab = 'cards'; startDeck(); }
   panel();
 });
-document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.target.tagName === 'INPUT') return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
+document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
 // progress
 const prog = () => { $('prog').innerHTML = D.map(d => { const k = d.k.filter(c => S.kc[c.id]).length, kp = d.k.length ? Math.round(k / d.k.length * 100) : 0, b = S.best[d.id], m = missCount(d);

@@ -6,7 +6,7 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Tap-a-structure quiz: "Tap the supraspinatus" on a realistic diagram, with hit areas that follow the structure's outline and the right answer outlined afterwards.
 - [ ] Interactive body map: a realistic front and back figure (from the illustrator's realistic diagrams) where tapping a region shows its muscles, endangerment sites and related flashcards.
 - [ ] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
-- [ ] Drag-and-drop label quiz: drag each label name onto its marker on a diagram; keyboard alternative (select label, then select marker).
+- [x] Drag-and-drop label quiz: drag each label name onto its marker on a diagram; keyboard alternative (select label, then select marker).
 - [ ] Spaced repetition for flashcards (Leitner boxes 1 to 5, due dates in localStorage, a "Due today" count per area).
 - [ ] Matching game: pair 6 terms with 6 definitions from an area's flashcards against a timer.
 - [ ] Muscle drill: for kinesiology cards tagged as muscles, quiz origin, insertion and action separately.
