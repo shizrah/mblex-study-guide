@@ -5,6 +5,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Changed
+- Find it outlines for four assessment diagrams: SOAP note sections, session flow, plumb line landmarks and spinal curves. Each label now has a hit area traced on the art (spines traced from the drawn vertebrae, landmarks as small regions round each point), so taps no longer fall back to the nearest label point.
+
+### Changed
 - Released the diagram reservations in `visual-backlog.json`; the illustrator agent can add Find it outlines to the older diagrams again.
 
 ### Added

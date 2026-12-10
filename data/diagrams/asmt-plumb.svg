@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="&apos;Source Sans 3&apos;, Arial, Helvetica, sans-serif" font-size="13">
 <title>Plumb line landmarks, side view</title>
-<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}</style>
+<style>.ac{stroke:var(--c,#d9772b)}.ac .hd{fill:var(--c,#d9772b);stroke:none}.acf{fill:var(--c,#d9772b)}.acs{stroke:var(--c,#d9772b)}.pl1{fill:#2b59c3;fill-opacity:.16;stroke:#2b59c3;stroke-width:1.5}.pl2{fill:#0f7d73;fill-opacity:.12;stroke:#0f7d73;stroke-width:1.5}.pl3{fill:#d9772b;fill-opacity:.22;stroke:#d9772b;stroke-width:1.5}.lbl .dot{fill:#fff;stroke:#333;stroke-width:2}.lbl text{fill:#222;font-weight:600}.reg{fill:transparent;stroke:none}</style>
 <rect class="bg" width="640" height="520" fill="#fff"/>
 <defs><linearGradient id="sf-torso" x1="0" x2="1"><stop offset="0" stop-color="#d6b193"/><stop offset=".55" stop-color="#efd6bf"/><stop offset="1" stop-color="#dcb99c"/></linearGradient><radialGradient id="sf-head" cx=".6" cy=".4" r=".7"><stop offset="0" stop-color="#f4e0cd"/><stop offset="1" stop-color="#d9b597"/></radialGradient></defs>
 <line x1="120" y1="470" x2="300" y2="470" stroke="#cfc6bb" stroke-width="2"/>
@@ -20,6 +20,11 @@
 <line x1="200.0" y1="14" x2="200.0" y2="470" stroke="#2b59c3" stroke-width="2" stroke-dasharray="7 5"/>
 <path d="M194.0,470 L206.0,470 L200.0,482 Z" fill="#2b59c3"/>
 <circle cx="200.0" cy="79.7" r="4" fill="#2b59c3"/>
+<path class="reg" data-for="Earlobe" d="M197,78 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Shoulder joint" d="M189,110 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Greater trochanter" d="M189,238 a14,12 0 1,0 28,0 a14,12 0 1,0 -28,0 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Slightly in front of the knee joint" d="M189,352 a13,14 0 1,0 26,0 a13,14 0 1,0 -26,0 Z" fill="#000" fill-opacity="0"/>
+<path class="reg" data-for="Slightly in front of the lateral malleolus" d="M193,458 a9,8 0 1,0 18,0 a9,8 0 1,0 -18,0 Z" fill="#000" fill-opacity="0"/>
 <g class="lbl" data-label="Earlobe"><line x1="202" y1="79.66205309268403" x2="330" y2="80" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="80" r="6"/><text x="340" y="84" text-anchor="start" font-size="13">Earlobe</text></g>
 <circle cx="200.0" cy="109.9" r="4" fill="#2b59c3"/>
 <g class="lbl" data-label="Shoulder joint"><line x1="202" y1="109.87005309268403" x2="330" y2="110" stroke="#555" stroke-width="1.2"/><circle class="dot" cx="330" cy="110" r="6"/><text x="340" y="114" text-anchor="start" font-size="13">Shoulder joint</text></g>
