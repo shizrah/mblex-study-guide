@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Fixed
+- Diagram label quizzes work from the keyboard: markers are focusable, Enter reveals a label or places the selected name, and focus moves between the name bank and the markers. Flashcard arrow keys no longer fire while typing in the atlas search or answering the timed test.
+
 ### Security
 - The app escapes all text from `data/` before rendering it, and `validate.py` rejects diagram SVGs with scripts, event attributes, `<foreignObject>` or outside links (agent-written content can no longer run code in the page).
 
