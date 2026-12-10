@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. Format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- Perplexity setup now refers to Projects (Perplexity's new name for Spaces), with setup steps in `PERPLEXITY.md`.
+- Added `research/asmt/` with the first source-check prompt for the Assessment area.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
