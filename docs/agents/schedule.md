@@ -1,8 +1,8 @@
 # Agent schedule, run budget, pause and resume
 
-## Sprint, Dec 10 to Dec 20, 2026
+## Sprint, Dec 10 to Dec 11, 2026 (ends 2:00 PM ET / 19:00 UTC)
 
-The owner approved a 10-day sprint to finish content: separate area threads are bringing ap, kin, path, ben and prac to target in parallel. Those areas are listed under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. On Dec 21 a one-time task wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish. The 6-runs-a-day cap doesn't cover the sprint threads.
+The owner approved a sprint to finish content: separate area threads brought ap, kin, path, ben and prac to target in parallel. The owner moved the end forward from Dec 20 to **Dec 11, 2026 at 2:00 PM Eastern (19:00 UTC)**. Until then those areas stay under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. At the sprint end a one-time task ("MBLEx resume agents after sprint") wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish: Pathology, Benefits, Practice, Kinesiology and A&P items, and the 946 option rationales in `data/rationales/`. The 6-runs-a-day cap doesn't cover the sprint threads.
 
 ## Run budget
 
