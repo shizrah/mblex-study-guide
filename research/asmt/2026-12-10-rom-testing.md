@@ -3,13 +3,15 @@
 - Area: asmt
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains abmp.com, ncbi.nlm.nih.gov, amtamassage.org): 'active passive resisted range of motion testing end feel contractile inert tissue Cyriax massage assessment'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already covers what active, passive and resisted ROM show, three end feels and HOPRS. This note adds how to read resisted test results (strong/weak, painful/painless), the remaining abnormal end feels (springy block, spasm) and capsular end feel, the pain pattern of a muscle strain with passive shortening and stretching, and referral scenarios. The resisted-test table comes from the Cyriax selective tension method as cited in a PT case report; its diagnostic accuracy is debated, so items say 'suggests' and send serious findings to referral. Massage therapists assess, they do not diagnose.
+
+Applied 2026-12-11 by the writer agent: 17 items added (asmt-f17 to asmt-q076, facts then flashcards then questions).
 
 ## Sources
 

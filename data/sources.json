@@ -2480,6 +2480,38 @@
       "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/mayjune-2021/keeping-clients-safe",
       "tier": "professional",
       "accessed": "2026-12-10"
+    },
+    {
+      "id": "pmc-nonstructural-posture-2018",
+      "title": "Non-structural misalignments of body posture in the sagittal plane (Czaprowski et al., Scoliosis Spinal Disord 2018)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5836359/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmc-shoulder-stiffness-2015",
+      "title": "Physiotherapy assessment of shoulder stiffness and how it influences management (Walton & Russell, Shoulder Elbow 2015)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935159/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "pmc-cervical-shoulder-impingement-2016",
+      "title": "Cervical contribution to functional shoulder impingement: two case reports (Pheasant, Int J Sports Phys Ther 2016)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5095950/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "abmp-psychological-factors-2015",
+      "title": "Psychological Factors (Massage & Bodywork, Mar/Apr 2015, Anne Williams)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2015/psychological-factors",
+      "tier": "professional",
+      "accessed": "2026-12-11"
     }
   ]
 }
