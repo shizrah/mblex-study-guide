@@ -479,8 +479,8 @@
    "area": "ap",
    "title": "Blood flow through the heart (animated)",
    "file": "diagrams/ap-heart-flow.svg",
-   "alt": "A shaded front section of the heart between two lungs. Blue vessels and chambers on the viewer's left carry low-oxygen blood from the vena cavae through the right atrium and right ventricle to the pulmonary artery and lungs; red pulmonary veins bring oxygen-rich blood to the left atrium and left ventricle, which pumps it into the aorta. Moving dots show the direction of flow.",
-   "credit": "Original shaded animated drawing for this project (MIT)",
+   "alt": "A 3D-rendered front view of the heart between the two lungs, with the lungs see-through so the branching pulmonary vessels show. Blue vessels carry low-oxygen blood: the vena cavae bring it into the right atrium, the right ventricle pumps it up the pulmonary artery, which splits to both lungs. Red pulmonary veins return oxygen-rich blood to the left atrium (only its auricle shows from the front); the left ventricle pumps it into the aorta. Moving dashed arrows show the direction of flow.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: heart, great vessels, lungs and pulmonary vessels coloured (blue for low-oxygen, red for oxygen-rich blood), lungs made see-through and the heart drawn in front of them, rendered as a 2D view with our own labels and flow arrows. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-heart-anatomy",
@@ -570,8 +570,8 @@
    "area": "ap",
    "title": "Diaphragm and breathing",
    "file": "diagrams/ap-breathing.svg",
-   "alt": "Front views of the rib cage, lungs and diaphragm. Inhale: the diaphragm contracts and flattens, the external intercostals lift the ribs and the lungs fill. Exhale: the diaphragm relaxes and domes upward and the ribs fall.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "A 3D-rendered front view of the chest with the front of the rib cage removed: trachea, both lungs, heart, the dome-shaped diaphragm below the lungs, and the external intercostal muscles between the ribs on one side. The picture loops one slow breath: on inhalation the diaphragm flattens and moves down, the ribs swing up and out, and the lungs lengthen; on exhalation they return. Orange arrows show the diaphragm moving down and the ribs moving out.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: front of the rib cage cut away, lungs, diaphragm and ribs posed in three breathing positions (diaphragm lowered and flattened, ribs rotated up and out, lungs lengthened), rendered as 2D views with our own labels and arrows. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-thorax-muscles",
