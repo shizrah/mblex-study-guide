@@ -194,7 +194,7 @@ const disconnect = () => {
 const when = t => { if (!t) return ''; const d = new Date(t); return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
 function render() {
   const note = document.getElementById('prog-note');
-  if (note) note.textContent = M.on ? 'Flashcards marked "Got it" and your best quiz score per area. Saved in this browser and synced with Google Drive.' : 'Flashcards marked "Got it" and your best quiz score per area. Saved in this browser; connect Google Drive below to use it on other devices.';
+  if (note) note.textContent = M.on ? 'Saved in this browser and synced with Google Drive.' : 'Saved in this browser only; connect Google Drive below to use it on other devices.';
   const where = M.folder ? `the ${esc(M.folder)} folder` : 'your Google Drive';
   box.innerHTML = `<div class="sync">${M.on
     ? `<p><strong>Google Drive sync</strong> · saving to ${where}${M.at ? ` · last synced ${esc(when(M.at))}` : ''}${live() ? ' · syncing automatically' : ''}</p>

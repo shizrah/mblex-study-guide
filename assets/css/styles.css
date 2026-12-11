@@ -3,7 +3,8 @@
    PICTURE seven original illustrated plates; the selected one drawn large over its working study panel
    COLOUR white ground, deep muscle-red header field, anatomy-chart inks per area (artery red, tendon orange, vein blue, nerve yellow)
    TYPE Archivo 800 display + Source Sans 3 text
-   LAYOUT laptop: area list with weight bars left, study panel right; phone: header, scrolling area chips, panel */
+   LAYOUT six views (Today, Study, Practice, Atlas, Progress, Plan) behind a tab bar, a fixed bottom bar on phones;
+          Study: area list with weight bars left, panel right; phone: wrapped area chips above the panel */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5a5f6b,#a9aebb);--line:light-dark(#e6e1dd,#2d2f37);--tile:light-dark(#f7f1ed,#1d1f26);--hd:light-dark(#7d1f2b,#3d1018);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -274,3 +275,64 @@ mark{background:light-dark(#ffe58a,#6b5600);color:inherit;border-radius:3px;padd
 .appbar-up span{flex:1 1 240px}
 .appbar-up .btn{--c:#fff}.appbar-up .btn.pri{background:#fff;color:#7d1f2b;border-color:#fff}
 .appbar-st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px}
+
+/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens (not sticky: it would
+   cover controls as they scroll under it, and each view is short now), a fixed bottom bar on phones */
+.views{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.views .wrap{display:flex;gap:4px;overflow-x:auto}
+.views a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;font:700 16px "Source Sans 3",sans-serif;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
+.views a:hover{color:var(--ink)}
+.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--hd)}
+.views a:focus-visible{outline:3px solid #2b59c3;outline-offset:-3px}
+.view[hidden],[data-atlas-pane][hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){
+  .views{position:fixed;top:auto;bottom:0;left:0;right:0;padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+  .views .wrap{gap:0;overflow:visible}
+  .views a{flex:1 1 0;justify-content:center;padding:0 2px;min-height:56px;font-size:13px;border-bottom:0;border-top:3px solid transparent}
+  .views a[aria-current=page]{border-top-color:var(--hd)}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  html{scroll-padding-top:12px}
+}
+
+/* study notes: one collapsible section per topic */
+details.topic{margin:0;border-top:1px solid var(--line)}
+details.topic:last-of-type{border-bottom:1px solid var(--line)}
+details.topic summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 4px;cursor:pointer;list-style:none}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-3px,-3px)}
+details.topic[open] summary::after{transform:rotate(-135deg)}
+details.topic summary:focus-visible{outline:3px solid var(--c,#2b59c3);outline-offset:2px}
+details.topic summary h3{margin:0;font-size:19px}
+details.topic .tn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tile);font:700 14px "Source Sans 3",sans-serif;color:var(--mut)}
+details.topic .tdg{font-size:14px;white-space:nowrap}
+details.topic[open]{padding-bottom:18px}
+.toc{margin:0 0 12px}.toc .btn{min-height:40px;padding:6px 14px;font-size:15px}
+
+/* Today: plan tasks with a start button each */
+.td-tasks{list-style:none;padding:0!important;display:grid;gap:8px}
+.td-tasks li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.td-tasks li span{padding-top:4px}
+.btn.sm{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
+
+/* Progress view */
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:8px}
+.pg-col h3{margin:18px 0 6px}.pg-col h3:first-child{margin-top:0}
+.pg-col .td-bars{margin:12px 0}
+.mk-hist{margin:6px 0;padding-left:20px}
+#atlas .at-prog{display:none} /* shown on the Progress view instead */
+.at-sw{margin:14px 0 6px}
+@media(max-width:860px){.pg-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* phone area picker: every area visible as a wrapped chip instead of a sideways strip */
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;overflow:visible;gap:6px;padding:0}
+  .nav button{width:auto;display:flex;gap:8px;min-height:40px;padding:6px 12px;border-left:4px solid var(--c)}
+  .nav svg,.nav .bar i{display:none}
+  .nav .bar{display:inline;background:none;height:auto}
+  .nav .bar em{font-style:normal;font-size:13px;color:var(--mut)}
+  .nav .nm{font-size:15px}
+}
+/* laptop: the area list stays in view under the bar while a long topic scrolls */
+@media(min-width:861px){.nav{position:sticky;top:16px}}
+.pb .btn small{font-weight:400;color:inherit;opacity:.85}

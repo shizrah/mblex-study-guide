@@ -56,6 +56,19 @@ page.on('console', m => {
 });
 
 await page.goto(pathToFileURL(file).href);
+// the page shows one view at a time (assets/js/views.js); open the one a block of checks needs
+const view = v => page.evaluate(v => window.MBLEX_VIEWS.show(v), v);
+const pane = p => page.evaluate(p => window.MBLEX_VIEWS.pane(p), p);
+await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, { timeout: 10000 });
+{ // views: Today first, each nav link opens its view and hides the rest
+  if (!(await page.isVisible('#today'))) problems.push('views: Today is not the first view');
+  for (const v of ['study', 'practice', 'atlas', 'progress', 'plan', 'today']) {
+    await page.click(`#views a[data-v="${v}"]`);
+    const shown = await page.$$eval('[data-view]', ss => ss.filter(s => !s.hidden).map(s => s.dataset.view));
+    if (shown.join() !== v) problems.push(`views: ${v} link shows ${shown.join() || 'nothing'}`);
+  }
+}
+await view('study');
 await page.waitForSelector('#nav button', { timeout: 10000 });
 const areas = await page.$$('#nav button');
 if (areas.length !== 7) problems.push(`expected 7 area buttons, found ${areas.length}`);
@@ -143,6 +156,7 @@ if (!found) problems.push('find it: no diagram offers the mode');
 // anatomy atlas: every system with data, every plate, every mode
 let plates = 0;
 if (await page.$('#atlas')) {
+  await view('atlas'); await pane('structure');
   await page.waitForSelector('#atlas .at-fig', { timeout: 10000 });
   const systems = await page.$$eval('#atlas [data-sys]:not([disabled])', bs => bs.map(b => b.dataset.sys));
   for (const s of systems) {
@@ -166,6 +180,7 @@ if (await page.$('#atlas')) {
 // body map: two plates with selectable regions; choosing one (keyboard and list button) fills the info panel
 let bmRegions = 0;
 if (await page.$('#bodymap')) {
+  await view('atlas'); await pane('region');
   await page.waitForSelector('#bodymap g.bm-r', { timeout: 10000 });
   if ((await page.$$('#bodymap figure.bm-fig image')).length !== 2) problems.push('body map: expected front and back plates');
   bmRegions = (await page.$$('#bodymap g.bm-r')).length;
@@ -256,7 +271,7 @@ let syncOk = false;
   });
   const p = await ctx.newPage();
   p.on('pageerror', e => problems.push(`sync page error: ${e.message}`));
-  await p.goto(pathToFileURL(file).href);
+  await p.goto(pathToFileURL(file).href + '#/progress'); // the sync panel is on the Progress view; reloads keep the address
   await p.evaluate(() => localStorage.setItem('mblex-guide-v1', JSON.stringify({ best: { asmt: 50 }, kc: { a: 1 }, miss: { q1: 1 } })));
   await p.reload(); await p.waitForSelector('#sync [data-s="sync"]', { timeout: 10000 });
   await p.click('#sync [data-s="sync"]');
@@ -288,6 +303,7 @@ let todayOk = false;
 {
   const sm2 = await page.evaluate(() => { const f = window.MBLEX_STUDY.sm2, a = f(null, 4), b = f(a, 4), c = f(b, 4), d = f(c, 1); return [a.i, b.i, c.i, d.i, d.n, f(null, 1).e]; });
   if (JSON.stringify(sm2) !== '[1,6,15,1,0,1.96]') problems.push(`today: SM-2 intervals wrong ${JSON.stringify(sm2)}`);
+  await view('today');
   await page.click('#today [data-s="cards"]');
   await page.click('#today .flip');
   await page.click('#today [data-r="4"]');
@@ -316,6 +332,40 @@ let todayOk = false;
   todayOk = !problems.some(p => /^(today|plan|rationales)/.test(p));
 }
 
+// Today's plan tasks start their activity: a "Go to mock exam" or "Open notes" button switches view
+{
+  await view('today');
+  const b = await page.$('#today .td-tasks [data-s="mock"], #today .td-tasks [data-s="go"]');
+  if (b) { const want = (await b.getAttribute('data-s')) === 'mock' ? 'practice' : 'study'; await b.click();
+    if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== want) problems.push(`today: plan task button did not open ${want}`); }
+  // study notes open as a list of collapsible topics; Open all opens every one
+  await page.evaluate(() => window.MBLEX_APP.go({ area: 'asmt', tab: 'notes' }));
+  const closed = await page.$$eval('#panel details.topic:not([open])', d => d.length);
+  if (!closed) problems.push('notes: topics are not collapsible');
+  await page.click('#panel [data-a="topen"]');
+  if (await page.$$eval('#panel details.topic:not([open])', d => d.length)) problems.push('notes: Open all left topics closed');
+  await a11y('study notes');
+  // the area Flashcards tab rates cards into the same spaced-repetition schedule as Today
+  const before = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}').c || {}).length);
+  await page.click('#panel .tabs button[data-t="cards"]');
+  await page.click('#panel [data-a="show"]');
+  await page.click('#panel [data-a="rate"][data-q="4"]');
+  const after = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}').c || {}).length);
+  if (after !== before + 1) problems.push('flashcards: rating on the area tab did not schedule the card');
+  await view('progress');
+  if (!(await page.$$('#atlas-prog .pr')).length) problems.push('progress: no atlas progress on the Progress view');
+  if (!/Readiness/.test(await page.textContent('#ready'))) problems.push('progress: no readiness estimate on the Progress view');
+  await a11y('progress');
+  await page.setViewportSize({ width: 390, height: 844 });
+  if ((await page.evaluate(() => getComputedStyle(document.getElementById('views')).position)) !== 'fixed') problems.push('views: no bottom bar on a phone');
+  await view('study');
+  const vis = await page.$$eval('#nav button', bs => bs.filter(b => { const r = b.getBoundingClientRect(); return r.width && r.right <= innerWidth; }).length);
+  if (vis !== (await page.$$('#nav button')).length) problems.push(`phone: only ${vis} area buttons fit on screen`);
+  await a11y('phone study');
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
+
+await view('practice');
 const start = await page.$('#test button');
 if (start) { await start.click(); await a11y('timed test'); }
 else problems.push('timed test: no start button');

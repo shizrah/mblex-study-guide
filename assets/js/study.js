@@ -60,14 +60,18 @@ const mature = () => Object.values(R.c).filter(r => r.i >= 21).length;
 
 let FS = null; // flashcard session { q: [card], i, fl, seen, again }
 const startCards = () => { const due = dueList(), nw = newList().slice(0, newLeft()); FS = { q: [...A.sh(due), ...nw], i: 0, fl: false, reviewed: 0 }; };
-const rate = q => {
-  const x = FS.q[FS.i], id = x.k.id, was = R.c[id], t = T0();
+// one rating path for Today's stack and the area Flashcards tab (app.js calls MBLEX_STUDY.rateCard)
+const rateId = (id, q) => {
+  const was = R.c[id], t = T0();
   if (!was) R.nd[t] = (R.nd[t] || 0) + 1;
-  R.c[id] = sm2(was, q); FS.reviewed++;
+  R.c[id] = sm2(was, q);
   Object.keys(R.nd).forEach(k => { if (k < ymd(add(A.today(), -30))) delete R.nd[k]; });
   saveR();
   if (q >= 4) S.kc[id] = 1; else if (q < 3) delete S.kc[id];
-  A.save(); A.refresh();
+  A.save();
+};
+const rate = q => {
+  const x = FS.q[FS.i]; rateId(x.k.id, q); FS.reviewed++; A.refresh();
   if (q < 3) FS.q.splice(Math.min(FS.i + 4, FS.q.length), 0, x); // see it again later in this session
   FS.i++; FS.fl = false;
 };
@@ -154,7 +158,7 @@ const gen = () => {
   if (base) items.push({ date: ymd(study[k++]), title: 'Baseline mock exam', tasks: ['Take the full mock exam cold (100 questions, 110 minutes) to see where you start', 'Note your two weakest areas from the report'] });
   areas.forEach((d, ai) => { for (let j = 0; j < alloc[ai]; j++) {
     const top = d.t.length ? d.t[j % d.t.length].title : null, last = j === alloc[ai] - 1, smart = (k - base) % 6 === 5;
-    items.push({ date: ymd(study[k++]), area: d.id, title: d.s, tasks: [top ? `Read the study notes: ${top}` : `Read the ${d.s} study notes`, "Flashcards: clear today's due stack",
+    items.push({ date: ymd(study[k++]), area: d.id, topic: d.t.length ? d.t[j % d.t.length].id : null, title: d.s, tasks: [top ? `Read the study notes: ${top}` : `Read the ${d.s} study notes`, "Flashcards: clear today's due stack",
       last ? `Take the ${d.s} quiz until you score 80% or more` : smart ? 'Smart practice: 20 questions from your weakest areas' : `Quiz: 10 ${d.s} questions, then review your misses`] });
   } });
   for (let j = 0; k < N; j++) {
@@ -207,32 +211,54 @@ const renderPlan = () => {
 };
 
 // ---------- Today ----------
-const tiles = () => {
-  const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3), last = r.mocks[0];
+// each task in Today's plan gets a button that starts it (matched on the task wording gen() writes)
+const act = (it, task) => {
+  const b = (attrs, l) => `<button class="btn sm" ${attrs}>${l}</button>`;
+  if (/^Read the .*study notes/.test(task) && it.area) return b(`data-s="go" data-area="${it.area}" data-topic="${esc(it.topic || '')}"`, 'Open notes');
+  if (/^Flashcards: clear/.test(task)) return b('data-s="cards"', 'Start');
+  if (/^(Quiz: |Take the .* quiz)/.test(task) && it.area) return b(`data-s="go" data-area="${it.area}" data-tab="quiz"`, 'Open quiz');
+  if (/^Smart practice/.test(task)) return b('data-s="sp"', 'Start');
+  if (/mock exam/i.test(task)) return b('data-s="mock"', 'Go to mock exam');
+  if (/^Review misses/.test(task)) return b('data-s="misses"', 'Start');
+  return '';
+};
+const readyFull = r => {
   const est = r.N >= 30 ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
     : `<p class="big">–</p><p class="mut">Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.</p>`;
-  return `<div class="td-tiles">
-  <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul>${it.tasks.map(s => `<li>${s}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#dayplan" class="lnk">See the whole plan</a></p></section>
-  <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness estimate</h3>${est}
+  return `<h3>Readiness estimate</h3>${est}
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
-    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question.${last ? ` Last mock: ${last.pct}% on ${new Date(last.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}.` : ' No mock exam yet.'} FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p></section>
+    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
+    <h3>Mock exams</h3>${r.mocks.length ? `<ul class="mk-hist">${r.mocks.slice(0, 6).map(m => `<li>${new Date(m.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${m.pct}% of ${m.n}</li>`).join('')}</ul>` : `<p class="mut">No mock exam yet. <a href="#/practice" class="lnk">Take one</a> for a full-length baseline.</p>`}`;
+};
+const tiles = () => {
+  const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
+  const short = r.N >= 30 ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
+    : `<p class="big">–</p><p class="mut">Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.</p>`;
+  return `<div class="td-tiles">
+  <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
+  <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
   <section class="td" aria-labelledby="td-weak"><h3 id="td-weak">Weak-area practice</h3><p class="mut">20 questions split by exam weight times weakness: missed questions first, then ones you haven't seen.</p>
     <p>Focus on: ${weak.map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ')}</p>
     <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Start smart practice</button></div>
     <div class="row">${weak.map(a => `<button class="btn" style="--c:${a.d.c}" data-s="sp" data-area="${a.d.id}">10 ${a.d.s}</button>`).join('')}</div></section>
   </div>`;
 };
+const readyBox = document.getElementById('ready');
+const renderReady = () => { if (readyBox) readyBox.innerHTML = readyFull(readiness()); };
 const render = () => {
   const work = SP ? spHTML() : cardsHTML();
   box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">${SP ? 'Smart practice' : 'Flashcards due today'}</h3>${work}</section>`;
-  A.markHL(box);
+  A.markHL(box); renderReady();
 };
 const refocus = sel => box.querySelector(sel)?.focus({ preventScroll: true });
 box.addEventListener('click', e => {
   const b = e.target.closest('button, a'); if (!b || b.closest('figure')) return;
   const s = b.dataset.s, r = b.dataset.r;
   if (r) { rate(+r); render(); refocus('[data-s=flip]'); return; }
-  if (s === 'cards') { startCards(); render(); refocus('[data-s=flip]'); return; }
+  if (s === 'cards') { SP = null; startCards(); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('[data-s=flip]'); return; }
+  if (s === 'go') { A.go({ area: b.dataset.area, tab: b.dataset.tab, topic: b.dataset.topic || undefined }); return; }
+  if (s === 'mock') { A.practice(); return; }
+  if (s === 'misses') { A.misses(); return; }
   if (s === 'flip') { FS.fl = !FS.fl; render(); refocus(FS.fl ? '[data-r="4"]' : '[data-s=flip]'); return; }
   if (s === 'close') { FS = null; render(); return; }
   if (s === 'sp') { startSP(b.dataset.area || null); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('.td-work .opt'); return; }
@@ -256,10 +282,12 @@ const onPlan = e => { const el = e.target, p = el.dataset.p; if (!p) return;
 document.addEventListener('change', e => { if (e.target.closest?.('#dayplan, #today') && e.target.dataset.p) onPlan(e); });
 dayBox?.addEventListener('click', e => { if (e.target.dataset?.p === 'restart') { P.start = T0(); saveP(); renderPlan(); render(); } });
 document.getElementById('exam')?.addEventListener('change', () => { renderPlan(); render(); });
-['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { if (!SP) render(); else { const w = box.querySelector('.td-tiles'); if (w) w.outerHTML = tiles(); } }));
+['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { if (!SP) render(); else { const w = box.querySelector('.td-tiles'); if (w) w.outerHTML = tiles(); renderReady(); } }));
 
 render(); renderPlan();
-window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest };
+window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest,
+  rateCard: (id, q) => { rateId(id, q); A.prog(); if (!SP && !FS) render(); else renderReady(); },
+  preview: (id, q) => ivl(sm2(R.c[id], q).i) };
 };
 if (window.MBLEX_APP) start(); else document.addEventListener('mblex:ready', start, { once: true });
 })();

@@ -303,6 +303,7 @@ const quizHTML = (qz, d) => {
 const newQuiz = (qs, misses, label, ids) => ({ qs, misses, label, ids, i: 0, right: 0, ans: -1 });
 
 // nav + panel
+const openT = new Set();
 let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, onlyLearning = false, MT = null;
 const dgMode = {};
 const nav = () => { $('nav').innerHTML = D.map((d, i) => `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`).join(''); };
@@ -323,11 +324,19 @@ const matchHTML = d => {
   <div class="match"><div class="mcol">${MT.L.map(i => tile('l', i)).join('')}</div><div class="mcol">${MT.R.map(i => tile('r', i)).join('')}</div></div>
   <div class="row"><span class="mut" aria-live="polite">${MT.end ? `<strong>All ${n} matched in ${mm(MT.end)} with ${pl(MT.miss, 'miss')}.</strong>` : `${MT.ok.size} of ${n} matched${MT.miss ? ` · ${pl(MT.miss, 'miss')}` : ''}`}</span><span class="sp"></span><button class="btn${MT.end ? ' pri' : ''}" data-a="mnew">New round</button></div>`;
 };
+// flashcard ratings go through the spaced-repetition scheduler in study.js (window.MBLEX_STUDY), so a card
+// rated here and on Today shares one schedule; S.kc ("known") follows the last rating (Good or Easy)
+const ivl = (id, q) => { const n = window.MBLEX_STUDY?.preview?.(id, q); return n ? `<small class="mut"> ${n}</small>` : ''; };
+const rateCard = q => { const id = D[cur].k[deck[ci]].id, st = window.MBLEX_STUDY;
+  if (st?.rateCard) st.rateCard(id, q); else { if (q >= 4) S.kc[id] = 1; else if (q < 3) delete S.kc[id]; save(); }
+  ci = (ci + 1) % deck.length; fl = false; prog(); };
 const body = () => {
   const d = D[cur];
   if (tab === 'notes') {
-    const topics = d.t.map(t => `<section class="topic" id="topic-${esc(t.id)}"><h3>${t.title}</h3>${t.diagram ? fig(t.diagram, 'show') : ''}<ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('');
-    return `${topics}<section class="topic"><h3>Key facts</h3><ul class="cols">${d.f.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+    // one collapsible section per topic, so the area opens as a short list; open ones stay open across re-renders (openT)
+    const open = d.t.filter(t => openT.has(t.id)).length, kf = `${d.id}:facts`;
+    const topics = d.t.map((t, i) => `<details class="topic" id="topic-${esc(t.id)}" data-t="${esc(t.id)}"${openT.has(t.id) ? ' open' : ''}><summary><span class="tn">${i + 1}</span><h3>${t.title}</h3>${t.diagram ? '<span class="mut tdg">diagram</span>' : ''}</summary>${t.diagram ? fig(t.diagram, 'show') : ''}<ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul></details>`).join('');
+    return `<div class="row toc"><span class="mut">${pl(d.t.length, 'topic')} · ${open} open. Read one at a time, then test yourself under Flashcards and Quiz.</span><span class="sp"></span><button class="btn" data-a="topen">Open all</button><button class="btn" data-a="tclose">Close all</button></div>${topics}<details class="topic" data-t="${kf}"${openT.has(kf) ? ' open' : ''}><summary><span class="tn">★</span><h3>Key facts</h3><span class="mut tdg">${d.f.length}</span></summary><ul class="cols">${d.f.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
@@ -338,12 +347,12 @@ const body = () => {
   if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
-    const filt = `<div class="row" style="margin:0 0 14px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Still learning (${d.k.length - known})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div>`;
-    if (!deck.length) return filt + `<p class="mut">${onlyLearning ? 'Every card here is marked "Got it". Switch to All cards to keep reviewing.' : 'No flashcards in this area yet.'}</p>`;
+    const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Not known yet (${d.k.length - known})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
+    if (!deck.length) return filt + `<p class="mut">${onlyLearning ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : 'No flashcards in this area yet.'}</p>`;
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
-    <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} marked known</span>${badge(k)}${flag(k, d.id)}<span class="sp"></span>
-    <button class="btn" data-a="again">Still learning</button><button class="btn pri" data-a="got">Got it</button><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div><div id="au"></div>`;
+    <div class="row">${fl ? [[1, 'Again'], [3, 'Hard'], [4, 'Good'], [5, 'Easy']].map(([q, l]) => `<button class="btn${q === 4 ? ' pri' : ''}" data-a="rate" data-q="${q}">${l}${ivl(k.id, q)}</button>`).join('') : '<button class="btn pri" data-a="show">Show answer</button>'}<span class="sp"></span><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div>
+    <div class="row"><span class="mut">Card ${ci + 1} of ${deck.length} · ${known} of ${d.k.length} known</span>${badge(k)}${flag(k, d.id)}</div><div id="au"></div>`;
   }
   const m = missCount(d);
   return (qz.i === 0 && qz.ans < 0 && !qz.misses && m ? `<div class="row" style="margin:0 0 14px"><span class="mut">${m} missed question${m > 1 ? 's' : ''} in this area.</span><button class="btn" data-a="misses">Review misses</button></div>` : '') + quizHTML(qz, d);
@@ -355,8 +364,10 @@ const panel = () => {
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
-const pick = i => { cur = i; startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+$('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
+  const m = $('panel').querySelector('.toc .mut'), d = D[cur]; if (m) m.textContent = m.textContent.replace(/\d+ open/, `${d.t.filter(x => openT.has(x.id)).length} open`); }, true);
 $('panel').addEventListener('click', e => {
   const d = D[cur], b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { tab = b.dataset.t; if (tab === 'quiz' && qz.misses) startQuiz(); panel(); return; }
@@ -375,9 +386,11 @@ $('panel').addEventListener('click', e => {
   if (b.dataset.o !== undefined && qz.ans < 0) { qz.ans = +b.dataset.o; const q = qz.qs[qz.i], ok = q.o[qz.ans].ok; if (ok) qz.right++; record(q, ok); panel(); return; }
   const a = b.dataset.a;
   if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
+  if (a === 'topen' || a === 'tclose') { d.t.forEach(t => a === 'topen' ? openT.add(t.id) : openT.delete(t.id)); if (a === 'topen') openT.add(`${d.id}:facts`); else openT.delete(`${d.id}:facts`); }
   if (a === 'mnew') startMatch();
   if (a === 'showall' || a === 'hideall') { const f = $('panel').querySelector(`figure[data-dg="${b.dataset.g}"]`); if (f) reveal(f, a === 'showall'); return; }
-  if (a === 'got' || a === 'again') { const id = d.k[deck[ci]].id; if (a === 'got') S.kc[id] = 1; else delete S.kc[id]; save(); ci = (ci + 1) % deck.length; fl = false; prog(); }
+  if (a === 'show') { fl = true; panel(); $('panel').querySelector('[data-a=rate][data-q="4"]')?.focus(); return; }
+  if (a === 'rate') { rateCard(+b.dataset.q); panel(); $('flip')?.focus(); return; }
   if (a === 'all' || a === 'learning') { onlyLearning = a === 'learning'; startDeck(); }
   if (a === 'shuffle') startDeck();
   if (a === 'next') { qz.i++; qz.ans = -1; if (qz.i >= qz.qs.length && !qz.misses) { const p = Math.round(qz.right / qz.qs.length * 100); S.best[d.id] = Math.max(S.best[d.id] || 0, p); save(); prog(); } if (qz.i >= qz.qs.length) prog(); }
@@ -386,7 +399,7 @@ $('panel').addEventListener('click', e => {
   if (a === 'tocards') { tab = 'cards'; startDeck(); }
   panel();
 });
-document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
+document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (fl && '1234'.includes(e.key) && e.key) { rateCard([1, 3, 4, 5][+e.key - 1]); panel(); return; } if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
 // progress
 const prog = () => { $('prog').innerHTML = D.map(d => { const k = d.k.filter(c => S.kc[c.id]).length, kp = d.k.length ? Math.round(k / d.k.length * 100) : 0, b = S.best[d.id], m = missCount(d);
@@ -450,14 +463,19 @@ window.MBLEX_APP = {
     tab = t || 'notes';
     if (card) { onlyLearning = false; startDeck(); const at = deck.findIndex(j => D[cur].k[j].id === card); if (at >= 0) ci = at; }
     if (tab === 'quiz' && qz.misses) startQuiz();
+    if (topic) openT.add(topic);
     nav(); panel();
     const el = (topic && document.getElementById('topic-' + topic)) || $('panel');
+    window.MBLEX_VIEWS?.reveal(el);
     el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
   },
+  // Today's plan buttons: open the mock exam page, or review every missed question there
+  practice: () => { window.MBLEX_VIEWS?.show('practice'); },
+  misses: () => { if (T && !T.done) return false; T = null; clearInterval(tick); startMisses(); window.MBLEX_VIEWS?.show('practice'); return true; },
   card: () => { if (tab !== 'cards' || !deck.length) return null; const k = D[cur].k[deck[ci]]; return { id: k.id, front: k.tf, back: k.tb, flipped: fl, n: ci + 1, of: deck.length }; },
   flip: v => { if (tab !== 'cards' || !deck.length) return; fl = v; panel(); },
   next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
-  quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
+  quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); window.MBLEX_VIEWS?.reveal($('test')); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
 };
 document.dispatchEvent(new Event('mblex:ready'));
 })();

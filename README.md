@@ -24,9 +24,11 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 
 ## Features
 
+- **Six views, one at a time**: Today (the daily hub: plan tasks with start buttons, due flashcards, weak-area practice), Study (areas, notes, diagrams, flashcards, quizzes), Practice (full mock exam), Atlas (by structure, or by body region), Progress (readiness, per-area and atlas progress, Drive sync) and Plan. A tab bar on laptops, a fixed bottom bar on phones; the address (`#/today`, `#/study`, ...) can be bookmarked.
 - **Seven weighted content areas**, each with an original SVG illustration, ordered by exam weight.
 - **Key facts** per area: the high-yield points prep courses drill.
-- **Flashcards** with flip, "Got it" / "Still learning", shuffle, and arrow-key navigation.
+- **Study notes** as a short list of collapsible topics, one open at a time (or Open all).
+- **Flashcards** with flip, Again / Hard / Good / Easy ratings that feed the same spaced-repetition schedule as Today, shuffle, and arrow-key navigation (1 to 4 rate a flipped card).
 - **Quizzes** per area with instant feedback and explanations; best score saved.
 - **Timed practice test**: every question, shuffled, at the real pace of 66 seconds a question, no going back. Results show a Good / Borderline / Poor rating per area, mirroring FSMTB's fail report.
 - **Progress panel** and **exam countdown** (set your own date), saved in your browser's localStorage. Nothing leaves your device.
