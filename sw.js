@@ -42,7 +42,11 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 // the page asks for this once it has loaded (assets/js/pwa.js), so it never competes with the page itself
-self.addEventListener('message', e => { if (e.data === 'warm-images') e.waitUntil(warmImages()); });
+// only this site's own pages can reach a worker, but check anyway: the sender must be a page of this origin
+self.addEventListener('message', e => {
+  const from = e.source && e.source.url ? new URL(e.source.url).origin : e.origin;
+  if (from === location.origin && e.data === 'warm-images') e.waitUntil(warmImages());
+});
 
 const scope = () => new URL(self.registration.scope);
 // the page is saved under one key, whatever ?query or index.html spelling opened it
