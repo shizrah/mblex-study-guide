@@ -1,0 +1,91 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const META = await (await fetch('geo/meta.json')).json();
+const BY = Object.fromEntries(META.map(m => [m.name, m]));
+const loader = new STLLoader(); const cache = {};
+async function geom(name) {
+  const m = BY[name]; if (!m) throw new Error('no ' + name);
+  if (!cache[name]) { let g = loader.parse(await (await fetch('geo/stl/' + m.file)).arrayBuffer()); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g.computeVertexNormals(); cache[name] = g; }
+  return cache[name];
+}
+function poseMatrix(chain) { // chain: list of {p:[x,y,z], a:[x,y,z], deg} applied first to last
+  const M = new THREE.Matrix4();
+  for (const s of chain || []) {
+    const T = new THREE.Matrix4().makeTranslation(...s.p), Ti = new THREE.Matrix4().makeTranslation(-s.p[0], -s.p[1], -s.p[2]);
+    let R;
+    if (s.deg != null) R = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...s.a).normalize(), s.deg * Math.PI / 180);
+    else R = new THREE.Matrix4().makeScale(...s.s);
+    if (s.t) R = new THREE.Matrix4().makeTranslation(...s.t);
+    M.premultiply(T.clone().multiply(R).multiply(Ti));
+  }
+  return M;
+}
+function camFor(v, objs) {
+  const dir = new THREE.Vector3(...v.dir).normalize(), up = new THREE.Vector3(...v.up).normalize();
+  const right = new THREE.Vector3().crossVectors(dir, up).normalize(); const up2 = new THREE.Vector3().crossVectors(right, dir).normalize();
+  let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; const p = new THREE.Vector3();
+  const fset = new Set(v.focus || []);
+  objs.forEach(o => { const a = o.geometry.attributes.position; const all = fset.size === 0 || fset.has(o.userData.name);
+    for (let k = 0; k < a.count; k += 3) { p.fromBufferAttribute(a, k).applyMatrix4(o.matrix); const c = [p.dot(right), p.dot(up2), p.dot(dir)]; for (let j = 0; j < 3; j++) { if (j < 2 && !all) continue; mn[j] = Math.min(mn[j], c[j]); mx[j] = Math.max(mx[j], c[j]); } } });
+  if (v.box) { mn[0] = v.box[0]; mx[0] = v.box[1]; mn[1] = v.box[2]; mx[1] = v.box[3]; }
+  const pad = v.pad ?? 0.03; const pd = pad * Math.max(mx[0] - mn[0], mx[1] - mn[1]);
+  const L = mn[0] - pd, R = mx[0] + pd, B = mn[1] - pd, T = mx[1] + pd;
+  const W = v.width, H = Math.round(W * (T - B) / (R - L));
+  const cam = new THREE.OrthographicCamera(L, R, T, B, 1, 1e5);
+  cam.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up2, dir.clone().negate()));
+  cam.position.copy(dir.clone().multiplyScalar(-(Math.abs(mn[2]) + Math.abs(mx[2]) + 5000)));
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  return { cam, W, H, right, up2, dir, box: [L, R, B, T] };
+}
+function lights(scene, c, k) {
+  k = k || {};
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, k.hemi ?? 1.0));
+  const key = new THREE.DirectionalLight(0xffffff, k.key ?? 2.3); key.position.copy(c.right.clone().multiplyScalar(-0.6).add(c.up2.clone().multiplyScalar(0.9)).add(c.dir.clone().multiplyScalar(-1)).multiplyScalar(3000)); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff3e0, k.fill ?? 0.7); fill.position.copy(c.right.clone().multiplyScalar(0.9).add(c.dir.clone().multiplyScalar(-0.6)).multiplyScalar(3000)); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.copy(c.up2.clone().multiplyScalar(0.3).add(c.dir.clone().multiplyScalar(1)).multiplyScalar(3000)); scene.add(rim);
+}
+window.render = async (v) => {
+  const SS = v.ss || 2;
+  const objs = [];
+  for (const [i, it] of v.items.entries()) {
+    const g = await geom(it.n);
+    const planes = (v.clip || []).filter(c => !c.only || c.only.includes(it.g)).map(c => new THREE.Plane(new THREE.Vector3(...c.n), c.d));
+    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(it.c), roughness: it.r ?? 0.6, metalness: 0, transparent: (it.o ?? 1) < 1, opacity: it.o ?? 1, depthWrite: (it.o ?? 1) >= 1, side: planes.length || it.ds ? THREE.DoubleSide : THREE.FrontSide, clippingPlanes: planes });
+    if (it.bf) mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n if (!gl_FrontFacing) gl_FragColor.rgb *= ' + it.bf.toFixed(2) + ';'); };
+    const o = new THREE.Mesh(g, mat); o.matrixAutoUpdate = false; o.matrix.copy(poseMatrix(v.poses && v.poses[it.p])); o.userData = { name: it.n, id: it.id || 0 };
+    o.renderOrder = (it.o ?? 1) < 1 ? 1 : 0; objs.push(o);
+  }
+  const c = camFor(v, objs.filter(o => !v.focusIds || true));
+  const scene = new THREE.Scene(); objs.forEach(o => scene.add(o)); lights(scene, c, v.light);
+  for (const pl of v.planes || []) {
+    const g = new THREE.PlaneGeometry(pl.w, pl.h); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(pl.c), transparent: true, opacity: pl.o ?? 0.35, side: THREE.DoubleSide, depthWrite: false }));
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...pl.n).normalize());
+    if (pl.u) { const n = new THREE.Vector3(...pl.n).normalize(), u = new THREE.Vector3(...pl.u).normalize(), vv = new THREE.Vector3().crossVectors(n, u); q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u, vv, n)); }
+    if (pl.rot) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1), pl.rot*Math.PI/180));
+    m.quaternion.copy(q); m.position.set(...pl.p); m.renderOrder = 2; m.userData = { name: 'plane', id: pl.id || 0 }; scene.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: new THREE.Color(pl.ec ?? pl.c) })); e.quaternion.copy(q); e.position.set(...pl.p); e.userData = { name: 'edge', id: pl.id || 0 }; scene.add(e); objs.push(m); }
+  const r1 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r1.setPixelRatio(1); r1.localClippingEnabled = true; r1.setSize(c.W * SS, c.H * SS); r1.setClearColor(0xffffff, 0);
+  r1.toneMapping = THREE.ACESFilmicToneMapping; r1.toneMappingExposure = v.exp ?? 1.0;
+  const comp = new EffectComposer(r1, new THREE.WebGLRenderTarget(c.W * SS, c.H * SS, { type: THREE.HalfFloatType, samples: 4 }));
+  comp.addPass(new RenderPass(scene, c.cam));
+  if (v.ao !== 0) { const a = new GTAOPass(scene, c.cam, c.W * SS, c.H * SS); a.updateGtaoMaterial({ radius: v.ao || 8, distanceExponent: 1, thickness: 2, scale: 1.2, samples: 16 }); a.blendIntensity = 1; comp.addPass(a); }
+  comp.addPass(new OutputPass()); comp.render();
+  const res = { W: c.W, H: c.H, SS, box: c.box, right: c.right.toArray(), up: c.up2.toArray() };
+  res.fg = r1.domElement.toDataURL('image/png'); r1.dispose();
+  const r2 = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  r2.setPixelRatio(1); r2.localClippingEnabled = true; r2.setSize(c.W, c.H); r2.setClearColor(0x000000, 1); r2.outputColorSpace = THREE.LinearSRGBColorSpace; r2.toneMapping = THREE.NoToneMapping;
+  objs.forEach(o => { const k = o.userData.id; if (o.userData.name === 'plane') { scene.remove(o); return; } o.material = new THREE.MeshBasicMaterial({ side: o.material.side, clippingPlanes: o.material.clippingPlanes, color: new THREE.Color().setRGB((k & 255) / 255, ((k >> 8) & 255) / 255, 0, THREE.LinearSRGBColorSpace) }); o.renderOrder = 0; });
+  r2.render(scene, c.cam); res.ids = r2.domElement.toDataURL('image/png'); r2.dispose();
+  return res;
+};
+window.ready = true;
+</script></body></html>
