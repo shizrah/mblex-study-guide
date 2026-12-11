@@ -1,6 +1,6 @@
 # Anatomy atlas
 
-The atlas sits under the main study panel. It shows realistic plates (licensed images) with clickable markers, and covers three systems: skeleton, muscles and nerves. The skeleton plates are rendered from a 3D model of a real skeleton, and each bone is its own bone-shaped hotspot. It supports the A&P (11%) and Kinesiology (12%) areas.
+The atlas sits under the main study panel. It shows realistic plates (licensed images) with clickable markers, and covers three systems: skeleton, muscles and nerves. The skeleton and nerve plates are rendered from 3D anatomy models, and each bone, nerve or brain part is its own outline-shaped hotspot. It supports the A&P (11%) and Kinesiology (12%) areas.
 
 ## Files
 
@@ -9,9 +9,10 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 | `data/atlas/index.json` | The systems (id, label, file, colour) |
 | `data/atlas/bones.json` | Bone groups and every bone (`bone-*` ids). `count` is how many of that bone the body has; the total must be 206 |
 | `data/atlas/muscles.json` | 105 muscles (`mus-*`) in 19 regional groups, with origin, insertion, action and innervation; filters for named groups (rotator cuff, quadriceps, hamstrings, hip flexors, deep rotators, erector spinae, pes anserinus). Nerve supply checked against the cited StatPearls chapter (note "nerve supply") |
-| `data/atlas/nerves.json` | 67 nervous-system entries (`nrv-*`) in 8 groups: CNS parts, PNS divisions (somatic, autonomic, sympathetic, parasympathetic, enteric), the 12 cranial nerves, spinal nerves and rami, plexuses, and major nerves of the upper limb, trunk and lower limb. Filters: CNS, PNS, autonomic, sensory, motor, mixed. All cite StatPearls |
+| `data/atlas/nerves.json` | 73 nervous-system entries (`nrv-*`) in 8 groups: CNS parts, PNS divisions (somatic, autonomic, sympathetic, parasympathetic, enteric), the 12 cranial nerves, spinal nerves and rami, plexuses, and major nerves of the upper limb, trunk and lower limb. Filters: CNS, PNS, autonomic, sensory, motor, mixed. All cite StatPearls |
 | `data/atlas/plates.json` | Each plate: image path, size, alt text, credit, sources, and `markers` (structure id to a list of `[x, y]` percentages of width and height). Optional `regions` (structure id to an SVG path in plate pixels, M/L/Z only) turn the plate's markers into label anchors and its structures into outline hotspots |
 | `scripts/skeleton_render/` | Renders the eight skeleton plates and traces their bone outlines from the BodyParts3D model (see its README) |
+| `scripts/nerve_render/` | Renders the fourteen nerve plates and traces their outlines from the Z-Anatomy model; `mapping.py` decides which model structure carries which atlas label (see its README) |
 | `data/images/ORIGIN/` | The images themselves, shared with `data/diagrams/`. Keep each small: the build inlines them |
 | `assets/js/atlas.js`, `assets/css/atlas.css` | The module. It saves progress under its own `localStorage` key (`mblex-atlas-v1`) |
 | `scripts/atlas_check.py` | Validation, run by `scripts/validate.py` |
@@ -38,8 +39,16 @@ The eight bone plates (front, back, skull front, side and base, spine, hand, foo
 - Show all labels puts names in side columns with leader lines to each bone. A bone drawn on both sides can be labelled from either column.
 - Not on any plate: the coccyx and the ear ossicles (not in the source model). The palatine bone shows only on the skull base view.
 
+## Nerve plates and hotspots
+
+The fourteen nerve plates come from `scripts/nerve_render/`, rendered from the Z-Anatomy model (CC BY-SA 4.0), which adds nerves to BodyParts3D. Every model object carries its Terminologia Anatomica name, and `mapping.py` assigns each one to an atlas entry: a nerve's own named branches belong to it (the palmar digital branches are part of the median or ulnar nerve), the roots, trunks, divisions and posterior cord are the brachial plexus, and spinal nerve roots and ganglia are split by level into cervical, thoracic and lumbar nerves. Structures with no atlas entry are drawn but not selectable. On screen they behave like the bone plates: the hotspot is the structure's own outline, grown a few pixels into empty space (never into a neighbour) so thin nerves are easy to hit, plus the same invisible tap margin.
+
+- Bones on nerve plates are faded and drawn behind the nerves, so nerves on the far side of a limb still show; regional plates show only the nerves of that view (for example the hip and thigh view from behind leaves out the femoral nerve).
+- The brain underside shows the cranial nerves cut to short stumps; the olfactory tracts are drawn pink and are not the olfactory nerve, which is the short bundle of fibres at their front ends.
+- Not on any plate: the phrenic nerve, cervical, lumbar, sacral and coccygeal plexuses as plexuses, inferior gluteal, subcostal and thoracoabdominal nerves, dorsal and ventral rami, sacral and coccygeal nerves (the model has no separate objects for them), and the system-level entries (PNS, somatic, autonomic, parasympathetic, enteric, meninges).
+
 ## Licences
 
-The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the skeleton plates (`data/images/bodyparts3d/`, rendered from BodyParts3D, © The Database Center for Life Science) are CC BY-SA 2.1 Japan, and the nervous-system plate (`nervous-system.webp`) is CC BY-SA 4.0; our edited versions are shared under the same licences. The two brain plates (Patrick J. Lynch) are CC BY 2.5. The other plates are public domain, including the Gray's Anatomy nerve plates.
+The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the skeleton plates (`data/images/bodyparts3d/`, rendered from BodyParts3D, © The Database Center for Life Science) are CC BY-SA 2.1 Japan, and the nerve plates (`data/images/zanatomy/`, rendered from Z-Anatomy by Gauthier Kervyn and Marcin Zielinski, which builds on BodyParts3D) are CC BY-SA 4.0; our renders are shared under the same licences. The muscle plates are public domain.
 
-Plates use only public-domain or CC BY / CC BY-SA art (Wikimedia Commons, and BodyParts3D for the skeleton). Do not use OpenStax figures: OpenStax A&P 2e is now CC BY-NC-SA 4.0 and its terms forbid feeding the content into AI tools without permission. Existing OpenStax citations in `bones.json` stay as references; verify new atlas facts against StatPearls or other sources.
+Plates use only public-domain or CC BY / CC BY-SA art (Wikimedia Commons, BodyParts3D for the skeleton and Z-Anatomy for the nerves). Do not use OpenStax figures: OpenStax A&P 2e is now CC BY-NC-SA 4.0 and its terms forbid feeding the content into AI tools without permission. Existing OpenStax citations in `bones.json` stay as references; verify new atlas facts against StatPearls or other sources.
