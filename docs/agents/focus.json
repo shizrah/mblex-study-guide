@@ -2,8 +2,8 @@
   "_comment": "Weak spots to prioritise. The owner names areas (asmt, eth, ben, prac, path, kin, ap) or topic slugs from research/targets.json they keep missing; Claude edits this file. scripts/research_queue.py and scripts/agent_queue.py rank these first for the researcher, reviewer and illustrator. Leave the lists empty for normal exam-weighted order. 'pauseAreas' lists areas the agents must not touch (the queues leave them out), e.g. while sprint threads own them.",
   "areas": [],
   "topics": [],
-  "note": "Dec 10-20 sprint: area threads own ap, kin, path, ben, prac. Clear pauseAreas on Dec 21.",
-  "updated": "2026-12-10",
+  "note": "Sprint ends Dec 11, 2026 2:00 PM ET (19:00 UTC): area threads own ap, kin, path, ben, prac until then. Clear pauseAreas at the sprint end.",
+  "updated": "2026-12-11",
   "pauseAreas": [
     "ap",
     "kin",
