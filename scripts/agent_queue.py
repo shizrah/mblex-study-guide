@@ -26,7 +26,7 @@ import research_queue as rq  # noqa: E402
 
 ROOT = rq.ROOT
 DATA, RESEARCH, AGENTS = ROOT / "data", ROOT / "research", ROOT / "docs" / "agents"
-BATCH = 40
+BATCH = 60
 
 
 def areas():
@@ -51,6 +51,10 @@ def reviewer(skip):
         items = [{"kind": k, "id": i["id"], "author": i.get("author", "?")}
                  for k in ("questions", "flashcards", "facts", "topics")
                  for i in d.get(k, []) if i.get("status") == "draft"]
+        rat = DATA / "rationales" / f"{a['id']}.json"
+        if rat.exists():
+            items += [{"kind": "rationale", "id": r["id"], "author": r.get("author", "?")}
+                      for r in rq.load(rat).get("rationales", []) if not r.get("reviewedBy")]
         score = len(items) * a["weight"] + (10**6 if a["id"] in rq.focus()[0] else 0)
         if items and (best is None or score > best["score"]):
             best = {"area": a["id"], "score": score, "remaining": len(items), "batch": items[:BATCH]}
@@ -62,7 +66,7 @@ REALISM_ORDER = ["ap", "kin", "path", "ben", "asmt", "prac", "eth"]
 
 
 def illustrator(skip):
-    """Realism upgrades first, then Find-it hit-area outlines, then new backlog diagrams."""
+    """Realism upgrades first, then new backlog diagrams, then Find-it hit-area outlines."""
     reg = rq.load(DATA / "diagrams.json").get("diagrams", [])
     backlog = rq.load(AGENTS / "visual-backlog.json")
     res = backlog.get("reserved") or []
@@ -95,7 +99,7 @@ def illustrator(skip):
         if len(labels) >= 2 and missing:
             outlines.append({"kind": "outline", "id": d["id"], "area": d["area"], "title": d["title"],
                              "missing": len(missing), "of": len(labels)})
-    return upgrades + outlines + new
+    return upgrades + new + outlines
 
 
 def builder(_skip):

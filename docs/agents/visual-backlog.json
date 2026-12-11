@@ -112,6 +112,34 @@
       "animated": true,
       "title": "Pitting edema grades",
       "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."
+    },
+    {
+      "id": "path-contraindication-triage",
+      "area": "path",
+      "animated": false,
+      "title": "Contraindication triage",
+      "idea": "Three lanes: absolute (no massage, refer), local (avoid the area), caution (modify pressure, position or duration), each with 2 or 3 cited example conditions and the therapist's action."
+    },
+    {
+      "id": "ben-hot-cold",
+      "area": "ben",
+      "animated": true,
+      "title": "Heat vs cold: effects and uses",
+      "idea": "Side-by-side tissue view: heat dilates vessels and relaxes muscle, cold constricts vessels and numbs; animated vessel diameter, with when to use and when to avoid each, from a cited source."
+    },
+    {
+      "id": "ben-modality-tree",
+      "area": "ben",
+      "animated": false,
+      "title": "Massage modality family tree",
+      "idea": "Swedish at the root, branching to deep tissue, myofascial release, trigger point, sports, reflexology and manual lymphatic drainage, each with its main technique and intended effect."
+    },
+    {
+      "id": "prac-business-structures",
+      "area": "prac",
+      "animated": false,
+      "title": "Business structures; contractor vs employee",
+      "idea": "Sole proprietor, partnership, LLC, corporation compared on liability and taxes, plus the IRS behavioural, financial and relationship factors that decide contractor vs employee (cite IRS)."
     }
   ],
   "reserved": []
