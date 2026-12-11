@@ -61,7 +61,7 @@ def main():
     study = (ROOT / "assets/js/study.js").read_text(encoding="utf-8")
     sync_cfg = (ROOT / "assets/js/sync-config.js").read_text(encoding="utf-8")
     sync_js = (ROOT / "assets/js/sync.js").read_text(encoding="utf-8")
-    addons = {n: (ROOT / f"assets/js/{n}.js").read_text(encoding="utf-8") for n in ("stars", "speech", "search", "views", "pwa")}
+    addons = {n: (ROOT / f"assets/js/{n}.js").read_text(encoding="utf-8") for n in ("stars", "reset", "speech", "search", "views", "pwa")}
 
     replacements = {
         '<link rel="stylesheet" href="assets/css/styles.css">': f"<style>\n{css}</style>",

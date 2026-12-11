@@ -447,7 +447,16 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 });
 
 // plan
-const plan = () => { const t = today(); $('plan').innerHTML = DATA.plan.phases.map(p => { const now = t >= pd(p.start) && t <= pd(p.end); return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
+// phases are written for the default exam date; stretch or squeeze them to fit the date the person set
+const phases = () => {
+  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam);
+  const span0 = (E0 - S0) / 864e5, span = (E - S0) / 864e5;
+  if (span < 28) return P.map(p => ({ ...p, s: pd(p.start), e: pd(p.end) })); // too close to rescale: show the plan as written
+  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(S0.getFullYear(), S0.getMonth(), S0.getDate() + Math.round(f * span)); };
+  return P.map((p, i) => { const s = at(pd(p.start)), last = i === P.length - 1, e = last ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
+    return { ...p, s, e, label: `${s.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} to ${last ? 'exam' : e.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` }; });
+};
+const plan = () => { const t = today(); $('plan').innerHTML = phases().map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
 
 pick(0); prog(); tview(); plan();
 

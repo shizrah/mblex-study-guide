@@ -199,6 +199,9 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .sync .row{margin-top:8px}
 .sync .btn:disabled{opacity:.6;cursor:default}
 .sync-msg:empty{display:none}
+.reset .rs-confirm{margin-top:10px;padding:12px 14px;border:2px solid var(--bad);border-radius:10px}
+.reset .rs-confirm ul{margin:6px 0 10px;padding-left:20px}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#16181d)}
 /* Today: due flashcards (SM-2), readiness, weak-area practice; day-by-day plan (assets/js/study.js) */
 .td-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .td{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}

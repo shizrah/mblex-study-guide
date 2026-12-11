@@ -237,7 +237,7 @@ let searchHits = 0;
 // Device A connects (picks the MBLEX folder, file created), then another device edits the file,
 // and Sync now merges both ways: higher best score kept, the other device's new card and
 // cleared miss arrive, and the page reloads with the merged progress.
-let syncOk = false;
+let syncOk = false, resetOk = false;
 {
   const ctx = await browser.newContext();
   await ctx.addInitScript(() => { window.MBLEX_SYNC_CONFIG = { clientId: 'test.apps.googleusercontent.com', apiKey: 'k', projectNumber: '1' }; });
@@ -293,6 +293,18 @@ let syncOk = false;
     if (mt.guide.mt.a !== 30 || mt.guide.best.a !== 80) { problems.push('sync: conflict rules wrong (match time should keep lower, best keep higher)'); syncOk = false; }
     const sr = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { srs: { c: { x: { i: 30, e: 2.6, t: 1 } } } }, { srs: { c: { x: { i: 1, e: 1.9, t: 2 } } } }));
     if (sr.srs.c.x.i !== 1 || sr.srs.c.x.e !== 1.9) { problems.push('sync: a flashcard schedule should come whole from the latest review'); syncOk = false; }
+    // Reset progress (Progress view): clears local progress, keeps the exam date, and replaces the Drive copy instead of merging
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mblex-guide-v1')); s.exam = '2027-04-20'; localStorage.setItem('mblex-guide-v1', JSON.stringify(s)); });
+    await p.click('#reset [data-r="open"]');
+    if (!/Google Drive sync is on/.test(await p.textContent('#reset'))) problems.push('reset: confirm step does not mention Drive sync');
+    await Promise.all([p.waitForEvent('load', { timeout: 10000 }).catch(() => {}), p.click('#reset [data-r="yes"]')]);
+    await p.waitForSelector('#reset [data-r="open"]', { timeout: 10000 });
+    const lg = await p.evaluate(() => JSON.parse(localStorage.getItem('mblex-guide-v1') || '{}'));
+    const rg = JSON.parse(files.f1.body).data.guide || {};
+    if (Object.keys(lg.best || {}).length || Object.keys(lg.kc || {}).length || lg.exam !== '2027-04-20') problems.push(`reset: local progress not cleared or exam date lost ${JSON.stringify(lg)}`);
+    else if (Object.keys(rg.best || {}).length || Object.keys(rg.kc || {}).length) problems.push(`reset: Drive copy still holds old progress ${JSON.stringify(rg)}`);
+    else if (!/here and in Google Drive/.test(await p.textContent('#reset'))) problems.push('reset: no confirmation message after the reset');
+    else resetOk = true;
   }
   if (!auth) problems.push('sync: a Drive call went out without the access token');
   await ctx.close();
@@ -376,4 +388,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);

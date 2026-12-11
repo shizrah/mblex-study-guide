@@ -157,6 +157,11 @@ const sync = async ({ interactive }) => {
       Object.assign(M, { fileId: id, folder: f.name || '', base: mine, at: Date.now(), on: 1 }); saveM();
       lastSent = JSON.stringify(mine); msg = 'Progress saved to Google Drive.'; return;
     }
+    if (M.reset) { // this device was reset to zero: its copy replaces the Drive file instead of merging, so old progress can't come back
+      await upload(id, wrap(mine));
+      Object.assign(M, { fileId: id, base: mine, at: Date.now(), on: 1 }); delete M.reset; saveM();
+      lastSent = JSON.stringify(mine); msg = 'Progress reset here and in Google Drive.'; return;
+    }
     const theirs = await download(id);
     const merged = merge3(M.base, mine, theirs);
     if (!same(merged, theirs)) await upload(id, wrap(merged));
@@ -201,6 +206,7 @@ function render() {
       <div class="row"><button class="btn pri" data-s="sync"${busy ? ' disabled' : ''}>${busy ? 'Syncing…' : 'Sync now'}</button><button class="btn" data-s="off"${busy ? ' disabled' : ''}>Disconnect</button></div>`
     : `<p><strong>Use your progress on other devices</strong></p><p class="mut">Sign in with Google and choose your MBLEX folder once. The guide saves one small file there, ${FILE}, and can't see anything else in your Drive.</p>
       <div class="row"><button class="btn pri" data-s="sync"${busy ? ' disabled' : ''}>${busy ? 'Connecting…' : 'Connect Google Drive'}</button></div>`}
+    ${M.on && M.reset ? '<p class="mut">You reset your progress on this device. The next sync replaces the Drive copy with it.</p>' : ''}
     <p class="mut sync-msg" role="status" aria-live="polite">${esc(msg)}</p></div>`;
 }
 box.addEventListener('click', e => {
@@ -210,5 +216,14 @@ box.addEventListener('click', e => {
 });
 render();
 if (live()) { lastSent = JSON.stringify(M.base || {}); auto(); }
-window.MBLEX_SYNC = { merge3 }; // for tests
+// after a progress reset (assets/js/reset.js): the next sync overwrites the Drive file with this device's
+// zeroed copy. Pushes now when signed in; otherwise it waits for the next Sync now on this device.
+const afterReset = async () => {
+  if (!M.on) return 'off';
+  M.reset = 1; saveM();
+  if (!live()) return 'pending';
+  await sync({ interactive: false });
+  return M.reset ? 'pending' : 'pushed';
+};
+window.MBLEX_SYNC = { merge3, afterReset }; // merge3 for tests
 })();

@@ -43,8 +43,9 @@ let quiz = null, drag = null, card = null;
 
 const platesFor = s => PL.filter(p => p.sys === s);
 const onPlate = (p, id) => !!(p.markers && p.markers[id]);
+const inGrp = (x, g) => !g || x.group === g || x.division === g || x.type === g || (x.tags || []).includes(g);
 const match = x => {
-  if (grp && x.group !== grp && x.division !== grp && x.type !== grp && !(x.tags || []).includes(grp)) return false;
+  if (!inGrp(x, grp)) return false;
   if (!q) return true;
   const t = (x.name + ' ' + (x.aka || []).join(' ') + ' ' + (x.landmarks || []).join(' ') + ' ' + (sys.G[x.group]?.name || '')).toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w => t.includes(w));
@@ -145,16 +146,24 @@ const bar = () => {
   const sysBtns = SYS.map(s => `<button class="btn" data-sys="${s.id}" aria-pressed="${s === sys}"${s.items.length ? '' : ' disabled'}>${esc(s.label)}${s.items.length ? '' : ' (coming soon)'}</button>`).join('');
   const pBtns = platesFor(sys).map(p => `<button class="btn" data-plate="${p.id}" aria-pressed="${p === plate}">${esc(p.title)}</button>`).join('');
   const modes = [['explore', 'Explore'], ['name', 'Name it'], ['find', 'Find it'], ['drag', 'Drag labels'], ['cards', 'Flashcards']];
-  const gopts = [['', `All ${sys.label.toLowerCase()}`], ...(sys.filters || []).map(f => [f.id, f.name]), ...sys.groups.map(g => [g.id, g.name])];
+  // each option says how many of its structures this view can show; in quiz modes an option with none here is disabled
+  const quizzing = mode !== 'explore';
+  const opt = ([v, l]) => {
+    const all = sys.items.filter(x => inGrp(x, v)), here = all.filter(x => onPlate(plate, x.id)).length;
+    const n = here === all.length ? `${all.length}` : `${here} of ${all.length} on this view`;
+    return `<option value="${v}"${v === grp ? ' selected' : ''}${quizzing && !here && v !== grp ? ' disabled' : ''}>${esc(l)} (${n})</option>`;
+  };
+  const og = (label, xs) => xs.length ? `<optgroup label="${esc(label)}">${xs.map(opt).join('')}</optgroup>` : '';
   return `<div class="at-bar"><div class="tabs" aria-label="System">${sysBtns}</div><div class="tabs" aria-label="View">${pBtns}</div>
   <div class="tabs" aria-label="Mode">${modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join('')}</div>
   <div class="at-filt"><label><span class="mut">Search</span><input type="search" id="at-q" value="${esc(q)}" placeholder="e.g. scapula, tarsal, landmark"></label>
-  <label><span class="mut">Filter</span><select id="at-g">${gopts.map(([v, l]) => `<option value="${v}"${v === grp ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label></div></div>`;
+  <label><span class="mut">Filter</span><select id="at-g">${opt(['', `All ${sys.label.toLowerCase()}`])}${og('Collections', (sys.filters || []).map(f => [f.id, f.name]))}${og('Groups', sys.groups.map(g => [g.id, g.name]))}</select></label></div></div>`;
 };
 
+const heads = xs => { const b = xs.reduce((n, x) => n + (x.count || 1), 0); return b > xs.length ? `${xs.length} ${xs.length === 1 ? 'entry' : 'entries'}, ${b} bones` : `${xs.length}`; };
 const list = items => {
   const by = {}; sys.groups.forEach(g => { by[g.id] = []; }); items.forEach(x => { (by[x.group] = by[x.group] || []).push(x); });
-  return Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `<details open><summary>${esc(sys.G[g]?.name || g)} <span class="mut">(${xs.length})</span></summary><ul>${xs.map(x => `<li><button class="at-li${sel === x.id ? ' on' : ''}${S.known[x.id] ? ' kn' : ''}${onPlate(plate, x.id) ? '' : ' off'}" data-pick="${x.id}">${esc(x.name)}${x.count > 1 ? ` <span class="mut">×${x.count}</span>` : ''}</button></li>`).join('')}</ul></details>`).join('');
+  return Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `<details open><summary>${esc(sys.G[g]?.name || g)} <span class="mut">(${heads(xs)})</span></summary><ul>${xs.map(x => `<li><button class="at-li${sel === x.id ? ' on' : ''}${S.known[x.id] ? ' kn' : ''}${onPlate(plate, x.id) ? '' : ' off'}" data-pick="${x.id}">${esc(x.name)}${x.count > 1 ? ` <span class="mut">×${x.count}</span>` : ''}</button></li>`).join('')}</ul></details>`).join('');
 };
 
 // quizzes
@@ -165,12 +174,13 @@ const optsFor = x => {
   const d = sh(same).slice(0, 3); if (d.length < 3) d.push(...sh(rest).slice(0, 3 - d.length));
   return sh([x, ...d]);
 };
-const finishQuiz = () => { const k = `${sys.id}:${quiz.kind}`, p = Math.round(quiz.right / quiz.items.length * 100); S.best[k] = Math.max(S.best[k] || 0, p); save(); };
+// a best score counts only for a whole view (no filter or search), so a 1-question filtered quiz can't post 100% for the system
+const finishQuiz = () => { if (grp || q) return; const k = `${sys.id}:${quiz.kind}`, p = Math.round(quiz.right / quiz.items.length * 100); S.best[k] = Math.max(S.best[k] || 0, p); save(); };
 const record = (id, ok) => { if (ok) delete S.miss[id]; else S.miss[id] = 1; save(); };
 
 const quizView = () => {
   if (!quiz.items.length) return `<p class="mut">Nothing matches on this view. Clear the search or filter, or pick another view.</p>`;
-  if (quiz.i >= quiz.items.length) return `<p class="q">You scored ${quiz.right} of ${quiz.items.length} (${Math.round(quiz.right / quiz.items.length * 100)}%).</p><div class="row"><button class="btn pri" data-a="again">Try again</button></div>`;
+  if (quiz.i >= quiz.items.length) return `<p class="q">You scored ${quiz.right} of ${quiz.items.length} (${Math.round(quiz.right / quiz.items.length * 100)}%).</p>${grp || q ? '<p class="mut">Quizzes with a filter or search don\'t change your best score on Progress.</p>' : ''}<div class="row"><button class="btn pri" data-a="again">Try again</button></div>`;
   const x = quiz.items[quiz.i];
   const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : `Tap the ${plate.regions ? noun(sys) : 'marker'} for this structure`} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
   if (quiz.kind === 'name') {
