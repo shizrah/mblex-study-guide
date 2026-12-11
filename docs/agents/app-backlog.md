@@ -5,7 +5,7 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [x] Zoom and pan for diagrams (pinch, scroll wheel, buttons, keyboard), so detailed realistic art is readable on phones.
 - [x] Tap-a-structure quiz: "Tap the supraspinatus" on a realistic diagram, with hit areas that follow the structure's outline and the right answer outlined afterwards.
 - [x] Interactive body map: a realistic front and back figure (from the illustrator's realistic diagrams) where tapping a region shows its muscles, endangerment sites and related flashcards.
-- [ ] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
+- [x] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
 - [x] Drag-and-drop label quiz: drag each label name onto its marker on a diagram; keyboard alternative (select label, then select marker).
 - [ ] Spaced repetition for flashcards (Leitner boxes 1 to 5, due dates in localStorage, a "Due today" count per area).
 - [ ] Matching game: pair 6 terms with 6 definitions from an area's flashcards against a timer.
@@ -20,3 +20,4 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Zoom follow-ups: a full-screen view for diagrams and atlas plates on phones, and a "zoom to marker" button in atlas quizzes so the asked structure is framed automatically.
 - [ ] Find-it follow-up: have `validate.py` check that each `reg` `data-for` names a label in the same diagram (outlines themselves are queued for the illustrator as `outline` tasks).
 - [ ] Body map follow-ups: deep-layer muscles that have no marker on the two muscle plates (for example the foot and back-of-hand regions show none yet; needs atlas markers), a "quiz me on this region" button that starts the atlas Name-it quiz filtered to the region's muscles, and region outlines traced along the figure's real edges (`<path class="reg">`-style) instead of the current polygons.
+- [ ] Motion follow-up: when someone turns Reduce motion off while their system asks for reduced motion, the looping diagram art still stays still, because each SVG gates its own animation on the system setting. Switching the SVGs to a class hook (for example animating only under `svg:not(.rm-sys)`) would let the in-app choice win; needs the illustrator to change the SVG styles.

@@ -134,7 +134,7 @@ input.addEventListener('focus', () => { ensure(); }, { once: true });
 input.addEventListener('keydown', e => { if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; q = ''; view(); } });
 document.addEventListener('keydown', e => {
   if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea, [contenteditable]')) return;
-  e.preventDefault(); input.focus(); input.select(); input.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  e.preventDefault(); input.focus(); input.select(); input.scrollIntoView({ block: 'center', behavior: (window.MBLEX_APP?.calm ? window.MBLEX_APP.calm() : matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
 });
 box.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
