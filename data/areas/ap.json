@@ -266,7 +266,8 @@
         }
       ],
       "status": "draft",
-      "author": "claude"
+      "author": "claude",
+      "diagram": "ap-organs"
     }
   ],
   "facts": [
@@ -1937,6 +1938,50 @@
       "sources": [
         {
           "id": "openstax-ap2e-13-2"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q036",
+      "stem": "Which organ is marked in the right upper abdomen?",
+      "diagram": "ap-organs",
+      "highlight": "Liver",
+      "options": [
+        "Liver",
+        "Stomach",
+        "Spleen",
+        "Pancreas"
+      ],
+      "answer": 0,
+      "explanation": "The liver lies under the diaphragm and fills most of the right upper quadrant; the stomach and spleen are on the left.",
+      "sources": [
+        {
+          "id": "statpearls-liver",
+          "note": "liver occupies most of the right upper quadrant"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ap-q037",
+      "stem": "The marked paired organs lie against the back wall of the abdomen, behind the intestines. What are they?",
+      "diagram": "ap-organs",
+      "highlight": "Kidneys",
+      "options": [
+        "Kidneys",
+        "Adrenal glands",
+        "Spleen and pancreas",
+        "Lungs"
+      ],
+      "answer": 0,
+      "explanation": "The kidneys are retroperitoneal, between about the T12 and L3 vertebrae; the adrenal glands sit on top of them.",
+      "sources": [
+        {
+          "id": "statpearls-kidneys",
+          "note": "retroperitoneal, T12 to L3"
         }
       ],
       "status": "draft",

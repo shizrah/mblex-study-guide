@@ -114,22 +114,5 @@
       "idea": "A thumb presses and releases; the pit depth and rebound time change across grades 1 to 4, from a cited source."
     }
   ],
-  "reserved": {
-    "ids": [
-      "ap-lymph-flow",
-      "ap-directional",
-      "ap-organs",
-      "ap-skin-layers",
-      "kin-planes-motion",
-      "kin-movements",
-      "kin-contraction-types",
-      "asmt-gait",
-      "asmt-rom",
-      "ben-lymph-flow",
-      "ben-ans-balance",
-      "ben-strokes",
-      "eth-boundaries"
-    ],
-    "by": "thread 'Upgrade images and animations in all areas' (2026-12-11): 3D-rendered realism upgrades; remove ids here once their PR merges"
-  }
+  "reserved": []
 }
