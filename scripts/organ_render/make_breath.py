@@ -1,0 +1,20 @@
+from compose import *; from paths import smooth
+exec(open('breath2.py').read().split("info=json.load")[0])
+D=Diagram('ap-breathing',960,720,'Diaphragm and breathing'); D.views=[]
+P0=D.place(['br-f0'],245,14,470,'breathing-exhale',bg=(255,255,255,255))
+P1=D.place(['br-f1'],245,14,470,'breathing-mid',bg=(255,255,255,255),frame_class='bf1')
+P2=D.place(['br-f2'],245,14,470,'breathing-inhale',bg=(255,255,255,255),frame_class='bf2')
+D.label(P0,'Trachea',['Trachea'],0,'L',sub='airway to the lungs')
+D.label(P0,'Lungs',LUNGS,0,'L',sub='fill as the chest gets bigger',ay=0.4)
+D.label(P0,'External intercostals',EI,0,'L',sub='lift the ribs up and out')
+D.label(P0,'Ribs',[n for n in RIBS if n.endswith('.l')],0,'R',sub='rise on inhalation',ay=0.5)
+D.label(P0,'Diaphragm',['Diaphragm'],0,'R',sub='main muscle of breathing',ay=0.3)
+D.layout(225,735,60,560,gap=44)
+D.css.append('.bf1,.bf2{opacity:0}.ar{fill:none;stroke:#d9772b;stroke-width:3.5;stroke-linecap:round}.arh{fill:#d9772b}@media (prefers-reduced-motion:no-preference){.bf1{animation:bf1 7s ease-in-out infinite}.bf2{animation:bf2 7s ease-in-out infinite}.ard{animation:ard 7s ease-in-out infinite}@keyframes bf1{0%,100%{opacity:0}22%,78%{opacity:1}}@keyframes bf2{0%,25%,75%,100%{opacity:0}45%,55%{opacity:1}}@keyframes ard{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}}')
+# arrows: diaphragm down (center), ribs out
+D.extra.append('<g class="ard"><path class="ar" d="M480,470 L480,512"/><path class="arh" d="M471,508 L480,524 L489,508 Z"/></g>')
+D.extra.append('<path class="ar" d="M268,330 L240,318"/><path class="arh" d="M244,310 L228,314 L240,326 Z"/><path class="ar" d="M692,330 L720,318"/><path class="arh" d="M716,310 L732,314 L720,326 Z"/>')
+D.caps.append((480,646,'Inhale: the diaphragm contracts and flattens (moves down) and the external intercostals lift the ribs up and out.','cap','middle'))
+D.caps.append((480,666,'The chest gets bigger, pressure inside falls, and air flows in. Exhale: the muscles relax and the lungs recoil (passive at rest).','cap','middle'))
+D.caps.append((480,690,'Front view with the front of the rib cage removed. The animation loops one slow breath.','cap','middle'))
+D.write(); print('ok')

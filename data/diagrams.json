@@ -25,8 +25,8 @@
    "area": "kin",
    "title": "Body planes and the movements in each",
    "file": "diagrams/kin-planes.svg",
-   "alt": "A standing figure in anatomical position cut by three translucent planes: a vertical sagittal plane through the midline, a vertical frontal plane from side to side, and a horizontal transverse plane at the waist.",
-   "credit": "Figure: OpenStax College, Anatomy & Physiology (2013 CNX edition), Planes of the Body, unlabelled version via Wikimedia Commons, CC BY 4.0; labels added",
+   "alt": "A 3D-rendered muscle figure (no skin) standing in anatomical position, seen from the front and slightly to one side, cut by three see-through planes: a blue vertical sagittal plane through the midline dividing left from right, a green vertical frontal (coronal) plane dividing front from back, and an orange horizontal transverse plane at the waist dividing upper from lower.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: whole-body muscles and bones rendered from the front and to one side, with three see-through planes added, rendered as a 2D view with our own labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "openstax-ap2e-1-6",
@@ -37,8 +37,8 @@
      "note": "planes of movement"
     },
     {
-     "id": "commons-planes-of-body-unlabeled",
-     "note": "figure (CC BY 4.0)"
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -164,12 +164,16 @@
    "area": "asmt",
    "title": "Plumb line landmarks, side view",
    "file": "diagrams/asmt-plumb.svg",
-   "alt": "Side view of a standing figure facing right with a dashed plumb line through the earlobe, shoulder joint, greater trochanter, just in front of the knee joint and just in front of the lateral malleolus.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "A 3D-rendered right side view of a standing person, skin shown see-through over the skeleton, with a dashed vertical plumb line ending in a plumb bob. In ideal posture the line passes through the earlobe, the shoulder joint and the greater trochanter, and slightly in front of the knee joint and the lateral malleolus.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: skeleton with see-through skin, posed upright so the landmarks line up (small rotations at the ankle and hip and the head shifted back), external genital region removed, rendered as a right side 2D view with our own plumb line and labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "peterson-1997-jospt",
      "note": "lateral-view plumb line"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -179,8 +183,8 @@
    "area": "asmt",
    "title": "Spinal curves: normal, hyperkyphosis, hyperlordosis, scoliosis",
    "file": "diagrams/asmt-spine-curves.svg",
-   "alt": "Four spines: a normal S-shaped side view, an exaggerated thoracic curve, an exaggerated lumbar curve, and a back view with a sideways curve.",
-   "credit": "Normal panel: Gray's Anatomy (1918) fig. 111 by Henry Vandyke Carter, public domain, mirrored with labels removed. Other panels: original drawings for this project (MIT)",
+   "alt": "Four 3D-rendered vertebral columns with blue intervertebral discs. Side views facing right: normal curves (a gentle S-shape), hyperkyphosis (a rounded upper back) and hyperlordosis (a deeper low-back curve). Back view: scoliosis, a sideways S-shaped curve.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: vertebral column, sacrum, coccyx and discs; three copies bent vertebra by vertebra to show hyperkyphosis, hyperlordosis and scoliosis; rendered as 2D views with our own labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-vertebral-column",
@@ -191,8 +195,8 @@
      "note": "sagittal vs coronal (frontal) plane"
     },
     {
-     "id": "commons-gray-111",
-     "note": "normal curves plate (public domain)"
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -489,6 +493,10 @@
     {
      "id": "statpearls-great-vessels",
      "note": "vena cavae, pulmonary vessels, aorta"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -584,6 +592,10 @@
     {
      "id": "statpearls-diaphragm",
      "note": "diaphragm"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -612,12 +624,16 @@
    "area": "kin",
    "title": "Rotator cuff (SITS) muscles",
    "file": "diagrams/kin-rotator-cuff.svg",
-   "alt": "Shaded right scapula and humerus. Back view: supraspinatus above the spine of the scapula, infraspinatus below it and teres minor along the lateral border, running to the greater tubercle. Front view: subscapularis filling the front of the scapula to the lesser tubercle.",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "3D-rendered right shoulder bones (scapula, clavicle and the top of the humerus) with the four rotator cuff muscles. Back view: supraspinatus above the spine of the scapula, infraspinatus below it and teres minor along the outer border. Front view: subscapularis covering the front surface of the scapula.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: right scapula, clavicle and humerus with the supraspinatus, infraspinatus, teres minor and subscapularis muscles, rendered as back and front 2D views, cropped, with our own labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-rotator-cuff",
      "note": "attachments and actions"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -627,12 +643,16 @@
    "area": "kin",
    "title": "Synovial joint types in motion",
    "file": "diagrams/kin-joint-types.svg",
-   "alt": "Six pairs of shaded bone ends showing each synovial joint type and its motion: ball-and-socket, hinge, pivot, saddle, condyloid and plane (gliding).",
-   "credit": "Original shaded animated drawing for this project (MIT)",
+   "alt": "Six 3D-rendered examples of synovial joints on cards. The moving bone is tinted gold and, unless motion is reduced, loops through its movement: ball-and-socket (head of the femur in the hip socket, swinging out to the side), hinge (elbow bending), pivot (the atlas turning on the dens of the axis, seen from above), saddle (base of the thumb), condyloid (wrist bending forward and back) and plane (gliding between carpal bones).",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: selected bones of the hip, elbow, upper neck, thumb, wrist and carpus, the moving bone tinted and posed in two or three positions, rendered as 2D views with our own labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-joints",
      "note": "synovial joint types and examples"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
