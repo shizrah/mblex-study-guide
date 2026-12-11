@@ -72,7 +72,7 @@
       "match": "^agent/reviewer/",
       "title": "^review: ",
       "color": "#7048e8",
-      "does": "Reviews up to 40 draft items against the checklist and fixes or promotes them.",
+      "does": "Reviews up to 60 draft items and option rationales against the checklist and fixes or promotes them.",
       "schedule": {
         "hourUTC": 4,
         "minuteUTC": 17

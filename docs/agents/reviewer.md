@@ -15,16 +15,17 @@ The owner remains the final reviewer; `reviewed` means "passed the checklist", n
 ## One run
 
 1. Sync with `main`; validate must print `OK`. Check open PRs and collect busy areas.
-2. **Flags first.** Open issues labelled `content-flag` come from the "Flag this item" link in the app (title `Flag: <item id>`). For each one, re-check that item against its sources and the checklist below: fix it (same rules as step 4), or reply on the issue with why it stands. Set a flagged item back to `draft` until it passes again. Close the issue in the PR that fixes it (`Fixes #n`), or close it with the reply. Flagged items count toward the 40-item limit.
-3. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 40 items. **If it returns nothing and there were no flags, report "nothing to review" and stop at once.**
+2. **Flags first.** Open issues labelled `content-flag` come from the "Flag this item" link in the app (title `Flag: <item id>`). For each one, re-check that item against its sources and the checklist below: fix it (same rules as step 4), or reply on the issue with why it stands. Set a flagged item back to `draft` until it passes again. Close the issue in the PR that fixes it (`Fixes #n`), or close it with the reply. Flagged items count toward the 60-item limit.
+3. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 60 entries: draft items (`kind` questions, flashcards, facts, topics) and option rationales (`kind: "rationale"`, one entry per question in `data/rationales/<area>.json`). **If it returns nothing and there were no flags, report "nothing to review" and stop at once.**
 4. For each item, open its cited source(s) and go through every relevant line of `docs/content-review-checklist.md`.
    - **Pass:** set `status: "reviewed"`, `reviewedBy` per the rules above, `reviewedOn` = today.
    - **Small fix** (wording, a weak distractor, an unclear explanation, a missing abbreviation expansion): fix it, then pass it. A fix that changes the keyed answer is not small.
    - **Wrong or unsupported:** leave `draft`, or set `needs-source` if the source doesn't support it, and record why. Never change a keyed answer without a source that says so; if you do change it, list it in the PR body under "Answer changes".
+   - **Rationale entries:** read the question, its keyed answer and its sources. For each wrong option, check the reason is true, matches the sources, says why *that* option is wrong (not just restates the right answer) and doesn't contradict the explanation. Fix small wording problems in place; rewrite a wrong reason. Never touch the option keys (validate fails if a key stops matching an option). When the whole entry passes, set `reviewedBy` (`claude` if `author` isn't claude; otherwise `perplexity`, after `perplexity_ask` confirms each reason against the source). Rationales have no `status` field.
 5. Write `research/reviews/<yyyy-mm-dd>-<area>.md`: a table of item id, result (passed / fixed / flagged), and a one-line reason, plus any Perplexity disagreements.
 6. Validate, build, smoke test, changelog fragment in `changes/`, PR titled `review: <area> <n> items`, merge per the shared policy.
 
 ## Limits
 
-- Up to 40 items per run, one area per run.
+- Up to 60 entries per run (items plus rationales), one area per run.
 - Don't add new items; flag gaps in the review note for the researcher instead.

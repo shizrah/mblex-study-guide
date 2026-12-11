@@ -1,8 +1,13 @@
 # Agent schedule, run budget, pause and resume
 
-## Sprint, Dec 10 to Dec 11, 2026 (ends 2:00 PM ET / 19:00 UTC)
+## Review and polish (from Dec 11, 2026, 2:00 PM ET)
 
-The owner approved a sprint to finish content: separate area threads brought ap, kin, path, ben and prac to target in parallel. The owner moved the end forward from Dec 20 to **Dec 11, 2026 at 2:00 PM Eastern (19:00 UTC)**. Until then those areas stay under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. At the sprint end a one-time task ("MBLEx resume agents after sprint") wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish: Pathology, Benefits, Practice, Kinesiology and A&P items, and the 946 option rationales in `data/rationales/`. The 6-runs-a-day cap doesn't cover the sprint threads.
+The content sprint (Dec 10 to 11) brought every area to target: 322 of 300 questions and 467 of 450 flashcards. It ended on Dec 11 at 2:00 PM Eastern (19:00 UTC), and `pauseAreas` in `focus.json` is now empty, so every agent works in all seven areas again. The team is now in review and polish:
+
+- **Reviewer:** up to 60 items a run. The queue mixes draft items with option rationales (`data/rationales/`, 322 questions' worth, none reviewed yet) and picks the area with the most weighted unreviewed work, so Pathology, Benefits, Practice, Kinesiology and A&P come up first.
+- **Researcher:** gaps first: `needs-source` items, then `replace-sources` (items citing OpenStax, on hold), then depth topics.
+- **Illustrator:** realism upgrades, then new diagrams for areas still short of the plan (path, ben and prac; four entries added to `visual-backlog.json` from `docs/expansion-plan.md`), then Find it hit-area outlines.
+- **Freshness:** flagged sources (`flag` in `data/sources.json`) and exam facts.
 
 ## Run budget
 
@@ -14,7 +19,7 @@ The owner capped the agents at **6 runs a day** in total (2026-12-10), because C
 |---|---|---|---|
 | Researcher | 00:08 daily | 2 to 3 topics | MBLEx researcher (daily) |
 | Writer | 02:14 daily | every waiting note, up to 60 items; exits at once if none | MBLEx writer (batched daily) |
-| Reviewer | 04:17 daily | up to 40 items; exits at once if none | MBLEx reviewer (daily) |
+| Reviewer | 04:17 daily | up to 60 items (drafts and option rationales); exits at once if none | MBLEx reviewer (daily) |
 | Illustrator | 06:23 daily | 2 diagrams | MBLEx illustrator (batched daily) |
 | Builder | 08:29 on even days | 1 feature; pauses itself when the backlog is empty | MBLEx builder (batched even days) |
 | Digest | 11:37 daily | one summary of the last 24 hours | MBLEx daily digest |
