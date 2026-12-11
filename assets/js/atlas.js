@@ -264,7 +264,8 @@ root.addEventListener('click', e => {
   if (a === 'cnext') { const x = card.items[card.i]; if (d.k === '1') { S.known[x.id] = 1; delete S.miss[x.id]; } else { delete S.known[x.id]; S.miss[x.id] = 1; } save(); card.i = (card.i + 1) % card.items.length; card.flip = false; render(); }
 });
 root.addEventListener('keydown', e => { const g = e.target.closest?.('g.mk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } });
-root.addEventListener('mouseover', e => { const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
+// hover shading for mouse and pen only: on touch the tap selects, and a hover left behind would mark the wrong bone
+root.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
 root.addEventListener('input', e => {
   if (e.target.id === 'at-q') { q = e.target.value; const pos = e.target.selectionStart; reset(); render(); const i = document.getElementById('at-q'); i.focus(); i.setSelectionRange(pos, pos); }
 });
