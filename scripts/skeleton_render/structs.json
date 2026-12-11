@@ -1,0 +1,1696 @@
+[
+{
+"el": "FMA52734",
+"name": "frontal bone",
+"bone": "bone-frontal",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA52788",
+"name": "right parietal bone",
+"bone": "bone-parietal",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA52789",
+"name": "left parietal bone",
+"bone": "bone-parietal",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA52735",
+"name": "occipital bone",
+"bone": "bone-occipital",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA52738",
+"name": "right temporal bone",
+"bone": "bone-temporal",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA52739",
+"name": "left temporal bone",
+"bone": "bone-temporal",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA52736",
+"name": "sphenoid bone",
+"bone": "bone-sphenoid",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA52740",
+"name": "ethmoid",
+"bone": "bone-ethmoid",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA53647",
+"name": "right nasal bone",
+"bone": "bone-nasal",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA53645",
+"name": "right lacrimal bone",
+"bone": "bone-lacrimal",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA52892",
+"name": "right zygomatic bone",
+"bone": "bone-zygomatic",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA53649",
+"name": "right maxilla",
+"bone": "bone-maxilla",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA53655",
+"name": "right palatine bone",
+"bone": "bone-palatine",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA54737",
+"name": "right inferior nasal concha",
+"bone": "bone-inferior-nasal-concha",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA53648",
+"name": "left nasal bone",
+"bone": "bone-nasal",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA53646",
+"name": "left lacrimal bone",
+"bone": "bone-lacrimal",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA52893",
+"name": "left zygomatic bone",
+"bone": "bone-zygomatic",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA53650",
+"name": "left maxilla",
+"bone": "bone-maxilla",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA53656",
+"name": "left palatine bone",
+"bone": "bone-palatine",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA54738",
+"name": "left inferior nasal concha",
+"bone": "bone-inferior-nasal-concha",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA9710",
+"name": "vomer",
+"bone": "bone-vomer",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA52748",
+"name": "mandible",
+"bone": "bone-mandible",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA52749",
+"name": "hyoid bone",
+"bone": "bone-hyoid",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12519",
+"name": "atlas",
+"bone": "bone-atlas",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12520",
+"name": "axis",
+"bone": "bone-axis",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12521",
+"name": "third cervical vertebra",
+"bone": "bone-c3-c6",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12522",
+"name": "fourth cervical vertebra",
+"bone": "bone-c3-c6",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12523",
+"name": "fifth cervical vertebra",
+"bone": "bone-c3-c6",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12524",
+"name": "sixth cervical vertebra",
+"bone": "bone-c3-c6",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA12525",
+"name": "seventh cervical vertebra",
+"bone": "bone-c7",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9165",
+"name": "first thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9187",
+"name": "second thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9209",
+"name": "third thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9248",
+"name": "fourth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9922",
+"name": "fifth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9945",
+"name": "sixth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9968",
+"name": "seventh thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA9991",
+"name": "eighth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA10014",
+"name": "ninth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA10037",
+"name": "tenth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA10059",
+"name": "eleventh thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA10081",
+"name": "twelfth thoracic vertebra",
+"bone": "bone-thoracic-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA13072",
+"name": "first lumbar vertebra",
+"bone": "bone-lumbar-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA13073",
+"name": "second lumbar vertebra",
+"bone": "bone-lumbar-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA13074",
+"name": "third lumbar vertebra",
+"bone": "bone-lumbar-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA13075",
+"name": "fourth lumbar vertebra",
+"bone": "bone-lumbar-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA13076",
+"name": "fifth lumbar vertebra",
+"bone": "bone-lumbar-vertebrae",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA16202",
+"name": "sacrum",
+"bone": "bone-sacrum",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA25058",
+"name": "intervertebral disk of axis",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13896",
+"name": "intervertebral disk of third cervical vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13897",
+"name": "intervertebral disk of fourth cervical vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13898",
+"name": "intervertebral disk of fifth cervical vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13899",
+"name": "intervertebral disk of sixth cervical vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13900",
+"name": "intervertebral disk of seventh cervical vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA10458",
+"name": "intervertebral disk of first thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13495",
+"name": "intervertebral disk of second thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13500",
+"name": "intervertebral disk of third thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13501",
+"name": "intervertebral disk of fourth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13502",
+"name": "intervertebral disk of fifth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13503",
+"name": "intervertebral disk of sixth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13504",
+"name": "intervertebral disk of seventh thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13505",
+"name": "intervertebral disk of eighth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13506",
+"name": "intervertebral disk of ninth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13507",
+"name": "intervertebral disk of tenth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13508",
+"name": "intervertebral disk of eleventh thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA13509",
+"name": "intervertebral disk of twelfth thoracic vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA16033",
+"name": "intervertebral disk of first lumbar vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA16034",
+"name": "intervertebral disk of second lumbar vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA16035",
+"name": "intervertebral disk of third lumbar vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA16036",
+"name": "intervertebral disk of fourth lumbar vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA16037",
+"name": "intervertebral disk of fifth lumbar vertebra",
+"bone": null,
+"kind": "disc",
+"side": null
+},
+{
+"el": "FMA7486",
+"name": "manubrium",
+"bone": "bone-sternum",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA7487",
+"name": "body of sternum",
+"bone": "bone-sternum",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA7488",
+"name": "xiphoid process",
+"bone": "bone-sternum",
+"kind": "bone",
+"side": null
+},
+{
+"el": "FMA7857",
+"name": "right first rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA7882",
+"name": "right second rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA7909",
+"name": "right third rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA7957",
+"name": "right fourth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8066",
+"name": "right fifth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8175",
+"name": "right sixth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8229",
+"name": "right seventh rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8283",
+"name": "right eighth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8364",
+"name": "right ninth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8445",
+"name": "right tenth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8531",
+"name": "right eleventh rib",
+"bone": "bone-floating-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA8533",
+"name": "right twelfth rib",
+"bone": "bone-floating-ribs",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA7987",
+"name": "left first rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8012",
+"name": "left second rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8039",
+"name": "left third rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8148",
+"name": "left fourth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8093",
+"name": "left fifth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8202",
+"name": "left sixth rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8256",
+"name": "left seventh rib",
+"bone": "bone-true-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8310",
+"name": "left eighth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8391",
+"name": "left ninth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8472",
+"name": "left tenth rib",
+"bone": "bone-false-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8532",
+"name": "left eleventh rib",
+"bone": "bone-floating-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA8534",
+"name": "left twelfth rib",
+"bone": "bone-floating-ribs",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA7875",
+"name": "right first costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA7886",
+"name": "right second costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA7913",
+"name": "right third costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA7976",
+"name": "right fourth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8070",
+"name": "right fifth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8194",
+"name": "right sixth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8248",
+"name": "right seventh costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "BP28",
+"name": "right costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8005",
+"name": "left first costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8031",
+"name": "left second costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8058",
+"name": "left third costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8167",
+"name": "left fourth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8112",
+"name": "left fifth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8221",
+"name": "left sixth costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA8275",
+"name": "left seventh costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "BP24",
+"name": "left costal cartilage",
+"bone": null,
+"kind": "cart",
+"side": null
+},
+{
+"el": "FMA13322",
+"name": "right clavicle",
+"bone": "bone-clavicle",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA13395",
+"name": "right scapula",
+"bone": "bone-scapula",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA23130",
+"name": "right humerus",
+"bone": "bone-humerus",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA23464",
+"name": "right radius",
+"bone": "bone-radius",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA23467",
+"name": "right ulna",
+"bone": "bone-ulna",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24435",
+"name": "right scaphoid",
+"bone": "bone-scaphoid",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24437",
+"name": "right lunate",
+"bone": "bone-lunate",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24439",
+"name": "right triquetral",
+"bone": "bone-triquetrum",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24441",
+"name": "right pisiform",
+"bone": "bone-pisiform",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24443",
+"name": "right trapezium",
+"bone": "bone-trapezium",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA23725",
+"name": "right trapezoid",
+"bone": "bone-trapezoid",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24446",
+"name": "right capitate",
+"bone": "bone-capitate",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24448",
+"name": "right hamate",
+"bone": "bone-hamate",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24464",
+"name": "right first metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24466",
+"name": "right second metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24468",
+"name": "right third metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24470",
+"name": "right fourth metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24472",
+"name": "right fifth metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24450",
+"name": "proximal phalanx of right thumb",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24451",
+"name": "proximal phalanx of right index finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24452",
+"name": "proximal phalanx of right middle finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24453",
+"name": "proximal phalanx of right ring finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24454",
+"name": "proximal phalanx of right little finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24455",
+"name": "middle phalanx of right index finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24456",
+"name": "middle phalanx of right middle finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24457",
+"name": "middle phalanx of right ring finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24458",
+"name": "middle phalanx of right little finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24459",
+"name": "distal phalanx of right thumb",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24460",
+"name": "distal phalanx of right index finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24461",
+"name": "distal phalanx of right middle finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24462",
+"name": "distal phalanx of right ring finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24463",
+"name": "distal phalanx of right little finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA13323",
+"name": "left clavicle",
+"bone": "bone-clavicle",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA13396",
+"name": "left scapula",
+"bone": "bone-scapula",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23131",
+"name": "left humerus",
+"bone": "bone-humerus",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23465",
+"name": "left radius",
+"bone": "bone-radius",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23468",
+"name": "left ulna",
+"bone": "bone-ulna",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24436",
+"name": "left scaphoid",
+"bone": "bone-scaphoid",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24438",
+"name": "left lunate",
+"bone": "bone-lunate",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24440",
+"name": "left triquetral",
+"bone": "bone-triquetrum",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24442",
+"name": "left pisiform",
+"bone": "bone-pisiform",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24444",
+"name": "left trapezium",
+"bone": "bone-trapezium",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24445",
+"name": "left trapezoid",
+"bone": "bone-trapezoid",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24447",
+"name": "left capitate",
+"bone": "bone-capitate",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24449",
+"name": "left hamate",
+"bone": "bone-hamate",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24465",
+"name": "left first metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24467",
+"name": "left second metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24469",
+"name": "left third metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24471",
+"name": "left fourth metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24473",
+"name": "left fifth metacarpal bone",
+"bone": "bone-metacarpals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA65470",
+"name": "proximal phalanx of left thumb",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA71915",
+"name": "proximal phalanx of left index finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA71908",
+"name": "proximal phalanx of left middle finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA71916",
+"name": "proximal phalanx of left ring finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA66791",
+"name": "proximal phalanx of left little finger",
+"bone": "bone-hand-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23938",
+"name": "middle phalanx of left index finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23940",
+"name": "middle phalanx of left middle finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23942",
+"name": "middle phalanx of left ring finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23944",
+"name": "middle phalanx of left little finger",
+"bone": "bone-hand-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23951",
+"name": "distal phalanx of left thumb",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23953",
+"name": "distal phalanx of left index finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23955",
+"name": "distal phalanx of left middle finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23957",
+"name": "distal phalanx of left ring finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA23959",
+"name": "distal phalanx of left little finger",
+"bone": "bone-hand-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA16586",
+"name": "right hip bone",
+"bone": "bone-hip-bone",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA16587",
+"name": "left hip bone",
+"bone": "bone-hip-bone",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24474",
+"name": "right femur",
+"bone": "bone-femur",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24486",
+"name": "right patella",
+"bone": "bone-patella",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24477",
+"name": "right tibia",
+"bone": "bone-tibia",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24480",
+"name": "right fibula",
+"bone": "bone-fibula",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24482",
+"name": "right talus",
+"bone": "bone-talus",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24497",
+"name": "right calcaneus",
+"bone": "bone-calcaneus",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24500",
+"name": "navicular bone of right foot",
+"bone": "bone-navicular",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24528",
+"name": "right cuboid bone",
+"bone": "bone-cuboid",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24521",
+"name": "right medial cuneiform bone",
+"bone": "bone-medial-cuneiform",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24523",
+"name": "right intermediate cuneiform bone",
+"bone": "bone-intermediate-cuneiform",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24525",
+"name": "right lateral cuneiform bone",
+"bone": "bone-lateral-cuneiform",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24507",
+"name": "right first metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24509",
+"name": "right second metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24511",
+"name": "right third metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24513",
+"name": "right fourth metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA24515",
+"name": "right fifth metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA43253",
+"name": "proximal phalanx of right big toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32634",
+"name": "proximal phalanx of right second toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32636",
+"name": "proximal phalanx of right third toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32638",
+"name": "proximal phalanx of right fourth toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32640",
+"name": "proximal phalanx of right little toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32642",
+"name": "middle phalanx of right second toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32644",
+"name": "middle phalanx of right third toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32646",
+"name": "middle phalanx of right fourth toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA230986",
+"name": "middle phalanx of right little toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32650",
+"name": "distal phalanx of right big toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32652",
+"name": "distal phalanx of right second toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32654",
+"name": "distal phalanx of right third toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32656",
+"name": "distal phalanx of right fourth toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA32658",
+"name": "distal phalanx of right little toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "right"
+},
+{
+"el": "FMA45097",
+"name": "sesamoid bone of right foot",
+"bone": null,
+"kind": "sesamoid",
+"side": null
+},
+{
+"el": "FMA24475",
+"name": "left femur",
+"bone": "bone-femur",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24487",
+"name": "left patella",
+"bone": "bone-patella",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24478",
+"name": "left tibia",
+"bone": "bone-tibia",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24481",
+"name": "left fibula",
+"bone": "bone-fibula",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24483",
+"name": "left talus",
+"bone": "bone-talus",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24498",
+"name": "left calcaneus",
+"bone": "bone-calcaneus",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24501",
+"name": "navicular bone of left foot",
+"bone": "bone-navicular",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24529",
+"name": "left cuboid bone",
+"bone": "bone-cuboid",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24522",
+"name": "left medial cuneiform bone",
+"bone": "bone-medial-cuneiform",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24524",
+"name": "left intermediate cuneiform bone",
+"bone": "bone-intermediate-cuneiform",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24526",
+"name": "left lateral cuneiform bone",
+"bone": "bone-lateral-cuneiform",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24508",
+"name": "left first metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24510",
+"name": "left second metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24512",
+"name": "left third metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24514",
+"name": "left fourth metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA24516",
+"name": "left fifth metatarsal bone",
+"bone": "bone-metatarsals",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA43254",
+"name": "proximal phalanx of left big toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32635",
+"name": "proximal phalanx of left second toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32637",
+"name": "proximal phalanx of left third toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32639",
+"name": "proximal phalanx of left fourth toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32641",
+"name": "proximal phalanx of left little toe",
+"bone": "bone-foot-proximal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32643",
+"name": "middle phalanx of left second toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32645",
+"name": "middle phalanx of left third toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32647",
+"name": "middle phalanx of left fourth toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA230988",
+"name": "middle phalanx of left little toe",
+"bone": "bone-foot-middle-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32651",
+"name": "distal phalanx of left big toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32653",
+"name": "distal phalanx of left second toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32655",
+"name": "distal phalanx of left third toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32657",
+"name": "distal phalanx of left fourth toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA32659",
+"name": "distal phalanx of left little toe",
+"bone": "bone-foot-distal-phalanges",
+"kind": "bone",
+"side": "left"
+},
+{
+"el": "FMA45098",
+"name": "sesamoid bone of left foot",
+"bone": null,
+"kind": "sesamoid",
+"side": null
+}
+]

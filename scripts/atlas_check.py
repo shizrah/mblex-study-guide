@@ -2,6 +2,7 @@
 
 Errors: broken structure, duplicate or badly formed ids, unknown groups or
 sources, missing images, marker ids that don't exist, markers off the plate,
+region outlines that aren't plain M/L/Z paths or lack a marker,
 and skeleton totals that don't add up (206 bones: 80 axial, 126 appendicular,
 and each group's own count).
 """
@@ -91,6 +92,13 @@ def check(root, data, source_ids, check_sources, err, warn):
             for pt in pts:
                 if not (isinstance(pt, list) and len(pt) == 2 and all(0 <= v <= 100 for v in pt)):
                     err(f"{where}: marker {mid} has a bad position {pt}")
+        for rid, d in (p.get("regions") or {}).items():
+            if rid not in ids:
+                err(f"{where}: region for unknown id '{rid}'")
+            if rid not in p.get("markers", {}):
+                err(f"{where}: region {rid} has no marker (the marker is its label anchor)")
+            if not isinstance(d, str) or not re.fullmatch(r"(M[0-9. LZ-]+Z)+", d):
+                err(f"{where}: region {rid} must be an SVG path of M, L and Z commands with plain numbers")
     unplaced = [i for i, x in ids.items() if i not in placed and x.get("status") != "retired"]
     if unplaced:
         warn(f"atlas: {len(unplaced)} structures have no marker on any plate (they still appear in lists): {', '.join(unplaced[:8])}{'…' if len(unplaced) > 8 else ''}")

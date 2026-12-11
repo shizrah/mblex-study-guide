@@ -75,19 +75,65 @@ const details = x => {
   <p class="mut at-src">${x.status === 'needs-source' ? 'Needs a source. ' : ''}Sources: ${src || 'none yet'}</p></div>`;
 };
 
-// figure: plate image with an SVG overlay of markers
+// figure: plate image with an SVG overlay. Plates with `regions` get bone-shaped hotspots (outlines traced
+// from the render, so they never overlap) plus a wide invisible edge so thin or small bones stay easy to tap;
+// markers become label anchors. Other plates use round markers.
+// greedy word wrap that keeps a bracketed part such as "(T1 to T12)" together
+const wrap = (t, n) => { const out = []; let line = ''; (t.match(/\([^)]*\)|[^\s(]+/g) || [t]).forEach(w => { if (line && (line + ' ' + w).length > n) { out.push(line); line = w; } else line = line ? line + ' ' + w : w; }); if (line) out.push(line); return out; };
+// labels in side gutters with leader lines; returns { svg, G } where G is the gutter width
+const gutter = (p, ids, fs) => {
+  const W = p.width, H = p.height, gap = fs * 0.35, lh = fs * 1.12;
+  const L = [], R = [];
+  // a bone drawn on both sides can be labelled from either gutter: those balance the two columns
+  const all = ids.map(id => {
+    const pts = p.markers[id].map(([x, y]) => [x / 100 * W, y / 100 * H]);
+    const l = pts.filter(q => q[0] < W / 2), r = pts.filter(q => q[0] >= W / 2);
+    return { id, l: l[0], r: r[r.length - 1], lines: wrap(p.sys.I[id].name, 18) };
+  });
+  const put = (c, left) => { const pt = (left ? c.l : c.r) || c.l || c.r; (left ? L : R).push({ id: c.id, lines: c.lines, ax: pt[0], ay: pt[1], h: c.lines.length * lh }); };
+  const solo = all.filter(c => !(c.l && c.r)).sort((a, b) => (a.l || a.r)[0] - (b.l || b.r)[0]);
+  solo.forEach((c, i) => put(c, i < solo.length / 2));
+  all.filter(c => c.l && c.r).sort((a, b) => a.l[1] - b.l[1]).forEach(c => put(c, L.length <= R.length));
+  const lay = col => {
+    col.sort((a, b) => a.ay - b.ay);
+    let y = 0; col.forEach(c => { c.y = Math.max(c.ay - c.h / 2, y); y = c.y + c.h + gap; });
+    let lim = H; for (let i = col.length - 1; i >= 0; i--) { const c = col[i]; c.y = Math.min(c.y, lim - c.h); lim = c.y - gap; }
+    if (col.length && col[0].y < 0) { let y2 = 0; col.forEach(c => { c.y = Math.max(c.y, y2); y2 = c.y + c.h + gap; }); }
+  };
+  lay(L); lay(R);
+  const longest = Math.max(1, ...[...L, ...R].map(c => Math.max(...c.lines.map(l => l.length))));
+  const G = Math.ceil(longest * fs * 0.55 + fs);
+  const one = (c, left) => {
+    const tx = left ? -fs * 0.5 : W + fs * 0.5, ly = c.y + c.h / 2, ex = left ? -fs * 0.2 : W + fs * 0.2;
+    return `<g class="lb" data-id="${c.id}"><polyline points="${ex},${ly} ${left ? 0 : W},${ly} ${c.ax},${c.ay}"/><circle cx="${c.ax}" cy="${c.ay}" r="${fs * 0.22}"/><text x="${tx}" y="${c.y + fs * 0.88}" font-size="${fs}" text-anchor="${left ? 'end' : 'start'}">${c.lines.map((l, i) => `<tspan x="${tx}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join('')}</text></g>`;
+  };
+  return { svg: L.map(c => one(c, true)).join('') + R.map(c => one(c, false)).join(''), G };
+};
 const fig = (p, opts = {}) => {
   const W = p.width, H = p.height, r = Math.max(W, H) * 0.0085;
   const ids = Object.keys(p.markers).filter(id => p.sys.I[id]);
   const vis = new Set((opts.only || ids));
+  const cls = id => ['mk', vis.has(id) ? '' : 'dim', sel === id || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
+  const lbl = id => opts.hideNames ? 'Bone outline' : esc(p.sys.I[id].name);
+  if (p.regions) {
+    const rids = ids.filter(id => p.regions[id]);
+    const hz = rids.map(id => `<g class="${cls(id)} hz" data-id="${id}" aria-hidden="true"><path d="${esc(p.regions[id])}"/></g>`).join('');
+    const rg = rids.map(id => `<g class="${cls(id)} rg" data-id="${id}" tabindex="${opts.noTab || !vis.has(id) ? -1 : 0}" role="button" aria-label="${lbl(id)}"><path d="${esc(p.regions[id])}"/>${opts.hideNames ? '' : `<title>${esc(p.sys.I[id].name)}</title>`}</g>`).join('');
+    const pr = Math.max(W, H) * 0.0036;
+    const pins = rids.filter(id => vis.has(id)).map(id => p.markers[id].map(([mx, my]) => `<circle class="pin${sel === id || opts.hl === id ? ' on' : ''}" data-id="${id}" cx="${mx / 100 * W}" cy="${my / 100 * H}" r="${pr}"/>`).join('')).join('');
+    const show = rids.filter(id => (opts.labels && vis.has(id)) || opts.done?.[id]);
+    const fs = Math.max(H * 0.019, W * 0.036);
+    const g = show.length ? gutter(p, show, fs) : { svg: '', G: 0 };
+    const vb = g.G ? `${-g.G} 0 ${W + 2 * g.G} ${H}` : `0 0 ${W} ${H}`;
+    return `<figure class="at-fig rgn${opts.pins === false ? ' nopin' : ''}"><svg viewBox="${vb}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/><g class="hzs">${hz}</g><g class="rgs">${rg}</g><g class="pins" aria-hidden="true">${pins}</g><g class="lbs" aria-hidden="true">${g.svg}</g></svg><figcaption>${esc(p.credit)}</figcaption></figure>`;
+  }
   const marks = ids.map(id => {
     const x = p.sys.I[id];
     return p.markers[id].map(([mx, my], k) => {
       const cx = mx / 100 * W, cy = my / 100 * H;
-      const cls = ['mk', vis.has(id) ? '' : 'dim', sel === id || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
       const showLbl = (opts.labels && vis.has(id)) || opts.done?.[id];
       const lx = mx < 50 ? cx - r * 1.8 : cx + r * 1.8;
-      return `<g class="${cls}" data-id="${id}" tabindex="${k === 0 && !opts.noTab ? 0 : -1}" role="button" aria-label="${opts.hideNames ? 'Marker' : esc(x.name)}"><circle class="hit" cx="${cx}" cy="${cy}" r="${r * 2.2}"/><circle class="dot" cx="${cx}" cy="${cy}" r="${r}"/>${showLbl ? `<text x="${lx}" y="${cy + r * 0.6}" font-size="${r * 2}" text-anchor="${mx < 50 ? 'end' : 'start'}">${esc(x.name)}</text>` : ''}${opts.hideNames ? '' : `<title>${esc(x.name)}</title>`}</g>`;
+      return `<g class="${cls(id)}" data-id="${id}" tabindex="${k === 0 && !opts.noTab ? 0 : -1}" role="button" aria-label="${opts.hideNames ? 'Marker' : esc(x.name)}"><circle class="hit" cx="${cx}" cy="${cy}" r="${r * 2.2}"/><circle class="dot" cx="${cx}" cy="${cy}" r="${r}"/>${showLbl ? `<text x="${lx}" y="${cy + r * 0.6}" font-size="${r * 2}" text-anchor="${mx < 50 ? 'end' : 'start'}">${esc(x.name)}</text>` : ''}${opts.hideNames ? '' : `<title>${esc(x.name)}</title>`}</g>`;
     }).join('');
   }).join('');
   return `<figure class="at-fig"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/>${marks}</svg><figcaption>${esc(p.credit)}</figcaption></figure>`;
@@ -124,7 +170,7 @@ const quizView = () => {
   if (!quiz.items.length) return `<p class="mut">Nothing matches on this view. Clear the search or filter, or pick another view.</p>`;
   if (quiz.i >= quiz.items.length) return `<p class="q">You scored ${quiz.right} of ${quiz.items.length} (${Math.round(quiz.right / quiz.items.length * 100)}%).</p><div class="row"><button class="btn pri" data-a="again">Try again</button></div>`;
   const x = quiz.items[quiz.i];
-  const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : 'Tap the marker for this structure'} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
+  const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : `Tap the ${plate.regions ? 'bone' : 'marker'} for this structure`} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
   if (quiz.kind === 'name') {
     quiz.opts = quiz.opts || optsFor(x);
     return head + `<div class="opts">${quiz.opts.map((o, j) => `<button class="opt${quiz.ans < 0 ? '' : o.id === x.id ? ' right' : j === quiz.ans ? ' wrong' : ''}" data-o="${j}"${quiz.ans < 0 ? '' : ' disabled'}>${esc(o.name)}</button>`).join('')}</div>${quiz.ans < 0 ? '' : after(x)}`;
@@ -138,7 +184,7 @@ const dragView = () => {
   if (!drag.items.length) return `<p class="mut">Nothing matches on this view.</p>`;
   const left = drag.items.filter(x => !drag.done[x.id]);
   if (!left.length) return `<p class="q">All ${drag.items.length} placed with ${drag.tries} wrong ${drag.tries === 1 ? 'try' : 'tries'}.</p><div class="row"><button class="btn pri" data-a="again">New set</button></div>`;
-  return `<p class="mut">Drag each name onto its marker. No mouse? Select a name, then select a marker.</p><div class="at-tray">${left.map(x => `<button class="chip${drag.pick === x.id ? ' on' : ''}" draggable="true" data-chip="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+  return `<p class="mut">Drag each name onto its ${plate.regions ? 'bone' : 'marker'}. No mouse? Select a name, then select the ${plate.regions ? 'bone' : 'marker'}.</p><div class="at-tray">${left.map(x => `<button class="chip${drag.pick === x.id ? ' on' : ''}" draggable="true" data-chip="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
 };
 
 const newCards = () => ({ items: sh(pool()), i: 0, flip: false });
@@ -157,7 +203,7 @@ const progress = () => SYS.filter(s => s.items.length).map(s => {
 const render = () => {
   const items = pool();
   let side = '', hl = null, opts = { labels, only: items.map(x => x.id) };
-  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap a marker to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
+  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? 'a bone' : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
   if (mode === 'name' || mode === 'find') {
     const x = quiz.items[quiz.i];
     opts = { only: items.map(y => y.id), hideNames: true, noTab: mode === 'name' };
@@ -218,7 +264,8 @@ root.addEventListener('click', e => {
   if (a === 'cnext') { const x = card.items[card.i]; if (d.k === '1') { S.known[x.id] = 1; delete S.miss[x.id]; } else { delete S.known[x.id]; S.miss[x.id] = 1; } save(); card.i = (card.i + 1) % card.items.length; card.flip = false; render(); }
 });
 root.addEventListener('keydown', e => { const g = e.target.closest?.('g.mk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.id); } });
-root.addEventListener('mouseover', e => { const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
+// hover shading for mouse and pen only: on touch the tap selects, and a hover left behind would mark the wrong bone
+root.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
 root.addEventListener('input', e => {
   if (e.target.id === 'at-q') { q = e.target.value; const pos = e.target.selectionStart; reset(); render(); const i = document.getElementById('at-q'); i.focus(); i.setSelectionRange(pos, pos); }
 });
