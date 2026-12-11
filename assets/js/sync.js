@@ -66,8 +66,10 @@ const loadScript = src => new Promise((ok, no) => {
   s.onload = () => ok(); s.onerror = () => no(new Error(`could not load ${src}`));
   document.head.appendChild(s);
 });
-const gis = loadScript('https://accounts.google.com/gsi/client');
-gis.catch(() => {}); // reported when the button is pressed, not as an unhandled rejection
+// Google's sign-in script is ~100 KB: fetch it after the page has loaded (at once if sync is already on),
+// still before anyone can press Sync, so the sign-in popup opens from the click and isn't blocked.
+let gisP = null;
+const gis = () => { if (!gisP) { gisP = loadScript('https://accounts.google.com/gsi/client'); gisP.catch(() => {}); } return gisP; }; // errors are reported when the button is pressed
 
 let token = null, tokenExp = 0, client = null, busy = false, msg = '', timer = null, lastSent = '';
 const live = () => token && Date.now() < tokenExp - 60e3;
@@ -212,9 +214,12 @@ function render() {
 box.addEventListener('click', e => {
   const b = e.target.closest('[data-s]'); if (!b) return;
   if (b.dataset.s === 'off') return disconnect();
-  msg = ''; gis.then(() => sync({ interactive: true }).then(() => { if (M.on) auto(); }), err => { msg = `Sync failed: ${err.message}`; render(); });
+  msg = ''; gis().then(() => sync({ interactive: true }).then(() => { if (M.on) auto(); }), err => { msg = `Sync failed: ${err.message}`; render(); });
 });
 render();
+if (M.on) gis();
+else if (document.readyState === 'complete') setTimeout(gis, 1500);
+else addEventListener('load', () => setTimeout(gis, 1500), { once: true });
 if (live()) { lastSent = JSON.stringify(M.base || {}); auto(); }
 // after a progress reset (assets/js/reset.js): the next sync overwrites the Drive file with this device's
 // zeroed copy. Pushes now when signed in; otherwise it waits for the next Sync now on this device.

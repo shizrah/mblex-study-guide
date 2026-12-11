@@ -7,9 +7,11 @@ be run by hand. Run scripts/build.py and scripts/build_dashboard.py first.
     python3 scripts/deploy_site.py <site checkout> --commit <sha> [--run-url URL] [--message TEXT]
 
 Writes, inside the site checkout:
-    mblex-study-guide/index.html          the guide, with a noindex robots meta added
+    mblex-study-guide/index.html          the guide (dist/site/index.html), with a noindex robots meta added
     mblex-study-guide/agents/index.html   the agent dashboard
     mblex-study-guide/agents/history.json the dashboard's history (if dist/history.json exists)
+    mblex-study-guide/data/images/, assets.json
+                                          the pictures, as separate files (dist/site/, from build.py), and their list for sw.js
     mblex-study-guide/sw.js, manifest.webmanifest, icons/
                                           offline and install support (from dist/, see sw.js)
     mblex-study-guide/deploy.json         the deploy record the dashboard and the guide's update check read:
@@ -20,6 +22,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,10 +45,13 @@ def main():
     site = Path(a.site) / "mblex-study-guide"
     guide_out, dash_out, record = site / "index.html", site / "agents" / "index.html", site / "deploy.json"
     pwa = [Path("sw.js"), Path("manifest.webmanifest")] + sorted(p.relative_to(ROOT / "dist") for p in (ROOT / "dist" / "icons").glob("*.png"))
-    sums = lambda: digest(guide_out) + digest(dash_out) + "".join(digest(site / f) for f in pwa)
+    imgs = lambda: sorted((site / "data" / "images").rglob("*")) if (site / "data" / "images").exists() else []
+    sums = lambda: (digest(guide_out) + digest(dash_out) + "".join(digest(site / f) for f in pwa)
+                    + "".join(str(p.relative_to(site)) + digest(p) for p in imgs() if p.is_file()))
     before = sums()
 
-    guide = (ROOT / "dist" / "mblex-study-guide.html").read_text(encoding="utf-8")
+    built = ROOT / "dist" / "site"  # build.py's live-site variant: pictures as files, not inlined
+    guide = (built / "index.html").read_text(encoding="utf-8")
     if 'name="robots"' not in guide:
         guide, n = re.subn(r'(<meta name="viewport"[^>]*>)', r"\1\n" + ROBOTS, guide, count=1)
         if not n:
@@ -56,6 +62,9 @@ def main():
     hist = ROOT / "dist" / "history.json"
     if hist.exists():  # from scripts/build_history.py; the dashboard's History replay reads it
         (dash_out.parent / "history.json").write_text(hist.read_text(encoding="utf-8"), encoding="utf-8")
+    shutil.rmtree(site / "data" / "images", ignore_errors=True)  # mirror, so renamed or dropped pictures go
+    shutil.copytree(built / "data" / "images", site / "data" / "images")
+    (site / "assets.json").write_bytes((built / "assets.json").read_bytes())
     for f in pwa:  # written by scripts/build.py
         (site / f).parent.mkdir(parents=True, exist_ok=True)
         (site / f).write_bytes((ROOT / "dist" / f).read_bytes())

@@ -25,6 +25,7 @@ h3{font-size:21px;font-weight:700}
 .stat span{font-size:14px;color:#f5dfe2}
 .cd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
 .cd input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;color-scheme:dark}
+#main{min-height:100vh} /* the footer stays below the fold while the views render, instead of jumping down */
 .main{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:28px;align-items:start}
 .nav{display:grid;gap:6px}
 .nav button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer;min-height:44px}
