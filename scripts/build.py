@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bundle the app and all data into one self-contained HTML file.
 
-Output: dist/mblex-study-guide.html
+Output: dist/mblex-study-guide.html (single file) and dist/site/ (live-site page + image files)
 It opens straight from disk (no server), works offline after fonts load,
 and can be published as a Claude artifact or shared as a single file.
 
@@ -10,6 +10,7 @@ Usage:
 """
 import base64
 import json
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -18,14 +19,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "dist" / "mblex-study-guide.html"
+SITE = ROOT / "dist" / "site"  # the live-site variant: index.html + data/images/ + assets.json (for sw.js)
 
 
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}  # one map for diagrams and atlas plates
 
 
-def inline_images(text):
-    """Swap href="data/images/..." (licensed art, see AGENTS.md) for data: URIs so the build stays one file."""
-    import re
+def inline_images(text, inline=True):
+    """Swap href="data/images/..." (licensed art, see AGENTS.md) for data: URIs so the build stays one file.
+    With inline=False (the live-site build) the hrefs stay as file paths and the images ship next to the page."""
+    if not inline:
+        return text
 
     def sub(m):
         f = ROOT / m.group(2)
@@ -35,6 +39,18 @@ def inline_images(text):
 
 
 def main():
+    build(inline=True)
+    build(inline=False)
+    copy_pwa(build_commit())
+
+    import changelog  # scripts/changelog.py: CHANGELOG.md plus every changes/*.md fragment
+    (OUT.parent / "CHANGELOG.md").write_text(changelog.combined_text(), encoding="utf-8")
+
+
+def build(inline):
+    """inline=True: the single-file guide (OUT), works anywhere, incl. as a Claude artifact.
+    inline=False: the live-site page (SITE), same page with images as separate files, so phones
+    download about a third as much up front and only fetch a picture when it is shown."""
     index = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))
     areas = []
     for a in index["areas"]:
@@ -47,13 +63,13 @@ def main():
     reg = DATA / "diagrams.json"
     if reg.exists():
         for d in json.loads(reg.read_text(encoding="utf-8"))["diagrams"]:
-            svg = inline_images((DATA / d["file"]).read_text(encoding="utf-8"))
+            svg = inline_images((DATA / d["file"]).read_text(encoding="utf-8"), inline)
             diagrams.append({**d, "svg": svg})
     payload = json.dumps({"areas": areas, "plan": plan, "diagrams": diagrams}, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    html = inline_atlas(html)
+    html = inline_atlas(html, inline)
     css = (ROOT / "assets/css/styles.css").read_text(encoding="utf-8")
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
@@ -87,26 +103,31 @@ def main():
     built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="mblex-build" content="{build_commit()}">\n<meta name="mblex-built" content="{built}">', 1)
 
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(html, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
-
-    copy_pwa(build_commit())
-
-    import changelog  # scripts/changelog.py: CHANGELOG.md plus every changes/*.md fragment
-    (OUT.parent / "CHANGELOG.md").write_text(changelog.combined_text(), encoding="utf-8")
+    out = OUT if inline else SITE / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    note = ""
+    if not inline:
+        imgs = sorted(set(re.findall(r'(data/images/[^"\\]+?\.(?:webp|png|jpe?g|gif|svg))', html)))
+        shutil.rmtree(SITE / "data", ignore_errors=True)
+        for rel in imgs:
+            (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / rel, SITE / rel)
+        (SITE / "assets.json").write_text(json.dumps(imgs, indent=0) + "\n", encoding="utf-8")
+        note = f" + {len(imgs)} images, {sum((ROOT / r).stat().st_size for r in imgs) // 1024} KB"
+    print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB{note})")
 
 
 
 def copy_pwa(version):
     """Offline and install files that sit next to the page on the live site (assets/js/pwa.js loads them)."""
-    dist = OUT.parent
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
     if "const VERSION = 'dev';" not in sw:
         sys.exit("build: VERSION marker not found in sw.js")
-    (dist / "sw.js").write_text(sw.replace("const VERSION = 'dev';", f"const VERSION = '{version[:12]}';"), encoding="utf-8")
-    shutil.copyfile(ROOT / "manifest.webmanifest", dist / "manifest.webmanifest")
-    shutil.copytree(ROOT / "icons", dist / "icons", dirs_exist_ok=True)
+    for dist in (OUT.parent, SITE):  # dist/site/ is then a complete copy of the live site's guide folder
+        (dist / "sw.js").write_text(sw.replace("const VERSION = 'dev';", f"const VERSION = '{version[:12]}';"), encoding="utf-8")
+        shutil.copyfile(ROOT / "manifest.webmanifest", dist / "manifest.webmanifest")
+        shutil.copytree(ROOT / "icons", dist / "icons", dirs_exist_ok=True)
 
 
 def build_commit():
@@ -122,7 +143,7 @@ def build_commit():
     return os.environ.get("GITHUB_SHA", "unknown")
 
 
-def inline_atlas(html):
+def inline_atlas(html, inline=True):
     """Inline the anatomy atlas (data/atlas, assets/js/atlas.js, assets/css/atlas.css) if index.html uses it."""
     marker = "<!-- build:atlas-data -->"
     if marker not in html:
@@ -133,7 +154,8 @@ def inline_atlas(html):
     plates = json.loads((atlas / "plates.json").read_text(encoding="utf-8"))["plates"]
     for p in plates:
         img = ROOT / p["image"]
-        p["image"] = f"data:{MIME[img.suffix.lower()]};base64," + base64.b64encode(img.read_bytes()).decode()
+        if inline:
+            p["image"] = f"data:{MIME[img.suffix.lower()]};base64," + base64.b64encode(img.read_bytes()).decode()
     cited = {s["id"] for sy in systems for x in sy.get("items", []) for s in x.get("sources", [])}
     cited |= {s["id"] for p in plates for s in p.get("sources", [])}
     sources = [s for s in json.loads((DATA / "sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] in cited]

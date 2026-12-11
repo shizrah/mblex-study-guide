@@ -11,7 +11,9 @@ The live site (https://shizrah.github.io/shizrah_dev/mblex-study-guide/) is a pr
 | `icons/` | App icons, drawn by `scripts/make_icons.mjs` (original artwork). |
 | `assets/js/pwa.js` | Registers the worker, shows the offline/installed status in the footer, the **Install app** button (Chrome, Edge, Android) and the update bar. |
 
-`scripts/build.py` copies `sw.js`, the manifest and the icons into `dist/`; `scripts/deploy_site.py` copies them next to the page on the site. `pwa.js` does nothing when the page is opened from disk or inside another page (a Claude artifact), so the single-file build behaves as before.
+`scripts/build.py` copies `sw.js`, the manifest and the icons into `dist/`; `scripts/deploy_site.py` copies them next to the page on the site.
+
+The live site uses its own build variant, `dist/site/`: the same page, but the pictures (everything under `data/images/`) stay separate files instead of being inlined as base64, plus `assets.json` listing them. That cuts the page a phone downloads before it can show anything from about 2.4 MB to about 0.6 MB (compressed). `sw.js` keeps the pictures in their own cache (`mblex-img`) that survives new versions, serves them from it and revalidates in the background, and once the page has loaded `pwa.js` asks it to fetch any it doesn't have, so the whole guide still works offline. The single file `dist/mblex-study-guide.html` still inlines everything, for the artifact and for opening from disk. `pwa.js` does nothing when the page is opened from disk or inside another page (a Claude artifact), so the single-file build behaves as before.
 
 ## How updates reach you
 

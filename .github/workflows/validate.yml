@@ -50,7 +50,10 @@ jobs:
         timeout-minutes: 5
         env:
           A11Y_REQUIRED: "1"   # also runs axe-core; fails on serious or critical axe-core (WCAG 2.2 AA) violations
-        run: node scripts/smoke_test.mjs
+        run: |
+          node scripts/smoke_test.mjs
+          # the live-site variant (pictures as separate files) must work the same
+          node scripts/smoke_test.mjs dist/site/index.html
       - name: Upload built guide
         uses: actions/upload-artifact@v4
         with:
