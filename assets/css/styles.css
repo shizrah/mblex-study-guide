@@ -3,7 +3,7 @@
    PICTURE seven original illustrated plates; the selected one drawn large over its working study panel
    COLOUR white ground, deep muscle-red header field, anatomy-chart inks per area (artery red, tendon orange, vein blue, nerve yellow)
    TYPE Archivo 800 display + Source Sans 3 text
-   LAYOUT six views (Today, Study, Practice, Atlas, Progress, Plan) behind a sticky bar, a bottom bar on phones;
+   LAYOUT six views (Today, Study, Practice, Atlas, Progress, Plan) behind a tab bar, a fixed bottom bar on phones;
           Study: area list with weight bars left, panel right; phone: wrapped area chips above the panel */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5a5f6b,#a9aebb);--line:light-dark(#e6e1dd,#2d2f37);--tile:light-dark(#f7f1ed,#1d1f26);--hd:light-dark(#7d1f2b,#3d1018);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -276,14 +276,14 @@ mark{background:light-dark(#ffe58a,#6b5600);color:inherit;border-radius:3px;padd
 .appbar-up .btn{--c:#fff}.appbar-up .btn.pri{background:#fff;color:#7d1f2b;border-color:#fff}
 .appbar-st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px}
 
-/* views: one section at a time (assets/js/views.js). Sticky bar on wide screens, bottom bar on phones */
-.views{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens (not sticky: it would
+   cover controls as they scroll under it, and each view is short now), a fixed bottom bar on phones */
+.views{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .views .wrap{display:flex;gap:4px;overflow-x:auto}
 .views a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;font:700 16px "Source Sans 3",sans-serif;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
 .views a:hover{color:var(--ink)}
 .views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--hd)}
 .views a:focus-visible{outline:3px solid #2b59c3;outline-offset:-3px}
-html{scroll-padding-top:72px}
 .view[hidden],[data-atlas-pane][hidden]{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){
@@ -334,5 +334,5 @@ details.topic[open]{padding-bottom:18px}
   .nav .nm{font-size:15px}
 }
 /* laptop: the area list stays in view under the bar while a long topic scrolls */
-@media(min-width:861px){.nav{position:sticky;top:68px}}
+@media(min-width:861px){.nav{position:sticky;top:16px}}
 .pb .btn small{font-weight:400;color:inherit;opacity:.85}

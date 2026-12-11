@@ -1,6 +1,6 @@
 /*
  * Views: the page is split into six views (Today, Study, Practice, Atlas, Progress, Plan) shown one
- * at a time, with a sticky bar on wide screens and a bottom bar on phones (styles.css .views).
+ * at a time, with a tab bar on wide screens and a bottom bar on phones (styles.css .views).
  * The address is #/<view>, so the back button and bookmarks work. Older links to an element id
  * (#dayplan, #topic-...) still work: the view that holds the element opens and it scrolls into view.
  *
@@ -16,7 +16,7 @@ const panes = [...document.querySelectorAll('[data-atlas-pane]')], paneBtns = [.
 let cur = null;
 const calm = () => (window.MBLEX_APP?.calm ? window.MBLEX_APP.calm() : matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-// laptop: if the reader has scrolled past the sticky bar, bring the new view's top up under it.
+// laptop: if the reader has scrolled past the bar, bring the new view's top back up to it.
 // phone (bar fixed at the bottom): always open the new view at its top, past the header and search.
 const main = document.getElementById('main');
 const toTop = () => { const fixed = getComputedStyle(bar).position === 'fixed';

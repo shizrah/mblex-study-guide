@@ -24,7 +24,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 
 ## Features
 
-- **Six views, one at a time**: Today (the daily hub: plan tasks with start buttons, due flashcards, weak-area practice), Study (areas, notes, diagrams, flashcards, quizzes), Practice (full mock exam), Atlas (by structure, or by body region), Progress (readiness, per-area and atlas progress, Drive sync) and Plan. A sticky bar on laptops, a bottom bar on phones; the address (`#/today`, `#/study`, ...) can be bookmarked.
+- **Six views, one at a time**: Today (the daily hub: plan tasks with start buttons, due flashcards, weak-area practice), Study (areas, notes, diagrams, flashcards, quizzes), Practice (full mock exam), Atlas (by structure, or by body region), Progress (readiness, per-area and atlas progress, Drive sync) and Plan. A tab bar on laptops, a fixed bottom bar on phones; the address (`#/today`, `#/study`, ...) can be bookmarked.
 - **Seven weighted content areas**, each with an original SVG illustration, ordered by exam weight.
 - **Key facts** per area: the high-yield points prep courses drill.
 - **Study notes** as a short list of collapsible topics, one open at a time (or Open all).
