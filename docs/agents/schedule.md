@@ -1,5 +1,9 @@
 # Agent schedule, run budget, pause and resume
 
+## Current status: all agents paused (since 2026-12-11)
+
+The owner asked on 2026-12-11 to keep **every agent paused until they say to restart**. All "MBLEx" scheduled tasks are switched off, including the digest, freshness and the one-time "resume agents after sprint" task (so the sprint-end hand-off below did not run: `pauseAreas` in `focus.json` is unchanged). Control issue #94 (`pause: all`) is open, so any run that does start stops at rule 0a. Restart only on the owner's word, using "Resume all" below, and close #94 with a `resume: all` issue.
+
 ## Sprint, Dec 10 to Dec 11, 2026 (ends 2:00 PM ET / 19:00 UTC)
 
 The owner approved a sprint to finish content: separate area threads brought ap, kin, path, ben and prac to target in parallel. The owner moved the end forward from Dec 20 to **Dec 11, 2026 at 2:00 PM Eastern (19:00 UTC)**. Until then those areas stay under `pauseAreas` in `focus.json`, so every agent queue leaves them out; the researcher and writer work on asmt, eth and cross-area tasks, the builder on app code only. All agents keep running on the schedule below. At the sprint end a one-time task ("MBLEx resume agents after sprint") wakes the agent-team thread to clear `pauseAreas` and shift the team toward review and polish: Pathology, Benefits, Practice, Kinesiology and A&P items, and the 946 option rationales in `data/rationales/`. The 6-runs-a-day cap doesn't cover the sprint threads.
