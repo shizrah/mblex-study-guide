@@ -75,6 +75,8 @@ const details = x => {
   <p class="mut at-src">${x.status === 'needs-source' ? 'Needs a source. ' : ''}Sources: ${src || 'none yet'}</p></div>`;
 };
 
+// what an outline hotspot is called in prompts
+const noun = s => ({ bones: 'bone', muscles: 'muscle', nerves: 'structure' })[s.id] || 'structure';
 // figure: plate image with an SVG overlay. Plates with `regions` get bone-shaped hotspots (outlines traced
 // from the render, so they never overlap) plus a wide invisible edge so thin or small bones stay easy to tap;
 // markers become label anchors. Other plates use round markers.
@@ -114,7 +116,7 @@ const fig = (p, opts = {}) => {
   const ids = Object.keys(p.markers).filter(id => p.sys.I[id]);
   const vis = new Set((opts.only || ids));
   const cls = id => ['mk', vis.has(id) ? '' : 'dim', sel === id || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
-  const lbl = id => opts.hideNames ? 'Bone outline' : esc(p.sys.I[id].name);
+  const lbl = id => opts.hideNames ? `${noun(p.sys)[0].toUpperCase()}${noun(p.sys).slice(1)} outline` : esc(p.sys.I[id].name);
   if (p.regions) {
     const rids = ids.filter(id => p.regions[id]);
     const hz = rids.map(id => `<g class="${cls(id)} hz" data-id="${id}" aria-hidden="true"><path d="${esc(p.regions[id])}"/></g>`).join('');
@@ -170,7 +172,7 @@ const quizView = () => {
   if (!quiz.items.length) return `<p class="mut">Nothing matches on this view. Clear the search or filter, or pick another view.</p>`;
   if (quiz.i >= quiz.items.length) return `<p class="q">You scored ${quiz.right} of ${quiz.items.length} (${Math.round(quiz.right / quiz.items.length * 100)}%).</p><div class="row"><button class="btn pri" data-a="again">Try again</button></div>`;
   const x = quiz.items[quiz.i];
-  const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : `Tap the ${plate.regions ? 'bone' : 'marker'} for this structure`} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
+  const head = `<p class="mut">${quiz.kind === 'name' ? 'Name the highlighted structure' : `Tap the ${plate.regions ? noun(sys) : 'marker'} for this structure`} · ${quiz.i + 1} of ${quiz.items.length} · ${quiz.right} right</p>`;
   if (quiz.kind === 'name') {
     quiz.opts = quiz.opts || optsFor(x);
     return head + `<div class="opts">${quiz.opts.map((o, j) => `<button class="opt${quiz.ans < 0 ? '' : o.id === x.id ? ' right' : j === quiz.ans ? ' wrong' : ''}" data-o="${j}"${quiz.ans < 0 ? '' : ' disabled'}>${esc(o.name)}</button>`).join('')}</div>${quiz.ans < 0 ? '' : after(x)}`;
@@ -184,7 +186,7 @@ const dragView = () => {
   if (!drag.items.length) return `<p class="mut">Nothing matches on this view.</p>`;
   const left = drag.items.filter(x => !drag.done[x.id]);
   if (!left.length) return `<p class="q">All ${drag.items.length} placed with ${drag.tries} wrong ${drag.tries === 1 ? 'try' : 'tries'}.</p><div class="row"><button class="btn pri" data-a="again">New set</button></div>`;
-  return `<p class="mut">Drag each name onto its ${plate.regions ? 'bone' : 'marker'}. No mouse? Select a name, then select the ${plate.regions ? 'bone' : 'marker'}.</p><div class="at-tray">${left.map(x => `<button class="chip${drag.pick === x.id ? ' on' : ''}" draggable="true" data-chip="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+  return `<p class="mut">Drag each name onto its ${plate.regions ? noun(sys) : 'marker'}. No mouse? Select a name, then select the ${plate.regions ? noun(sys) : 'marker'}.</p><div class="at-tray">${left.map(x => `<button class="chip${drag.pick === x.id ? ' on' : ''}" draggable="true" data-chip="${x.id}">${esc(x.name)}</button>`).join('')}</div>`;
 };
 
 const newCards = () => ({ items: sh(pool()), i: 0, flip: false });
@@ -203,7 +205,7 @@ const progress = () => SYS.filter(s => s.items.length).map(s => {
 const render = () => {
   const items = pool();
   let side = '', hl = null, opts = { labels, only: items.map(x => x.id) };
-  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? 'a bone' : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
+  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? `a ${noun(sys)}` : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
   if (mode === 'name' || mode === 'find') {
     const x = quiz.items[quiz.i];
     opts = { only: items.map(y => y.id), hideNames: true, noTab: mode === 'name' };

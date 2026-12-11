@@ -1066,70 +1066,6 @@
       "accessed": "2026-12-10"
     },
     {
-      "id": "wikimedia-nervous-system",
-      "title": "Nervous system diagram unlabeled.svg by Medium69 and Jmarchn (CC BY-SA 4.0)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Nervous_system_diagram_unlabeled.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-brain-inferior",
-      "title": "Brain human normal inferior view.svg by Patrick J. Lynch (CC BY 2.5)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Brain_human_normal_inferior_view.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-brain-sagittal",
-      "title": "Brain human sagittal section.svg by Patrick J. Lynch (CC BY 2.5)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Brain_human_sagittal_section.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-gray-838",
-      "title": "Gray838.png, Gray's Anatomy sympathetic chain by Henry Vandyke Carter (public domain)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Gray838.png",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-gray-808",
-      "title": "Gray808.png, Gray's Anatomy brachial plexus by Henry Vandyke Carter (public domain)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Gray808.png",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-gray-816",
-      "title": "Nerves of the left upper extremity.gif, Gray's Anatomy fig. 816 by Henry Vandyke Carter (public domain)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Nerves_of_the_left_upper_extremity.gif",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-gray-824",
-      "title": "Gray824.png, Gray's Anatomy lumbar plexus by Henry Vandyke Carter (public domain)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Gray824.png",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-gray-832",
-      "title": "Gray832.png, Gray's Anatomy nerves of the lower limb, back view, by Henry Vandyke Carter (public domain)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Gray832.png",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
       "id": "openstax-ap2e-4-1",
       "title": "Anatomy and Physiology 2e, 4.1 Types of Tissues (CC BY-NC-SA 4.0; cited for facts only)",
       "publisher": "OpenStax",
@@ -2470,6 +2406,134 @@
       "title": "Psychological Factors (Massage & Bodywork, Mar/Apr 2015, Anne Williams)",
       "publisher": "ABMP",
       "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2015/psychological-factors",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "z-anatomy",
+      "title": "Z-Anatomy: open 3D atlas of human anatomy (Blender template, CC BY-SA 4.0; Gauthier Kervyn and Marcin Zielinski; models derived from BodyParts3D)",
+      "publisher": "Z-Anatomy (GitHub)",
+      "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+      "tier": "image",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-brainstem",
+      "title": "Neuroanatomy, Brainstem (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK544297/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-accessory-nerve",
+      "title": "Neuroanatomy, Cranial Nerve 11 (Accessory) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507722/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-olfactory-nerve",
+      "title": "Neuroanatomy, Cranial Nerve 1 (Olfactory) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556051/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-suprascapular",
+      "title": "Anatomy, Shoulder and Upper Limb, Suprascapular Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557880/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-radial-nerve",
+      "title": "Anatomy, Shoulder and Upper Limb, Radial Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-musculocutaneous",
+      "title": "Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK534199/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-upper-limb-nerves",
+      "title": "Anatomy, Shoulder and Upper Limb, Nerves (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526056/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-saphenous",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Saphenous Nerve, Artery, and Vein (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK541045/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-femoral-nerve",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Thigh Femoral Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556065/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-sural",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Sural Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK546638/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-lfcn",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Lateral Femoral Cutaneous Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532301/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-lumbar-plexus",
+      "title": "Anatomy, Back, Lumbar Plexus (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545137/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-genitofemoral",
+      "title": "Anatomy, Abdomen and Pelvis: Genitofemoral Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430733/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-pudendal",
+      "title": "Anatomy, Abdomen and Pelvis, Pudendal Nerve (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-foot-drop",
+      "title": "Foot Drop (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554393/",
       "tier": "professional",
       "accessed": "2026-12-11"
     }

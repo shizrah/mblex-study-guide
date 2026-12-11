@@ -209,6 +209,6 @@ More automated checks (accessibility scan, image size budgets, a content summary
 ## Contributing, license and credits
 
 - See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report a wrong fact with the "Content error" issue template.
-- Licensed under the [MIT License](LICENSE), code and our own text, questions and original SVG art alike. Third-party images in `data/images/` (and the plates and diagrams built from them) are **not** MIT: each keeps its own licence (public domain, CC BY or CC BY-SA) and attribution, given in its `credit` field and its `data/sources.json` entry. CC BY-SA images, such as the atlas skeleton plates rendered from BodyParts3D (CC BY-SA 2.1 Japan), stay under CC BY-SA, including our edited versions.
+- Licensed under the [MIT License](LICENSE), code and our own text, questions and original SVG art alike. Third-party images in `data/images/` (and the plates and diagrams built from them) are **not** MIT: each keeps its own licence (public domain, CC BY or CC BY-SA) and attribution, given in its `credit` field and its `data/sources.json` entry. CC BY-SA images, such as the atlas skeleton plates rendered from BodyParts3D (CC BY-SA 2.1 Japan) and the nerve plates rendered from Z-Anatomy (CC BY-SA 4.0), stay under CC BY-SA, including our edited versions.
 - Exam facts: FSMTB MBLEx Candidate Handbook 2026 and FSMTB MBLEx FAQ. MBLEx is a product of the Federation of State Massage Therapy Boards; this project is not affiliated with or endorsed by FSMTB.
 - Built with Claude, researched with Perplexity.

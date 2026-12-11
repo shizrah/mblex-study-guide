@@ -431,7 +431,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Sensory",
-   "roots": "Olfactory area of the nose, to the brain",
+   "roots": "Smell receptor cells in the roof of the nasal cavity; their fibres (15 to 20 small bundles a side) pass through the cribriform plate of the ethmoid bone to the olfactory bulb under the frontal lobe",
    "supplies": "Nose (olfactory area in the roof of the nasal cavity)",
    "function": "Smell",
    "aka": [
@@ -445,6 +445,9 @@
    "sources": [
     {
      "id": "statpearls-cranial-nerves"
+    },
+    {
+     "id": "statpearls-olfactory-nerve"
     }
    ],
    "status": "draft",
@@ -456,7 +459,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Sensory",
-   "roots": "Retina, to the thalamus",
+   "roots": "Retina; passes through the optic canal to the optic chiasm, where fibres from the inner half of each retina cross. The visual pathway continues to the thalamus",
    "supplies": "Retina of the eye",
    "function": "Vision",
    "aka": [
@@ -481,7 +484,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brainstem",
+   "roots": "Midbrain (front surface, between the cerebral peduncles); enters the orbit through the superior orbital fissure",
    "supplies": "Most muscles that move the eye; parasympathetic fibres to the eye",
    "function": "Eye movement",
    "aka": [
@@ -501,6 +504,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -512,8 +519,8 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brainstem",
-   "supplies": "One muscle that moves the eye",
+   "roots": "Back of the midbrain (the only cranial nerve to leave the back of the brainstem)",
+   "supplies": "Superior oblique muscle of the eye",
    "function": "Eye movement",
    "aka": [
     "cranial nerve IV",
@@ -529,6 +536,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -540,7 +551,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brainstem",
+   "roots": "Side of the pons (the largest cranial nerve)",
    "supplies": "Skin of the face (branches V1 ophthalmic, V2 maxillary, V3 mandibular); muscles of mastication (V3)",
    "function": "Facial sensation and chewing",
    "aka": [
@@ -560,6 +571,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -571,8 +586,8 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brainstem",
-   "supplies": "One muscle that moves the eye",
+   "roots": "Groove between the pons and the medulla, near the midline",
+   "supplies": "Lateral rectus muscle of the eye (turns the eye outward)",
    "function": "Eye movement",
    "aka": [
     "cranial nerve VI",
@@ -588,6 +603,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -599,7 +618,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brainstem",
+   "roots": "Groove between the pons and the medulla, beside the abducens nerve",
    "supplies": "Muscles of facial expression; parasympathetic fibres",
    "function": "Facial expression",
    "aka": [
@@ -622,6 +641,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -633,7 +656,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Sensory",
-   "roots": "Brainstem",
+   "roots": "Groove between the pons and the medulla, beside the facial nerve",
    "supplies": "Inner ear",
    "function": "Hearing and balance",
    "aka": [
@@ -650,6 +673,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -661,7 +688,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brainstem",
+   "roots": "Medulla oblongata; leaves the skull through the jugular foramen",
    "supplies": "Throat (pharynx) region; parasympathetic fibres",
    "function": "Mixed sensory and motor nerve of the throat region",
    "aka": [
@@ -681,6 +708,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -692,7 +723,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brainstem",
+   "roots": "Medulla oblongata; leaves the skull through the jugular foramen and runs down the neck beside the carotid artery",
    "supplies": "Most organs of the chest and abdomen (about 75% of all parasympathetic fibres)",
    "function": "Rest and digest: slows the heart, aids digestion",
    "aka": [
@@ -712,6 +743,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -723,7 +758,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brainstem",
+   "roots": "Upper cervical spinal cord (C1 to about C5); rises through the foramen magnum and leaves the skull through the jugular foramen",
    "supplies": "Trapezius and sternocleidomastoid",
    "function": "Shrugs the shoulders and turns the head",
    "aka": [
@@ -746,6 +781,9 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-accessory-nerve"
     }
    ],
    "status": "draft",
@@ -757,7 +795,7 @@
    "group": "cranial",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brainstem",
+   "roots": "Medulla oblongata (groove between the pyramid and the olive); leaves the skull through the hypoglossal canal",
    "supplies": "Muscles of the tongue",
    "function": "Tongue movement",
    "aka": [
@@ -774,6 +812,10 @@
     },
     {
      "id": "statpearls-cns"
+    },
+    {
+     "id": "statpearls-brainstem",
+     "note": "where each cranial nerve leaves the brainstem"
     }
    ],
    "status": "draft",
@@ -1145,7 +1187,7 @@
    "group": "upper",
    "division": "Peripheral nervous system",
    "kind": "Motor",
-   "roots": "Brachial plexus",
+   "roots": "Upper trunk of the brachial plexus, C5 and C6 (sometimes C4); passes through the suprascapular notch",
    "supplies": "Supraspinatus and infraspinatus",
    "tags": [
     "motor",
@@ -1154,6 +1196,9 @@
    "sources": [
     {
      "id": "statpearls-rotator-cuff"
+    },
+    {
+     "id": "statpearls-suprascapular"
     }
    ],
    "status": "draft",
@@ -1260,8 +1305,8 @@
    "group": "upper",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brachial plexus, C5 and C6",
-   "supplies": "Biceps brachii, brachialis and coracobrachialis",
+   "roots": "Lateral cord of the brachial plexus, C5 to C7",
+   "supplies": "Biceps brachii, brachialis and coracobrachialis; then continues as the lateral antebrachial cutaneous nerve to the skin of the lateral forearm",
    "tags": [
     "mixed",
     "in-pns"
@@ -1272,6 +1317,9 @@
     },
     {
      "id": "statpearls-spinal-nerves"
+    },
+    {
+     "id": "statpearls-musculocutaneous"
     }
    ],
    "status": "draft",
@@ -1283,7 +1331,7 @@
    "group": "upper",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Brachial plexus, C6 to C8 (posterior cord)",
+   "roots": "Posterior cord of the brachial plexus, C5 to T1; winds around the back of the humerus in the radial (spiral) groove",
    "supplies": "Triceps, anconeus, brachioradialis and the forearm extensors (via its posterior interosseous branch); skin of the back of the arm, forearm and part of the hand",
    "function": "Extends the elbow, wrist and fingers",
    "tags": [
@@ -1299,6 +1347,12 @@
     },
     {
      "id": "statpearls-arm-muscles"
+    },
+    {
+     "id": "statpearls-radial-nerve"
+    },
+    {
+     "id": "statpearls-upper-limb-nerves"
     }
    ],
    "status": "draft",
@@ -1468,7 +1522,7 @@
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
    "roots": "Lumbar plexus, L2 to L4; passes between the psoas major and iliacus, under the inguinal ligament",
-   "supplies": "Quadriceps, sartorius, pectineus and iliacus; skin of the front of the thigh",
+   "supplies": "Quadriceps, sartorius, pectineus and iliacus; skin of the front of the thigh. Its largest skin branch is the saphenous nerve",
    "function": "Flexes the hip and extends the knee",
    "tags": [
     "mixed",
@@ -1480,6 +1534,9 @@
     },
     {
      "id": "statpearls-thigh-muscles"
+    },
+    {
+     "id": "statpearls-femoral-nerve"
     }
    ],
    "status": "draft",
@@ -1614,7 +1671,7 @@
    "group": "lower",
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
-   "roots": "Sciatic nerve, at the back of the knee",
+   "roots": "Sciatic nerve, at the top of the popliteal fossa; winds around the neck of the fibula, where it lies just under the skin and is easily compressed",
    "supplies": "Short head of biceps femoris; divides into the superficial and deep fibular nerves",
    "aka": [
     "common peroneal nerve"
@@ -1629,6 +1686,9 @@
     },
     {
      "id": "statpearls-thigh-muscles"
+    },
+    {
+     "id": "statpearls-foot-drop"
     }
    ],
    "status": "draft",
@@ -1641,7 +1701,7 @@
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
    "roots": "Common fibular nerve",
-   "supplies": "Fibularis longus and brevis (lateral compartment)",
+   "supplies": "Fibularis longus and brevis (lateral compartment); skin of most of the top of the foot",
    "function": "Everts the foot",
    "aka": [
     "superficial peroneal nerve"
@@ -1656,6 +1716,9 @@
     },
     {
      "id": "statpearls-foot-nerves"
+    },
+    {
+     "id": "statpearls-foot-drop"
     }
    ],
    "status": "draft",
@@ -1668,7 +1731,7 @@
    "division": "Peripheral nervous system",
    "kind": "Mixed (sensory and motor)",
    "roots": "Common fibular nerve",
-   "supplies": "Tibialis anterior, extensor digitorum longus, extensor hallucis longus (anterior compartment); short toe extensors",
+   "supplies": "Tibialis anterior, extensor digitorum longus, extensor hallucis longus (anterior compartment); short toe extensors; skin between the big toe and second toe",
    "function": "Dorsiflexes the ankle and extends the toes",
    "aka": [
     "deep peroneal nerve"
@@ -1683,8 +1746,157 @@
     },
     {
      "id": "statpearls-foot-nerves"
+    },
+    {
+     "id": "statpearls-foot-drop"
     }
    ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-genitofemoral",
+   "name": "Genitofemoral nerve",
+   "group": "lower",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Lumbar plexus, L1 and L2; pierces the psoas major and runs down its front surface",
+   "supplies": "Genital branch: cremaster muscle and skin of the scrotum or labia majora and mons pubis. Femoral branch: skin of the upper front of the thigh",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-genitofemoral"
+    },
+    {
+     "id": "statpearls-lumbar-plexus"
+    }
+   ],
+   "division": "Peripheral nervous system",
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-lateral-femoral-cutaneous",
+   "name": "Lateral femoral cutaneous nerve",
+   "group": "lower",
+   "kind": "Sensory",
+   "roots": "Lumbar plexus, L2 and L3; crosses the iliacus and passes under the inguinal ligament close to the anterior superior iliac spine (ASIS)",
+   "supplies": "Skin of the front and side of the thigh",
+   "function": "Sensation only. Compression near the ASIS (tight belts or clothing, obesity) causes meralgia paresthetica: numbness or burning on the outer thigh",
+   "aka": [
+    "LFCN",
+    "lateral cutaneous nerve of the thigh"
+   ],
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-lfcn"
+    },
+    {
+     "id": "statpearls-lumbar-plexus"
+    }
+   ],
+   "division": "Peripheral nervous system",
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-saphenous",
+   "name": "Saphenous nerve",
+   "group": "lower",
+   "kind": "Sensory",
+   "roots": "Femoral nerve (L3 and L4); runs through the adductor canal, then down the inner side of the knee and leg beside the great saphenous vein",
+   "supplies": "Skin of the inner (medial) knee, leg and ankle, and the inner edge of the foot",
+   "function": "Sensation only; no muscles",
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-saphenous"
+    },
+    {
+     "id": "statpearls-femoral-nerve"
+    }
+   ],
+   "division": "Peripheral nervous system",
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-sural",
+   "name": "Sural nerve",
+   "group": "lower",
+   "kind": "Sensory",
+   "roots": "Formed in the calf by a branch of the tibial nerve (medial sural cutaneous nerve) joining a branch of the common fibular nerve; runs behind the lateral malleolus beside the small saphenous vein",
+   "supplies": "Skin of the back and outer side of the lower leg, the outer ankle and the outer edge of the foot",
+   "function": "Sensation only; no muscles",
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-sural"
+    },
+    {
+     "id": "statpearls-foot-nerves"
+    }
+   ],
+   "division": "Peripheral nervous system",
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-posterior-femoral-cutaneous",
+   "name": "Posterior femoral cutaneous nerve",
+   "group": "lower",
+   "kind": "Sensory",
+   "roots": "Sacral plexus, S1 to S3; leaves the pelvis through the greater sciatic foramen below the piriformis, beside the sciatic nerve",
+   "supplies": "Skin of the back of the thigh",
+   "function": "Sensation only; no muscles",
+   "aka": [
+    "posterior cutaneous nerve of the thigh"
+   ],
+   "tags": [
+    "sensory",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-hip"
+    },
+    {
+     "id": "statpearls-femur"
+    }
+   ],
+   "division": "Peripheral nervous system",
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "nrv-pudendal",
+   "name": "Pudendal nerve",
+   "group": "lower",
+   "kind": "Mixed (sensory and motor)",
+   "roots": "Sacral plexus, S2 to S4; leaves the pelvis below the piriformis, hooks around the sacrospinous ligament and runs forward in the pudendal canal",
+   "supplies": "External anal and urethral sphincters and perineal muscles; skin of the perineum and external genitals",
+   "tags": [
+    "mixed",
+    "in-pns"
+   ],
+   "sources": [
+    {
+     "id": "statpearls-pudendal"
+    }
+   ],
+   "division": "Peripheral nervous system",
    "status": "draft",
    "author": "claude"
   }
