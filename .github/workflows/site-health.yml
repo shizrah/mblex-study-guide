@@ -23,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # to run the smoke test from the commit the live page was built from
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check the live page
@@ -37,7 +37,7 @@ jobs:
           cat "$RUNNER_TEMP/health.md" >> "$GITHUB_STEP_SUMMARY"
           echo "state=$(jq -r .state "$RUNNER_TEMP/health.json")" >> "$GITHUB_ENV"
           echo "live_commit=$(jq -r '.commit // empty' "$RUNNER_TEMP/health.json")" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.state == 'ok'
         with:
           node-version: "20"
