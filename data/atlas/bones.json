@@ -1134,7 +1134,7 @@
    "name": "Hip bone (os coxae)",
    "count": 2,
    "group": "pelvic",
-   "type": null,
+   "type": "irregular",
    "location": "Ilium, ischium and pubis, fused by adulthood",
    "landmarks": [
     "iliac crest",
@@ -1147,6 +1147,10 @@
     "obturator foramen"
    ],
    "sources": [
+    {
+     "id": "openstax-bio2e-38-terms",
+     "note": "Key Terms: irregular bone, examples include vertebrae and hip bones"
+    },
     {
      "id": "openstax-ap2e-8-3"
     }
@@ -1493,11 +1497,11 @@
  "filters": [
   {
    "id": "axial",
-   "name": "Axial skeleton (80)"
+   "name": "Axial skeleton"
   },
   {
    "id": "appendicular",
-   "name": "Appendicular skeleton (126)"
+   "name": "Appendicular skeleton"
   },
   {
    "id": "long",

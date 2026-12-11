@@ -93,13 +93,15 @@ const PRIOR = 0.6, PW = 3; // shrink small samples toward 60% so one lucky answe
 const areaStats = () => { const st = A.stats();
   return D.map(d => { let m = 0, ok = 0; d.q.forEach(q => { const r = st.q[q.id]; if (r) { m++; ok += r.ok ? 1 : 0; } });
     return { d, m, ok, total: d.q.length, raw: m ? ok / m : null, acc: (ok + PRIOR * PW) / (m + PW) }; }); };
-const TARGET = 75;
+const TARGET = 75, MIN_AREAS = 4, MIN_PER = 5;
 const readiness = () => {
   const as = areaStats(), N = as.reduce((s, a) => s + a.m, 0), st = A.stats();
   const est = as.reduce((s, a) => s + a.d.w * a.acc, 0); // weights add up to 100, so this is a percentage
   const p = est / 100, half = N ? Math.min(25, 196 * Math.sqrt(p * (1 - p) / N)) : 25;
   const mocks = Object.entries(st.mocks).sort((a, b) => b[0] - a[0]).map(([t, m]) => ({ t: +t, pct: Math.round(m.s / m.n * 100), n: m.n }));
-  return { as, N, est: Math.round(est), lo: Math.max(0, Math.round(est - half)), hi: Math.min(100, Math.round(est + half)), mocks };
+  // an estimate needs 30 answers spread over at least 4 areas, so one well-practised area can't stand in for the rest
+  const areas = as.filter(a => a.m >= MIN_PER).length, ok = N >= 30 && areas >= MIN_AREAS;
+  return { as, N, areas, ok, est: Math.round(est), lo: Math.max(0, Math.round(est - half)), hi: Math.min(100, Math.round(est + half)), mocks };
 };
 const need = a => a.d.w * (1 - a.acc + 0.1) * (1 + 0.5 * (1 - Math.min(1, a.m / Math.max(1, a.total))));
 const weakest = () => areaStats().sort((a, b) => need(b) - need(a));
@@ -222,9 +224,12 @@ const act = (it, task) => {
   if (/^Review misses/.test(task)) return b('data-s="misses"', 'Start');
   return '';
 };
+// what's still missing before readiness shows a number
+const notYet = r => r.N < 30 ? `Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.`
+  : `Your answers so far cover ${r.areas} of 7 areas. Answer at least ${MIN_PER} questions in ${MIN_AREAS - r.areas} more ${MIN_AREAS - r.areas === 1 ? 'area' : 'areas'} (or take a mock exam) for an estimate.`;
 const readyFull = r => {
-  const est = r.N >= 30 ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.</p>`;
+  const est = r.ok ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
+    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
   return `<h3>Readiness estimate</h3>${est}
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
     <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
@@ -232,13 +237,13 @@ const readyFull = r => {
 };
 const tiles = () => {
   const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
-  const short = r.N >= 30 ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.</p>`;
+  const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
+    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
   <section class="td" aria-labelledby="td-weak"><h3 id="td-weak">Weak-area practice</h3><p class="mut">20 questions split by exam weight times weakness: missed questions first, then ones you haven't seen.</p>
-    <p>Focus on: ${weak.map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ')}</p>
+    <p>${r.N ? 'Focus on' : 'Starting with the most heavily weighted areas'}: ${weak.map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ')}</p>
     <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Start smart practice</button></div>
     <div class="row">${weak.map(a => `<button class="btn" style="--c:${a.d.c}" data-s="sp" data-area="${a.d.id}">10 ${a.d.s}</button>`).join('')}</div></section>
   </div>`;

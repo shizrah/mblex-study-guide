@@ -1,6 +1,6 @@
 # MBLEx Study Guide
 
-An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with study notes, labelled and animated diagrams with tap-to-reveal and drag-and-drop label quizzes, a matching game, key facts, flashcards, quizzes, a timed practice test weighted like the exam, a "review my misses" mode, progress tracking and a week-by-week study plan.
+An interactive, self-hosted study guide for the **MBLEx** (Massage & Bodywork Licensing Examination), built for an April 2027 exam date. It covers all seven FSMTB content areas, weighted the way the exam weights them, with study notes, labelled and animated diagrams with tap-to-reveal and drag-and-drop label quizzes, a matching game, key facts, flashcards, quizzes, a full 100-question mock exam weighted like the exam, a "review my misses" mode, progress tracking and a week-by-week study plan.
 
 Content is kept in plain JSON so it can grow over time, and the project is set up for a **dual-model workflow**: Perplexity for sourced research, Claude for building and editing.
 
@@ -30,16 +30,16 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study notes** as a short list of collapsible topics, one open at a time (or Open all).
 - **Flashcards** with flip, Again / Hard / Good / Easy ratings that feed the same spaced-repetition schedule as Today, shuffle, and arrow-key navigation (1 to 4 rate a flipped card).
 - **Quizzes** per area with instant feedback and explanations; best score saved.
-- **Timed practice test**: every question, shuffled, at the real pace of 66 seconds a question, no going back. Results show a Good / Borderline / Poor rating per area, mirroring FSMTB's fail report.
-- **Progress panel** and **exam countdown** (set your own date), saved in your browser's localStorage. Nothing leaves your device.
+- **Full mock exam** (Practice view): 100 questions in 110 minutes drawn by FSMTB's area weights, at the real pace of 66 seconds a question, no going back, plus an "every question" run. Results show a Good / Borderline / Poor rating per area, mirroring FSMTB's fail report, and an answer review that explains every option.
+- **Progress view** and **exam countdown** (set your own date): readiness estimate (once you have 30 answers across at least 4 areas), per-area flashcard and quiz progress, atlas progress, and a **Reset progress** button that sets everything back to zero after a confirm step (exam date, plan settings and stars stay). Saved in your browser's localStorage; nothing leaves your device unless you turn on Drive sync.
 - **Optional Google Drive sync**: connect your Google account and the guide keeps your progress in one file in a Drive folder you choose, so it follows you across devices. Off until configured; setup in [docs/drive-sync.md](docs/drive-sync.md).
 - **Search and Starred**: one box searches study notes, key facts, flashcards, questions, diagram labels and the anatomy atlas (press `/` to jump to it). Star any card, question or result to keep it under Starred; starred questions can be quizzed together. Stars travel with Drive sync.
 - **Read aloud**: on the Flashcards tab, *Read card* speaks the side showing and *Listen to the deck* plays front, pause, back, next card, hands-free, using the device's own voices (Web Speech API).
 - **Installable and offline**: on the live site the guide is a progressive web app. Install it from the browser (or Share, Add to Home Screen on iPhone) and it opens with no signal. Updates are never stuck behind an old copy; see [docs/offline.md](docs/offline.md).
-- **Study plan** from December 2026 to April 2027 with the current phase highlighted.
+- **Study plan**: five phases that stretch or shrink to fit your exam date (current phase highlighted), plus a day-by-day calendar you can export as an .ics file.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content: 24 study-note topics, 21 diagrams (5 animated), 56 key facts, 163 flashcards, 142 quiz questions across 7 areas. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
+Current content (Dec 11, 2026; `python3 scripts/validate.py` prints the live counts): 63 study-note topics, 33 diagrams, 70 key facts, 490 flashcards and 340 quiz questions across 7 areas, plus an atlas of 63 bone entries (all 206 bones), 105 muscles and 73 nervous-system structures on 24 plates. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 
@@ -61,7 +61,7 @@ Requirements: a web browser and Python 3.9+ (preinstalled on macOS and most Linu
    ```
    then open `dist/mblex-study-guide.html` directly.
 
-Verify it worked: you should see seven areas on the left, Assessment selected, and the timed test showing "42 questions · 46 minutes".
+Verify it worked: the page opens on Today with today's plan and due flashcards; Study shows seven areas with Assessment selected, and Practice shows "Full exam: 100 questions · 110 minutes".
 
 ## The exam at a glance
 

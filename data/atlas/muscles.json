@@ -88,8 +88,12 @@
       "name": "Quadriceps"
     },
     {
-      "id": "hamstrings",
-      "name": "Hamstrings"
+      "id": "thenar",
+      "name": "Thenar (thumb) muscles"
+    },
+    {
+      "id": "accessory-breathing",
+      "name": "Accessory breathing muscles"
     },
     {
       "id": "hip-flexors",
@@ -311,7 +315,7 @@
       "action": "Elevate the first two ribs in breathing; laterally flex the neck",
       "innervation": "Ventral rami of the cervical spinal nerves",
       "tags": [
-        "breathing"
+        "accessory-breathing"
       ],
       "sources": [
         {
@@ -437,7 +441,7 @@
       "action": "Depresses and protracts the scapula; raises the ribs in forced inhalation",
       "innervation": "Medial pectoral nerve",
       "tags": [
-        "breathing"
+        "accessory-breathing"
       ],
       "sources": [
         {
