@@ -63,6 +63,17 @@ if (S.known && !S.kcMigrated) { // v1 stored known cards by position; convert to
   D.forEach(d => (S.known[d.id] || []).forEach(i => { if (d.k[i]) S.kc[d.k[i].id] = 1; }));
   S.kcMigrated = 1;
 }
+// motion: a per-device choice (not synced). Unset follows the system's reduced-motion setting;
+// 'reduce' or 'full' overrides it. html.rm switches off every CSS animation and transition (styles.css).
+const MK = 'mblex-motion-v1', osCalm = matchMedia('(prefers-reduced-motion: reduce)');
+const motionPref = () => { try { return localStorage.getItem(MK); } catch (e) { return null; } };
+const calm = () => { const p = motionPref(); return p === 'reduce' || (p !== 'full' && osCalm.matches); };
+const applyMotion = () => { const c = calm(); document.documentElement.classList.toggle('rm', c); const b = $('rm'); if (b) b.checked = c; };
+const setMotion = reduce => { try { if (reduce === osCalm.matches) localStorage.removeItem(MK); else localStorage.setItem(MK, reduce ? 'reduce' : 'full'); } catch (e) {} applyMotion(); };
+osCalm.addEventListener?.('change', applyMotion);
+$('rm')?.addEventListener('change', e => setMotion(e.target.checked));
+applyMotion();
+const PZ = new Set(); // diagrams whose looping motion is paused (this visit only)
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
 save();
 
@@ -94,8 +105,11 @@ const fig = (id, mode, hl) => {
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
   if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`); }
-  const cls = { quiz: 'quiz', drag: 'quiz drag', tap: 'tap', hl: 'hlm' }[mode] || '';
-  const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span></div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>` : '';
+  const cls = ({ quiz: 'quiz', drag: 'quiz drag', tap: 'tap', hl: 'hlm' }[mode] || '') + (PZ.has(id) ? ' mo-off' : '');
+  // looping art (CSS animation ... infinite) gets a Pause motion button; hidden when motion is reduced, since nothing loops then
+  const mo = /animation:[^;}]*infinite/.test(g.svg) ? `<button type="button" class="btn mo" data-mo>${PZ.has(id) ? 'Resume motion' : 'Pause motion'}</button>` : '';
+  const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play steps</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span>${mo}</div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>`
+    : mo ? `<div class="anc lp">${mo}</div>` : '';
   const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
     : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
   return (mode === 'tap' ? `<div class="tq" data-g="${id}"></div>` : '') + `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
@@ -166,7 +180,7 @@ const setStep = (f, k) => {
   f.querySelector('.stp').textContent = `Step ${k} of ${n}`;
   f.querySelector('[data-an=prev]').disabled = k === 1; f.querySelector('[data-an=next]').disabled = k === n;
 };
-const stopPlay = f => { clearInterval(f._t); f._t = null; const b = f.querySelector('[data-an=play]'); if (b) b.textContent = 'Play'; };
+const stopPlay = f => { clearInterval(f._t); f._t = null; const b = f.querySelector('[data-an=play]'); if (b) b.textContent = 'Play steps'; };
 
 // drag-and-drop labelling
 let sel = null, drag = null;
@@ -199,9 +213,11 @@ document.addEventListener('click', e => {
   if (tb) { const bx = tb.closest('.tqf'), f = bx.parentElement.querySelector(`figure.tap[data-dg="${bx.dataset.g}"]`); if (f?._tq) tapAct(tb, f); return; }
   const tf = e.target.closest('figure.tap');
   if (tf?._tq && e.target.closest('svg')) { const sv = tf.querySelector(':scope > svg'), r = e.target.closest('.tt.rg'), p = zPt(sv, e.clientX, e.clientY); if (r || p) tapPick(tf, r ? +r.dataset.t : tapNear(tf, p)); return; }
+  const mb = e.target.closest('figure [data-mo]');
+  if (mb) { const f = mb.closest('figure'), off = !f.classList.contains('mo-off'); f.classList.toggle('mo-off', off); if (off) PZ.add(f.dataset.dg); else PZ.delete(f.dataset.dg); mb.textContent = off ? 'Resume motion' : 'Pause motion'; return; }
   const ab = e.target.closest('figure [data-an]');
   if (ab) { const f = ab.closest('figure'), a = ab.dataset.an, n = DG[f.dataset.dg].steps.length;
-    if (a === 'play') { if (f._t) { stopPlay(f); return; } if (+f.dataset.step >= n) setStep(f, 1); ab.textContent = 'Pause';
+    if (a === 'play') { if (f._t) { stopPlay(f); return; } if (+f.dataset.step >= n) setStep(f, 1); ab.textContent = 'Pause steps';
       f._t = setInterval(() => { if (!f.isConnected || +f.dataset.step >= n) return stopPlay(f); setStep(f, +f.dataset.step + 1); }, 3800); return; }
     stopPlay(f); setStep(f, +f.dataset.step + (a === 'next' ? 1 : -1)); return; }
   const df = e.target.closest('figure.drag');
@@ -213,7 +229,6 @@ document.addEventListener('click', e => {
 // drag to pan when zoomed, keyboard (+ - 0 and arrows while focus is in the figure).
 // Works on the SVG viewBox, so labels stay crisp and hit areas keep following the art.
 const ZM = new Map(), ZMAX = 6, ZSEL = 'figure.dg, figure.at-fig';
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const zKey = f => f.dataset.dg || f.querySelector(':scope > svg')?.getAttribute('aria-label') || '';
 const zSvg = f => f.querySelector(':scope > svg');
 const zApply = f => { const z = f._z, sv = zSvg(f), b = z.vb, w = b[2] / z.s, h = b[3] / z.s;
@@ -428,6 +443,7 @@ pick(0); prog(); tview(); plan();
 window.MBLEX_APP = {
   D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
+  calm,
   go: ({ area, tab: t, card, topic }) => {
     const i = D.findIndex(d => d.id === area); if (i < 0) return;
     if (i !== cur) pick(i);

@@ -93,6 +93,53 @@ for (let i = 0; i < areas.length && !found; i++) {
 }
 if (!found) problems.push('find it: no diagram offers the mode');
 
+// motion controls: a looping diagram pauses and resumes, step diagrams play and pause, and the
+// header's Reduce motion toggle stops every animation, hides the pause buttons and is saved.
+{
+  let mo = null, moArea = 0, steps = null;
+  for (let i = 0; i < areas.length && !(mo && steps); i++) {
+    await page.click(`#nav button[data-i="${i}"]`);
+    await page.click('#panel .tabs button[data-t="diagrams"]');
+    if (!mo && await page.$('#panel figure.dg [data-mo]')) {
+      mo = await page.$eval('#panel figure.dg [data-mo]', b => b.closest('figure').dataset.dg); moArea = i;
+      const sel = `#panel figure.dg[data-dg="${mo}"]`;
+      await page.click(`${sel} [data-mo]`);
+      const st = await page.$eval(sel, f => ({ off: f.classList.contains('mo-off'), txt: f.querySelector('[data-mo]').textContent,
+        ps: [...f.querySelectorAll('svg *')].map(e => getComputedStyle(e)).filter(c => c.animationName !== 'none').map(c => c.animationPlayState) }));
+      if (!st.off || st.txt !== 'Resume motion') problems.push(`motion ${mo}: Pause motion did not pause the figure`);
+      if (!st.ps.length) problems.push(`motion ${mo}: no running animation found in a diagram that offers Pause motion`);
+      else if (st.ps.some(p => p !== 'paused')) problems.push(`motion ${mo}: animations still running after Pause motion`);
+      await a11y('motion paused');
+      await page.click(`${sel} [data-mo]`);
+      if (await page.$eval(sel, f => f.classList.contains('mo-off'))) problems.push(`motion ${mo}: Resume motion did not resume`);
+    }
+    if (!steps && await page.$('#panel figure.dg [data-an="play"]')) {
+      steps = await page.$eval('#panel figure.dg [data-an="play"]', b => b.closest('figure').dataset.dg);
+      const b = `#panel figure.dg[data-dg="${steps}"] [data-an="play"]`;
+      await page.click(b);
+      if (await page.textContent(b) !== 'Pause steps') problems.push(`steps ${steps}: Play steps did not switch to Pause steps`);
+      await page.click(b);
+      if (await page.textContent(b) !== 'Play steps') problems.push(`steps ${steps}: Pause steps did not stop playback`);
+    }
+  }
+  if (!mo) problems.push('motion: no diagram offers Pause motion');
+  if (!steps) problems.push('motion: no animated diagram offers Play steps');
+  if (mo) {
+    await page.click(`#nav button[data-i="${moArea}"]`);
+    await page.click('#panel .tabs button[data-t="diagrams"]');
+    await page.click('#rm');
+    const r = await page.evaluate(id => { const f = document.querySelector(`#panel figure.dg[data-dg="${id}"]`);
+      return { rm: document.documentElement.classList.contains('rm'), saved: localStorage.getItem('mblex-motion-v1'), btn: f ? getComputedStyle(f.querySelector('[data-mo]')).display : '',
+        running: f ? [...f.querySelectorAll('svg *')].filter(e => getComputedStyle(e).animationName !== 'none').length : -1 }; }, mo);
+    if (!r.rm || r.saved !== 'reduce') problems.push(`reduce motion: toggle not applied or not saved ${JSON.stringify(r)}`);
+    if (r.btn !== 'none') problems.push('reduce motion: Pause motion button still shown');
+    if (r.running) problems.push(`reduce motion: ${r.running} animations still running`);
+    await a11y('reduce motion');
+    await page.click('#rm');
+    if (await page.evaluate(() => document.documentElement.classList.contains('rm') || localStorage.getItem('mblex-motion-v1') !== null)) problems.push('reduce motion: turning it off did not return to the system setting');
+  }
+}
+
 // anatomy atlas: every system with data, every plate, every mode
 let plates = 0;
 if (await page.$('#atlas')) {

@@ -96,6 +96,14 @@ footer a{color:inherit}
 /* animated diagrams */
 .anc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 4px 0}
 .anc .btn:disabled{opacity:.45;cursor:default}
+.anc .mo{margin-left:auto}
+.anc.lp{padding-top:4px}
+.dg.mo-off svg *{animation-play-state:paused!important}
+.rmt{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.rmt input{width:18px;height:18px;margin:0;accent-color:#fff}
+/* reduce motion: the app's own toggle (html.rm) or the system setting stops looping art; the Pause motion button is then pointless */
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.rm .mo{display:none}
+@media(prefers-reduced-motion:reduce){.mo{display:none}}
 .stc{margin:8px 4px 0;padding:10px 14px;border-left:4px solid var(--c,#555);background:#f7f5f2;border-radius:0 8px 8px 0;color:#16181d;min-height:2.6em}
 .dgm{margin:0 0 10px}
 /* drag-and-drop labels */
