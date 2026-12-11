@@ -68,6 +68,15 @@ jobs:
       - name: Copy into the site and push
         if: steps.token.outputs.ok == 'true'
         run: |
+          # Two merges close together can finish CI out of order. Never let an older commit's
+          # deploy overwrite a newer one: skip if the site already has a build that contains SHA.
+          DEPLOYED=$(python3 -c "import json; print(json.load(open('site/mblex-study-guide/deploy.json'))['commit'])" 2>/dev/null || true)
+          if [ -n "$DEPLOYED" ] && [ "$DEPLOYED" != "$SHA" ] && git merge-base --is-ancestor "$SHA" "$DEPLOYED" 2>/dev/null; then
+            echo "::notice title=deploy-site::Skipped ${SHA:0:7}: the site already has ${DEPLOYED:0:7}, which includes it."
+            echo "### Site deploy" >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped \`${SHA:0:7}\`: the site already has newer \`${DEPLOYED:0:7}\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           MSG="$(git log -1 --format=%s "$SHA")"
           RESULT=$(python3 scripts/deploy_site.py site --commit "$SHA" --message "$MSG" --run-url "$CI_URL")
           cd site
