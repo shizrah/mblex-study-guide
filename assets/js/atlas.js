@@ -280,6 +280,6 @@ window.MBLEX_ATLAS = { systems: SYS.map(s => ({ id: s.id, label: s.label, count:
   // search.js: open one structure in Explore mode on a plate that shows it
   show: id => { const s = SYS.find(y => y.I[id]); if (!s) return false;
     sys = s; grp = ''; q = ''; mode = 'explore'; plate = platesFor(sys).find(p => onPlate(p, id)) || platesFor(sys)[0]; go(); sel = id; render();
-    (root.querySelector('.at-stage') || root).scrollIntoView({ block: 'start' }); return true; } };
+    const el = root.querySelector('.at-stage') || root; window.MBLEX_VIEWS?.reveal(el); el.scrollIntoView({ block: 'start' }); return true; } };
 go();
 })();

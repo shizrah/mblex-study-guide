@@ -16,7 +16,7 @@
 <header class="band top"><div class="wrap">
   <div>
     <h1>MBLEx study guide</h1>
-    <p>Seven content areas, weighted the way FSMTB weights the exam. Pick an area, read the study notes and diagrams, then drill flashcards and quizzes until every bar is full.</p>
+    <p>Seven content areas, weighted the way FSMTB weights the exam. Start each day on Today: it says what to study, which flashcards are due and where you are weakest.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>100</b><span>questions</span></div>
@@ -29,49 +29,72 @@
 
 <section class="band find" aria-label="Search the guide"><div class="wrap" id="find"></div></section>
 
-<section class="band alt" id="today-band"><div class="wrap">
+<nav class="views" id="views" aria-label="Sections"><div class="wrap">
+  <a href="#/today" data-v="today">Today</a>
+  <a href="#/study" data-v="study">Study</a>
+  <a href="#/practice" data-v="practice">Practice</a>
+  <a href="#/atlas" data-v="atlas">Atlas</a>
+  <a href="#/progress" data-v="progress">Progress</a>
+  <a href="#/plan" data-v="plan">Plan</a>
+</div></nav>
+
+<main id="main">
+<section class="band alt view" id="today-band" data-view="today"><div class="wrap">
   <h2>Today</h2>
-  <p class="mut">Your daily stack: flashcards that are due (spaced repetition), practice aimed at your weakest areas, and how ready you look for the exam.</p>
+  <p class="mut">Your daily stack: what the plan says to do today, flashcards that are due (spaced repetition) and practice aimed at your weakest areas.</p>
   <div id="today"><p class="mut">Loading…</p></div>
 </div></section>
 
-<section class="band"><div class="wrap main">
+<section class="band view" id="study-band" data-view="study" hidden><div class="wrap main">
+  <h2 class="vh">Study by content area</h2>
   <nav class="nav" id="nav" aria-label="Content areas"></nav>
   <div class="panel" id="panel"><p class="mut">Loading study content…</p></div>
 </div></section>
 
-<section class="band alt" id="bodymap-band"><div class="wrap">
-  <h2>Body map</h2>
-  <p class="mut">Tap a region of the front or back figure to see the muscles there, the endangerment sites to work around, and flashcards from every area that mention it. Zoom with the buttons or pinch.</p>
-  <div id="bodymap"><p class="mut">Loading the body map…</p></div>
+<section class="band alt view" id="practice-band" data-view="practice" hidden><div class="wrap">
+  <h2>Full mock exam</h2>
+  <p>100 questions in 110 minutes, drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. You get a report by content area, an answer review that explains every option, and an updated readiness estimate.</p>
+  <p class="mut">For shorter sessions, use smart practice on the Today page or the Quiz tab of any area under Study.</p>
+  <div id="test"></div>
 </div></section>
 
-<section class="band" id="atlas-band"><div class="wrap">
+<section class="band view" id="atlas-band" data-view="atlas" hidden><div class="wrap">
   <h2>Anatomy atlas</h2>
-  <p class="mut">Every bone of the skeleton, 105 major skeletal muscles and the nervous system (brain, spinal cord, all 12 cranial nerves, plexuses and major nerves) on licensed plates. Explore by region or group, then quiz yourself: name the highlighted structure, find it on the body, or drag labels onto it. Supports the A&amp;P (11%) and Kinesiology (12%) areas.</p>
-  <div id="atlas"><p class="mut">Loading the atlas…</p></div>
-</div></section>
-
-<section class="band alt"><div class="wrap two">
-  <div>
-    <h2>Full mock exam</h2>
-    <p>100 questions in 110 minutes, drawn by FSMTB's area weights, at the real pace of 66 seconds a question. Like the MBLEx, you answer in order and can't go back. You get a report by content area, an answer review that explains every option, and an updated readiness estimate.</p>
-    <div id="test"></div>
+  <p class="mut">Every bone of the skeleton, 105 major skeletal muscles and the nervous system on licensed plates. Supports the A&amp;P (11%) and Kinesiology (12%) areas.</p>
+  <div class="tabs at-sw" role="group" aria-label="Atlas view"><button class="btn" data-pane="structure" aria-pressed="true">By structure</button><button class="btn" data-pane="region" aria-pressed="false">By body region</button></div>
+  <div data-atlas-pane="structure">
+    <p class="mut">Explore by region or group, then quiz yourself: name the highlighted structure, find it on the body, or drag labels onto it.</p>
+    <div id="atlas"><p class="mut">Loading the atlas…</p></div>
   </div>
-  <div>
-    <h2>Your progress</h2>
-    <p class="mut" id="prog-note">Flashcards marked "Got it" and your best quiz score per area. Saved in this browser only.</p>
-    <div class="prog" id="prog"></div>
-    <div id="sync"></div>
+  <div data-atlas-pane="region" id="bodymap-band" hidden>
+    <p class="mut">Tap a region of the front or back figure to see the muscles there, the endangerment sites to work around, and flashcards from every area that mention it. Zoom with the buttons or pinch.</p>
+    <div id="bodymap"><p class="mut">Loading the body map…</p></div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band alt view" id="progress-band" data-view="progress" hidden><div class="wrap">
+  <h2>Your progress</h2>
+  <p class="mut" id="prog-note">Everything is saved in this browser only.</p>
+  <div class="pg-grid">
+    <div class="pg-col" id="ready"></div>
+    <div class="pg-col">
+      <h3>By content area</h3>
+      <p class="mut">Flashcards you rated Good or Easy last time, and your best score on each area's quiz.</p>
+      <div class="prog" id="prog"></div>
+      <h3>Anatomy atlas</h3>
+      <div class="prog" id="atlas-prog"></div>
+    </div>
+  </div>
+  <div id="sync"></div>
+</div></section>
+
+<section class="band view" id="plan-band" data-view="plan" hidden><div class="wrap">
   <h2>Study plan to your exam</h2>
   <p class="mut">About 6 to 8 hours a week. The current phase is highlighted, and the day-by-day calendar below follows the exam date you set at the top.</p>
   <ol class="plan" id="plan"></ol>
   <div id="dayplan"></div>
 </div></section>
+</main>
 
 <footer class="band alt"><div class="wrap">
   <div id="appbar"></div>
@@ -90,6 +113,7 @@
 <script src="assets/js/sync.js"></script>
 <script src="assets/js/speech.js"></script>
 <script src="assets/js/search.js"></script>
+<script src="assets/js/views.js"></script>
 <script src="assets/js/pwa.js"></script>
 </body>
 </html>
