@@ -3,13 +3,15 @@
 - Area: eth
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbtmb.org): 'massage therapist transference countertransference client gifts crush supervision power differential'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already defines the power differential, transference and countertransference and has basic examples. This note adds the behaviours that signal transference, the client's possible anger when a boundary holds, positive countertransference (attraction, favouritism) and what to do about it, the scope line against psychoanalysing clients, and concrete ways to minimise the power differential. Sources are ABMP articles and the NCBTMB Standards; nothing is state-specific.
+
+Applied 2026-12-11 by the writer agent: 15 items added (eth-f11 to eth-q060, facts then flashcards then questions).
 
 ## Sources
 

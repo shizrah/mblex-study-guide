@@ -514,6 +514,56 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-f15",
+      "text": "Non-structural (functional) postural faults are flexible and usually reversible; structural deformities involve changes in bone or soft tissue and correct poorly.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        },
+        {
+          "id": "statpearls-kyphoscoliosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f16",
+      "text": "The four common non-structural sagittal postures are lordotic, kyphotic, flat-back and sway-back.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f17",
+      "text": "Resisted isometric testing: strong and painless means the contractile unit is likely fine; strong and painful suggests a minor muscle or tendon lesion; weak findings may mean serious injury or nerve involvement and call for referral.",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f18",
+      "text": "Normal end feels are soft (tissue approximation), firm (capsule or ligament) and hard (bone to bone); abnormal ones include empty, springy block and spasm.",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1279,6 +1329,10 @@
       "sources": [
         {
           "id": "physiopedia-end-feel"
+        },
+        {
+          "id": "pmc-shoulder-stiffness-2015",
+          "note": "Table 7: empty end feel, no resistance due to severe pain"
         }
       ],
       "status": "reviewed",
@@ -1494,6 +1548,204 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-c067",
+      "front": "Flat-back posture?",
+      "back": "Flattened lumbar curve (and lower thoracic curve); pelvis neutral or tilted less anteriorly",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c068",
+      "front": "Sway-back posture?",
+      "back": "Pelvis shifted forward, with a long thoracic curve that reaches into the upper lumbar spine and a shorter lumbar curve",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c069",
+      "front": "Lordotic posture: pelvis and knees?",
+      "back": "Increased anterior pelvic tilt; knees often hyperextended",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c070",
+      "front": "Kyphotic posture: head and shoulders?",
+      "back": "Head pushed forward (protracted), shoulders and scapulae protracted",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c071",
+      "front": "Kyphotic posture: which back muscles are lengthened?",
+      "back": "Thoracic erector spinae, rhomboids, middle and lower trapezius",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c072",
+      "front": "Lateral spinal deviation under 10 degrees?",
+      "back": "Usually postural variation, not true scoliosis (scoliosis is over 10 degrees Cobb angle)",
+      "sources": [
+        {
+          "id": "statpearls-kyphoscoliosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c073",
+      "front": "Two functional (reversible) causes of a spinal curve?",
+      "back": "Habitual poor posture and pain-driven muscle spasm",
+      "sources": [
+        {
+          "id": "statpearls-kyphoscoliosis"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c074",
+      "front": "Why does passive ROM reveal inert tissue?",
+      "back": "The client's muscles are relaxed, so ligaments and capsule aren't masked by contraction",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c075",
+      "front": "Active ROM mainly shows?",
+      "back": "The client's functional range: how far they can move compared with a healthy joint",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c076",
+      "front": "Resisted test strong and painful suggests?",
+      "back": "A minor lesion of muscle or tendon (contractile tissue)",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c077",
+      "front": "Resisted test weak and painless suggests?",
+      "back": "Possible complete muscle or tendon rupture, or nerve involvement; refer",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c078",
+      "front": "Resisted test weak and painful suggests?",
+      "back": "A severe soft tissue lesion or possible fracture; refer",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c079",
+      "front": "Firm (capsular) end feel?",
+      "back": "A fairly hard stop from capsule or ligament tension; normal at many joints",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c080",
+      "front": "Springy block end feel?",
+      "back": "A rebound at end range; abnormal, can mean a loose body in the joint",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c081",
+      "front": "Spasm end feel?",
+      "back": "A sudden hard stop from muscle guarding; abnormal",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c082",
+      "front": "Muscle strain: passive shortening vs passive stretch?",
+      "back": "Passive shortening eases pain; passive stretch increases it toward end range",
+      "sources": [
+        {
+          "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -2473,6 +2725,10 @@
       "sources": [
         {
           "id": "physiopedia-end-feel"
+        },
+        {
+          "id": "pmc-shoulder-stiffness-2015",
+          "note": "Table 7: empty end feel, no resistance due to severe pain"
         }
       ],
       "status": "reviewed",
@@ -2941,6 +3197,243 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "asmt-q065",
+      "stem": "A client's pelvis is shifted forward of the plumb line, and the thoracic curve extends down into the upper lumbar spine. This posture is best described as:",
+      "options": [
+        "Sway-back",
+        "Flat-back",
+        "Lordotic",
+        "Kyphotic"
+      ],
+      "answer": 0,
+      "explanation": "Sway-back posture shifts the pelvis forward and lengthens the thoracic curve into the upper lumbar spine, so the lumbar curve looks shorter.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q066",
+      "stem": "A client stands with a flattened low back curve and the pelvis close to neutral. Which posture does this describe?",
+      "options": [
+        "Flat-back",
+        "Sway-back",
+        "Lordotic",
+        "Upper crossed"
+      ],
+      "answer": 0,
+      "explanation": "Flat-back posture flattens the lumbar lordosis; the pelvis stays neutral or tilts less anteriorly.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q067",
+      "stem": "A client has an exaggerated lumbar curve. Which other finding usually goes with it in a lordotic posture?",
+      "options": [
+        "Increased anterior pelvic tilt",
+        "Posterior pelvic tilt",
+        "Flattened thoracic curve",
+        "Knees held in flexion"
+      ],
+      "answer": 0,
+      "explanation": "Lordotic posture pairs increased lumbar lordosis with increased anterior pelvic tilt; the knees may hyperextend.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q068",
+      "stem": "During postural observation, a client's rounded upper back flattens when they actively extend the trunk. This most suggests:",
+      "options": [
+        "A flexible, non-structural posture",
+        "A rigid structural deformity",
+        "Scoliosis",
+        "A fracture"
+      ],
+      "answer": 0,
+      "explanation": "Non-structural faults are flexible and correct with active movement; structural deformities correct poorly.",
+      "sources": [
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q069",
+      "stem": "When a teenage client bends forward, the therapist notices one side of the rib cage sits higher than the other. What should the therapist do?",
+      "options": [
+        "Note the finding and suggest the client see a physician for evaluation",
+        "Tell the client they have scoliosis",
+        "Apply deep pressure to level the ribs",
+        "Ignore it because teens grow out of it"
+      ],
+      "answer": 0,
+      "explanation": "A rib hump on forward bending is a scoliosis screening sign. Diagnosis is outside massage scope, so record it and refer.",
+      "sources": [
+        {
+          "id": "statpearls-kyphoscoliosis"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q070",
+      "stem": "A client in acute low back pain stands leaning to one side. Which cause of this curve is most likely to resolve?",
+      "options": [
+        "Pain-driven muscle spasm",
+        "Congenital vertebral malformation",
+        "Idiopathic structural scoliosis",
+        "Scheuermann kyphosis"
+      ],
+      "answer": 0,
+      "explanation": "Muscle spasm is a functional, reversible cause of spinal deviation; the others are structural.",
+      "sources": [
+        {
+          "id": "statpearls-kyphoscoliosis"
+        },
+        {
+          "id": "pmc-nonstructural-posture-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q071",
+      "stem": "During resisted testing of the elbow flexors, the client is strong but feels pain. This most suggests:",
+      "options": [
+        "A minor muscle or tendon problem",
+        "A complete tendon rupture",
+        "A ligament sprain only",
+        "A normal finding"
+      ],
+      "answer": 0,
+      "explanation": "Strong and painful on resisted testing points to a minor lesion of the contractile unit.",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q072",
+      "stem": "After a fall, a client cannot hold against light resistance in shoulder abduction, and it doesn't hurt. What should the therapist do?",
+      "options": [
+        "Refer the client for medical evaluation before working the area",
+        "Massage deeply to restore strength",
+        "Stretch the shoulder to full range",
+        "Repeat the test with more force"
+      ],
+      "answer": 0,
+      "explanation": "Weak and painless can mean a rupture or nerve involvement. Diagnosis is out of scope, so refer.",
+      "sources": [
+        {
+          "id": "pmc-cervical-shoulder-impingement-2016"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q073",
+      "stem": "Why does passive range of motion give the clearest picture of ligaments and joint capsule?",
+      "options": [
+        "The client's muscles are relaxed, so contraction doesn't mask the inert tissue",
+        "The client does all the work",
+        "It loads the muscle maximally",
+        "It tests muscle strength"
+      ],
+      "answer": 0,
+      "explanation": "With contractile tissue relaxed, the quality of inert tissue is easier to feel.",
+      "sources": [
+        {
+          "id": "abmp-freedom-in-motion-2021"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q074",
+      "stem": "A client with a suspected hamstring strain lies prone while the therapist passively bends the knee (shortening the hamstrings). What is the expected response?",
+      "options": [
+        "Pain decreases",
+        "Pain sharply increases",
+        "The leg feels weak",
+        "A springy block is felt"
+      ],
+      "answer": 0,
+      "explanation": "Passive shortening removes tension from a strained muscle, so pain eases; passive stretching increases it.",
+      "sources": [
+        {
+          "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q075",
+      "stem": "At the end of passive knee extension, the therapist feels a rebound rather than a clean stop. This end feel is called:",
+      "options": [
+        "Springy block",
+        "Soft tissue approximation",
+        "Bone to bone",
+        "Capsular"
+      ],
+      "answer": 0,
+      "explanation": "A springy block is an abnormal rebound at end range, often from a loose body; the others are normal end feels.",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q076",
+      "stem": "While testing range of motion, the therapist feels a sudden hard stop well before normal end range as the client's muscles guard. This end feel is:",
+      "options": [
+        "Spasm",
+        "Capsular",
+        "Soft tissue approximation",
+        "Bone to bone"
+      ],
+      "answer": 0,
+      "explanation": "A spasm end feel is a sudden hard stop from muscle guarding; it is abnormal.",
+      "sources": [
+        {
+          "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

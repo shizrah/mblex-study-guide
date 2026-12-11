@@ -3,13 +3,15 @@
 - Area: asmt
 - Date: 2026-12-10
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add harder scenarios and edge cases)
 - Question asked: perplexity_search (domains medlineplus.gov, ncbi.nlm.nih.gov, niams.nih.gov, abmp.com): 'kyphosis lordosis scoliosis postural vs structural forward head posture'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already covers the plumb line, normal curves, hyper-kyphosis/lordosis, scoliosis planes, and upper/lower crossed syndromes. This note adds the four named non-structural sagittal postures (lordotic, kyphotic, flat-back, sway-back), how to tell flexible from structural faults, the 10-degree line between postural variation and scoliosis, and a scope-safe forward-bend scenario. It also proposes current sources to replace the archived StatPearls Kyphosis chapter (flagged by the reviewer). Nothing is state-specific.
+
+Applied 2026-12-11 by the writer agent: 15 items added (asmt-f15 to asmt-q070, facts then flashcards then questions).
 
 ## Sources
 

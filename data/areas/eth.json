@@ -432,6 +432,34 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-f11",
+      "text": "Transference is a normal, subconscious response to the power differential; signs include early very personal disclosure, repeated gifts or large tips, requests for off-schedule sessions and trouble leaving.",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-f12",
+      "text": "Countertransference can be positive (a crush, favouritism) or negative (instant dislike); the therapist reflects, keeps boundaries and seeks supervision or consultation.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1320,6 +1348,96 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-c057",
+      "front": "Four behaviours that signal transference?",
+      "back": "Very personal disclosure early on, repeated gifts or large tips, asking for off-schedule sessions, trouble leaving at the end",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c058",
+      "front": "Client gets angry or hurt when the therapist won't make it personal. Why?",
+      "back": "Transference: the client wanted a personal role for the therapist; stay calm and keep the boundary",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c059",
+      "front": "Best general way to reduce transference?",
+      "back": "Clear boundaries from the first session and attention to how the relationship is set up",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c060",
+      "front": "Should a therapist interpret a client's transference for them?",
+      "back": "No. Psychoanalysing clients is out of massage scope",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c061",
+      "front": "Therapist develops a crush on a client. Name it and the response.",
+      "back": "Countertransference: self-monitor, keep strict boundaries, seek clinical supervision; never act on it",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "abmp-sexual-assault-2026"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c062",
+      "front": "What does minimizing the power differential help clients do?",
+      "back": "Take part in decisions and speak up when a technique is uncomfortable",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-c063",
+      "front": "How does a therapist minimize the power differential?",
+      "back": "Listen carefully, respond to the client's needs, and describe benefits and their own skills realistically",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -2571,6 +2689,135 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-10"
+    },
+    {
+      "id": "eth-q055",
+      "stem": "A client often stays after the session to start long personal conversations and asks for appointments outside the therapist's posted hours. This most likely shows:",
+      "options": [
+        "Transference",
+        "Countertransference",
+        "Informed consent",
+        "Resistance"
+      ],
+      "answer": 0,
+      "explanation": "Difficulty leaving and requests for a special schedule are listed signs of transference.",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q056",
+      "stem": "A therapist notices they let one client's sessions run 15 minutes over for free because the client reminds them of a close friend. This is:",
+      "options": [
+        "Countertransference",
+        "Transference",
+        "A dual relationship",
+        "Appropriate client care"
+      ],
+      "answer": 0,
+      "explanation": "The therapist's own feelings are shaping how they treat the client: countertransference.",
+      "sources": [
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q057",
+      "stem": "A therapist realises they are attracted to a regular client. What is the best course of action?",
+      "options": [
+        "Keep strict professional boundaries and seek clinical supervision or consultation",
+        "Tell the client and let them decide",
+        "Ask the client out once the session is over",
+        "Do nothing; the feeling will pass"
+      ],
+      "answer": 0,
+      "explanation": "Countertransference is normal but must be recognised and limited; supervision helps. Sexual activity with clients is prohibited even if consensual.",
+      "sources": [
+        {
+          "id": "abmp-sexual-assault-2026"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        },
+        {
+          "id": "abmp-transference"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q058",
+      "stem": "A client keeps bringing gifts, praises the therapist for all their progress and asks the therapist for advice on personal decisions. The therapist's best response is to:",
+      "options": [
+        "Kindly hold professional boundaries and keep sessions focused on massage",
+        "Give advice, since the client trusts them",
+        "Psychoanalyse why the client feels this way",
+        "End the relationship at once without explanation"
+      ],
+      "answer": 0,
+      "explanation": "These are signs of transference. Keep boundaries, avoid advising or analysing (out of scope), and stay professional.",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        },
+        {
+          "id": "abmp-transference"
+        },
+        {
+          "id": "abmp-power-differential-2018"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q059",
+      "stem": "When the therapist declines a client's invitation to a party, the client seems hurt and angry. This reaction is best understood as:",
+      "options": [
+        "A common response when transference meets a boundary",
+        "Proof the boundary was wrong",
+        "Countertransference",
+        "A sign the client should be discharged"
+      ],
+      "answer": 0,
+      "explanation": "Clients may feel anger or rejection when the therapist won't personalise the relationship; the boundary still stands.",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "eth-q060",
+      "stem": "Which therapist behaviour best reduces the power differential?",
+      "options": [
+        "Inviting the client to speak up if any technique is uncomfortable",
+        "Deciding the whole treatment plan without the client",
+        "Telling the client massage will cure their condition",
+        "Discouraging questions during the session"
+      ],
+      "answer": 0,
+      "explanation": "Minimising the power differential helps clients voice concerns and take part in decisions.",
+      "sources": [
+        {
+          "id": "abmp-psychological-factors-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }
