@@ -700,7 +700,7 @@
    "count": 6,
    "group": "thoracic",
    "type": "flat",
-   "location": "Costal cartilage joins the cartilage of the rib above",
+   "location": "Ribs 8 to 10: each costal cartilage joins the cartilage of the rib above. Ribs 11 and 12 are also false ribs (the floating ribs)",
    "landmarks": [],
    "sources": [
     {
@@ -709,6 +709,9 @@
     {
      "id": "openstax-ap2e-6-2",
      "note": "bone classification, Table 6.1"
+    },
+    {
+     "id": "statpearls-ribs"
     }
    ],
    "status": "draft",
@@ -1282,7 +1285,7 @@
    "count": 2,
    "group": "lower-limb",
    "type": "short",
-   "location": "Top of the foot under the tibia; forms the ankle joint",
+   "location": "Uppermost tarsal, under the tibia and on top of the calcaneus; forms the ankle joint",
    "landmarks": [],
    "sources": [
     {

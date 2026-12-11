@@ -1042,52 +1042,12 @@
       "accessed": "2026-12-10"
     },
     {
-      "id": "wikimedia-skeleton-front",
-      "title": "Human skeleton front en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg",
+      "id": "bodyparts3d",
+      "title": "BodyParts3D: 3D structure database for anatomical concepts (release 3.0, CC BY-SA 2.1 Japan, Database Center for Life Science; Mitsuhashi et al., Nucleic Acids Research 2009)",
+      "publisher": "Database Center for Life Science (DBCLS)",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
       "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-skeleton-back",
-      "title": "Human skeleton back en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_back_en.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-skull-side",
-      "title": "Human skull side simplified (bones).svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Human_skull_side_simplified_(bones).svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-skull-front",
-      "title": "Human skull front simplified (bones).svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Human_skull_front_simplified_(bones).svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-hand-bones",
-      "title": "Scheme human hand bones-en.svg (public domain, by Mariana Ruiz Villarreal / LadyofHats)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Scheme_human_hand_bones-en.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
-    },
-    {
-      "id": "wikimedia-foot-bones",
-      "title": "Ospied-en.svg (CC BY-SA 3.0, Wikimedia Commons contributors after VonTasha)",
-      "publisher": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Ospied-en.svg",
-      "tier": "image",
-      "accessed": "2026-12-10"
+      "accessed": "2026-12-11"
     },
     {
       "id": "wikimedia-muscles-front",

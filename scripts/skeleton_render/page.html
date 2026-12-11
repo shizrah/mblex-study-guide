@@ -1,0 +1,79 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const S = await (await fetch('structs.json')).json();
+const loader = new STLLoader();
+const meshes = [];
+await Promise.all(S.map(async (s, i) => {
+  const buf = await (await fetch('stl/' + s.el + '.stl')).arrayBuffer();
+  let g = loader.parse(buf); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-4); g.computeVertexNormals();
+  meshes[i] = { s, g };
+}));
+const COL = { bone: 0xe6dbc3, cart: 0xbcd3dc, disc: 0xc9dde3, sesamoid: 0xe6dbc3 };
+window.render = async (v) => {
+  // v: {dir:[x,y,z] camera->target, up:[..], focus:[names or 'all'], show:[names or 'all'], width, pad, hide:[]}
+  const scene = new THREE.Scene();
+  const showSet = v.show === 'all' ? null : new Set(v.show);
+  const objs = [];
+  meshes.forEach(({ s, g }, i) => {
+    if (showSet && !showSet.has(s.name)) return;
+    const kind = s.bone ? 'bone' : (s.kind || 'bone');
+    let gg = g;
+    if (v.jaw && s.name === 'mandible') { gg = g.clone(); const a = gg.attributes.position; let L = null, R = null; gg.computeBoundingBox(); const yc = gg.boundingBox.min.y + 0.6 * (gg.boundingBox.max.y - gg.boundingBox.min.y);
+      for (let k = 0; k < a.count; k++) { const x = a.getX(k), y = a.getY(k), z = a.getZ(k); if (y < yc) continue; if (x < 0 && (!L || z > L[2])) L = [x, y, z]; if (x > 0 && (!R || z > R[2])) R = [x, y, z]; }
+      const piv = new THREE.Vector3((L[0] + R[0]) / 2, (L[1] + R[1]) / 2, (L[2] + R[2]) / 2); window.piv = [L, R];
+      gg.translate(-piv.x, -piv.y, -piv.z); gg.rotateX(v.jaw * Math.PI / 180); gg.translate(piv.x, piv.y, piv.z); gg.computeVertexNormals(); }
+    const m = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({ color: COL[kind] || COL.bone, roughness: 0.62, metalness: 0 }));
+    m.userData = { i, s }; scene.add(m); objs.push(m);
+  });
+  const dir = new THREE.Vector3(...v.dir).normalize(), up = new THREE.Vector3(...v.up).normalize();
+  const right = new THREE.Vector3().crossVectors(dir, up).normalize(); const up2 = new THREE.Vector3().crossVectors(right, dir).normalize();
+  const fset = v.focus === 'all' ? null : new Set(v.focus);
+  let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; const p = new THREE.Vector3(); const ctr = new THREE.Vector3(); let n = 0;
+  objs.forEach(o => { if (fset && !fset.has(o.userData.s.name)) return; const a = o.geometry.attributes.position;
+    for (let k = 0; k < a.count; k += 3) { p.fromBufferAttribute(a, k); const c = [p.dot(right), p.dot(up2), p.dot(dir)]; for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j]); mx[j] = Math.max(mx[j], c[j]); } } });
+  const pad = v.pad ?? 0.04; const w0 = mx[0] - mn[0], h0 = mx[1] - mn[1]; const pd = pad * Math.max(w0, h0);
+  const L = mn[0] - pd, R = mx[0] + pd, B = mn[1] - pd, T = mx[1] + pd;
+  const W = v.width, H = Math.round(W * (T - B) / (R - L));
+  const cam = new THREE.OrthographicCamera(L, R, T, B, 1, 1e5);
+  // camera basis: position far back along -dir
+  const m4 = new THREE.Matrix4().makeBasis(right, up2, dir.clone().negate());
+  cam.quaternion.setFromRotationMatrix(m4);
+  cam.position.copy(dir.clone().multiplyScalar(-(Math.abs(mn[2]) + Math.abs(mx[2]) + 5000)));
+  // ortho frustum is in camera space: x along right, y along up2; we need offsets relative to camera position (which projects to 0,0)
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  // lights
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.copy(right.clone().multiplyScalar(-0.6).add(up2.clone().multiplyScalar(0.9)).add(dir.clone().multiplyScalar(-1)).multiplyScalar(3000)); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff3e0, 0.7); fill.position.copy(right.clone().multiplyScalar(0.9).add(dir.clone().multiplyScalar(-0.6)).multiplyScalar(3000)); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.copy(up2.clone().multiplyScalar(0.3).add(dir.clone().multiplyScalar(1)).multiplyScalar(3000)); scene.add(rim);
+  const SS = v.ss || 2;
+  const r1 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r1.setPixelRatio(1); r1.setSize(W * SS, H * SS); r1.setClearColor(0xffffff, 0);
+  r1.toneMapping = THREE.ACESFilmicToneMapping; r1.toneMappingExposure = 1.0;
+  const comp = new EffectComposer(r1, new THREE.WebGLRenderTarget(W * SS, H * SS, { type: THREE.HalfFloatType, samples: 4 }));
+  comp.addPass(new RenderPass(scene, cam));
+  const ao = new GTAOPass(scene, cam, W * SS, H * SS); ao.updateGtaoMaterial({ radius: v.aoR || 12, distanceExponent: 1, thickness: 2, scale: 1.2, samples: 16 }); ao.blendIntensity = 1; comp.addPass(ao);
+  comp.addPass(new OutputPass());
+  comp.render();
+  const beauty = r1.domElement.toDataURL('image/png');
+  // id pass
+  const r2 = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  r2.setPixelRatio(1); r2.setSize(W, H); r2.setClearColor(0x000000, 1); r2.outputColorSpace = THREE.LinearSRGBColorSpace; r2.toneMapping = THREE.NoToneMapping;
+  const idm = new Map();
+  objs.forEach(o => { idm.set(o, o.material); const k = o.userData.i + 1; o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB((k & 255) / 255, ((k >> 8) & 255) / 255, 0, THREE.LinearSRGBColorSpace) }); });
+  r2.render(scene, cam);
+  const ids = r2.domElement.toDataURL('image/png');
+  objs.forEach(o => { o.material = idm.get(o); });
+  r1.dispose(); r2.dispose();
+  return { beauty, ids, W, H, SS };
+};
+window.ready = true;
+</script></body></html>
