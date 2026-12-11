@@ -48,12 +48,16 @@
    "area": "kin",
    "title": "Movement terms at synovial joints",
    "file": "diagrams/kin-movements.svg",
-   "alt": "Eight shaded close-ups of a person: elbow bending from straight (flexion and extension); arm raised out to the side (abduction and adduction); legs with the right foot turned in and out from the hip (medial and lateral rotation); arm tracing a cone from the shoulder (circumduction); foot pulled up and pointed down at the ankle (dorsiflexion and plantar flexion); right foot from behind with the sole tilting in and out (inversion and eversion); forearm with the palm up and palm down (supination and pronation); and the trunk bending to the side (lateral flexion).",
-   "credit": "Original shaded drawing for this project (MIT)",
+   "alt": "Eight cards of 3D-rendered bones, each with the moving part tinted gold and, unless motion is reduced, looping through the movement: elbow flexion and extension (side view); shoulder abduction and adduction (front view); medial and lateral rotation of the leg at the hip; circumduction of the arm tracing a cone; ankle dorsiflexion and plantar flexion (side view); inversion and eversion of the right foot (back view); pronation and supination of the forearm, the radius crossing the ulna; and lateral flexion of the spine and rib cage (back view).",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: bones of the arm, leg, foot, forearm and trunk posed in two to four positions per movement (rotations about pivots fitted to the joint surfaces), moving part tinted, rendered as 2D views with our own labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "openstax-ap2e-9-5",
      "note": "figures 9.12 and 9.13"
+    },
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -460,8 +464,8 @@
    "area": "ben",
    "title": "Superficial lymph flow toward the terminus (animated)",
    "file": "diagrams/ben-lymph-flow.svg",
-   "alt": "A faded public-domain muscle plate of the body with green node clusters at the neck, armpits and groin and moving dashed lines carrying lymph from the hands and feet to the nodes and up to two blue points at the base of the neck where lymph returns to the veins.",
-   "credit": "Muscle plate: Mikael Häggström, public domain, via Wikimedia Commons; faded, with original nodes, flow lines and labels (MIT).",
+   "alt": "A 3D-rendered front view of a standing figure in shorts, skin see-through, with the superficial lymph node groups shown as small green nodes inside soft green halos: cervical nodes in the neck, axillary nodes in the armpits and inguinal nodes in the groin. Blue veins at the base of the neck mark the venous angles (terminus). Moving dashed green arrows run up the arms to the armpits, up the legs to the groin, down the neck, and from the armpits to the base of the neck.",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: see-through skin with the genital region replaced by plain shorts, superficial lymph nodes and the large veins of the neck, rendered as a front 2D view with our own halos, flow arrows and labels. This image is shared under CC BY-SA 4.0.",
    "sources": [
     {
      "id": "statpearls-lymphatic-system",
@@ -472,8 +476,8 @@
      "note": "jugulovenous angles; axillary and inguinal drainage"
     },
     {
-     "id": "wikimedia-muscles-front",
-     "note": "base image"
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
     }
    ],
    "style": "realistic"
@@ -675,6 +679,41 @@
     }
    ],
    "style": "realistic"
+  },
+  {
+   "area": "ap",
+   "title": "Major organs of the chest and abdomen (animated)",
+   "file": "diagrams/ap-organs.svg",
+   "alt": "Two 3D-rendered front views of the trunk with the skeleton faded. Left: see-through lungs over the heart, the liver in the right upper abdomen with the gallbladder beneath it, the stomach on the left, the coiled small intestine framed by the large intestine (colon). A moving dashed arrow runs up the ascending colon, across the transverse colon and down the descending colon. Right: with those organs removed, the spleen, adrenal glands on top of the kidneys, the pancreas, the kidneys with their ureters running down to the urinary bladder.",
+   "style": "realistic",
+   "id": "ap-organs",
+   "credit": "Rendered for this guide from the Z-Anatomy 3D model (Gauthier Kervyn and Marcin Zielinski, CC BY-SA 4.0), which builds on BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). Changes: chest and abdominal organs coloured, the skeleton faded, and in a second view the liver, stomach and intestines removed; rendered as 2D views with our own labels and arrows. This image is shared under CC BY-SA 4.0.",
+   "sources": [
+    {
+     "id": "z-anatomy",
+     "note": "3D model for the figure (CC BY-SA 4.0)"
+    },
+    {
+     "id": "statpearls-abdomen",
+     "note": "organ positions by region"
+    },
+    {
+     "id": "statpearls-liver",
+     "note": "liver in the right upper quadrant, gallbladder beneath"
+    },
+    {
+     "id": "statpearls-kidneys",
+     "note": "kidneys retroperitoneal T12 to L3, ureters, adrenal glands"
+    },
+    {
+     "id": "statpearls-large-intestine",
+     "note": "ascending, transverse, descending, sigmoid colon"
+    },
+    {
+     "id": "pmc-2025-abdominal-massage-protocol",
+     "note": "abdominal massage follows the colon clockwise"
+    }
+   ]
   }
  ]
 }

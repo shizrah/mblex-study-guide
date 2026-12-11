@@ -2544,6 +2544,38 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK554393/",
       "tier": "professional",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-abdomen",
+      "title": "Anatomy, Abdomen and Pelvis: Abdomen (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553104/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-liver",
+      "title": "Anatomy, Abdomen and Pelvis: Liver (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK500014/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-kidneys",
+      "title": "Anatomy, Abdomen and Pelvis: Kidneys (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK482385/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
+    },
+    {
+      "id": "statpearls-large-intestine",
+      "title": "Anatomy, Abdomen and Pelvis: Large Intestine (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470577/",
+      "tier": "professional",
+      "accessed": "2026-12-11"
     }
   ]
 }
