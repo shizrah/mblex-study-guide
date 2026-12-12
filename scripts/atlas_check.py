@@ -99,7 +99,13 @@ def check(root, data, source_ids, check_sources, err, warn):
                 err(f"{where}: region {rid} has no marker (the marker is its label anchor)")
             if not isinstance(d, str) or not re.fullmatch(r"(M[0-9. LZ-]+Z)+", d):
                 err(f"{where}: region {rid} must be an SVG path of M, L and Z commands with plain numbers")
-    unplaced = [i for i, x in ids.items() if i not in placed and x.get("status") != "retired"]
+    for i, x in ids.items():
+        if "noPlate" in x:
+            if not isinstance(x["noPlate"], str) or not x["noPlate"].strip():
+                err(f"atlas {i}: 'noPlate' must be a sentence saying why it isn't drawn")
+            elif i in placed:
+                err(f"atlas {i}: has a marker but also 'noPlate'; remove 'noPlate'")
+    unplaced = [i for i, x in ids.items() if i not in placed and x.get("status") != "retired" and not x.get("noPlate")]
     if unplaced:
-        warn(f"atlas: {len(unplaced)} structures have no marker on any plate (they still appear in lists): {', '.join(unplaced[:8])}{'…' if len(unplaced) > 8 else ''}")
+        warn(f"atlas: {len(unplaced)} structures have no marker on any plate (they still appear in lists; place them or give a 'noPlate' reason): {', '.join(unplaced[:8])}{'…' if len(unplaced) > 8 else ''}")
     return "atlas: " + ", ".join(f"{n} {k}" for k, n in counts.items()) + f", {len(plates)} plates"

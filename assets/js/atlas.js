@@ -71,6 +71,7 @@ const details = x => {
   const src = (x.sources || []).map(s => { const r = SRC[s.id]; return r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher ? r.publisher + ': ' : '')}${esc(r.title)}</a>${s.note ? ` <span class="mut">(${esc(s.note)})</span>` : ''}` : esc(s.id); }).join('<br>');
   const other = platesFor(sys).filter(p => p !== plate && onPlate(p, x.id));
   return `<div class="at-card"><h3>${esc(x.name)}</h3>${x.aka?.length ? `<p class="mut">Also called ${x.aka.map(esc).join(', ')}</p>` : ''}<dl>${rows}</dl>
+  ${x.noPlate ? `<p class="mut">Not shown on a plate: ${esc(x.noPlate)}</p>` : ''}
   ${other.length ? `<div class="row">${other.map(p => `<button class="btn" data-plate="${p.id}">See on ${esc(p.title)}</button>`).join('')}</div>` : ''}
   <div class="row"><button class="btn${S.known[x.id] ? ' pri' : ''}" data-a="known" data-id="${x.id}" aria-pressed="${!!S.known[x.id]}">${S.known[x.id] ? 'Marked as known' : 'Mark as known'}</button></div>
   <p class="mut at-src">${x.status === 'needs-source' ? 'Needs a source. ' : ''}Sources: ${src || 'none yet'}</p></div>`;

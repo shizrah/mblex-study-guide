@@ -386,6 +386,33 @@
     "Coldness": "Inflammation causes heat.",
     "Numbness": "Inflammation causes pain, not numbness."
    }
+  },
+  {
+   "id": "path-q044",
+   "author": "claude",
+   "why": {
+    "Avoid that area and massage the rest of the body": "Working around one area is the response to a local contraindication. An absolute contraindication affects the whole body, so no area is safe to massage.",
+    "Use lighter pressure and check in more often": "Adapting pressure is the response to a caution. It doesn't remove the risk of an absolute contraindication such as fever or a suspected clot.",
+    "Massage as planned but shorten the session": "A shorter session still carries the same risk. An absolute contraindication means no massage this session."
+   }
+  },
+  {
+   "id": "path-q045",
+   "author": "claude",
+   "why": {
+    "A fever of 38.6 °C (101.5 °F)": "Fever affects the whole body, so it is an absolute contraindication, not a local one.",
+    "Flu with coughing and sneezing": "An acute contagious illness is an absolute contraindication: it puts the therapist and other clients at risk.",
+    "Suspected deep vein thrombosis (DVT)": "Suspected deep vein thrombosis (DVT) is an absolute contraindication that rules out massage for the session, not just over the leg."
+   }
+  },
+  {
+   "id": "path-q046",
+   "author": "claude",
+   "why": {
+    "Work deeper on the feet to restore feeling": "Where sensation is impaired the client can't report too much pressure, so the therapist doesn't try to change the tissue there. Massage does not restore feeling.",
+    "Cancel the session and reschedule": "Numbness is a caution, not an absolute contraindication. The session can go ahead with adaptations.",
+    "Use the client's usual deep pressure everywhere": "Usual deep pressure ignores the caution. The client can't give reliable feedback from the numb feet, so pressure there should be conservative."
+   }
   }
  ]
 }

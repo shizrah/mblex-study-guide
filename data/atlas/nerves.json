@@ -290,7 +290,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The meninges wrap the whole brain and spinal cord; they are not drawn on the nerve plates."
   },
   {
    "id": "nrv-pns",
@@ -313,7 +314,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "A division of the nervous system, not a single structure: every nerve outside the brain and spinal cord belongs to it."
   },
   {
    "id": "nrv-somatic",
@@ -333,7 +335,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "A functional division, not a single structure: it is made of fibres inside many nerves."
   },
   {
    "id": "nrv-autonomic",
@@ -354,7 +357,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "A functional division, not a single structure. Its sympathetic trunk is shown on the spinal cord and sympathetic trunk plate."
   },
   {
    "id": "nrv-sympathetic",
@@ -402,7 +406,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "A functional division, not a single structure: its fibres travel in cranial nerves III, VII, IX and X and spinal nerves S2 to S4."
   },
   {
    "id": "nrv-enteric",
@@ -423,7 +428,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "A network of neurons inside the wall of the gut; the plates do not show the digestive organs."
   },
   {
    "id": "nrv-cn-olfactory",
@@ -843,7 +849,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 31 pairs are shown by level instead: see the cervical, thoracic and lumbar nerve entries."
   },
   {
    "id": "nrv-cervical-nerves",
@@ -931,7 +938,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no separate sacral nerve objects."
   },
   {
    "id": "nrv-coccygeal-nerves",
@@ -953,7 +961,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "Too small to show, and the 3D model used for the nerve plates has no separate object for it."
   },
   {
    "id": "nrv-dorsal-rami",
@@ -976,7 +985,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates does not separate the rami from the spinal nerves."
   },
   {
    "id": "nrv-ventral-rami",
@@ -996,7 +1006,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates does not separate the rami from the spinal nerves; their plexuses are shown."
   },
   {
    "id": "nrv-cervical-plexus",
@@ -1018,7 +1029,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no cervical plexus objects."
   },
   {
    "id": "nrv-brachial-plexus",
@@ -1066,7 +1078,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The plexus itself is not a separate object in the 3D model; its branches are on the lumbar plexus plate."
   },
   {
    "id": "nrv-sacral-plexus",
@@ -1091,7 +1104,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The plexus itself is not a separate object in the 3D model; its branches (sciatic, gluteal, pudendal nerves) are on the hip and leg plates."
   },
   {
    "id": "nrv-coccygeal-plexus",
@@ -1110,7 +1124,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "Too small to show, and the 3D model used for the nerve plates has no separate object for it."
   },
   {
    "id": "nrv-phrenic",
@@ -1134,7 +1149,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no phrenic nerve."
   },
   {
    "id": "nrv-dorsal-scapular",
@@ -1442,7 +1458,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no separate subcostal nerve."
   },
   {
    "id": "nrv-thoracoabdominal",
@@ -1462,7 +1479,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no separate thoracoabdominal nerves."
   },
   {
    "id": "nrv-iliohypogastric",
@@ -1607,7 +1625,8 @@
     }
    ],
    "status": "draft",
-   "author": "claude"
+   "author": "claude",
+   "noPlate": "The 3D model used for the nerve plates has no inferior gluteal nerve."
   },
   {
    "id": "nrv-sciatic",
