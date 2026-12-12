@@ -150,6 +150,12 @@ select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
   <div id="token"><p class="note">Checking the last deploy.</p></div>
 </div></section>
 
+<section class="band" id="audit" style="padding-top:0"><div class="wrap">
+  <h2>Site audit</h2>
+  <p class="note" style="margin-top:-6px">Every 12 hours a GitHub workflow (no AI) scores the live guide with Lighthouse, collects validator warnings and checks the question bank for test-taking cues. The Auditor agent fixes what it finds on odd days.</p>
+  <div id="auditbox"><p class="note">Reading the latest audit.</p></div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>CI checks</h2>
   <p class="note" style="margin-top:-6px">Every push to a pull request and every merge runs the <code>validate</code> workflow. Pick a run in the history to see its steps.</p>
@@ -205,7 +211,7 @@ const T=s=>s?new Date(s).getTime():0;
 const NOW=()=>S.mode==='snap'&&SNAP?T(SNAP.taken):Date.now();
 const rel=t=>{const d=(Date.now()-t)/1000;if(d<45)return'just now';if(d<3600)return Math.round(d/60)+' min ago';if(d<86400)return Math.round(d/3600)+' h ago';return Math.round(d/86400)+' d ago'};
 const clock=t=>{const d=new Date(t),n=new Date();const hm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===n.toDateString()?hm:d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+hm};
-function nextRun(s){const n=new Date(),hs=s.hoursUTC||[s.hourUTC||0],ds=s.weekdaysUTC||(s.weekdayUTC==null?null:[s.weekdayUTC]);let best=0;for(let i=0;i<40&&!best;i++)for(const h of hs){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+i,h,s.minuteUTC||0));if(d>n&&(s.monthDayUTC?d.getUTCDate()===s.monthDayUTC:s.dayParity?d.getUTCDate()%2===(s.dayParity==='odd'?1:0):!ds||ds.includes(d.getUTCDay()))&&(!best||d<best))best=d.getTime()}return best}
+function nextRun(s){const n=new Date(),hs=s.hoursUTC||[s.hourUTC||0],ds=s.weekdaysUTC||(s.weekdayUTC==null?null:[s.weekdayUTC]);let best=0;for(let i=0;i<40&&!best;i++)for(const h of hs){const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+i,h,s.minuteUTC||0));if(d>n&&!(s.skipMonthDaysUTC||[]).includes(d.getUTCDate())&&(s.monthDayUTC?d.getUTCDate()===s.monthDayUTC:s.dayParity?d.getUTCDate()%2===(s.dayParity==='odd'?1:0):!ds||ds.includes(d.getUTCDay()))&&(!best||d<best))best=d.getTime()}return best}
 
 /* ---------- who did it: branch -> agent ---------- */
 const rx=(p,v)=>{try{return v!=null&&p?String(v).match(new RegExp(p)):null}catch(e){return null}};
@@ -596,7 +602,7 @@ function plannedRuns(a,b){
   let n=0;const c=CTL();
   for(const id of c.agents){const s=agDef(id).schedule;if(!s)continue;const hs=s.hoursUTC||[s.hourUTC||0],ds=s.weekdaysUTC||(s.weekdayUTC==null?null:[s.weekdayUTC]);const d0=new Date(a);
     for(let i=-1;i<=1;i++)for(const h of hs){const t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),d0.getUTCDate()+i,h,s.minuteUTC||0),d=new Date(t);
-      if(t>=a&&t<b&&(s.monthDayUTC?d.getUTCDate()===s.monthDayUTC:s.dayParity?d.getUTCDate()%2===(s.dayParity==='odd'?1:0):!ds||ds.includes(d.getUTCDay())))n++}}
+      if(t>=a&&t<b&&!(s.skipMonthDaysUTC||[]).includes(d.getUTCDate())&&(s.monthDayUTC?d.getUTCDate()===s.monthDayUTC:s.dayParity?d.getUTCDate()%2===(s.dayParity==='odd'?1:0):!ds||ds.includes(d.getUTCDay())))n++}}
   return n;
 }
 function drawUsage(){
@@ -673,6 +679,24 @@ function drawToken(){
     <p class="note">Create or renew the token: <a href="https://github.com/${esc(REG.repo)}/blob/main/docs/site-deploy.md">docs/site-deploy.md</a>. GitHub never shows a token's expiry to workflows, so the date here is the one you record.</p>`;
 }
 
+/* site audit: latest scorecard from the rolling issue the Site audit workflow rewrites */
+function drawAudit(){
+  const box=$('auditbox');if(!box)return;
+  const ag=(REG.agents||[]).find(a=>a&&a.audit),cfg=(ag&&ag.audit)||{},lbl=String(cfg.label||'site-audit');
+  const iss=(S.issues||[]).find(i=>!i.pull_request&&hasLabel(i,lbl));
+  const runs=`https://github.com/${esc(safeRepo())}/actions/workflows/site-audit.yml`;
+  if(!iss){box.innerHTML=`<p class="note">No audit yet. The first one opens a <code>${esc(lbl)}</code> issue after the workflow's next run (03:47 or 15:47 UTC). <a href="${runs}">Workflow runs</a></p>`;return}
+  let a=null;const m=/<!-- site-audit (\{.*?\}) -->/.exec(String(iss.body||''));if(m){try{a=JSON.parse(m[1])}catch(e){}}
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null};
+  const sc=(f,c)=>a&&a.scores&&a.scores[f]?num(a.scores[f][c]):null;
+  const col=(v,b)=>v==null?'#adb5bd':v>=b?'#2f9e44':v>=b-15?'#ff7a1a':'#e03131';
+  const fix=a?num(a.fix):null,at=a&&a.at?T(String(a.at)):0;
+  const tiles=[['Phone speed',sc('mobile','performance'),70],['Desktop speed',sc('desktop','performance'),90],['Accessibility',sc('mobile','accessibility'),95],['Best practices',sc('mobile','best-practices'),90]];
+  const kinds=a&&a.kinds?Object.entries(a.kinds).filter(([,v])=>num(v)>0).map(([k,v])=>esc(k)+' '+num(v)).join(', '):'';
+  box.innerHTML=`<div class="tok">${tiles.map(([n,v,b])=>`<div style="--c:${col(v,b)}"><b>${v==null?'n/a':esc(v)}</b><span>${esc(n)} (budget ${esc(b)})</span></div>`).join('')}
+    <div style="--c:${fix==null?'#adb5bd':fix?'#ff7a1a':'#2f9e44'}"><b>${fix==null?'?':fix?esc(fix)+' to fix':'All clear'}</b><span>${kinds?esc(kinds):'Nothing over budget'}</span></div></div>
+    <p class="note">Checked ${at?esc(rel(at)):'at an unknown time'}. <a href="https://github.com/${esc(safeRepo())}/issues/${Math.round(Number(iss.number))||''}">Full report #${esc(iss.number)}</a> · <a href="${runs}">Workflow runs</a> · Budgets in <code>scripts/site_audit.py</code>.</p>`;
+}
 new ResizeObserver(()=>{if(firstDone)drawUsage()}).observe($('usechart'));
 /* ---------- render everything ---------- */
 function render(fresh){
@@ -686,7 +710,7 @@ function render(fresh){
   else{$('headline').textContent='Quiet right now';const r=NODES.filter(n=>n.next).sort((a,b)=>a.next-b.next)[0];$('sub').textContent=(last?'Last activity '+rel(last.t)+': '+last.text+'. ':'')+(r?'Next scheduled: '+r.name+', '+new Date(r.next).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})+'.':'')}
   const tot=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].q:0),0):null,totc=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].c:0),0):null;
   $('figs').innerHTML=[[working.length,'working now'],[open.length,'open pull requests'],[merged,'merged today'],[ciToday.length?ciToday.length-fail+'/'+ciToday.length:'0','checks passed today'],[tot==null?'…':tot+'/300','questions'],[totc==null?'…':totc+'/450','flashcards']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  drawNet();drawTL(list);drawProg();drawCI();drawLive();drawControls();drawUsage();drawCoverage();drawToken();if(!HS.playing)drawHist();
+  drawNet();drawTL(list);drawProg();drawCI();drawLive();drawControls();drawUsage();drawCoverage();drawToken();drawAudit();if(!HS.playing)drawHist();
   $('feed').innerHTML=list.slice(0,40).map(i=>`<li class="${fresh&&!seen.has(i.k)&&firstDone?'new':''}"><time datetime="${new Date(i.t).toISOString()}">${esc(clock(i.t))}</time><div><span class="chip" style="background:${esc(i.ag?i.ag.color:'#868e96')}"></span><b>${esc(i.ag?i.ag.name:'')}</b> <a href="${esc(i.url)}">${esc(i.text)}</a></div></li>`).join('')||'<li><span></span><span class="note">No activity found yet.</span></li>';
   $('agents').innerHTML=NODES.map(n=>`<tr><td><span class="chip" style="background:${esc(n.color)}"></span><b>${esc(n.name)}</b>${n.group?`<br><small class="note">${esc(n.group)}</small>`:''}</td><td><span class="st ${n.working?'run':n.st}">${esc(n.stTxt)}</span>${n.def&&pausedOf(CS,n.def.id)?' <span class="tag inf">Paused</span>':''} ${n.src?`<span class="tag ${n.src}">${n.src==='live'?'Live':'Inferred'}</span>`:''}${n.sched?`<br><small>${esc(n.sched)}</small> <span class="tag sch">Scheduled</span>`:''}</td><td>${esc(n.evid)}</td><td>${esc(n.def.does||'')}</td></tr>`).join('');
   for(const b of $('ranges').children)b.setAttribute('aria-pressed',+b.dataset.h===range);
