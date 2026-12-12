@@ -11,6 +11,7 @@ Everything here runs on GitHub Actions with no AI, so none of it counts against 
 | Content diff comment | `.github/workflows/content-diff.yml`, `scripts/content_diff.py` | every PR | one comment on the PR, updated on each push; flags changed correct answers |
 | Source links | `.github/workflows/source-links.yml`, `scripts/check_links.py` | Mondays 09:17 UTC, or Run workflow | one open issue labelled `source-links`; closed when all links are fine |
 | Live-site health | `.github/workflows/site-health.yml`, `scripts/site_health.py` | daily 10:53 UTC, or Run workflow | one open issue labelled `site-health` (down, behind main by more than 6 hours, or failing the smoke test); closed when healthy |
+| Site audit (speed, a11y, content cues) | `.github/workflows/site-audit.yml`, `scripts/site_audit.py` | every 12 h, 03:47 and 15:47 UTC, or Run workflow | rewrites one rolling issue labelled `site-audit` (title says how many things to fix); the Claude auditor agent works it ([`agents/auditor.md`](agents/auditor.md)) and the agent dashboard shows it |
 | Code scanning | `.github/workflows/codeql.yml` | PRs and pushes touching code, Wednesdays | alerts under Security > Code scanning |
 | Dependency updates | `.github/dependabot.yml` | Mondays | one grouped PR bumping GitHub Actions versions |
 
@@ -22,6 +23,7 @@ python3 scripts/content_diff.py origin/main
 python3 scripts/check_links.py --only ncbi      # some sites block bots; those are listed separately
 python3 scripts/check_images.py
 python3 scripts/site_health.py
+python3 scripts/site_audit.py                   # add --lh-mobile/--lh-desktop Lighthouse JSON for speed scores
 npm install --no-save axe-core@4 && node scripts/smoke_test.mjs
 ```
 

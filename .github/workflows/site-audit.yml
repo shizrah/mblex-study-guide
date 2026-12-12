@@ -1,0 +1,82 @@
+name: Site audit
+
+# Every 12 hours: Lighthouse on the live guide (phone x3, desktop x1), validator and image-budget
+# warnings, and content heuristics over the question bank (scripts/site_audit.py). No AI, so no
+# agent-run budget. Keeps ONE issue labelled "site-audit" open as a rolling scorecard: its title says
+# how many things need fixing and its body is the latest report. The Claude auditor agent
+# (docs/agents/auditor.md) reads that issue and works the "To fix" list; the agent dashboard shows it.
+
+on:
+  schedule:
+    - cron: "47 3,15 * * *"   # 03:47 and 15:47 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-audit
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://shizrah.github.io/shizrah_dev/mblex-study-guide/
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Lighthouse (phone three times, desktop once)
+        run: |
+          npm install --no-save --no-package-lock lighthouse@12
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          flags='--headless=new --no-sandbox'
+          for i in 1 2 3; do
+            npx lighthouse "$SITE_URL" --quiet --output=json --output-path="$RUNNER_TEMP/lh-mobile-$i.json" \
+              --only-categories=performance,accessibility,best-practices --chrome-flags="$flags" || true
+          done
+          npx lighthouse "$SITE_URL" --quiet --preset=desktop --output=json --output-path="$RUNNER_TEMP/lh-desktop.json" \
+            --only-categories=performance,accessibility,best-practices --chrome-flags="$flags" || true
+          ls -la "$RUNNER_TEMP"/lh-*.json || true
+      - name: Audit
+        run: |
+          python3 scripts/site_audit.py --url "$SITE_URL" \
+            --lh-mobile "$RUNNER_TEMP"/lh-mobile-1.json "$RUNNER_TEMP"/lh-mobile-2.json "$RUNNER_TEMP"/lh-mobile-3.json \
+            --lh-desktop "$RUNNER_TEMP/lh-desktop.json" \
+            --md "$RUNNER_TEMP/audit.md" --json "$RUNNER_TEMP/audit.json"
+          cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "fix=$(jq -r .summary.fix "$RUNNER_TEMP/audit.json")" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-audit
+          path: |
+            ${{ runner.temp }}/audit.json
+            ${{ runner.temp }}/lh-*.json
+          retention-days: 14
+      - name: Update the rolling audit issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api -X POST "repos/$REPO/labels" -f name=site-audit -f color=fd7e14 \
+            -f description="Rolling scorecard from the 12-hour site audit (speed, quality, content)" > /dev/null 2>&1 || true
+          num=$(gh api "repos/$REPO/issues?state=open&labels=site-audit&per_page=1" --jq '.[0].number // empty')
+          { cat "$RUNNER_TEMP/audit.md"; echo; echo "<sub>Checked $(date -u '+%Y-%m-%d %H:%M') UTC by [this run]($RUN_URL) of \`.github/workflows/site-audit.yml\`. This issue stays open and is rewritten every 12 hours.</sub>"; } > "$RUNNER_TEMP/body.md"
+          if [ "$fix" = "0" ]; then t="Site audit: all clear"; else t="Site audit: $fix to fix"; fi
+          jq -Rs --arg t "$t" '{title: $t, body: ., labels: ["site-audit"]}' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/issue.json"
+          if [ -n "$num" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$num" --input "$RUNNER_TEMP/issue.json" > /dev/null
+            echo "Updated issue #$num: $t"
+          else
+            gh api -X POST "repos/$REPO/issues" --input "$RUNNER_TEMP/issue.json" --jq '"Opened issue #\(.number)"'
+          fi
