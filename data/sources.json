@@ -2816,6 +2816,38 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK555914/",
       "tier": "textbook",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-better-communication",
+      "title": "Better Client Communication (Massage Therapy Journal, 2014)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/better-client-communication/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-safe-touch-2024",
+      "title": "Safe Touch in Massage Practice (Massage Therapy Journal, 2024)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/safe-touch-in-practice/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-connecting-client-2024",
+      "title": "Connecting with Your Client (Massage & Bodywork, Nov/Dec 2024)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2024/connecting-your-client",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "cdc-seizure-first-aid",
+      "title": "First Aid for Seizures",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+      "tier": "official",
+      "accessed": "2026-12-12"
     }
   ]
 }
