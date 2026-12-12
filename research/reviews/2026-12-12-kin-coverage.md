@@ -16,7 +16,7 @@ Every draft question and flashcard in kin: 126 sprint items (kin-q001 to q036, c
 | kin-c073 | fixed | Subclavian artery also passes between the anterior and middle scalenes. |
 | kin-c078 | fixed | Movement classes don't map one-to-one onto tissue classes. |
 | kin-c090 | fixed | Isotonic: length changes under a constant load. |
-| kin-c046, c051, c059, c077, c083 | passed | "Partly": edge cases (adductor magnus ramus, short head as a hamstring, plantaris, suprahyoids, modified hinge). Core fact correct. |
+| kin-c046, c051, c059, c077, c079, c083 | passed | "Partly": edge cases (adductor magnus ramus, short head as a hamstring, plantaris, suprahyoids, modified hinge, other ball-and-socket classifications). Core fact correct. |
 | all other kin cards | passed | Perplexity "correct". |
 
 ## Gaps
