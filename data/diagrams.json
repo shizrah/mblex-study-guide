@@ -748,6 +748,107 @@
      "note": "effects, indications, contraindications and durations of heat and cold"
     }
    ]
+  },
+  {
+   "id": "ben-modality-tree",
+   "area": "ben",
+   "title": "Massage modality family tree",
+   "file": "diagrams/ben-modality-tree.svg",
+   "alt": "A tree with Swedish base strokes (effleurage, petrissage, friction, tapotement, vibration) at the root, branching into four goal groups: Relaxation, Clinical (deep tissue, myofascial release, trigger point, manual lymphatic drainage), Movement re-education (stretching, PNF, sports massage) and Energy and reflex (reflexology, Reiki), each with its main technique and intended effect.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "sherman-2006-massage-taxonomy"
+    },
+    {
+     "id": "hk-common-massage-techniques"
+    },
+    {
+     "id": "statpearls-myofascial-pain"
+    },
+    {
+     "id": "statpearls-fascia-layers"
+    },
+    {
+     "id": "pdq-lymphedema"
+    },
+    {
+     "id": "hindle-2012-pnf"
+    },
+    {
+     "id": "nccih-reflexology"
+    },
+    {
+     "id": "nccih-reiki"
+    },
+    {
+     "id": "field-2014-massage-review"
+    }
+   ]
+  },
+  {
+   "id": "prac-business-structures",
+   "area": "prac",
+   "title": "Business structures and worker status",
+   "file": "diagrams/prac-business-structures.svg",
+   "alt": "Four cards compare sole proprietorship, partnership, LLC and corporation by owners, personal liability and tax. Below, three cards show the IRS evidence for employee versus independent contractor: behavioral control, financial control and type of relationship, and a tax-forms note: employees get a W-2, contractors a 1099-NEC and pay their own self-employment tax.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "sba-business-structure"
+    },
+    {
+     "id": "irs-contractor-or-employee"
+    },
+    {
+     "id": "irs-self-employment-tax"
+    },
+    {
+     "id": "irs-1099-nec-faq"
+    }
+   ]
+  },
+  {
+   "id": "eth-mandatory-reporting",
+   "area": "eth",
+   "title": "Suspected abuse or neglect: the reporting path",
+   "file": "diagrams/eth-mandatory-reporting.svg",
+   "alt": "A three-step path: reasonable suspicion of abuse or neglect, check your state law on who must report, then report to the agency it names. Side notes: good-faith reports are generally protected, and failing to report when the law requires it can bring penalties.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-mandatory-reporting-2026"
+    },
+    {
+     "id": "abmp-violate-confidentiality-2025"
+    }
+   ]
+  },
+  {
+   "id": "prac-seizure-first-aid",
+   "area": "prac",
+   "title": "A client has a seizure: first aid",
+   "file": "diagrams/prac-seizure-first-aid.svg",
+   "alt": "Cards for seizure first aid: stay and time it; make the space safe (ease them to the ground, clear the space, cushion the head); turn onto the side with the mouth toward the ground; never hold them down, put anything in their mouth or offer food or water until fully alert; afterward help them sit somewhere safe and explain once alert; call 911 if it lasts over 5 minutes, another follows, breathing or waking is hard, they are injured or in water, it is their first seizure, or they are pregnant or have diabetes.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "cdc-seizure-first-aid"
+    }
+   ]
+  },
+  {
+   "id": "path-copd-positioning",
+   "area": "path",
+   "title": "Positioning a client with COPD",
+   "file": "diagrams/path-copd-positioning.svg",
+   "alt": "Client positions for chronic obstructive pulmonary disease (COPD): semi-reclined at about 45 degrees and seated leaning forward are preferred; lying flat may make breathing harder. A note covers room set-up and lighter pressure.",
+   "credit": "Original drawing for this project (MIT)",
+   "sources": [
+    {
+     "id": "abmp-copd-2019"
+    }
+   ]
   }
  ]
 }
