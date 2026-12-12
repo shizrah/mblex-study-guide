@@ -1,5 +1,5 @@
 {
-  "_comment": "Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches' or the regex's first capture group. 'schedule' is the default start time in UTC: hourUTC (or an hoursUTC list for several runs a day) and minuteUTC, plus optionally weekdayUTC / weekdaysUTC (0 = Sunday) or monthDayUTC, or dayParity 'odd'/'even' (day of month), optionally with skipMonthDaysUTC (days of the month to leave out); no day field means every day. An agent with 'audit' gets the Site audit panel: the open issue labelled audit.label holds the latest scorecard. Keep it in step with docs/agents/README.md.",
+  "_comment": "Agent registry for the live agent dashboard (dashboard/index.html, docs/agent-dashboard.md). The page reads this file from main on every load, so adding or renaming an agent needs no code change. An agent is recognised from its pull request: 'title' is a JavaScript regex tested against the PR title (checked first, for every agent), then 'match' is tested against the branch name. With 'perBranch': true each matching branch becomes its own node, named from 'branches', else (with 'nameFromPR': true) from the title of the first pull request that branch opened, else the regex's first capture group. 'schedule' is the default start time in UTC: hourUTC (or an hoursUTC list for several runs a day) and minuteUTC, plus optionally weekdayUTC / weekdaysUTC (0 = Sunday) or monthDayUTC, or dayParity 'odd'/'even' (day of month), optionally with skipMonthDaysUTC (days of the month to leave out); no day field means every day. An agent with 'audit' gets the Site audit panel: the open issue labelled audit.label holds the latest scorecard. Keep it in step with docs/agents/README.md.",
   "repo": "shizrah/mblex-study-guide",
   "liveUrl": "https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/",
   "site": {
@@ -155,6 +155,7 @@
       "name": "Claude threads",
       "match": "^claude/(.+)$",
       "perBranch": true,
+      "nameFromPR": true,
       "color": "#1c7ed6",
       "does": "Claude project threads you start by hand: content batches, app changes, docs.",
       "branches": {
