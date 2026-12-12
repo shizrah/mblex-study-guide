@@ -39,6 +39,14 @@ A heatmap with one row per outline area: questions and flashcards against `resea
 
 In the Live site section: whether `SITE_DEPLOY_TOKEN` works (from the steps of the last Deploy site run: pushed, skipped because the secret is missing, or the site checkout refused), a countdown to the expiry date you record in `deploy.tokenExpires`, and any open `deploy-token` reminder issue. The **Deploy token reminder** workflow keeps that issue open while something needs doing (see `docs/site-deploy.md`).
 
+## Time travel
+
+The bar under the headline rewinds the top of the page (the agent board, the CI and Site nodes, the headline and the six figures) to any past moment. Drag along the activity strip (one bar per time slice, taller = more PRs, checks and deploys, green = merges), press -1 h / +1 h, pick a day, or press Play to sweep through the strip with sparks on the wires. 24 h / 7 days / All set what the strip covers; Live (or dragging to the right end) returns to the live board. The rest of the page stays live.
+
+A rewound board is rebuilt from `history.json` (every PR, every `Validate content` run, every `Deploy site` build and every Pages deploy) plus what live polling has seen since, with the same rules as live: a running check or activity in the last 15 minutes makes an agent "working", an open PR shows as "PR #n open". It costs no API calls.
+
+Claude thread branches (`claude/project-thread-xxxxxx`) are named after the first PR they opened, because the branch name says nothing. A name in the registry's `branches` map wins; hover a pill to see the branch.
+
 ## History replay
 
 Replays every pull request since the project began: one lane per agent, bars that grow while a PR is open, merges that drop into `main`, site deploys underneath, and the figures, growth chart and merged-PRs-by-agent bars climbing with the playhead. It plays once when you scroll to it; Play, Now, the speed buttons and the slider control it. At "now", PRs that are still open pulse.
