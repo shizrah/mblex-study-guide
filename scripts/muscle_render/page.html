@@ -1,0 +1,89 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const META = await (await fetch('geo/meta.json')).json();
+const BY = Object.fromEntries(META.map((m, i) => [m.name, m]));
+const loader = new STLLoader(); const cache = {};
+async function geom(name, r, v) {
+  const m = BY[name]; if (!m) throw new Error('no ' + name);
+  if (m.kind !== 'nerve') {
+    if (!cache[name]) { let g = loader.parse(await (await fetch('geo/stl/' + m.file)).arrayBuffer()); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g.computeVertexNormals(); cache[name] = g; }
+    return cache[name];
+  }
+  const gs = [];
+  const segs = [];
+  for (const L0 of ((v.lines && v.lines[name]) || m.lines)) { let cur = [];
+    for (const p of L0) { const ok = (v.zmin == null || p[2] >= v.zmin) && (v.zmax == null || p[2] <= v.zmax) && (v.xmax == null || p[0] <= v.xmax) && (v.xmin == null || p[0] >= v.xmin); if (ok) cur.push(p); else { if (cur.length > 1) segs.push(cur); cur = []; } }
+    if (cur.length > 1) segs.push(cur); }
+  for (const L of segs) {
+    const pts = L.map(p => new THREE.Vector3(...p));
+    let len = 0; for (let i = 1; i < pts.length; i++) len += pts[i].distanceTo(pts[i - 1]);
+    if (len < 0.5) continue;
+    const c = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    gs.push(new THREE.TubeGeometry(c, Math.max(4, Math.ceil(len / 1.5)), r, 10, false));
+    // round caps
+    for (const e of [pts[0], pts[pts.length - 1]]) { const s = new THREE.SphereGeometry(r, 10, 8); s.translate(e.x, e.y, e.z); gs.push(s); }
+  }
+  return gs;
+}
+const COL = { muscle: 0xb8584e, nerve: 0xe9d27e, cns: 0xe8c3b2, bone: 0xe9e1d0, skin: 0xf3d9c6 };
+function camFor(v, objs) {
+  const dir = new THREE.Vector3(...v.dir).normalize(), up = new THREE.Vector3(...v.up).normalize();
+  const right = new THREE.Vector3().crossVectors(dir, up).normalize(); const up2 = new THREE.Vector3().crossVectors(right, dir).normalize();
+  let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; const p = new THREE.Vector3();
+  const fset = new Set(v.focus);
+  objs.forEach(o => { const a = o.geometry.attributes.position; const all = fset.has(o.userData.name);
+    for (let k = 0; k < a.count; k += 3) { p.fromBufferAttribute(a, k); const c = [p.dot(right), p.dot(up2), p.dot(dir)]; for (let j = 0; j < 3; j++) { if (j < 2 && !all) continue; mn[j] = Math.min(mn[j], c[j]); mx[j] = Math.max(mx[j], c[j]); } } });
+  if (v.box) { mn[0] = v.box[0]; mx[0] = v.box[1]; mn[1] = v.box[2]; mx[1] = v.box[3]; }
+  const pad = v.pad ?? 0.03; const pd = pad * Math.max(mx[0] - mn[0], mx[1] - mn[1]);
+  const L = mn[0] - pd, R = mx[0] + pd, B = mn[1] - pd, T = mx[1] + pd;
+  const W = v.width, H = Math.round(W * (T - B) / (R - L));
+  const cam = new THREE.OrthographicCamera(L, R, T, B, 1, 1e5);
+  cam.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up2, dir.clone().negate()));
+  cam.position.copy(dir.clone().multiplyScalar(-(Math.abs(mn[2]) + Math.abs(mx[2]) + 5000)));
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  return { cam, W, H, right, up2, dir, box: [mn[0], mx[0], mn[1], mx[1]] };
+}
+function lights(scene, c) {
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.copy(c.right.clone().multiplyScalar(-0.6).add(c.up2.clone().multiplyScalar(0.9)).add(c.dir.clone().multiplyScalar(-1)).multiplyScalar(3000)); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff3e0, 0.7); fill.position.copy(c.right.clone().multiplyScalar(0.9).add(c.dir.clone().multiplyScalar(-0.6)).multiplyScalar(3000)); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.copy(c.up2.clone().multiplyScalar(0.3).add(c.dir.clone().multiplyScalar(1)).multiplyScalar(3000)); scene.add(rim);
+}
+function beauty(scene, c, SS, ao) {
+  const r1 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r1.setPixelRatio(1); r1.localClippingEnabled = true; r1.setSize(c.W * SS, c.H * SS); r1.setClearColor(0xffffff, 0);
+  r1.toneMapping = THREE.ACESFilmicToneMapping; r1.toneMappingExposure = 1.0;
+  const comp = new EffectComposer(r1, new THREE.WebGLRenderTarget(c.W * SS, c.H * SS, { type: THREE.HalfFloatType, samples: 4 }));
+  comp.addPass(new RenderPass(scene, c.cam));
+  if (ao) { const a = new GTAOPass(scene, c.cam, c.W * SS, c.H * SS); a.updateGtaoMaterial({ radius: ao, distanceExponent: 1, thickness: 2, scale: 1.2, samples: 16 }); a.blendIntensity = 1; comp.addPass(a); }
+  comp.addPass(new OutputPass()); comp.render();
+  const url = r1.domElement.toDataURL('image/png'); r1.dispose(); return url;
+}
+window.render = async (v) => {
+  const SS = v.ss || 2;
+  const mk = async (names) => { const out = []; for (const [i, n] of names.entries()) { const m = BY[n]; const col = new THREE.Color((v.col && v.col[n]) ?? (v.kcol && v.kcol[m.kind]) ?? COL[m.kind]);
+    const r = (v.r || 1.5) * ((v.rmul && v.rmul[n]) || 1);
+    const g = await geom(n, r, v); const list = Array.isArray(g) ? g : [g];
+    for (const gg of list) { const o = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({ color: col, roughness: m.kind === 'nerve' ? 0.45 : m.kind === 'muscle' ? 0.55 : 0.62, metalness: 0, side: v.clipX != null ? THREE.DoubleSide : THREE.FrontSide, clippingPlanes: v.clipX != null ? [new THREE.Plane(new THREE.Vector3(-1, 0, 0), v.clipX)] : [] })); o.userData = { name: n, i }; out.push(o); } } return out; };
+  const fg = await mk(v.fg), bg = await mk(v.bg || []);
+  const c = camFor(v, [...fg, ...bg]);
+  const res = { W: c.W, H: c.H, SS, box: c.box };
+  if (bg.length) { const s = new THREE.Scene(); bg.forEach(o => s.add(o)); lights(s, c); res.bg = beauty(s, c, SS, v.aoR || 12); bg.forEach(o => s.remove(o)); }
+  const s = new THREE.Scene(); fg.forEach(o => s.add(o)); lights(s, c); res.fg = beauty(s, c, SS, v.aoFg ?? 6);
+  const r2 = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  r2.setPixelRatio(1); r2.localClippingEnabled = true; r2.setSize(c.W, c.H); r2.setClearColor(0x000000, 1); r2.outputColorSpace = THREE.LinearSRGBColorSpace; r2.toneMapping = THREE.NoToneMapping;
+  fg.forEach(o => { const k = o.userData.i + 1; o.material = new THREE.MeshBasicMaterial({ side: o.material.side, clippingPlanes: o.material.clippingPlanes, color: new THREE.Color().setRGB((k & 255) / 255, ((k >> 8) & 255) / 255, 0, THREE.LinearSRGBColorSpace) }); });
+  r2.render(s, c.cam); res.ids = r2.domElement.toDataURL('image/png'); r2.dispose();
+  fg.forEach(o => { if (BY[o.userData.name].kind === 'nerve') o.geometry.dispose(); });
+  return res;
+};
+window.ready = true;
+</script></body></html>

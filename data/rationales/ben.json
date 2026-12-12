@@ -403,6 +403,24 @@
     "Hand reflexology during a short session": "Not the pattern seen in reported serious events.",
     "Seated chair massage given over clothing": "Not the pattern seen in reported serious events."
    }
+  },
+  {
+   "id": "ben-q046",
+   "author": "claude",
+   "why": {
+    "Narrows it, reducing local blood flow": "Narrowing (vasoconstriction) is the response to cold. Heat does the opposite and widens the vessel.",
+    "Closes it until the pack is removed": "Heat does not close vessels; it widens them so more blood reaches the area.",
+    "Nothing; heat stays in the outer skin": "A superficial hot pack still changes local circulation: it increases blood flow to the area, which is why it can add to swelling."
+   }
+  },
+  {
+   "id": "ben-q047",
+   "author": "claude",
+   "why": {
+    "Long-standing stiffness in the low back": "Chronic stiffness without swelling responds better to heat than to cold.",
+    "Raynaud's phenomenon in the hands": "Raynaud's phenomenon is a contraindication to cold, because cold narrows blood vessels that already overreact to it.",
+    "Diabetic neuropathy with numb feet": "Impaired sensation is a contraindication to cold: the client can't feel if the cold is damaging the skin."
+   }
   }
  ]
 }

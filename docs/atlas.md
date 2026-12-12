@@ -12,6 +12,7 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 | `data/atlas/nerves.json` | 73 nervous-system entries (`nrv-*`) in 8 groups: CNS parts, PNS divisions (somatic, autonomic, sympathetic, parasympathetic, enteric), the 12 cranial nerves, spinal nerves and rami, plexuses, and major nerves of the upper limb, trunk and lower limb. Filters: CNS, PNS, autonomic, sensory, motor, mixed. All cite StatPearls |
 | `data/atlas/plates.json` | Each plate: image path, size, alt text, credit, sources, and `markers` (structure id to a list of `[x, y]` percentages of width and height). Optional `regions` (structure id to an SVG path in plate pixels, M/L/Z only) turn the plate's markers into label anchors and its structures into outline hotspots |
 | `scripts/skeleton_render/` | Renders the eight skeleton plates and traces their bone outlines from the BodyParts3D model (see its README) |
+| `scripts/muscle_render/` | Renders the thirteen deep-muscle plates and the pelvis and ossicle bone plates from Z-Anatomy (see its README) |
 | `scripts/nerve_render/` | Renders the fourteen nerve plates and traces their outlines from the Z-Anatomy model; `mapping.py` decides which model structure carries which atlas label (see its README) |
 | `data/images/ORIGIN/` | The images themselves, shared with `data/diagrams/`. Keep each small: the build inlines them |
 | `assets/js/atlas.js`, `assets/css/atlas.css` | The module. It saves progress under its own `localStorage` key (`mblex-atlas-v1`) |
@@ -37,7 +38,7 @@ The eight bone plates (front, back, skull front, side and base, spine, hand, foo
 - Tapping anywhere on a bone selects it. Each outline also has an invisible 9 px margin into empty space, so thin and small bones are easy to hit on a phone; a bone's own area always wins over a neighbour's margin.
 - Hover or keyboard focus shades the bone blue; the selected bone (and the bone asked about in Name it and Flashcards) is filled yellow; Drag labels marks placed bones green and wrong drops red. A small dot marks each selectable bone.
 - Show all labels puts names in side columns with leader lines to each bone. A bone drawn on both sides can be labelled from either column.
-- Not on any plate: the coccyx and the ear ossicles (not in the source model). The palatine bone shows only on the skull base view.
+- The coccyx and the ear ossicles are not in BodyParts3D, so they have their own plates rendered from Z-Anatomy: Pelvis (back) and Ear ossicles (enlarged). The palatine bone shows only on the skull base view.
 
 ## Nerve plates and hotspots
 
@@ -45,7 +46,15 @@ The fourteen nerve plates come from `scripts/nerve_render/`, rendered from the Z
 
 - Bones on nerve plates are faded and drawn behind the nerves, so nerves on the far side of a limb still show; regional plates show only the nerves of that view (for example the hip and thigh view from behind leaves out the femoral nerve).
 - The brain underside shows the cranial nerves cut to short stumps; the olfactory tracts are drawn pink and are not the olfactory nerve, which is the short bundle of fibres at their front ends.
-- Not on any plate: the phrenic nerve, cervical, lumbar, sacral and coccygeal plexuses as plexuses, inferior gluteal, subcostal and thoracoabdominal nerves, dorsal and ventral rami, sacral and coccygeal nerves (the model has no separate objects for them), and the system-level entries (PNS, somatic, autonomic, parasympathetic, enteric, meninges).
+- Not on any plate: the phrenic nerve, cervical, lumbar, sacral and coccygeal plexuses as plexuses, inferior gluteal, subcostal and thoracoabdominal nerves, dorsal and ventral rami, sacral and coccygeal nerves (the model has no separate objects for them), and the system-level entries (PNS, somatic, autonomic, parasympathetic, enteric, meninges). Each carries a `noPlate` sentence saying why, which the app shows in its details.
+
+## Deep-muscle plates
+
+The two full-body muscle plates are public-domain drawings that show only the surface layer. Thirteen more plates, rendered from Z-Anatomy by `scripts/muscle_render/`, show the deeper layers with the covering muscles left out: deep back, shoulder (front, ribs removed), forearm extensors, deep forearm, hand (palm and back), pterygoids, deep neck, deep trunk, deep hip, deep thigh, deep calf and the outer leg. Like the nerve plates, each muscle's hotspot is its own outline traced from an ID render, and the label comes from the model object's anatomical name, so every muscle in the atlas is on at least one plate.
+
+## Structures with no plate
+
+A structure that can't be drawn (a functional division such as the PNS, or something the source model lacks) gets `"noPlate": "<one sentence why>"` in its atlas file. `validate.py` then stops warning about it, and errors if the structure also has a marker. Don't use it for something that is only hard to place; render or mark it instead.
 
 ## Licences
 
