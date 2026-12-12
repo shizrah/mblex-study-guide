@@ -107,7 +107,8 @@
         }
       ],
       "status": "draft",
-      "author": "claude"
+      "author": "claude",
+      "diagram": "ben-hot-cold"
     },
     {
       "id": "ben-t05",
@@ -1151,6 +1152,21 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "ben-c056",
+      "front": "Name reasons not to use the highlighted cold pack.",
+      "back": "Raynaud's phenomenon, cold intolerance, impaired sensation, peripheral vascular disease, open wounds",
+      "diagram": "ben-hot-cold",
+      "highlight": "Cold pack",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities",
+          "note": "contraindications to cold"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "questions": [
@@ -2094,6 +2110,50 @@
       "sources": [
         {
           "id": "nccih-massage"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q046",
+      "stem": "What does a hot pack do to the highlighted blood vessel?",
+      "diagram": "ben-hot-cold",
+      "highlight": "Vasodilation",
+      "options": [
+        "Widens it, increasing local blood flow",
+        "Narrows it, reducing local blood flow",
+        "Closes it until the pack is removed",
+        "Nothing; heat stays in the outer skin"
+      ],
+      "answer": 0,
+      "explanation": "Heat causes vasodilation, which increases local blood flow. That is also why heat can increase swelling and worsen acute inflammation.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities",
+          "note": "heat increases local blood flow and may induce edema"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "ben-q047",
+      "stem": "The highlighted application is the better choice for which client?",
+      "diagram": "ben-hot-cold",
+      "highlight": "Cold pack",
+      "options": [
+        "A swollen, painful ankle sprain from yesterday",
+        "Long-standing stiffness in the low back",
+        "Raynaud's phenomenon in the hands",
+        "Diabetic neuropathy with numb feet"
+      ],
+      "answer": 0,
+      "explanation": "Cold reduces blood flow, swelling and pain, so it suits an acute sprain. Chronic stiffness responds better to heat, and Raynaud's phenomenon and impaired sensation are contraindications to cold.",
+      "sources": [
+        {
+          "id": "aapmr-thermal-modalities",
+          "note": "cold: indications (acute inflammation, sprain) and contraindications (Raynaud's, impaired sensation)"
         }
       ],
       "status": "draft",
