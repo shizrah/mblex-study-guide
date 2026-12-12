@@ -68,6 +68,7 @@ h3{font-size:21px;font-weight:700}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .test{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);margin-top:16px}
 .timer{font:800 22px Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#practice-band.running .wrap>p{display:none} /* the intro hides while a test runs, so the question and Next fit on a phone */
 .prog{display:grid;gap:12px;margin-top:16px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;align-items:center}
 .pr .nm{font-weight:600;font-size:15px}

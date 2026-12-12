@@ -311,6 +311,24 @@
     "Thalamus": "The thalamus relays sensory information.",
     "Pons": "The pons relays signals and helps regulate breathing."
    }
+  },
+  {
+   "id": "ap-q036",
+   "author": "claude",
+   "why": {
+    "Stomach": "The stomach sits in the left upper abdomen, not the right.",
+    "Spleen": "The spleen is on the left side, not in the right upper quadrant.",
+    "Pancreas": "The pancreas lies deep across the back of the upper abdomen; the organ filling most of the right upper quadrant is the liver."
+   }
+  },
+  {
+   "id": "ap-q037",
+   "author": "claude",
+   "why": {
+    "Adrenal glands": "The adrenal glands are small and sit on top of the kidneys; the marked paired organs are the kidneys themselves.",
+    "Spleen and pancreas": "These are two different single organs, not a matched pair on both sides of the spine.",
+    "Lungs": "The lungs are in the chest above the diaphragm, not against the back wall of the abdomen."
+   }
   }
  ]
 }
