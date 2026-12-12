@@ -1,6 +1,6 @@
 # The agent team
 
-Six agents keep the study guide growing, and a seventh sends a daily digest. Each one is a Claude run that follows its own runbook in this folder, does one batch of work, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks; see [`schedule.md`](schedule.md) for the run budget and how to pause or resume them all) or on demand ("run the reviewer agent").
+Six agents keep the study guide growing, an auditor keeps it fast and correct, and an eighth sends a daily digest. Each one is a Claude run that follows its own runbook in this folder, does one batch of work, opens one pull request, and merges it once the checks pass. They run on a schedule (Claude Code scheduled tasks; see [`schedule.md`](schedule.md) for the run budget and how to pause or resume them all) or on demand ("run the reviewer agent").
 
 There is no separate software. An agent is Claude plus a runbook plus tools (Perplexity, web fetch, git, GitHub, a headless browser). Change an agent's behaviour by editing its runbook; every run reads it fresh from `main`.
 
@@ -12,6 +12,7 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 | Illustrator | [`illustrator.md`](illustrator.md) | Redraws two existing diagrams realistically, or draws new realistic (often animated) ones | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | daily 06:23 |
 | Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `scripts/smoke_test.mjs`, `docs/agents/app-backlog.md` | even days 08:29 (pauses itself when its backlog is empty) |
 | Digest | [`digest.md`](digest.md) | Sends one summary of the last 24 hours (the only agent that notifies) | nothing | daily 11:37 |
+| Auditor | [`auditor.md`](auditor.md) | Fixes what the 12-hour site audit found (speed, accessibility, validator warnings, content cues), spot-checks 10 already-reviewed items, queues the rest | `data/rationales/`, small fixes in `data/areas/`, `index.html`, `assets/`, `scripts/build.py`, `docs/agents/app-backlog.md` (append), `research/audits/` | odd days 08:29 except the 1st; the no-AI audit workflow runs every 12 h (03:47, 15:47) |
 | Freshness | [`freshness.md`](freshness.md) | Rechecks FSMTB exam facts and stale or broken source links | `research/exam/`, `data/sources.json`, `data/areas.json` (`checked` only) | 1st of month 04:13 |
 
 See what each agent would pick next: `python3 scripts/agent_queue.py status`.
