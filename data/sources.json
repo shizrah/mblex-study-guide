@@ -2848,6 +2848,38 @@
       "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
       "tier": "official",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-copd-2019",
+      "title": "When You Can't Catch Your Breath: COPD and Massage Therapy (Massage & Bodywork, Sep/Oct 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2019/when-you-cant-catch-your-breath-copd-and-massage-therapy",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-asthma-massage-2021",
+      "title": "Breathe Easier: Asthma and Massage (Massage Therapy Journal, 2021)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/asthma-and-massage/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-respiratory-health-2026",
+      "title": "Massage for Respiratory Health (Massage Therapy Journal, 2026)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-respiratory-health/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-hypothyroidism-2026",
+      "title": "Working with Clients with Hypothyroidism (Massage & Bodywork, Spring 2026)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/spring-2026/working-with-clients-with-hypothyroidism",
+      "tier": "professional",
+      "accessed": "2026-12-12"
     }
   ]
 }
