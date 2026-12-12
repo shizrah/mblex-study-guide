@@ -531,7 +531,9 @@
           "note": "symptoms; seek care right away"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c002",
@@ -543,7 +545,9 @@
           "note": "definitions"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c003",
@@ -559,7 +563,9 @@
           "note": "decrease pressure"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c004",
@@ -575,7 +581,9 @@
           "note": "may need help getting off the table"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c005",
@@ -587,7 +595,9 @@
           "note": "altered pain perception, risk of overtreatment"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c006",
@@ -599,7 +609,9 @@
           "note": "corticosteroids"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c007",
@@ -611,12 +623,14 @@
           "note": "median nerve"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c008",
       "front": "Rheumatoid vs osteoarthritis?",
-      "back": "RA is autoimmune and can flare; OA is cartilage breaking down with wear or injury",
+      "back": "RA is autoimmune and can flare; OA is a breakdown of the joint cartilage",
       "sources": [
         {
           "id": "niams-rheumatoid-arthritis",
@@ -627,7 +641,9 @@
           "note": "OA cartilage breaks down"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c009",
@@ -643,7 +659,9 @@
           "note": "left side-lying"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c010",
@@ -655,7 +673,9 @@
           "note": "T6 or above"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c011",
@@ -667,7 +687,9 @@
           "note": "popliteal fossa"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c012",
@@ -683,7 +705,9 @@
           "note": "contraindications vs precautions"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c013",
@@ -695,8 +719,10 @@
           "note": "Table 2: fever"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c014",
@@ -708,8 +734,10 @@
           "note": "refuse a client under the influence"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c015",
@@ -721,8 +749,10 @@
           "note": "weigh relative risks and benefits"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c016",
@@ -734,8 +764,10 @@
           "note": "contraindications and cautions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c017",
@@ -747,8 +779,10 @@
           "note": "undiagnosed persistent edema"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c018",
@@ -1652,7 +1686,9 @@
           "note": "avoid limb with DVT"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q002",
@@ -1671,7 +1707,9 @@
           "note": "warfarin"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q003",
@@ -1690,7 +1728,9 @@
           "note": "femoral triangle"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q004",
@@ -1713,7 +1753,9 @@
           "note": "never massage directly on varicose veins"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q005",
@@ -1732,7 +1774,9 @@
           "note": "bacterial; spreads by contact"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q006",
@@ -1754,7 +1798,9 @@
           "note": "diabetic feet; impaired sensation"
         }
       ],
-      "status": "draft"
+      "status": "reviewed",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q007",
@@ -1775,8 +1821,10 @@
           "note": "femoral triangle"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q008",
@@ -1797,8 +1845,10 @@
           "note": "posterior triangle structures"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q009",
@@ -1817,8 +1867,10 @@
           "note": "broad, flat, light pressure"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q010",
@@ -1841,8 +1893,10 @@
           "note": "acute systemic infection"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q011",
@@ -1865,8 +1919,10 @@
           "note": "not feeling well"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q012",
@@ -1885,8 +1941,10 @@
           "note": "contraindications and cautions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q013",
@@ -1905,8 +1963,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q014",
@@ -1929,8 +1989,10 @@
           "note": "herpes viruses"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q015",
@@ -1949,8 +2011,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q016",
@@ -1977,8 +2041,10 @@
           "note": "contagious"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q017",
@@ -1997,8 +2063,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q018",
@@ -2025,8 +2093,10 @@
           "note": "symptoms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q019",
@@ -2049,8 +2119,10 @@
           "note": "dilated, tortuous veins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q020",
@@ -2069,8 +2141,10 @@
           "note": "etiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q021",
@@ -2089,28 +2163,32 @@
           "note": "conclusion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q022",
       "stem": "Pitting edema means:",
       "options": [
-        "Pressing the swollen area leaves a dent that stays",
+        "Firm pressure on the swollen area leaves an indentation",
         "The skin springs back at once",
         "The swelling feels hard and leaves no mark",
         "The area is red and hot"
       ],
       "answer": 0,
-      "explanation": "Pitting: firm pressure leaves an indentation. Lymphedema is usually nonpitting.",
+      "explanation": "Pitting: firm pressure leaves an indentation that takes time to fill back in. Lymphedema is usually nonpitting.",
       "sources": [
         {
           "id": "smj-2023-lower-limb-oedema",
           "note": "pitting definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q023",
@@ -2137,8 +2215,10 @@
           "note": "new swelling: physician referral"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q024",
@@ -2150,7 +2230,7 @@
         "Give full deep tissue work as requested"
       ],
       "answer": 0,
-      "explanation": "Fragile bones can fracture with little force. Explain why and adjust.",
+      "explanation": "Fragile bones can fracture with little force, especially the vertebrae, ribs, hips and wrists. If the client wants deeper work, give it at an angle that does not directly compress bone, and explain why.",
       "sources": [
         {
           "id": "abmp-osteoporosis-2024",
@@ -2161,8 +2241,10 @@
           "note": "osteoporosis example"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q025",
@@ -2181,8 +2263,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q026",
@@ -2201,8 +2285,10 @@
           "note": "history and physical"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q027",
@@ -2221,8 +2307,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q028",
@@ -2241,8 +2329,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q029",
@@ -2261,8 +2351,10 @@
           "note": "etiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q030",
@@ -2285,8 +2377,10 @@
           "note": "median nerve"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q031",
@@ -2309,8 +2403,10 @@
           "note": "slow, predictable"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q032",
@@ -2329,8 +2425,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q033",
@@ -2349,8 +2447,10 @@
           "note": "warning signs; prompt evaluation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q034",
@@ -2369,8 +2469,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q035",
@@ -2393,8 +2495,10 @@
           "note": "injection site"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q036",
@@ -2417,8 +2521,10 @@
           "note": "hypoglycemia plan"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q037",
@@ -2430,15 +2536,17 @@
         "Massage causes high blood pressure"
       ],
       "answer": 0,
-      "explanation": "Massage can lower blood sugar, so avoid the time just after an injection.",
+      "explanation": "Massage can lower blood sugar, at least for a while. Book the session for the middle of the insulin cycle, not right after a meal or when the client is very hungry.",
       "sources": [
         {
           "id": "abmp-diabetes-complications-2023",
           "note": "timing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q038",
@@ -2461,8 +2569,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q039",
@@ -2485,8 +2595,10 @@
           "note": "avoid the port"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q040",
@@ -2509,8 +2621,10 @@
           "note": "lightest touch"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q041",
@@ -2533,8 +2647,10 @@
           "note": "after radiation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q042",
@@ -2558,8 +2674,10 @@
         }
       ],
       "diagram": "path-healing-phases",
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q043",
@@ -2578,8 +2696,10 @@
           "note": "signs"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }
