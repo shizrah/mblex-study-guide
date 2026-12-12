@@ -292,7 +292,9 @@ document.getElementById('exam')?.addEventListener('change', () => { renderPlan()
 render(); renderPlan();
 window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest,
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!SP && !FS) render(); else renderReady(); },
-  preview: (id, q) => ivl(sm2(R.c[id], q).i) };
+  preview: (id, q) => ivl(sm2(R.c[id], q).i),
+  isDue: id => !!R.c[id] && R.c[id].d <= T0() };
+document.dispatchEvent(new Event('mblex:srs')); // app.js redraws the area list with due counts
 };
 if (window.MBLEX_APP) start(); else document.addEventListener('mblex:ready', start, { once: true });
 })();

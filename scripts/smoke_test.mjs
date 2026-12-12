@@ -377,6 +377,38 @@ let todayOk = false;
   await page.setViewportSize({ width: 1280, height: 900 });
 }
 
+// per-area "Due today": a card past its due date shows as a count on the area list and in its own deck,
+// and rating it clears it. Uses its own browser context with one overdue card, so the main page is untouched.
+let dueOk = false;
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const p2 = await ctx.newPage();
+  p2.on('pageerror', e => problems.push(`due: page error: ${e.message}`));
+  await p2.goto(pathToFileURL(file).href);
+  await p2.waitForFunction(() => window.MBLEX_STUDY && window.MBLEX_APP, null, { timeout: 10000 });
+  // seed the first assessment card as overdue, then reload so study.js reads it
+  const id = await p2.evaluate(() => { const d = window.MBLEX_APP.D.find(a => a.id === 'asmt'); const id = d.k[0].id;
+    localStorage.setItem('mblex-srs-v1', JSON.stringify({ init: 1, lim: 15, nd: {}, c: { [id]: { e: 2.5, n: 1, i: 1, d: '2000-01-01', t: 0 } } })); return id; });
+  await p2.reload();
+  await p2.waitForFunction(() => window.MBLEX_STUDY && window.MBLEX_APP, null, { timeout: 10000 });
+  if (!(await p2.evaluate(id => window.MBLEX_STUDY.isDue(id), id))) problems.push('due: an overdue card is not reported due');
+  await p2.evaluate(() => { window.MBLEX_VIEWS.show('study'); window.MBLEX_APP.go({ area: 'asmt', tab: 'cards' }); });
+  const badge = await p2.$$eval('#nav button', bs => bs.map(b => b.querySelector('.due')?.textContent || '').filter(Boolean));
+  if (badge.join() !== '1 due') problems.push(`due: area list shows "${badge.join()}" instead of one "1 due" badge`);
+  const btn = await p2.$('#panel [data-a="due"]');
+  if (!btn || !/Due today \(1\)/.test(await btn.textContent())) problems.push('due: no "Due today (1)" button on the Flashcards tab');
+  else {
+    await btn.click();
+    if (!/Card 1 of 1/.test(await p2.textContent('#panel'))) problems.push('due: the Due today deck does not hold just the due card');
+    await p2.click('#panel [data-a="show"]');
+    await p2.click('#panel [data-a="rate"][data-q="4"]');
+    if (!/Nothing due in this area today/.test(await p2.textContent('#panel'))) problems.push('due: rating the due card did not clear the Due today deck');
+    if (await p2.$('#nav .due')) problems.push('due: the area badge stayed after the card was rated');
+    dueOk = !problems.some(x => x.startsWith('due:'));
+  }
+  await ctx.close();
+}
+
 await view('practice');
 const start = await page.$('#test button');
 if (start) { await start.click(); await a11y('timed test');
@@ -393,4 +425,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);

@@ -34,6 +34,7 @@ h3{font-size:21px;font-weight:700}
 .nav button:focus-visible,.btn:focus-visible,.opt:focus-visible,.flip:focus-visible{outline:3px solid var(--c,#2b59c3);outline-offset:2px}
 .nav svg{grid-row:span 2;width:56px;height:42px;background:var(--tile);border-radius:8px}
 .nav .nm{font-weight:600;font-size:15px;line-height:1.2}
+.nav .due{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;border:1px solid var(--c);font-size:12px;font-weight:600;white-space:nowrap;vertical-align:1px}
 .bar{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
 .bar i{display:block;height:8px;border-radius:4px;background:var(--c)}
 .bar em{font-style:normal;white-space:nowrap}
