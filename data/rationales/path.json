@@ -413,6 +413,33 @@
     "Cancel the session and reschedule": "Numbness is a caution, not an absolute contraindication. The session can go ahead with adaptations.",
     "Use the client's usual deep pressure everywhere": "Usual deep pressure ignores the caution. The client can't give reliable feedback from the numb feet, so pressure there should be conservative."
    }
+  },
+  {
+   "id": "path-q047",
+   "why": {
+    "Prone with the face cradle, so the back can be worked": "Lying flat is hard for many people with COPD, and a face cradle can feel confining or press on an oxygen tube.",
+    "Supine and flat, with a bolster under the knees only": "Lying flat is the problem the client described; the torso needs raising.",
+    "Seated in a massage chair leaning on the sternum pad": "Pressure on the sternum from a massage chair can feel oppressive to someone with COPD."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "path-q048",
+   "why": {
+    "Switch to slower, deeper strokes on the chest to open the airway": "Massage doesn't open a narrowing airway; a flare needs the rescue inhaler.",
+    "Keep going and coach the client to breathe more deeply": "Continuing delays the medicine the client needs during a flare.",
+    "Apply a hot pack to the upper back and continue": "Heat doesn't treat an asthma flare, and continuing delays the rescue inhaler."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "path-q049",
+   "why": {
+    "The front of the elbow, in the antecubital fossa": "The antecubital fossa holds the median nerve and vessels, not the ulnar nerve.",
+    "The space behind the knee": "The popliteal fossa holds the tibial nerve and popliteal vessels.",
+    "The posterior triangle of the neck": "The posterior triangle holds the brachial plexus roots and external jugular vein."
+   },
+   "author": "claude"
   }
  ]
 }

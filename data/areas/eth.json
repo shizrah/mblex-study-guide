@@ -1370,8 +1370,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c058",
@@ -1382,8 +1384,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c059",
@@ -1394,8 +1398,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c060",
@@ -1406,8 +1412,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c061",
@@ -1424,8 +1432,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c062",
@@ -1436,8 +1446,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c063",
@@ -1448,8 +1460,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c064",
@@ -1461,8 +1475,10 @@
           "note": "glossary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c065",
@@ -1476,8 +1492,10 @@
           "id": "abmp-dual-relationships-pricing-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c066",
@@ -1488,8 +1506,10 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c067",
@@ -1500,8 +1520,10 @@
           "id": "abmp-dual-relationships-pricing-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c068",
@@ -1512,8 +1534,10 @@
           "id": "amta-massage-and-ethics-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-c069",
@@ -1525,8 +1549,213 @@
           "note": "Standard VI(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c070",
+      "front": "Are mandatory reporting laws federal or state?",
+      "back": "State. The federal CAPTA requires states to have them, but who must report and how varies by state.",
+      "sources": [
+        {
+          "id": "abmp-mandatory-reporting-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c071",
+      "front": "Good-faith abuse report that proves unfounded: legal risk?",
+      "back": "Good-faith reporters are generally protected (details vary by state). Failing to report where required can bring criminal, civil or professional penalties.",
+      "sources": [
+        {
+          "id": "abmp-mandatory-reporting-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c072",
+      "front": "Where do you report suspected abuse?",
+      "back": "Usually local law enforcement, child protective services, or adult protective services for vulnerable adults; check your state's rules.",
+      "sources": [
+        {
+          "id": "abmp-mandatory-reporting-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c073",
+      "front": "ABMP's critical-thinking steps?",
+      "back": "Identify the question or goal, identify relevant variables, challenge assumptions, consider strategies, plan and act, reflect on results.",
+      "sources": [
+        {
+          "id": "abmp-critical-thinking-2021"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c074",
+      "front": "Personal values clash with professional duty?",
+      "back": "Choose the professional role: practice professionally, independent of personal beliefs.",
+      "sources": [
+        {
+          "id": "amta-ethical-decision-making"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c075",
+      "front": "HIPAA business associate?",
+      "back": "A third party (billing firm, data backup, collection agency) with access to PHI; the practice can be held liable for its actions.",
+      "sources": [
+        {
+          "id": "abmp-hipaa-2019"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c076",
+      "front": "Attorney requests a client's chart?",
+      "back": "Don't release chart notes on the attorney's request alone; get a signed release from the client. (Subpoenas and court orders follow their own legal rules.)",
+      "sources": [
+        {
+          "id": "abmp-bill-or-not-2015"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c077",
+      "front": "Who issues a massage license: FSMTB or the state?",
+      "back": "The state board or agency. FSMTB only reports MBLEx results.",
+      "sources": [
+        {
+          "id": "fsmtb-handbook-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c078",
+      "front": "Interstate Massage Compact (IMpact) requirements?",
+      "back": "Licensed in a member state, 625 hours of education, a passed national exam, no discipline, and a clean background check.",
+      "sources": [
+        {
+          "id": "fsmtb-impact-2024"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c079",
+      "front": "Licensure by endorsement (Model Practice Act)?",
+      "back": "A path for someone licensed in another state: passed an acceptable exam and no disciplinary restriction on any license.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "Section 302"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c080",
+      "front": "AMTA rule on advertising?",
+      "back": "Be truthful; don't misrepresent services, charges, credentials, training, experience, ability or results.",
+      "sources": [
+        {
+          "id": "amta-core-documents"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c081",
+      "front": "Draping: what is never undraped?",
+      "back": "Genitals, and female breasts (except therapeutic breast massage with written consent where the state allows it). Gluteals only with explicit permission, usually one side at a time.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c082",
+      "front": "After a client is sexually inappropriate, what should you record?",
+      "back": "Document it right away in the session notes and tell a supervisor (if you have one).",
+      "sources": [
+        {
+          "id": "abmp-protect-from-assault-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-c083",
+      "front": "Besides state law, what limits a therapist's personal scope?",
+      "back": "Their own training and competence.",
+      "sources": [
+        {
+          "id": "abmp-scope-of-practice-2020"
+        },
+        {
+          "id": "abmp-code-of-ethics"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -2795,8 +3024,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q056",
@@ -2817,8 +3048,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q057",
@@ -2842,8 +3075,10 @@
           "id": "abmp-transference"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q058",
@@ -2867,8 +3102,10 @@
           "id": "abmp-power-differential-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q059",
@@ -2886,8 +3123,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q060",
@@ -2905,8 +3144,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q061",
@@ -2927,8 +3168,10 @@
           "id": "abmp-dual-relationships-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q062",
@@ -2949,8 +3192,10 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q063",
@@ -2968,8 +3213,10 @@
           "id": "abmp-dual-relationships-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q064",
@@ -2988,8 +3235,10 @@
           "note": "Standard V(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q065",
@@ -3007,8 +3256,10 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q066",
@@ -3027,8 +3278,10 @@
           "note": "Standard VI(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "eth-q067",
@@ -3046,8 +3299,238 @@
           "id": "abmp-dual-relationships-pricing-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q068",
+      "stem": "A therapist works in a state that names massage therapists as mandatory reporters. A child client has unexplained bruises and says a parent hit them. What should the therapist do?",
+      "options": [
+        "Promptly report the suspicion to child protective services or law enforcement",
+        "Confront the parent at the end of the session",
+        "Wait until they have proof before reporting",
+        "Keep it confidential, since the child is a client"
+      ],
+      "answer": 0,
+      "explanation": "A mandatory reporter must report suspected abuse to the proper agency, often within a set time. Reasonable suspicion is enough; the reporter does not need proof. Confidentiality does not override a legal duty to report.",
+      "sources": [
+        {
+          "id": "abmp-mandatory-reporting-2026"
+        },
+        {
+          "id": "abmp-violate-confidentiality-2025"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q069",
+      "stem": "How certain must a mandatory reporter be before reporting suspected abuse?",
+      "options": [
+        "Reasonable suspicion is enough",
+        "They must have physical proof",
+        "The victim must ask them to report",
+        "A physician must confirm it first"
+      ],
+      "answer": 0,
+      "explanation": "The reporter does not carry the burden of proof. Reasonable suspicion is all that is needed; investigators decide what happened.",
+      "sources": [
+        {
+          "id": "abmp-mandatory-reporting-2026"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q070",
+      "stem": "A therapist has gathered the facts about a difficult client situation, checked their own assumptions, weighed options and acted. According to ABMP's critical-thinking steps, what comes next?",
+      "options": [
+        "Reflect on the results to adjust next time",
+        "Close the client's file",
+        "Repeat the same action at every session",
+        "Ask the client to make the next decision alone"
+      ],
+      "answer": 0,
+      "explanation": "ABMP's steps end with reflecting on results: what worked, what didn't and what to change next time.",
+      "sources": [
+        {
+          "id": "abmp-critical-thinking-2021",
+          "note": "Step 6: Reflect on Results"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q071",
+      "stem": "A client's personal opinions clash strongly with the therapist's own values, but the client behaves appropriately. What is the most professional response?",
+      "options": [
+        "Keep the session professional, independent of personal beliefs",
+        "Debate the client's views during the session",
+        "Shorten the session without explanation",
+        "Refuse to see the client again"
+      ],
+      "answer": 0,
+      "explanation": "AMTA's ethics guidance is to practice professionally, independent of personal beliefs, separating personal reactions from professional choices.",
+      "sources": [
+        {
+          "id": "amta-ethical-decision-making"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q072",
+      "stem": "Under HIPAA, which counts as protected health information (PHI)?",
+      "options": [
+        "Individually identifiable health information, whether on paper, electronic or spoken",
+        "Only information stored in an electronic health record",
+        "Only diagnoses written by a physician",
+        "Only billing records sent to insurers"
+      ],
+      "answer": 0,
+      "explanation": "HIPAA protects individually identifiable health information held or sent by a covered entity in any form: electronic, paper or oral.",
+      "sources": [
+        {
+          "id": "abmp-hipaa-2019"
+        },
+        {
+          "id": "hhs-hipaa-covered-entities"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q073",
+      "stem": "A graduate has passed the MBLEx and is waiting for the state board to process their license application. Can they advertise as a licensed massage therapist yet?",
+      "options": [
+        "No, not until the state board notifies them that they are licensed",
+        "Yes, a passing MBLEx result is a license",
+        "Yes, if they include their MBLEx score in the ad",
+        "Yes, but only on social media"
+      ],
+      "answer": 0,
+      "explanation": "Passing the MBLEx is not a credential. The state board or agency issues the license, and candidates may not represent themselves as licensed until they are officially notified.",
+      "sources": [
+        {
+          "id": "fsmtb-handbook-2026",
+          "note": "Get Licensed"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q074",
+      "stem": "Under the FSMTB Model Practice Act's title protection, which may be used only by someone licensed under the Act?",
+      "options": [
+        "The acronym LMT",
+        "The title wellness coach",
+        "The title personal trainer",
+        "The title yoga instructor"
+      ],
+      "answer": 0,
+      "explanation": "The Model Practice Act protects massage titles and the acronym LMT, which licensees must use. The other titles are not massage titles.",
+      "sources": [
+        {
+          "id": "fsmtb-model-practice-act",
+          "note": "Section 106"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q075",
+      "stem": "A therapist's website says \"Massage cures fibromyalgia.\" What is the ethical problem?",
+      "options": [
+        "It misrepresents the results massage can deliver",
+        "It doesn't list the therapist's prices",
+        "It names a medical condition",
+        "It is posted online rather than in print"
+      ],
+      "answer": 0,
+      "explanation": "Advertising must be truthful and must not misrepresent services, credentials or results. Massage can help manage symptoms but does not cure fibromyalgia.",
+      "sources": [
+        {
+          "id": "amta-core-documents",
+          "note": "Rules of Ethics 3"
+        },
+        {
+          "id": "ncbtmb-standards-of-practice"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q076",
+      "stem": "A spa manager receives a client's complaint that a therapist touched the client's breast during a session. What should the manager do?",
+      "options": [
+        "Suspend the therapist and investigate right away",
+        "Wait to see whether another complaint comes in",
+        "Move the therapist to a different shift",
+        "Tell the client it was probably an accident"
+      ],
+      "answer": 0,
+      "explanation": "Complaints of clear sexual misconduct call for immediate suspension and investigation. If true, the therapist is terminated and reported to the police and the state massage board.",
+      "sources": [
+        {
+          "id": "abmp-sexual-misconduct-2017",
+          "note": "Guidelines for spa owners"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "eth-q077",
+      "stem": "A therapist's state law allows a technique, but the therapist has never trained in it. Should they offer it?",
+      "options": [
+        "No; they should offer only techniques they are trained and competent in",
+        "Yes, because state law allows it",
+        "Yes, if the client signs a waiver",
+        "Yes, if they watch a video first"
+      ],
+      "answer": 0,
+      "explanation": "State law sets the outer limits of scope, but each therapist's personal scope is also limited by training and competence.",
+      "sources": [
+        {
+          "id": "abmp-code-of-ethics",
+          "note": "Commitment 3"
+        },
+        {
+          "id": "abmp-scope-of-practice-2020"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }

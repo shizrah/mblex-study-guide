@@ -1594,8 +1594,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c068",
@@ -1606,8 +1608,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c069",
@@ -1618,8 +1622,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c070",
@@ -1630,8 +1636,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c071",
@@ -1642,8 +1650,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c072",
@@ -1654,8 +1664,10 @@
           "id": "statpearls-kyphoscoliosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c073",
@@ -1666,8 +1678,10 @@
           "id": "statpearls-kyphoscoliosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c074",
@@ -1678,20 +1692,24 @@
           "id": "abmp-freedom-in-motion-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c075",
       "front": "Active ROM mainly shows?",
-      "back": "The client's functional range: how far they can move compared with a healthy joint",
+      "back": "How far and how willingly the client can move the joint on their own (their functional range)",
       "sources": [
         {
           "id": "abmp-freedom-in-motion-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c076",
@@ -1702,8 +1720,10 @@
           "id": "pmc-cervical-shoulder-impingement-2016"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c077",
@@ -1717,8 +1737,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c078",
@@ -1732,20 +1754,24 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c079",
       "front": "Firm (capsular) end feel?",
-      "back": "A fairly hard stop from capsule or ligament tension; normal at many joints",
+      "back": "A fairly hard stop from capsule or ligament tension; normal where expected for that joint and movement",
       "sources": [
         {
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c080",
@@ -1756,8 +1782,10 @@
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c081",
@@ -1768,8 +1796,10 @@
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c082",
@@ -1780,8 +1810,10 @@
           "id": "abmp-assessment-biomechanics-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c083",
@@ -1792,8 +1824,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c084",
@@ -1804,8 +1838,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c085",
@@ -1816,8 +1852,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c086",
@@ -1828,8 +1866,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c087",
@@ -1840,8 +1880,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c088",
@@ -1852,8 +1894,10 @@
           "id": "medlineplus-walking-abnormalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c089",
@@ -1865,8 +1909,10 @@
           "note": "History and Physical"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c090",
@@ -1877,8 +1923,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c091",
@@ -1889,8 +1937,10 @@
           "id": "amta-effective-palpation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c092",
@@ -1904,8 +1954,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c093",
@@ -1919,8 +1971,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c094",
@@ -1931,8 +1985,10 @@
           "id": "abmp-many-eyes-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c095",
@@ -1943,8 +1999,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c096",
@@ -1955,20 +2013,144 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-c097",
       "front": "Swelling with no known cause that has lasted weeks?",
-      "back": "Refer the client to a medical professional before working the area.",
+      "back": "Refer the client for medical assessment and avoid working the swollen area until it has been assessed.",
       "sources": [
         {
           "id": "abmp-lymphatic-function-2016"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c098",
+      "front": "What does SMART stand for in goal setting?",
+      "back": "Specific, measurable, attainable, relevant (or realistic), time-bound.",
+      "sources": [
+        {
+          "id": "abmp-treatment-planning-2024"
+        },
+        {
+          "id": "abmp-wellness-goals-2019"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c099",
+      "front": "How often should treatment goals be reviewed?",
+      "back": "About every 3 to 4 sessions; keep the approach if it's working, change it if not.",
+      "sources": [
+        {
+          "id": "abmp-treatment-planning-2024"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c100",
+      "front": "Is \"I want less pain\" a treatment goal?",
+      "back": "No, it's a symptom. Ask what activity the client wants to get back to (a functional goal).",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c101",
+      "front": "What does CARE stand for in CARE notes?",
+      "back": "Condition of the client, Action taken, Response of the client, Evaluation.",
+      "sources": [
+        {
+          "id": "abmp-care-notes"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c102",
+      "front": "Medication questions to ask at intake?",
+      "back": "What they take (including over-the-counter drugs and supplements), why, how often and at what time, side effects, and whether it's long-term.",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "Verbal Intake"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c103",
+      "front": "Client doesn't know the name of their medication?",
+      "back": "Ask what the medication is for, and document what they report.",
+      "sources": [
+        {
+          "id": "abmp-medications-matter-2014"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c104",
+      "front": "Usual bolster placement: supine and prone?",
+      "back": "Supine: under the knees. Prone: under the ankles.",
+      "sources": [
+        {
+          "id": "abmp-bolster-budget-2018"
+        },
+        {
+          "id": "abmp-equipment-primer-2015"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-c105",
+      "front": "Prone: effect of a pillow under the pelvis?",
+      "back": "It lengthens the lumbar spine and tilts the pelvis posteriorly, easing the low back muscles.",
+      "sources": [
+        {
+          "id": "abmp-bolster-budget-2018",
+          "note": "Pelvic Bolster"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -3437,8 +3619,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q066",
@@ -3456,8 +3640,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q067",
@@ -3475,8 +3661,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q068",
@@ -3494,8 +3682,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q069",
@@ -3516,8 +3706,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q070",
@@ -3538,8 +3730,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q071",
@@ -3557,8 +3751,10 @@
           "id": "pmc-cervical-shoulder-impingement-2016"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q072",
@@ -3579,8 +3775,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q073",
@@ -3598,8 +3796,10 @@
           "id": "abmp-freedom-in-motion-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q074",
@@ -3617,8 +3817,10 @@
           "id": "abmp-assessment-biomechanics-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q075",
@@ -3636,8 +3838,10 @@
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q076",
@@ -3655,8 +3859,10 @@
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q077",
@@ -3674,8 +3880,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q078",
@@ -3696,8 +3904,10 @@
           "id": "medlineplus-walking-abnormalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q079",
@@ -3715,8 +3925,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q080",
@@ -3734,8 +3946,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q081",
@@ -3753,8 +3967,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q082",
@@ -3772,8 +3988,10 @@
           "id": "statpearls-gait-disturbances"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q083",
@@ -3794,8 +4012,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q084",
@@ -3816,8 +4036,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q085",
@@ -3835,8 +4057,10 @@
           "id": "amta-effective-palpation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q086",
@@ -3854,8 +4078,10 @@
           "id": "abmp-lymphatic-function-2016"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q087",
@@ -3873,8 +4099,10 @@
           "id": "openrn-nursing-skills-integumentary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "asmt-q088",
@@ -3892,8 +4120,206 @@
           "id": "abmp-many-eyes-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q089",
+      "stem": "At the first session a client says their goal is \"less pain.\" What should the therapist do next?",
+      "options": [
+        "Ask which daily activity they want to get back to and build a measurable goal from it",
+        "Record \"less pain\" as the treatment goal",
+        "Choose a goal for the client based on palpation findings",
+        "Skip goal setting, since pain clients only want relief"
+      ],
+      "answer": 0,
+      "explanation": "\"Less pain\" is a symptom, not a goal. Asking what activity the client wants to return to gives a functional goal that can be measured and tracked.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025",
+          "note": "Subjective: client's goals"
+        },
+        {
+          "id": "abmp-wellness-goals-2019"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q090",
+      "stem": "A client's treatment goals were set at the first visit. When should progress toward them be reviewed?",
+      "options": [
+        "Every 3 to 4 sessions, changing the approach if it isn't working",
+        "Only if the client complains",
+        "After about six months of sessions",
+        "Never; goals stay fixed once written"
+      ],
+      "answer": 0,
+      "explanation": "Goals are best set and reviewed in 3 to 4 session intervals. If the approach isn't working, the therapist pivots to a different one.",
+      "sources": [
+        {
+          "id": "abmp-treatment-planning-2024",
+          "note": "Set Specific Goals"
+        },
+        {
+          "id": "abmp-superior-outcomes-2025",
+          "note": "Troubleshooting"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q091",
+      "stem": "A client strained a calf muscle two days ago and their physician has cleared massage. Which session plan best fits this acute phase?",
+      "options": [
+        "Shorter, more frequent sessions, such as 30 minutes two or three times a week",
+        "Longer sessions of 60 to 75 minutes every one to two weeks",
+        "One 90-minute session a month",
+        "Daily deep friction across the strain"
+      ],
+      "answer": 0,
+      "explanation": "In the acute phase (about the first 72 hours) shorter, more frequent sessions focused on pain and inflammation fit best. Longer, spaced-out sessions suit chronic conditions.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025",
+          "note": "Frequency, Duration, and Intensity"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q092",
+      "stem": "A client takes an antihypertensive (blood pressure) medication. How should the therapist end the session?",
+      "options": [
+        "Use some brisker strokes near the end, and have the client move slowly and get help off the table",
+        "Have the client sit up quickly to raise blood pressure",
+        "End with long, slow strokes and leave the client to get up alone",
+        "Tell the client to skip the next dose so they are less dizzy"
+      ],
+      "answer": 0,
+      "explanation": "Blood pressure medications can cause low blood pressure on standing (orthostatic hypotension). Faster, stimulating strokes near the end, slow position changes and help off the table reduce the fall risk. Advice about doses is outside massage scope.",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "Low blood pressure and/or orthostatic hypotension"
+        },
+        {
+          "id": "abmp-medications-matter-2014"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q093",
+      "stem": "On intake a client lists daily aspirin, and the therapist notices several bruises on the legs. Which plan is most appropriate?",
+      "options": [
+        "Avoid deep kneading, stripping and trigger point compression; use gentler pressure",
+        "Use deep stripping strokes to clear the bruises",
+        "Work normally, since aspirin is sold over the counter",
+        "Apply heat to the bruises before deep work"
+      ],
+      "answer": 0,
+      "explanation": "Aspirin, like anticoagulants (blood thinners) and NSAIDs (nonsteroidal anti-inflammatory drugs), raises bruising risk. AMTA advises avoiding deep tissue work such as deep kneading, stripping and trigger point compressions.",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "bruising: anticoagulants, NSAIDs, aspirin, corticosteroids"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q094",
+      "stem": "A client took a prescription opioid pain reliever an hour before the session. How should this change the massage?",
+      "options": [
+        "Use gentler pressure and check in often, because the client may not feel overtreatment",
+        "Use deeper pressure, since the client won't feel pain",
+        "Cancel all future sessions while they take the medication",
+        "Tell the client to stop the medication before the next visit"
+      ],
+      "answer": 0,
+      "explanation": "Pain relievers dull pain perception, so the client can't warn the therapist about excessive pressure. Work gently, check in often, and consider scheduling before the next dose. Medication advice is outside scope.",
+      "sources": [
+        {
+          "id": "amta-massage-and-medication",
+          "note": "altered pain perception; overtreatment"
+        },
+        {
+          "id": "abmp-keeping-clients-safe-p1-2021",
+          "note": "medications that interfere with sensation"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q095",
+      "stem": "A client lies supine. Where does a bolster usually go to take pressure off the low back?",
+      "options": [
+        "Under the knees",
+        "Under the ankles",
+        "Under the lumbar spine",
+        "Under the head only"
+      ],
+      "answer": 0,
+      "explanation": "A bolster under the knees bends them slightly and eases the pull on the low back. Under the ankles is the usual prone placement.",
+      "sources": [
+        {
+          "id": "abmp-bolster-budget-2018"
+        },
+        {
+          "id": "abmp-equipment-primer-2015",
+          "note": "Bolsters"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "asmt-q096",
+      "stem": "An older client who can't lie prone will be massaged side-lying. Which setup gives the best support and alignment?",
+      "options": [
+        "A pillow under the head, one in front of the chest, and support between the knees and ankles",
+        "A face cradle only, with legs stacked directly on each other",
+        "A bolster under the ankles and nothing under the head",
+        "One pillow under the lower hip"
+      ],
+      "answer": 0,
+      "explanation": "Side-lying works when props stack and align the joints: a pillow under the head keeps the neck in line, a pillow in front stops the client rolling forward, and support between the knees and ankles keeps the upper leg level with the hip.",
+      "sources": [
+        {
+          "id": "abmp-sidelying-2019",
+          "note": "Equipping the Playing Field"
+        },
+        {
+          "id": "abmp-equipment-primer-2015"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }

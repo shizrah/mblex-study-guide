@@ -399,10 +399,10 @@
           "id": "sherman-2006-massage-taxonomy"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c002",
@@ -418,10 +418,10 @@
           "note": "strokes that move toward the heart"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c003",
@@ -437,10 +437,10 @@
           "note": "kneading and lifting"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c004",
@@ -460,13 +460,15 @@
           "note": "tapotement can stimulate the sympathetic nervous system"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c005",
-      "front": "Session sequence rule?",
-      "back": "General, specific, general; superficial, deep, superficial",
+      "front": "Usual sequence within a session?",
+      "back": "General to specific and back to general; superficial to deep and back to superficial",
       "sources": [
         {
           "id": "abmp-essential-effleurage-2017",
@@ -477,8 +479,10 @@
           "note": "begin and end with effleurage; frictions start light and become deeper"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c006",
@@ -489,10 +493,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c007",
@@ -507,10 +511,10 @@
           "note": "cryotherapy for acute injuries"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c008",
@@ -522,10 +526,10 @@
           "note": "Stages of Cooling"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c009",
@@ -537,10 +541,10 @@
           "note": "Gate Control Theory"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c010",
@@ -551,10 +555,10 @@
           "id": "buckley-2009-mld-review"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c011",
@@ -565,10 +569,10 @@
           "id": "statpearls-myofascial-pain"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c012",
@@ -580,10 +584,10 @@
           "note": "quicker, lighter strokes; no deep tissue; few to 15 minutes"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c013",
@@ -594,8 +598,10 @@
           "id": "uw-physical-agents"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c014",
@@ -607,8 +613,10 @@
           "note": "effleurage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c015",
@@ -620,21 +628,25 @@
           "note": "effleurage and petrissage pace"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c016",
       "front": "Petrissage stimulates which receptors?",
-      "back": "Muscle spindles (squeeze) and Golgi tendon organs (lift); the muscle relaxes",
+      "back": "Proposed mechanism: squeezing activates muscle spindles and lifting stretches the tendon (Golgi tendon organs); the muscle relaxes",
       "sources": [
         {
           "id": "hk-common-massage-techniques",
           "note": "petrissage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c017",
@@ -649,8 +661,10 @@
           "note": "percussion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c018",
@@ -661,8 +675,10 @@
           "id": "abmp-chair-swedish-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c019",
@@ -673,8 +689,10 @@
           "id": "abmp-chair-swedish-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c020",
@@ -689,8 +707,10 @@
           "id": "cochrane-dtfm-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c021",
@@ -701,8 +721,10 @@
           "id": "cochrane-dtfm-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c022",
@@ -714,8 +736,10 @@
           "note": "skin rolling"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c023",
@@ -726,8 +750,10 @@
           "id": "abmp-essential-effleurage-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c024",
@@ -738,8 +764,10 @@
           "id": "moyer-2004-meta"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c025",
@@ -750,8 +778,10 @@
           "id": "moyer-2004-meta"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c026",
@@ -762,8 +792,10 @@
           "id": "moyer-2011-cortisol"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c027",
@@ -774,8 +806,10 @@
           "id": "dakic-2023-massage-performance"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c028",
@@ -786,8 +820,10 @@
           "id": "guo-2017-doms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c029",
@@ -798,8 +834,10 @@
           "id": "ijspt-2018-preperformance-massage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c030",
@@ -810,8 +848,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c031",
@@ -826,8 +866,10 @@
           "note": "guidelines for superficial heat"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c032",
@@ -838,8 +880,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c033",
@@ -855,8 +899,10 @@
           "note": "ice massage 7-10 minutes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c034",
@@ -867,8 +913,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c035",
@@ -882,8 +930,10 @@
           "id": "uw-physical-agents"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c036",
@@ -897,8 +947,10 @@
           "id": "uw-physical-agents"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c037",
@@ -909,8 +961,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c038",
@@ -921,8 +975,10 @@
           "id": "pdq-lymphedema"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c039",
@@ -936,8 +992,10 @@
           "id": "pdq-lymphedema"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c040",
@@ -948,8 +1006,10 @@
           "id": "statpearls-fascia-layers"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c041",
@@ -960,8 +1020,10 @@
           "id": "hindle-2012-pnf"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c042",
@@ -976,8 +1038,10 @@
           "note": "postisometric relaxation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c043",
@@ -991,8 +1055,10 @@
           "id": "statpearls-muscle-energy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c044",
@@ -1003,8 +1069,10 @@
           "id": "statpearls-met-counterstrain-psoas"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c045",
@@ -1018,8 +1086,10 @@
           "id": "statpearls-counterstrain-fpr"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c046",
@@ -1030,8 +1100,10 @@
           "id": "nap-cam-appendix-a"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c047",
@@ -1045,8 +1117,10 @@
           "id": "informedhealth-massage-forms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c048",
@@ -1057,20 +1131,24 @@
           "id": "informedhealth-massage-forms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c049",
       "front": "Reiki?",
-      "back": "Hands lightly on or just above the body to direct energy; not shown effective",
+      "back": "Hands lightly on or just above the body to direct energy; NCCIH: not clearly shown to help any health condition",
       "sources": [
         {
           "id": "nccih-reiki"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c050",
@@ -1081,8 +1159,10 @@
           "id": "nap-cam-appendix-a"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c051",
@@ -1093,8 +1173,10 @@
           "id": "sherman-2006-massage-taxonomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c052",
@@ -1108,8 +1190,10 @@
           "id": "amta-seniors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c053",
@@ -1123,8 +1207,10 @@
           "id": "amta-medically-fragile"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c054",
@@ -1138,8 +1224,10 @@
           "id": "nccih-cancer-complementary"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c055",
@@ -1150,8 +1238,10 @@
           "id": "nccih-massage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-c056",
@@ -1165,8 +1255,117 @@
           "note": "contraindications to cold"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c057",
+      "front": "Randomized controlled trial (RCT)?",
+      "back": "Participants are randomly assigned to a treatment or comparison group; it gives a strong link between cause and effect.",
+      "sources": [
+        {
+          "id": "amta-research-guide-2020"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c058",
+      "front": "Why does a case report carry little weight as evidence?",
+      "back": "It describes one client, isn't tested on a broad population, and is used mainly to generate hypotheses.",
+      "sources": [
+        {
+          "id": "mtf-research-pyramid-2019"
+        },
+        {
+          "id": "amta-research-guide-2020"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c059",
+      "front": "Active vs latent trigger point?",
+      "back": "Active: causes spontaneous pain and refers pain the client recognises. Latent: painful only when pressed.",
+      "sources": [
+        {
+          "id": "pmc-trp-etiology-2012"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c060",
+      "front": "Local twitch response?",
+      "back": "A quick contraction of the taut band's fibres when a trigger point is snapped or needled.",
+      "sources": [
+        {
+          "id": "statpearls-myofascial-pain"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c061",
+      "front": "Three main types of stretching?",
+      "back": "Static, dynamic and PNF (proprioceptive neuromuscular facilitation).",
+      "sources": [
+        {
+          "id": "statpearls-therapeutic-exercise"
+        },
+        {
+          "id": "page-2012-stretching"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c062",
+      "front": "Which stretching type may give the biggest immediate range-of-motion gains?",
+      "back": "PNF (contract-relax, hold-relax and similar).",
+      "sources": [
+        {
+          "id": "page-2012-stretching"
+        },
+        {
+          "id": "statpearls-therapeutic-exercise"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-c063",
+      "front": "NCCIH on massage and low-back pain?",
+      "back": "May give short-term relief; the evidence is low quality and long-term effects aren't established.",
+      "sources": [
+        {
+          "id": "nccih-massage"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -1187,10 +1386,10 @@
           "note": "effleurage introduces touch at the start"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q002",
@@ -1216,10 +1415,10 @@
           "note": "cryotherapy contraindications"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q003",
@@ -1238,10 +1437,10 @@
           "note": "ischemic compression"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q004",
@@ -1259,10 +1458,10 @@
           "note": "heart rate"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q005",
@@ -1280,10 +1479,10 @@
           "note": "lighter, smoother strokes; never deep or intense"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q006",
@@ -1306,10 +1505,10 @@
           "note": "some also target hands and ears"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q007",
@@ -1330,8 +1529,10 @@
           "note": "petrissage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q008",
@@ -1350,8 +1551,10 @@
           "note": "effleurage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q009",
@@ -1370,8 +1573,10 @@
           "note": "effleurage pace"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q010",
@@ -1393,8 +1598,10 @@
           "note": "invigorating"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q011",
@@ -1415,8 +1622,10 @@
           "id": "amta-post-event"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q012",
@@ -1434,8 +1643,10 @@
           "id": "abmp-chair-swedish-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q013",
@@ -1453,8 +1664,10 @@
           "id": "abmp-essential-effleurage-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q014",
@@ -1472,8 +1685,10 @@
           "id": "abmp-essential-effleurage-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q015",
@@ -1495,8 +1710,10 @@
           "note": "friction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q016",
@@ -1515,8 +1732,10 @@
           "note": "skin rolling"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q017",
@@ -1535,8 +1754,10 @@
           "note": "physiologic vs mechanical"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q018",
@@ -1555,8 +1776,10 @@
           "note": "Gate Control Theory"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q019",
@@ -1577,8 +1800,10 @@
           "id": "moyer-2011-cortisol"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q020",
@@ -1596,8 +1821,10 @@
           "id": "dakic-2023-massage-performance"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q021",
@@ -1618,8 +1845,10 @@
           "id": "amta-event-day"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q022",
@@ -1637,8 +1866,10 @@
           "id": "guo-2017-doms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q023",
@@ -1656,8 +1887,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q024",
@@ -1678,8 +1911,10 @@
           "id": "uw-physical-agents"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q025",
@@ -1697,8 +1932,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q026",
@@ -1717,8 +1954,10 @@
           "note": "guidelines for superficial heat"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q027",
@@ -1736,8 +1975,10 @@
           "id": "aapmr-thermal-modalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q028",
@@ -1756,8 +1997,10 @@
           "note": "Stages of Cooling"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q029",
@@ -1779,8 +2022,10 @@
           "note": "cold: Raynaud's"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q030",
@@ -1801,8 +2046,10 @@
           "id": "buckley-2009-mld-review"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q031",
@@ -1824,8 +2071,10 @@
           "note": "begins on unaffected areas"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q032",
@@ -1843,8 +2092,10 @@
           "id": "statpearls-fascia-layers"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q033",
@@ -1862,8 +2113,10 @@
           "id": "hindle-2012-pnf"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q034",
@@ -1884,8 +2137,10 @@
           "id": "statpearls-muscle-energy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q035",
@@ -1907,8 +2162,10 @@
           "note": "PIR uses autogenic inhibition through the GTO"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q036",
@@ -1929,8 +2186,10 @@
           "id": "statpearls-counterstrain-fpr"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q037",
@@ -1948,8 +2207,10 @@
           "id": "nap-cam-appendix-a"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q038",
@@ -1967,8 +2228,10 @@
           "id": "nap-cam-appendix-a"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q039",
@@ -1986,8 +2249,10 @@
           "id": "informedhealth-massage-forms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q040",
@@ -2005,8 +2270,10 @@
           "id": "nccih-reiki"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q041",
@@ -2027,8 +2294,10 @@
           "id": "amta-seniors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q042",
@@ -2049,8 +2318,10 @@
           "id": "amta-medically-fragile"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q043",
@@ -2071,8 +2342,10 @@
           "id": "wjm-2001-massage-therapies"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q044",
@@ -2093,8 +2366,10 @@
           "id": "amta-massage-and-medication"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q045",
@@ -2112,8 +2387,10 @@
           "id": "nccih-massage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q046",
@@ -2134,8 +2411,10 @@
           "note": "heat increases local blood flow and may induce edema"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ben-q047",
@@ -2156,8 +2435,122 @@
           "note": "cold: indications (acute inflammation, sprain) and contraindications (Raynaud's, impaired sensation)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-q048",
+      "stem": "Which kind of research usually sits at the top of the evidence pyramid?",
+      "options": [
+        "Systematic reviews and meta-analyses",
+        "Randomized controlled trials",
+        "Case reports",
+        "Expert opinion"
+      ],
+      "answer": 0,
+      "explanation": "Systematic reviews and meta-analyses combine the results of many similar studies, so they carry the most weight. Single trials come next; case reports and opinion sit at the base.",
+      "sources": [
+        {
+          "id": "mtf-research-pyramid-2019"
+        },
+        {
+          "id": "amta-research-guide-2020",
+          "note": "Hierarchy of Research Study Designs"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-q049",
+      "stem": "A systematic review concludes there are not enough high-quality studies to judge massage for a condition. What does this mean?",
+      "options": [
+        "The evidence is insufficient; that is not the same as proof massage doesn't help",
+        "Massage has been shown not to work for the condition",
+        "Massage is harmful for the condition",
+        "Massage is proven to work, but more studies are planned"
+      ],
+      "answer": 0,
+      "explanation": "Many reviews end with \"not enough evidence\". AMTA's research guide warns that lack of evidence is often confused with lack of benefit.",
+      "sources": [
+        {
+          "id": "amta-research-guide-2020"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-q050",
+      "stem": "A client asks whether research shows massage helps low-back pain. Which answer best matches the current evidence?",
+      "options": [
+        "It may give short-term relief, but the quality of the evidence is low",
+        "It cures low-back pain in most people",
+        "It has been shown to have no effect at all",
+        "It works only when combined with spinal manipulation"
+      ],
+      "answer": 0,
+      "explanation": "NCCIH summarises reviews finding short-term improvement in low-back pain after massage, with low-quality evidence and no established long-term effect.",
+      "sources": [
+        {
+          "id": "nccih-massage"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-q051",
+      "stem": "A tender spot in a taut band of the upper trapezius hurts only when pressed and causes no pain at rest. This is best described as:",
+      "options": [
+        "A latent trigger point",
+        "An active trigger point",
+        "A local twitch response",
+        "A referred pain zone"
+      ],
+      "answer": 0,
+      "explanation": "A latent trigger point is painful only when palpated. An active trigger point also causes spontaneous pain and refers a pain the client recognises.",
+      "sources": [
+        {
+          "id": "pmc-trp-etiology-2012"
+        },
+        {
+          "id": "statpearls-myofascial-pain"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ben-q052",
+      "stem": "A client warms up by bouncing repeatedly at the end of a hamstring stretch. This is:",
+      "options": [
+        "Ballistic stretching, which is no longer recommended because of injury risk",
+        "Static stretching, the safest form",
+        "PNF stretching, which uses a contraction before the stretch",
+        "Active isolated stretching, held for 30 seconds"
+      ],
+      "answer": 0,
+      "explanation": "Ballistic stretching uses rapid bouncing at end range. Because of the injury risk it is no longer recommended.",
+      "sources": [
+        {
+          "id": "page-2012-stretching"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }

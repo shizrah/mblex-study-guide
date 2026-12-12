@@ -538,6 +538,96 @@
     "Telling the client massage will cure their condition": "Promising a cure overstates what massage can do and puts the therapist's authority above the client's judgement.",
     "Discouraging questions during the session": "Discouraging questions keeps the client from voicing concerns, which widens the power differential."
    }
+  },
+  {
+   "id": "eth-q068",
+   "why": {
+    "Confront the parent at the end of the session": "Confronting a suspected abuser can put the child at more risk and isn't the therapist's role; the report goes to the proper agency.",
+    "Wait until they have proof before reporting": "Reporters need only reasonable suspicion, and delays can break a legal deadline.",
+    "Keep it confidential, since the child is a client": "A legal duty to report is an exception to confidentiality."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q069",
+   "why": {
+    "They must have physical proof": "The reporter has no burden of proof; investigators gather evidence.",
+    "The victim must ask them to report": "The duty to report doesn't depend on the victim's request.",
+    "A physician must confirm it first": "No outside confirmation is required before reporting."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q070",
+   "why": {
+    "Close the client's file": "Closing the file skips the step of learning whether the action worked.",
+    "Repeat the same action at every session": "Repeating an action without checking results can keep a dead-end approach going.",
+    "Ask the client to make the next decision alone": "The client's values guide decisions, but the therapist still evaluates the outcome."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q071",
+   "why": {
+    "Debate the client's views during the session": "Arguing personal beliefs puts the therapist's needs ahead of the client's.",
+    "Shorten the session without explanation": "Cutting a session short over personal discomfort is not a professional response.",
+    "Refuse to see the client again": "The client has done nothing inappropriate; personal disagreement isn't grounds to end care."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q072",
+   "why": {
+    "Only information stored in an electronic health record": "HIPAA covers paper and spoken information too, not just electronic records.",
+    "Only diagnoses written by a physician": "Any individually identifiable health information counts, not only diagnoses.",
+    "Only billing records sent to insurers": "Billing is one kind of PHI, but session notes and intake details count too."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q073",
+   "why": {
+    "Yes, a passing MBLEx result is a license": "FSMTB states that passing the MBLEx is not a certification or license.",
+    "Yes, if they include their MBLEx score in the ad": "Listing a score doesn't change the rule; only the state's license allows the claim.",
+    "Yes, but only on social media": "The rule applies to all advertising, online or in print."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q074",
+   "why": {
+    "The title wellness coach": "Wellness coach isn't a massage title protected by the Act.",
+    "The title personal trainer": "Personal trainer isn't covered by massage title protection.",
+    "The title yoga instructor": "Yoga instructor isn't covered by massage title protection."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q075",
+   "why": {
+    "It doesn't list the therapist's prices": "Prices aren't required in every ad; the problem is the false claim.",
+    "It names a medical condition": "Naming a condition isn't wrong in itself; claiming a cure is.",
+    "It is posted online rather than in print": "The same truthfulness rules apply in any medium."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q076",
+   "why": {
+    "Wait to see whether another complaint comes in": "Clear sexual misconduct calls for immediate action, not waiting for a pattern.",
+    "Move the therapist to a different shift": "Moving the therapist leaves other clients at risk and isn't an investigation.",
+    "Tell the client it was probably an accident": "Dismissing the complaint fails the client; complaints of a sexual nature are taken seriously."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "eth-q077",
+   "why": {
+    "Yes, because state law allows it": "State law sets outer limits; the therapist must also be trained and competent.",
+    "Yes, if the client signs a waiver": "A waiver doesn't make an untrained therapist competent.",
+    "Yes, if they watch a video first": "Watching a video isn't adequate training for a new technique."
+   },
+   "author": "claude"
   }
  ]
 }

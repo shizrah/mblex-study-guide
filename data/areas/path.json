@@ -297,7 +297,10 @@
         "COPD (chronic obstructive pulmonary disease): persistent, progressive airflow limitation, usually after long exposure to smoke or other noxious particles.",
         "Diabetes: ask about insulin. Avoid the most recent injection site, and schedule massage when blood sugar is stable rather than just after an injection.",
         "Massage may lower blood sugar. Signs of hypoglycemia include sweating, shakiness, a racing heart, hunger and confusion. Stop and help the client take fast sugar; agree on a plan before the session.",
-        "Neuropathy and poor circulation can hide wounds and infections in the feet: check the skin and keep pressure light."
+        "Neuropathy and poor circulation can hide wounds and infections in the feet: check the skin and keep pressure light.",
+        "COPD: lying flat is often hard; offer a semi-reclined position (about 45 degrees), avoid sternum pressure and keep the room free of scents. Long-term steroid use can leave bones brittle.",
+        "Asthma flare during a session: stop and let the client use their rescue inhaler. Massage helps between flares, not during one.",
+        "Hypothyroidism (most often Hashimoto thyroiditis): fatigue, brain fog, weight gain, sluggish digestion, dry skin. It raises heart disease risk, so ask about cardiovascular history."
       ],
       "sources": [
         {
@@ -319,6 +322,15 @@
         {
           "id": "statpearls-hypoglycemia",
           "note": "symptoms"
+        },
+        {
+          "id": "abmp-copd-2019"
+        },
+        {
+          "id": "amta-asthma-massage-2021"
+        },
+        {
+          "id": "abmp-hypothyroidism-2026"
         }
       ],
       "status": "draft",
@@ -819,8 +831,10 @@
           "note": "reduced sensation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c019",
@@ -832,8 +846,10 @@
           "note": "stimulating strokes; move slowly"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c020",
@@ -845,8 +861,10 @@
           "note": "lightheadedness"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c021",
@@ -858,8 +876,10 @@
           "note": "topical corticosteroid creams"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c022",
@@ -875,8 +895,10 @@
           "note": "varicose veins listed"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c023",
@@ -888,8 +910,10 @@
           "note": "etiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c024",
@@ -901,8 +925,10 @@
           "note": "conclusion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c025",
@@ -914,8 +940,10 @@
           "note": "pitting definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c026",
@@ -927,8 +955,10 @@
           "note": "lymphoedema usually nonpitting"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c027",
@@ -944,21 +974,25 @@
           "note": "clinical significance"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c028",
       "front": "Why only gentle leg strokes for many clients with cancer?",
-      "back": "They are at higher risk of DVT",
+      "back": "Cancer and its treatment can raise the risk of DVT (deep vein thrombosis)",
       "sources": [
         {
           "id": "abmp-comfort-for-the-fight-2013",
           "note": "DVT risk"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c029",
@@ -970,8 +1004,10 @@
           "note": "warning signs; prompt evaluation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c030",
@@ -983,8 +1019,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c031",
@@ -996,8 +1034,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c032",
@@ -1009,8 +1049,10 @@
           "note": "history and physical"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c033",
@@ -1022,8 +1064,10 @@
           "note": "medial calcaneal tuberosity"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c034",
@@ -1035,21 +1079,25 @@
           "note": "risks"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c035",
       "front": "How to apply pressure with osteoporosis?",
-      "back": "Angle pressure so it doesn't compress bone; bolster well",
+      "back": "Give pressure at an angle and direction that doesn't press straight down on bone; bolster well",
       "sources": [
         {
           "id": "abmp-osteoporosis-2024",
           "note": "accommodations"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c036",
@@ -1061,8 +1109,10 @@
           "note": "accommodations"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c037",
@@ -1074,8 +1124,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c038",
@@ -1087,8 +1139,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c039",
@@ -1100,8 +1154,10 @@
           "note": "definition, cause"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c040",
@@ -1113,8 +1169,10 @@
           "note": "excerpt"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c041",
@@ -1126,8 +1184,10 @@
           "note": "recent injury"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c042",
@@ -1139,8 +1199,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c043",
@@ -1156,21 +1218,25 @@
           "note": "table warmer"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c044",
       "front": "Massage style for MS?",
-      "back": "Slow, comfortable, predictable; deep or fast work can trigger spasms",
+      "back": "Slow, comfortable, predictable; deep or fast work may provoke spasms",
       "sources": [
         {
           "id": "abmp-ms-viral-2022",
           "note": "implications"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c045",
@@ -1182,8 +1248,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c046",
@@ -1195,8 +1263,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c047",
@@ -1208,8 +1278,10 @@
           "note": "neuropathy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c048",
@@ -1221,8 +1293,10 @@
           "note": "UMN"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c049",
@@ -1234,8 +1308,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c050",
@@ -1247,8 +1323,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c051",
@@ -1264,8 +1342,10 @@
           "note": "communicable"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c052",
@@ -1277,8 +1357,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c053",
@@ -1290,8 +1372,10 @@
           "note": "checklist"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c054",
@@ -1307,8 +1391,10 @@
           "note": "herpes viruses"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c055",
@@ -1324,8 +1410,10 @@
           "note": "refer"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c056",
@@ -1341,8 +1429,10 @@
           "note": "noncommunicable"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c057",
@@ -1354,8 +1444,10 @@
           "note": "athlete's foot"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c058",
@@ -1367,8 +1459,10 @@
           "note": "communicable skin conditions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c059",
@@ -1384,8 +1478,10 @@
           "note": "contagious condition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c060",
@@ -1397,8 +1493,10 @@
           "note": "common cold"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c061",
@@ -1410,8 +1508,10 @@
           "note": "standard precautions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c062",
@@ -1423,8 +1523,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c063",
@@ -1436,8 +1538,10 @@
           "note": "history and physical"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c064",
@@ -1449,8 +1553,10 @@
           "note": "introduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c065",
@@ -1462,8 +1568,10 @@
           "note": "clinical manifestations"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c066",
@@ -1475,8 +1583,10 @@
           "note": "hypoglycemia plan"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c067",
@@ -1492,21 +1602,25 @@
           "note": "injection site"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c068",
       "front": "When to schedule massage for a client on insulin?",
-      "back": "When levels are stable, mid-cycle, not right after an injection",
+      "back": "Mid insulin cycle, when levels are most stable; not right after eating or when very hungry",
       "sources": [
         {
           "id": "abmp-diabetes-complications-2023",
           "note": "timing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c069",
@@ -1518,8 +1632,10 @@
           "note": "protocol"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c070",
@@ -1535,8 +1651,10 @@
           "note": "areas to avoid"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c071",
@@ -1548,8 +1666,10 @@
           "note": "port"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c072",
@@ -1565,8 +1685,10 @@
           "note": "lightest touch"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c073",
@@ -1582,8 +1704,10 @@
           "note": "lighter touch"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c074",
@@ -1595,8 +1719,10 @@
           "note": "intake"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c075",
@@ -1608,8 +1734,10 @@
           "note": "during the session"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c076",
@@ -1621,8 +1749,10 @@
           "note": "patient education"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c077",
@@ -1634,8 +1764,10 @@
           "note": "signs"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c078",
@@ -1647,8 +1779,10 @@
           "note": "what inflammation involves"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c079",
@@ -1660,8 +1794,10 @@
           "note": "pathophysiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-c080",
@@ -1677,8 +1813,145 @@
           "note": "week 3 to years"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c081",
+      "front": "Structures in the anterior triangle of the neck?",
+      "back": "Carotid artery, jugular vein, trachea and thyroid: use only light, broad pressure",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "neck"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c082",
+      "front": "Why is the xiphoid process an endangerment site?",
+      "back": "It can break off and injure the liver beneath",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "trunk"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c083",
+      "front": "Structures in the axilla?",
+      "back": "Brachial plexus, axillary artery and vein, lymph nodes",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "axilla"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c084",
+      "front": "COPD client: positioning and environment?",
+      "back": "Semi-reclined (about 45 degrees) rather than flat, no sternum pressure, a room free of scents and airborne irritants",
+      "sources": [
+        {
+          "id": "abmp-copd-2019",
+          "note": "Accommodations"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c085",
+      "front": "Client on long-term steroids for COPD: extra caution?",
+      "back": "Bones may be porous and brittle: keep pressure gentle",
+      "sources": [
+        {
+          "id": "abmp-copd-2019",
+          "note": "therapist quote"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c086",
+      "front": "Asthma flare during a session?",
+      "back": "Stop; the client uses their rescue inhaler. Massage is for between flares",
+      "sources": [
+        {
+          "id": "amta-asthma-massage-2021",
+          "note": "flare"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c087",
+      "front": "Hypothyroidism: common signs?",
+      "back": "Fatigue, brain fog, weight gain, sluggish digestion, dry skin",
+      "sources": [
+        {
+          "id": "abmp-hypothyroidism-2026",
+          "note": "What About Massage Therapy?"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c088",
+      "front": "Hypothyroidism: most common cause in the US?",
+      "back": "Hashimoto thyroiditis, an autoimmune attack on the thyroid",
+      "sources": [
+        {
+          "id": "abmp-hypothyroidism-2026",
+          "note": "Causes"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-c089",
+      "front": "Hypothyroidism: risk to ask about before massage?",
+      "back": "Heart disease: it raises the risk of high cholesterol, high blood pressure and atherosclerosis",
+      "sources": [
+        {
+          "id": "abmp-hypothyroidism-2026",
+          "note": "risks"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -2751,8 +3024,10 @@
           "note": "acute contagious systemic infections: risks outweigh benefits"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q045",
@@ -2773,8 +3048,10 @@
           "note": "Table 2: open wounds vs DVT, fever, contagious condition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "path-q046",
@@ -2799,8 +3076,84 @@
           "note": "impaired sensation: don't try to change tissue where the client can't give feedback"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-q047",
+      "stem": "A client with advanced chronic obstructive pulmonary disease (COPD) says lying flat makes it hard to breathe. Which setup fits best?",
+      "options": [
+        "Semi-reclined with the torso at about 45 degrees, in a room free of scents",
+        "Prone with the face cradle, so the back can be worked",
+        "Supine and flat, with a bolster under the knees only",
+        "Seated in a massage chair leaning on the sternum pad"
+      ],
+      "answer": 0,
+      "explanation": "Lying flat is often uncomfortable with COPD, and pressure on the sternum from a massage chair can feel oppressive. A reclining surface at roughly 45 degrees (Fowler's position) and an environment free of airborne irritants are the usual accommodations.",
+      "sources": [
+        {
+          "id": "abmp-copd-2019",
+          "note": "Accommodations"
+        },
+        {
+          "id": "amta-respiratory-health-2026",
+          "note": "positioning"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-q048",
+      "stem": "Partway through a session, a client with asthma starts wheezing and says their chest feels tight. What should the therapist do first?",
+      "options": [
+        "Stop the massage and help the client sit up and use their rescue inhaler",
+        "Switch to slower, deeper strokes on the chest to open the airway",
+        "Keep going and coach the client to breathe more deeply",
+        "Apply a hot pack to the upper back and continue"
+      ],
+      "answer": 0,
+      "explanation": "An asthma flare needs immediate relief from a rescue inhaler or other prescribed medicine. Massage is for between flares, not a replacement for medication. Call emergency services if the inhaler doesn't help.",
+      "sources": [
+        {
+          "id": "amta-asthma-massage-2021",
+          "note": "flare needs rescue inhaler"
+        },
+        {
+          "id": "amta-respiratory-health-2026",
+          "note": "not a replacement for rescue inhalers"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-q049",
+      "stem": "Which endangerment site holds the ulnar nerve close to the surface?",
+      "options": [
+        "The groove behind the elbow, between the olecranon and medial epicondyle",
+        "The front of the elbow, in the antecubital fossa",
+        "The space behind the knee",
+        "The posterior triangle of the neck"
+      ],
+      "answer": 0,
+      "explanation": "The ulnar nerve runs in the cubital tunnel at the back of the elbow, between the olecranon and the medial epicondyle. The front of the elbow holds the median nerve; the popliteal fossa holds the tibial nerve; the posterior triangle holds the brachial plexus roots.",
+      "sources": [
+        {
+          "id": "abmp-endangerment-sites-2020",
+          "note": "elbow"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }

@@ -401,6 +401,42 @@
     "Corporation": "A corporation is a separate legal entity.",
     "Limited partnership": "A partnership has more than one owner."
    }
+  },
+  {
+   "id": "prac-q046",
+   "why": {
+    "Keep working so the client gets used to it": "Pressing on ignores the client's signals and their right to change or stop the session.",
+    "Increase pressure to release the tension": "The tension may be emotional, not muscular; more pressure doesn't address it.",
+    "Say nothing and finish the area quickly": "Rushing on without asking skips the check-in that keeps the client safe and in control."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "prac-q047",
+   "why": {
+    "\"Your back is sore, right?\"": "A leading yes-or-no question puts words in the client's mouth.",
+    "\"Do you want a relaxing massage?\"": "A yes-or-no question gathers little information about goals or health.",
+    "\"Have you had a massage before?\"": "Useful later, but a yes-or-no question doesn't open the interview."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "prac-q048",
+   "why": {
+    "Hold their arms and legs still until it stops": "Restraining a person during a seizure can injure them or you.",
+    "Put a rolled towel in their mouth": "Nothing goes in the mouth; it can damage teeth or the jaw.",
+    "Give them water as soon as the shaking eases": "Nothing by mouth until fully alert, because of the choking risk."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "prac-q049",
+   "why": {
+    "Hours worked, number of clients and years of experience": "These don't decide worker status; control and the relationship do.",
+    "State license type, education and certifications": "Credentials don't decide how the IRS classifies a worker.",
+    "Business name, location and advertising": "These aren't among the IRS common-law categories."
+   },
+   "author": "claude"
   }
  ]
 }

@@ -3,7 +3,7 @@
 - Area: ap
 - Date: 2026-12-12
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Task: `replace-sources`. This covers the first 40 of the 112 ap items that cite OpenStax: ap-t01 to t09, ap-f01 to f04, and ap-c001 to c004, c007, c009, c010 and c012 to c031. Later batches will take the rest under new note names (`-2`, `-3`).
 - Queries used: `perplexity_search` restricted to `ncbi.nlm.nih.gov` for each claim group (planes and cavities; organisation and homeostasis; tissues; skin; bones; muscle; nervous system; heart, blood and lymph; breathing, digestion, endocrine, kidneys). Pages were opened with `perplexity_context` highlights, or read through search extracts of the page itself. No OpenStax page was opened.
 

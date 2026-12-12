@@ -15,8 +15,10 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "directional terms"
+          "id": "openrn-medterm-ch2-whole-body"
+        },
+        {
+          "id": "statpearls-xray-positioning"
         }
       ],
       "status": "draft",
@@ -30,14 +32,13 @@
         "The sagittal plane divides the body into right and left parts. Through the exact midline it is the midsagittal (median) plane.",
         "The frontal (coronal) plane divides the body into anterior and posterior parts. The transverse (horizontal) plane divides it into superior and inferior parts and gives cross sections.",
         "The dorsal (posterior) cavity holds the cranial cavity (brain) and the spinal or vertebral cavity (spinal cord).",
-        "The ventral (anterior) cavity holds the thoracic cavity (lungs, and the heart in the mediastinum) and the abdominopelvic cavity, the largest cavity. The diaphragm separates them.",
-        "Serous membranes line these cavities: pleura around the lungs, pericardium around the heart, peritoneum in the abdominopelvic cavity. Their thin fluid cushions organs and reduces friction as they move.",
+        "The ventral (anterior) cavity holds the thoracic cavity (lungs, and the heart in the mediastinum) and the abdominopelvic cavity. The diaphragm separates them.",
+        "Serous membranes line these cavities: pleura around the lungs, pericardium around the heart, peritoneum in the abdominopelvic cavity. Their thin fluid reduces friction as organs move.",
         "The abdomen is mapped as four quadrants or nine regions."
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "planes; cavities; serous membranes"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
       "status": "draft",
@@ -47,8 +48,8 @@
       "id": "ap-t03",
       "title": "Organization, homeostasis and tissues",
       "body": [
-        "Levels of organization, small to large: atoms and molecules, organelles, cells, tissues, organs, organ systems, the organism.",
-        "Homeostasis keeps conditions such as body temperature near a set point. Negative feedback reverses a change (sweating when hot). Positive feedback intensifies a change until an end point (childbirth).",
+        "Levels of organization, small to large: chemical (atoms and molecules), cells, tissues, organs, organ systems, the organism.",
+        "Homeostasis keeps conditions such as body temperature near a set point. Negative feedback reverses a change. Positive feedback intensifies a change until an end point (childbirth).",
         "Mitochondria convert energy from nutrients into ATP (adenosine triphosphate), the cell's usable energy.",
         "Epithelial tissue covers surfaces, lines organs and passages, and forms glands. Connective tissue supports, connects and protects; it includes tendons, ligaments, cartilage, bone, fat, blood and lymph.",
         "Collagen fibres give tendons and ligaments their tensile strength. Cartilage has no blood vessels, so it heals slowly.",
@@ -56,22 +57,31 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-1-2"
+          "id": "openrn-medterm-ch2-whole-body"
         },
         {
-          "id": "openstax-ap2e-1-5"
+          "id": "statpearls-homeostasis"
         },
         {
-          "id": "openstax-ap2e-3-2"
+          "id": "statpearls-oxidative-phosphorylation"
         },
         {
-          "id": "openstax-ap2e-4-1"
+          "id": "statpearls-histology-cell"
         },
         {
-          "id": "openstax-ap2e-4-2"
+          "id": "statpearls-epithelial-cell"
         },
         {
-          "id": "openstax-ap2e-4-3"
+          "id": "statpearls-connective-tissue-physiology"
+        },
+        {
+          "id": "statpearls-connective-tissue-anatomy"
+        },
+        {
+          "id": "statpearls-cartilage"
+        },
+        {
+          "id": "openrn-medterm-ch14-muscular"
         }
       ],
       "status": "draft",
@@ -90,13 +100,13 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-5-1"
+          "id": "statpearls-epidermis"
         },
         {
-          "id": "openstax-ap2e-5-2"
+          "id": "statpearls-skin"
         },
         {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
       "status": "draft",
@@ -114,16 +124,13 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-6-1"
+          "id": "statpearls-bones"
         },
         {
-          "id": "openstax-ap2e-6-2"
+          "id": "statpearls-appendicular-skeleton"
         },
         {
-          "id": "openstax-ap2e-6-3"
-        },
-        {
-          "id": "openstax-ap2e-7-1"
+          "id": "openrn-medterm-ch13-skeletal"
         }
       ],
       "status": "draft",
@@ -142,19 +149,22 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-4-4"
+          "id": "statpearls-skeletal-muscle-contraction"
         },
         {
-          "id": "openstax-ap2e-10-2"
+          "id": "openrn-medterm-ch14-muscular"
         },
         {
-          "id": "openstax-ap2e-10-3"
+          "id": "statpearls-cardiac-muscle-physiology"
         },
         {
-          "id": "openstax-ap2e-10-7"
+          "id": "statpearls-heart-anatomy"
         },
         {
-          "id": "openstax-ap2e-10-8"
+          "id": "statpearls-skeletal-muscle-anatomy"
+        },
+        {
+          "id": "statpearls-muscle-contraction"
         }
       ],
       "status": "draft",
@@ -175,25 +185,22 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-12-1"
+          "id": "openrn-medterm-ch16-nervous"
         },
         {
-          "id": "openstax-ap2e-12-2"
+          "id": "statpearls-ans"
         },
         {
-          "id": "openstax-ap2e-13-2"
+          "id": "statpearls-integument-physiology"
         },
         {
-          "id": "openstax-ap2e-13-3"
+          "id": "statpearls-muscle-energy"
         },
         {
-          "id": "openstax-ap2e-13-4"
+          "id": "statpearls-sciatic-nerve"
         },
         {
-          "id": "openstax-ap2e-14-1"
-        },
-        {
-          "id": "openstax-ap2e-15-1"
+          "id": "statpearls-lumbar-plexus"
         }
       ],
       "status": "draft",
@@ -207,25 +214,28 @@
         "The heart has four chambers: atria receive blood, ventricles pump it. Wall layers: epicardium, myocardium (thickest, cardiac muscle), endocardium.",
         "Right side: venae cavae to right atrium, through the tricuspid valve to the right ventricle, then the pulmonary trunk to the lungs (pulmonary circuit).",
         "Left side: pulmonary veins to left atrium, through the mitral (bicuspid) valve to the left ventricle, then the aorta to the body (systemic circuit).",
-        "Arteries carry blood away from the heart, capillaries exchange nutrients and wastes, veins return blood. Limb veins have valves; the skeletal muscle pump and breathing help venous return.",
+        "Arteries carry blood away from the heart, capillaries exchange nutrients and wastes, veins return blood.",
         "Blood is plasma plus formed elements: red blood cells (erythrocytes), white blood cells (leukocytes) and platelets.",
-        "Lymph from the right head, right thorax and right arm drains via the right lymphatic duct to the right subclavian vein; the rest drains via the thoracic duct to the left subclavian vein. Lymph nodes filter lymph and swell during infection."
+        "Lymph from the right head, right thorax and right arm drains via the right lymphatic duct; the rest drains via the thoracic duct into the junction of the left subclavian and left internal jugular veins. Lymph nodes filter lymph and swell during infection."
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-18-1"
+          "id": "statpearls-heart-anatomy"
         },
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-muscles"
         },
         {
-          "id": "openstax-ap-20-1"
+          "id": "openrn-medterm-ch9-cardiovascular"
         },
         {
-          "id": "openstax-ap2e-20-2"
+          "id": "statpearls-blood-volume"
         },
         {
-          "id": "openstax-ap2e-21-1"
+          "id": "statpearls-lymphatic-system"
+        },
+        {
+          "id": "statpearls-varicose-veins"
         }
       ],
       "status": "draft",
@@ -236,33 +246,30 @@
       "title": "Breathing, digestion, hormones and kidneys",
       "body": [
         "Air passes the nasal cavity, pharynx, larynx, trachea, bronchi and bronchioles to the alveoli, where gas exchange happens.",
-        "Quiet inhalation uses the diaphragm and external intercostals. Quiet exhalation is passive (elastic recoil). Forced breathing adds accessory muscles such as the scalenes (in) and the abdominal obliques (out).",
+        "Quiet inhalation uses the diaphragm and external intercostals. Quiet exhalation is passive (elastic recoil). Forced breathing adds accessory muscles such as the scalenes and sternocleidomastoid.",
         "The alimentary canal runs mouth, pharynx, esophagus, stomach, small intestine, large intestine. Waves of peristalsis push food along.",
-        "Hormones travel in the blood, so endocrine signals act more slowly than nerve signals. Glands include the pituitary, thyroid, parathyroid, adrenal and pineal.",
+        "Hormones travel in the blood to target cells. Glands include the pituitary, thyroid, parathyroid, adrenal and pineal.",
         "Adrenal medulla: epinephrine and norepinephrine (fight or flight). Adrenal cortex: cortisol and other steroids for the long-term stress response.",
         "The kidneys are retroperitoneal, against the posterior abdominal wall, protected by muscle, fat and the lower ribs. Nephrons make urine."
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-22-1"
+          "id": "openrn-medterm-ch4-respiratory"
         },
         {
-          "id": "openstax-ap2e-22-3"
+          "id": "statpearls-thorax-muscles"
         },
         {
-          "id": "openstax-ap2e-23-1"
+          "id": "statpearls-peristalsis"
         },
         {
-          "id": "openstax-ap2e-23-3"
+          "id": "openrn-medterm-ch17-endocrine"
         },
         {
-          "id": "openstax-ap2e-17-1"
+          "id": "statpearls-kidneys"
         },
         {
-          "id": "openstax-ap2e-17-6"
-        },
-        {
-          "id": "openstax-ap2e-25-3"
+          "id": "statpearls-anterolateral-abdominal-muscles"
         }
       ],
       "status": "draft",
@@ -276,8 +283,10 @@
       "text": "206 bones: 80 axial, 126 appendicular.",
       "sources": [
         {
-          "id": "openstax-ap2e-7-1",
-          "note": "206; axial 80; appendicular 126"
+          "id": "statpearls-appendicular-skeleton"
+        },
+        {
+          "id": "statpearls-bones"
         }
       ],
       "status": "draft",
@@ -288,8 +297,7 @@
       "text": "Four tissue types: epithelial, connective, muscle, nervous.",
       "sources": [
         {
-          "id": "openstax-ap2e-4-1",
-          "note": "four tissue types"
+          "id": "statpearls-histology-cell"
         }
       ],
       "status": "draft",
@@ -300,16 +308,15 @@
       "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. Moderate-pressure massage has been shown to shift activity toward the parasympathetic side.",
       "sources": [
         {
-          "id": "openstax-ap2e-15-1",
-          "note": "fight or flight; rest and digest"
-        },
-        {
           "id": "diego-field-moderate-pressure",
           "note": "moderate vs light pressure HRV"
         },
         {
           "id": "meier-2020-massage-relaxation",
           "note": "massage raises HF-HRV"
+        },
+        {
+          "id": "statpearls-ans"
         }
       ],
       "status": "draft",
@@ -317,11 +324,10 @@
     },
     {
       "id": "ap-f04",
-      "text": "Lymph flows one way toward the heart. The heart does not pump it; muscle contraction, body movement and breathing move it, and valves stop backflow. It drains into the subclavian veins.",
+      "text": "Lymph flows one way toward the heart with no central pump: muscle contraction and breathing move it, and one-way valves stop backflow. It drains into the veins at the base of the neck (subclavian and internal jugular junctions).",
       "sources": [
         {
-          "id": "openstax-ap2e-21-1",
-          "note": "no pump; valves; subclavian veins"
+          "id": "statpearls-lymphatic-system"
         }
       ],
       "status": "draft",
@@ -403,12 +409,16 @@
       "back": "206 (80 axial, 126 appendicular)",
       "sources": [
         {
-          "id": "openstax-ap2e-7-1",
-          "note": "bone counts"
+          "id": "statpearls-appendicular-skeleton"
+        },
+        {
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c002",
@@ -416,12 +426,13 @@
       "back": "Epithelial, connective, muscle, nervous",
       "sources": [
         {
-          "id": "openstax-ap2e-4-1",
-          "note": "four tissue types"
+          "id": "statpearls-histology-cell"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c003",
@@ -429,25 +440,27 @@
       "back": "Fight or flight vs rest and digest",
       "sources": [
         {
-          "id": "openstax-ap2e-15-1",
-          "note": "divisions"
+          "id": "statpearls-ans"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c004",
       "front": "Where does lymph return to the blood?",
-      "back": "The subclavian veins, via the thoracic duct and right lymphatic duct",
+      "back": "The venous angles at the base of the neck (where each subclavian and internal jugular vein meet), via the thoracic duct and right lymphatic duct",
       "sources": [
         {
-          "id": "openstax-ap2e-21-1",
-          "note": "thoracic duct, right lymphatic duct"
+          "id": "statpearls-lymphatic-system"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c005",
@@ -459,8 +472,10 @@
           "note": "inspiration"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c006",
@@ -472,8 +487,10 @@
           "note": "clockwise"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c007",
@@ -483,14 +500,12 @@
         {
           "id": "informedhealth-inflammation",
           "note": "five signs"
-        },
-        {
-          "id": "openstax-pharm-6-4",
-          "note": "cardinal signs"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c008",
@@ -506,8 +521,10 @@
           "note": "phase notes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c009",
@@ -515,12 +532,13 @@
       "back": "Arteries carry blood away from the heart; veins carry it back",
       "sources": [
         {
-          "id": "openstax-ap-20-1",
-          "note": "arteries vs veins"
+          "id": "openrn-medterm-ch9-cardiovascular"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c010",
@@ -528,12 +546,13 @@
       "back": "Sagittal",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "body planes"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c011",
@@ -545,8 +564,10 @@
           "note": "12 major meridians"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c012",
@@ -554,11 +575,13 @@
       "back": "A sagittal plane through the midline, giving equal right and left halves",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c013",
@@ -566,11 +589,13 @@
       "back": "In the alveoli (respiratory zone)",
       "sources": [
         {
-          "id": "openstax-ap2e-22-1"
+          "id": "openrn-medterm-ch4-respiratory"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c014",
@@ -578,11 +603,13 @@
       "back": "Superior and inferior parts (cross sections)",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c015",
@@ -590,11 +617,13 @@
       "back": "Cranial cavity (brain) and spinal or vertebral cavity (spinal cord)",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c016",
@@ -602,11 +631,13 @@
       "back": "The diaphragm",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c017",
@@ -614,11 +645,13 @@
       "back": "Waves of muscle contraction that push food through the digestive tract",
       "sources": [
         {
-          "id": "openstax-ap2e-23-3"
+          "id": "statpearls-peristalsis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c018",
@@ -626,11 +659,13 @@
       "back": "Pleura",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c019",
@@ -638,11 +673,13 @@
       "back": "Pericardium",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c020",
@@ -650,35 +687,41 @@
       "back": "Peritoneum",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c021",
       "front": "What does serous fluid do?",
-      "back": "Cushions organs and reduces friction as they move",
+      "back": "Reduces friction as organs move against each other and the body wall",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c022",
       "front": "Levels of organization, small to large?",
-      "back": "Atoms and molecules, organelles, cells, tissues, organs, organ systems, organism",
+      "back": "Chemical (atoms, molecules), cells, tissues, organs, organ systems, organism",
       "sources": [
         {
-          "id": "openstax-ap2e-1-2"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c023",
@@ -686,23 +729,27 @@
       "back": "Reverses a change to bring a value back toward its set point (e.g. sweating when hot)",
       "sources": [
         {
-          "id": "openstax-ap2e-1-5"
+          "id": "statpearls-homeostasis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c024",
       "front": "Example of normal positive feedback?",
-      "back": "Childbirth (also the response to blood loss); it intensifies a change until an end point",
+      "back": "Childbirth: it intensifies a change until an end point",
       "sources": [
         {
-          "id": "openstax-ap2e-1-5"
+          "id": "statpearls-homeostasis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c025",
@@ -710,11 +757,13 @@
       "back": "Covers body surfaces, lines organs and passages, forms glands",
       "sources": [
         {
-          "id": "openstax-ap2e-4-2"
+          "id": "statpearls-epithelial-cell"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c026",
@@ -722,11 +771,13 @@
       "back": "It is avascular; nutrients must diffuse through the matrix",
       "sources": [
         {
-          "id": "openstax-ap2e-4-3"
+          "id": "statpearls-cartilage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c027",
@@ -734,11 +785,13 @@
       "back": "Passive: the lungs recoil elastically as the diaphragm relaxes",
       "sources": [
         {
-          "id": "openstax-ap2e-22-3"
+          "id": "openrn-medterm-ch4-respiratory"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c028",
@@ -746,11 +799,13 @@
       "back": "Convert energy from nutrients into ATP, the cell's usable energy",
       "sources": [
         {
-          "id": "openstax-ap2e-3-2"
+          "id": "statpearls-oxidative-phosphorylation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c029",
@@ -758,11 +813,16 @@
       "back": "Stratum basale, spinosum, granulosum, corneum (thick skin adds the lucidum)",
       "sources": [
         {
-          "id": "openstax-ap2e-5-1"
+          "id": "statpearls-epidermis"
+        },
+        {
+          "id": "statpearls-skin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c030",
@@ -770,23 +830,27 @@
       "back": "Melanin; it colours skin and protects living cells from UV light",
       "sources": [
         {
-          "id": "openstax-ap2e-5-1"
+          "id": "statpearls-epidermis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c031",
       "front": "Which duct drains most of the body's lymph?",
-      "back": "Thoracic duct, into the left subclavian vein",
+      "back": "Thoracic duct, into the junction of the left subclavian and left internal jugular veins",
       "sources": [
         {
-          "id": "openstax-ap2e-21-1"
+          "id": "statpearls-lymphatic-system"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c032",
@@ -794,14 +858,13 @@
       "back": "Loose connective tissue and fat; stores fat, cushions, insulates",
       "sources": [
         {
-          "id": "openstax-ap2e-5-1"
-        },
-        {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c033",
@@ -809,23 +872,27 @@
       "back": "Make watery sweat for cooling (thermoregulation)",
       "sources": [
         {
-          "id": "openstax-ap2e-5-2"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c034",
       "front": "Sebaceous glands?",
-      "back": "Release sebum that lubricates and waterproofs skin and hair",
+      "back": "Release sebum, an oily film that protects the skin and prevents fluid loss",
       "sources": [
         {
-          "id": "openstax-ap2e-5-2"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c035",
@@ -833,23 +900,27 @@
       "back": "Smooth muscles that raise hairs, triggered by the sympathetic system",
       "sources": [
         {
-          "id": "openstax-ap2e-5-2"
+          "id": "statpearls-hair-follicle"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c036",
       "front": "Meissner (tactile) corpuscle detects?",
-      "back": "Light touch",
+      "back": "Light touch and movement across the skin",
       "sources": [
         {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c037",
@@ -857,11 +928,13 @@
       "back": "Vibration",
       "sources": [
         {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c038",
@@ -869,35 +942,44 @@
       "back": "Vitamin D",
       "sources": [
         {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c039",
       "front": "Functions of the skeleton?",
-      "back": "Support, protection, movement, mineral storage, blood cell production, fat storage",
+      "back": "Support, protection, movement, mineral storage, blood cell production",
       "sources": [
         {
-          "id": "openstax-ap2e-6-1"
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c040",
       "front": "Red vs yellow marrow?",
-      "back": "Red makes blood cells (hematopoiesis); yellow stores fat",
+      "back": "Red marrow makes blood cells (hematopoiesis); yellow marrow is found mainly in the shaft (diaphysis) of adult long bones",
       "sources": [
         {
-          "id": "openstax-ap2e-6-1"
+          "id": "statpearls-bones"
+        },
+        {
+          "id": "openrn-medterm-ch10-blood"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c041",
@@ -905,26 +987,33 @@
       "back": "The skeletal muscle pump squeezing veins, with valves preventing backflow",
       "sources": [
         {
-          "id": "openstax-ap2e-20-2"
+          "id": "ncbi-skeletal-muscle-circulation-ch3"
         },
         {
-          "id": "openstax-ap-20-1"
+          "id": "statpearls-venous-insufficiency"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c042",
-      "front": "Where are the only short bones?",
+      "front": "Main groups of short bones?",
       "back": "Carpals (wrist) and tarsals (ankle)",
       "sources": [
         {
-          "id": "openstax-ap2e-6-2"
+          "id": "statpearls-bones"
+        },
+        {
+          "id": "statpearls-appendicular-skeleton"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c043",
@@ -932,11 +1021,13 @@
       "back": "Patella (kneecap)",
       "sources": [
         {
-          "id": "openstax-ap2e-6-2"
+          "id": "statpearls-appendicular-skeleton"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c044",
@@ -944,35 +1035,41 @@
       "back": "Diaphysis (contains the medullary cavity)",
       "sources": [
         {
-          "id": "openstax-ap2e-6-3"
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c045",
       "front": "Adrenal medulla vs adrenal cortex hormones?",
-      "back": "Medulla: epinephrine and norepinephrine (fight or flight). Cortex: cortisol (long-term stress)",
+      "back": "Medulla: epinephrine and norepinephrine (fight or flight). Cortex: cortisol (long-term stress) and other steroid hormones",
       "sources": [
         {
-          "id": "openstax-ap2e-17-6"
+          "id": "openrn-medterm-ch17-endocrine"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c046",
       "front": "Membrane covering the outside of bone?",
-      "back": "Periosteum; tendons and ligaments attach to it",
+      "back": "Periosteum; it carries the bone's blood and nerve supply",
       "sources": [
         {
-          "id": "openstax-ap2e-6-3"
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c047",
@@ -980,11 +1077,13 @@
       "back": "Osteoblast builds bone; osteoclast breaks it down (resorption)",
       "sources": [
         {
-          "id": "openstax-ap2e-6-3"
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c048",
@@ -992,11 +1091,16 @@
       "back": "Diaphragm and external intercostals",
       "sources": [
         {
-          "id": "openstax-ap2e-22-3"
+          "id": "openrn-medterm-ch4-respiratory"
+        },
+        {
+          "id": "statpearls-thorax-muscles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c049",
@@ -1004,11 +1108,13 @@
       "back": "Skeletal, cardiac, smooth",
       "sources": [
         {
-          "id": "openstax-ap2e-4-4"
+          "id": "openrn-medterm-ch14-muscular"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c050",
@@ -1016,11 +1122,16 @@
       "back": "Skeletal and cardiac",
       "sources": [
         {
-          "id": "openstax-ap2e-4-4"
+          "id": "openrn-medterm-ch14-muscular"
+        },
+        {
+          "id": "statpearls-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c051",
@@ -1028,11 +1139,13 @@
       "back": "Junctions between cardiac muscle cells that let the heart contract as one pump",
       "sources": [
         {
-          "id": "openstax-ap2e-10-7"
+          "id": "statpearls-cardiac-muscle-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c052",
@@ -1040,11 +1153,13 @@
       "back": "Walls of hollow organs (stomach, intestines, bladder, uterus), blood vessels and airways",
       "sources": [
         {
-          "id": "openstax-ap2e-10-8"
+          "id": "openrn-medterm-ch14-muscular"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c053",
@@ -1052,11 +1167,16 @@
       "back": "Pacemaker cells; the autonomic nervous system speeds or slows them",
       "sources": [
         {
-          "id": "openstax-ap2e-10-7"
+          "id": "statpearls-cardiac-muscle-physiology"
+        },
+        {
+          "id": "statpearls-heart-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c054",
@@ -1064,11 +1184,13 @@
       "back": "Epimysium (muscle), perimysium (fascicle), endomysium (fibre)",
       "sources": [
         {
-          "id": "openstax-ap2e-10-2"
+          "id": "statpearls-skeletal-muscle-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c055",
@@ -1076,23 +1198,27 @@
       "back": "Calcium released from the sarcoplasmic reticulum starts it; ATP powers cross-bridge cycling",
       "sources": [
         {
-          "id": "openstax-ap2e-10-3"
+          "id": "statpearls-skeletal-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c056",
       "front": "CNS vs PNS?",
-      "back": "CNS: brain and spinal cord. PNS: all other nerves",
+      "back": "CNS: brain and spinal cord. PNS: the cranial and spinal nerves outside them",
       "sources": [
         {
-          "id": "openstax-ap2e-12-1"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c057",
@@ -1100,23 +1226,30 @@
       "back": "Somatic: conscious sensation, voluntary skeletal muscle. Autonomic: involuntary control of smooth and cardiac muscle and glands",
       "sources": [
         {
-          "id": "openstax-ap2e-12-1"
+          "id": "openrn-medterm-ch16-nervous"
+        },
+        {
+          "id": "statpearls-ans"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c058",
       "front": "Dendrite vs axon?",
-      "back": "Dendrites receive signals; the single axon sends the impulse to target cells",
+      "back": "Dendrites receive signals; the axon carries the impulse to target cells",
       "sources": [
         {
-          "id": "openstax-ap2e-12-2"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c059",
@@ -1124,11 +1257,13 @@
       "back": "Insulating wrap around many axons, made by glial cells",
       "sources": [
         {
-          "id": "openstax-ap2e-12-2"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c060",
@@ -1136,11 +1271,16 @@
       "back": "12 cranial, 31 spinal",
       "sources": [
         {
-          "id": "openstax-ap2e-13-4"
+          "id": "openrn-medterm-ch16-nervous"
+        },
+        {
+          "id": "statpearls-skin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c061",
@@ -1148,11 +1288,13 @@
       "back": "Hypothalamus (directs the autonomic and endocrine systems)",
       "sources": [
         {
-          "id": "openstax-ap2e-13-2"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c062",
@@ -1160,11 +1302,13 @@
       "back": "Dura mater, arachnoid mater, pia mater",
       "sources": [
         {
-          "id": "openstax-ap2e-13-3"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c063",
@@ -1172,11 +1316,13 @@
       "back": "Brachial plexus",
       "sources": [
         {
-          "id": "openstax-ap2e-13-4"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c064",
@@ -1184,35 +1330,44 @@
       "back": "Tibial and fibular",
       "sources": [
         {
-          "id": "openstax-ap2e-13-4"
+          "id": "statpearls-sciatic-nerve"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c065",
       "front": "Muscle spindle vs Golgi tendon organ?",
-      "back": "Spindle senses muscle stretch; Golgi tendon organ senses tendon stretch",
+      "back": "Spindle senses muscle stretch (length); Golgi tendon organ senses tension",
       "sources": [
         {
-          "id": "openstax-ap2e-14-1"
+          "id": "statpearls-deep-tendon-reflexes"
+        },
+        {
+          "id": "statpearls-muscle-energy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c066",
       "front": "Nociceptor?",
-      "back": "A pain receptor",
+      "back": "A receptor for potentially damaging stimuli, felt as pain",
       "sources": [
         {
-          "id": "openstax-ap2e-14-1"
+          "id": "statpearls-epidermis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c067",
@@ -1220,11 +1375,13 @@
       "back": "Venae cavae, right atrium, tricuspid valve, right ventricle, pulmonary trunk, lungs",
       "sources": [
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c068",
@@ -1232,11 +1389,13 @@
       "back": "Pulmonary veins, left atrium, mitral (bicuspid) valve, left ventricle, aorta",
       "sources": [
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c069",
@@ -1244,11 +1403,13 @@
       "back": "Myocardium (cardiac muscle)",
       "sources": [
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-muscles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-c070",
@@ -1256,11 +1417,106 @@
       "back": "Red blood cells (erythrocytes), white blood cells (leukocytes), platelets",
       "sources": [
         {
-          "id": "openstax-ap2e-18-1"
+          "id": "openrn-medterm-ch10-blood"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c071",
+      "front": "Superficial vs deep fascia?",
+      "back": "Superficial: loose, elastic, fatty layer under the skin. Deep: denser, parallel collagen; surrounds muscles and forms compartments",
+      "sources": [
+        {
+          "id": "statpearls-fascia-physiology",
+          "note": "categories and composition"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c072",
+      "front": "Main functions of fascia?",
+      "back": "Supports and separates muscles and organs, reduces friction, forms compartments, transmits muscle tension",
+      "sources": [
+        {
+          "id": "statpearls-fascia-physiology",
+          "note": "function"
+        },
+        {
+          "id": "statpearls-fascia-layers",
+          "note": "Structure and Function"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c073",
+      "front": "Aponeurosis?",
+      "back": "A broad sheet of dense fibrous tissue that attaches muscles over a wide area (e.g. thoracolumbar fascia, rectus sheath)",
+      "sources": [
+        {
+          "id": "statpearls-fascia-layers",
+          "note": "Aponeurotic fascia"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c074",
+      "front": "Spleen: where and what does it do?",
+      "back": "Left upper quadrant; filters blood, stores lymphocytes, mounts immune responses",
+      "sources": [
+        {
+          "id": "statpearls-lymphatic-system",
+          "note": "secondary lymphoid organs"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c075",
+      "front": "Lacteals?",
+      "back": "Lymphatic capillaries in the small intestine's villi that absorb dietary fats",
+      "sources": [
+        {
+          "id": "statpearls-lymphatic-system",
+          "note": "Figure 1; clinical overview"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-c076",
+      "front": "Functional unit of the kidney?",
+      "back": "The nephron",
+      "sources": [
+        {
+          "id": "statpearls-kidneys"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -1277,12 +1533,13 @@
       "explanation": "Lymph vessels collect interstitial fluid.",
       "sources": [
         {
-          "id": "openstax-ap2e-21-1",
-          "note": "drains interstitial fluid to bloodstream"
+          "id": "statpearls-lymphatic-system"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q002",
@@ -1296,16 +1553,20 @@
       "explanation": "Rest and digest.",
       "sources": [
         {
-          "id": "openstax-ap2e-15-1",
-          "note": "rest and digest"
-        },
-        {
           "id": "diego-field-moderate-pressure",
           "note": "parasympathetic response"
+        },
+        {
+          "id": "statpearls-ans"
+        },
+        {
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q003",
@@ -1320,12 +1581,13 @@
       "explanation": "Frontal (coronal) = front and back.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "frontal plane"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q004",
@@ -1347,8 +1609,10 @@
           "note": "proliferative day 4 to week 3"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q005",
@@ -1362,12 +1626,13 @@
       "explanation": "The epidermis is avascular.",
       "sources": [
         {
-          "id": "openstax-ap2e-5-1",
-          "note": "epidermis is avascular"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q006",
@@ -1390,8 +1655,10 @@
           "note": "doshas"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q007",
@@ -1408,12 +1675,16 @@
       "explanation": "On a limb, distal means farther from the trunk and proximal means nearer to it.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "proximal and distal"
+          "id": "openrn-medterm-ch2-whole-body"
+        },
+        {
+          "id": "statpearls-xray-positioning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q008",
@@ -1428,12 +1699,16 @@
       "explanation": "The wrist is farther from the trunk along the limb than the elbow, so it is distal.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "proximal and distal"
+          "id": "openrn-medterm-ch2-whole-body"
+        },
+        {
+          "id": "statpearls-xray-positioning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q009",
@@ -1448,11 +1723,13 @@
       "explanation": "They lie behind the peritoneum, protected by muscle, fat and the lower ribs.",
       "sources": [
         {
-          "id": "openstax-ap2e-25-3"
+          "id": "statpearls-kidneys"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q010",
@@ -1467,11 +1744,13 @@
       "explanation": "The cranial cavity is part of the dorsal (posterior) cavity; the vertebral cavity holds the spinal cord.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q011",
@@ -1486,11 +1765,13 @@
       "explanation": "Endocrine signalling takes more time than neural signalling.",
       "sources": [
         {
-          "id": "openstax-ap2e-17-1"
+          "id": "pmc-1998-endocrine-overview"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q012",
@@ -1505,14 +1786,13 @@
       "explanation": "Pleura: lungs. Pericardium: heart. Peritoneum: abdominopelvic organs. Periosteum covers bone.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6"
-        },
-        {
-          "id": "openstax-ap2e-6-3"
+          "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q013",
@@ -1527,11 +1807,13 @@
       "explanation": "Negative feedback reverses a deviation from the set point.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-5"
+          "id": "statpearls-homeostasis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q014",
@@ -1546,14 +1828,13 @@
       "explanation": "Epithelium covers and lines surfaces and forms glands.",
       "sources": [
         {
-          "id": "openstax-ap2e-4-2"
-        },
-        {
-          "id": "openstax-ap2e-4-1"
+          "id": "statpearls-epithelial-cell"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q015",
@@ -1568,11 +1849,13 @@
       "explanation": "Cartilage is avascular, so nutrients must diffuse through the matrix to the chondrocytes.",
       "sources": [
         {
-          "id": "openstax-ap2e-4-3"
+          "id": "statpearls-cartilage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q016",
@@ -1587,14 +1870,13 @@
       "explanation": "The hypodermis (subcutaneous layer) is mainly loose connective and fatty tissue.",
       "sources": [
         {
-          "id": "openstax-ap2e-5-1"
-        },
-        {
-          "id": "openstax-ap2e-5-3"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q017",
@@ -1609,14 +1891,13 @@
       "explanation": "Meissner corpuscles sense light touch; Pacinian corpuscles sense vibration.",
       "sources": [
         {
-          "id": "openstax-ap2e-5-3"
-        },
-        {
-          "id": "openstax-ap2e-14-1"
+          "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q018",
@@ -1631,11 +1912,13 @@
       "explanation": "Arrector pili are smooth muscles driven by sympathetic signals.",
       "sources": [
         {
-          "id": "openstax-ap2e-5-2"
+          "id": "statpearls-hair-follicle"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q019",
@@ -1650,11 +1933,16 @@
       "explanation": "Red marrow is where hematopoiesis occurs; yellow marrow stores fat.",
       "sources": [
         {
-          "id": "openstax-ap2e-6-1"
+          "id": "statpearls-bones"
+        },
+        {
+          "id": "openrn-medterm-ch10-blood"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q020",
@@ -1669,11 +1957,16 @@
       "explanation": "Short bones are cube-like; the only ones are the carpals and tarsals.",
       "sources": [
         {
-          "id": "openstax-ap2e-6-2"
+          "id": "statpearls-bones"
+        },
+        {
+          "id": "statpearls-appendicular-skeleton"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q021",
@@ -1688,14 +1981,13 @@
       "explanation": "Osteoclasts resorb bone; osteoblasts build it; osteocytes maintain it; chondrocytes are cartilage cells.",
       "sources": [
         {
-          "id": "openstax-ap2e-6-3"
-        },
-        {
-          "id": "openstax-ap2e-4-3"
+          "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q022",
@@ -1709,11 +2001,16 @@
       "explanation": "Skeletal is striated and voluntary; smooth is involuntary without striations; cardiac is striated and involuntary.",
       "sources": [
         {
-          "id": "openstax-ap2e-4-4"
+          "id": "openrn-medterm-ch14-muscular"
+        },
+        {
+          "id": "statpearls-cardiac-muscle-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q023",
@@ -1728,14 +2025,13 @@
       "explanation": "Smooth muscle lines hollow organs and vessels. The heart wall is cardiac muscle.",
       "sources": [
         {
-          "id": "openstax-ap2e-10-8"
-        },
-        {
-          "id": "openstax-ap2e-10-7"
+          "id": "openrn-medterm-ch14-muscular"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q024",
@@ -1750,11 +2046,13 @@
       "explanation": "Epimysium wraps the whole muscle, perimysium each fascicle, endomysium each fibre.",
       "sources": [
         {
-          "id": "openstax-ap2e-10-2"
+          "id": "statpearls-skeletal-muscle-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q025",
@@ -1769,11 +2067,13 @@
       "explanation": "Calcium release starts contraction; ATP sustains cross-bridge cycling.",
       "sources": [
         {
-          "id": "openstax-ap2e-10-3"
+          "id": "statpearls-skeletal-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q026",
@@ -1788,11 +2088,13 @@
       "explanation": "The CNS is the brain and spinal cord; the PNS is everything else.",
       "sources": [
         {
-          "id": "openstax-ap2e-12-1"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q027",
@@ -1807,11 +2109,13 @@
       "explanation": "Dendrites receive; the single axon propagates the impulse.",
       "sources": [
         {
-          "id": "openstax-ap2e-12-2"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q028",
@@ -1826,11 +2130,13 @@
       "explanation": "The sciatic nerve comes from the sacral plexus and combines the tibial and fibular nerves.",
       "sources": [
         {
-          "id": "openstax-ap2e-13-4"
+          "id": "statpearls-sciatic-nerve"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q029",
@@ -1845,11 +2151,13 @@
       "explanation": "Muscle spindles sense muscle stretch; Golgi tendon organs sense tendon stretch.",
       "sources": [
         {
-          "id": "openstax-ap2e-14-1"
+          "id": "statpearls-deep-tendon-reflexes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q030",
@@ -1864,11 +2172,13 @@
       "explanation": "The left ventricle is the main pump of the systemic circuit.",
       "sources": [
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q031",
@@ -1883,11 +2193,13 @@
       "explanation": "The right ventricle pumps deoxygenated blood into the pulmonary trunk toward the lungs.",
       "sources": [
         {
-          "id": "openstax-ap2e-19-1"
+          "id": "statpearls-heart-anatomy"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q032",
@@ -1902,14 +2214,16 @@
       "explanation": "The skeletal muscle pump raises venous pressure, and one-way valves keep blood moving toward the heart.",
       "sources": [
         {
-          "id": "openstax-ap2e-20-2"
+          "id": "ncbi-skeletal-muscle-circulation-ch3"
         },
         {
-          "id": "openstax-ap-20-1"
+          "id": "statpearls-venous-insufficiency"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q033",
@@ -1924,11 +2238,13 @@
       "explanation": "Normal expiration is passive; the diaphragm and external intercostals work during inhalation.",
       "sources": [
         {
-          "id": "openstax-ap2e-22-3"
+          "id": "openrn-medterm-ch4-respiratory"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q034",
@@ -1943,11 +2259,13 @@
       "explanation": "The adrenal cortex releases cortisol; the adrenal medulla releases epinephrine and norepinephrine.",
       "sources": [
         {
-          "id": "openstax-ap2e-17-6"
+          "id": "openrn-medterm-ch17-endocrine"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q035",
@@ -1962,11 +2280,13 @@
       "explanation": "The hypothalamus is the executive region for the autonomic nervous system and the endocrine system.",
       "sources": [
         {
-          "id": "openstax-ap2e-13-2"
+          "id": "openrn-medterm-ch16-nervous"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q036",
@@ -1987,8 +2307,10 @@
           "note": "liver occupies most of the right upper quadrant"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "ap-q037",
@@ -2009,8 +2331,58 @@
           "note": "retroperitoneal, T12 to L3"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-q038",
+      "stem": "Which layer of fascia lies directly beneath the skin and contains elastic fibers and fat?",
+      "options": [
+        "Superficial fascia",
+        "Deep fascia",
+        "Visceral fascia",
+        "Parietal fascia"
+      ],
+      "answer": 0,
+      "explanation": "Superficial fascia is loose connective tissue just under the skin, rich in elastic fibers and fat. Deep fascia surrounds muscles and forms compartments; visceral fascia wraps organs; parietal fascia lines cavity walls.",
+      "sources": [
+        {
+          "id": "statpearls-fascia-physiology",
+          "note": "4 categories of fascia"
+        },
+        {
+          "id": "statpearls-fascia-layers",
+          "note": "Superficial fascia"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "ap-q039",
+      "stem": "Which organ in the left upper abdomen filters blood and stores lymphocytes?",
+      "options": [
+        "Spleen",
+        "Liver",
+        "Gallbladder",
+        "Pancreas"
+      ],
+      "answer": 0,
+      "explanation": "The spleen, a fist-sized lymphoid organ in the left upper quadrant, filters blood and stores lymphocytes in its white pulp. The liver sits mainly on the right.",
+      "sources": [
+        {
+          "id": "statpearls-lymphatic-system",
+          "note": "secondary lymphoid organs"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }

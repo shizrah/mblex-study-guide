@@ -320,6 +320,50 @@
     "Concentric": "Concentric means shortening; the joint would move.",
     "Eccentric": "Eccentric means lengthening; the joint would move."
    }
+  },
+  {
+   "id": "kin-q037",
+   "why": {
+    "Sagittal plane": "The sagittal plane divides right from left.",
+    "Transverse (axial) plane": "The transverse plane divides upper from lower."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "kin-q038",
+   "why": {
+    "Epimysium": "Epimysium wraps the whole muscle, not a single fascicle.",
+    "Endomysium": "Endomysium wraps each individual muscle fiber.",
+    "Periosteum": "Periosteum covers bone, not muscle."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "kin-q039",
+   "why": {
+    "Golgi tendon organ": "Golgi tendon organs sense tension, and their reflex relaxes the muscle rather than making it contract.",
+    "Pacinian corpuscle": "Pacinian corpuscles sense deep pressure and vibration in skin and joints, not muscle length.",
+    "Meissner corpuscle": "Meissner corpuscles sense light touch in the skin."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "kin-q040",
+   "why": {
+    "Agonist": "The agonist is the mover, here the biceps.",
+    "Synergist": "A synergist cancels an unwanted movement; it doesn't relax to allow the motion.",
+    "Stabilizer": "A stabilizer holds a body part steady to give the mover a base."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "kin-q041",
+   "why": {
+    "Adductor pollicis": "Adductor pollicis pulls the thumb toward the palm and is not a thenar muscle.",
+    "Abductor digiti minimi": "Abductor digiti minimi is a hypothenar muscle acting on the little finger.",
+    "Extensor pollicis longus": "Extensor pollicis longus is a forearm muscle that extends the thumb."
+   },
+   "author": "claude"
   }
  ]
 }
