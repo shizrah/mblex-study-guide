@@ -15,16 +15,16 @@ Every run logs itself as a comment on the [Agent run log](https://github.com/shi
 
 The owner capped the agents at **6 runs a day** in total (2026-12-10), because Claude can't read the plan's usage meter and so can't pause itself at a usage threshold. Each session has a fixed start-up cost (reading the repo, runbook and sources), so agents run once a day and do a batch of work per run. The schedule stays within the cap: 6 runs every day. Odd days have the auditor in the builder's slot, except the 1st, which has freshness instead.
 
-Day by day: researcher, writer, reviewer, illustrator and digest run daily (5), plus exactly one of builder (even days), auditor (odd days from the 3rd, including the 31st) or freshness (the 1st), so every day is 6. Writer and reviewer exit within a minute when their queue is empty, which still counts as a run. The cap is enforced, not only scheduled: every run starts with `python3 scripts/agent_budget.py` (shared rule 0) and stops if 6 runs are already logged that day, so an on-demand run means a later scheduled run that day stands down.
+Day by day (since 2026-12-12, to save usage now that every area is at target): odd days run researcher, writer, reviewer, auditor and digest (5; on the 1st freshness takes the auditor's place); even days run reviewer, illustrator, builder and digest (4). That is about 4.5 scheduled runs a day, down from 6. Every run starts with `python3 scripts/agent_gate.py <agent> --log` (shared rule 0), which stops it within a minute, before any runbook is read, when the agent is paused, has no queued work, or the day's 6 working runs are used up; those short runs don't count toward the cap. The digest sends a one-line note on a day with no merges.
 
 **Models (2026-12-12, owner's choice):** writer, digest and freshness run on Sonnet 5.5 (`claude-sonnet-5-5`), which costs less per token and is enough for applying notes, summarising and checking dates. Researcher, reviewer, illustrator, builder and auditor stay on Opus 5.5. Neither Claude's tools nor the claude.ai task settings could set a task's model (checked 2026-12-12), so the writer, digest and freshness tasks start with this line: "The owner chose Sonnet 5.5 for this agent. As your very first step, call the switch_model tool with model "claude-sonnet-5-5" (load it with ToolSearch if it is deferred). If that tool is missing or refuses, carry on and say so in your report." The run switches itself to Sonnet from its next step. Keep that line when recreating these tasks, and keep the Model column in step.
 
 | Agent | When (UTC) | Work per run | Scheduled task | Model |
 |---|---|---|---|---|
-| Researcher | 00:08 daily | 2 to 3 topics | MBLEx researcher (daily) | Opus 5.5 |
-| Writer | 02:14 daily | every waiting note, up to 60 items; exits at once if none | MBLEx writer (batched daily) | Sonnet 5.5 |
+| Researcher | 00:08 odd days | 2 to 3 topics | MBLEx researcher (daily) | Opus 5.5 |
+| Writer | 02:14 odd days | every waiting note, up to 60 items; exits at once if none | MBLEx writer (batched daily) | Sonnet 5.5 |
 | Reviewer | 04:17 daily | up to 60 items (drafts and option rationales), cold checks batched about 15 per Perplexity call; exits at once if none | MBLEx reviewer (daily) | Opus 5.5 |
-| Illustrator | 06:23 daily | 2 diagrams | MBLEx illustrator (batched daily) | Opus 5.5 |
+| Illustrator | 06:23 even days | 2 diagrams | MBLEx illustrator (batched daily) | Opus 5.5 |
 | Builder | 08:29 on even days | 1 feature; pauses itself when the backlog is empty | MBLEx builder (batched even days) | Opus 5.5 |
 | Auditor | 08:29 on odd days except the 1st (cron `29 8 3-31/2 * *`) | fixes from the site-audit issue + 10 reviewed items spot-checked | MBLEx auditor (odd days) | Opus 5.5 |
 | Digest | 11:37 daily | one summary of the last 24 hours | MBLEx daily digest | Sonnet 5.5 |
@@ -34,7 +34,7 @@ The auditor's mechanical half, the **Site audit** workflow (`.github/workflows/s
 
 Only the digest and freshness tasks send push notifications; the others run quietly and their results appear in the digest. Each run is a Claude session in a new thread of the project. A run that finds its previous PR unfinished spends the run finishing it rather than starting more work (shared rule 0 in `README.md`).
 
-To change the schedule, update this table, `docs/agents/README.md` and `dashboard/agents.json` in the same PR, and keep the daily total at 6 or fewer unless the owner raises the cap.
+To change the schedule, update this table, `docs/agents/README.md` and `dashboard/agents.json` in the same PR, and keep the daily total at 6 or fewer unless the owner raises the cap. Cron: researcher `8 0 1-31/2 * *`, writer `14 2 1-31/2 * *`, reviewer `17 4 * * *`, illustrator `23 6 2-30/2 * *`, builder `29 8 2-30/2 * *`, auditor `29 8 3-31/2 * *`, digest `37 11 * * *`, freshness `13 4 1 * *`.
 
 ## Pause, resume or run one agent from the dashboard
 
@@ -53,6 +53,6 @@ Or on claude.ai: open the project's scheduled tasks and switch each "MBLEx …" 
 Claude's tools can switch a scheduled task off but not back on. Two ways:
 
 1. **On claude.ai** (keeps run history): switch the tasks named in the table above back on. Leave every other "MBLEx" task off; they are superseded earlier schedules.
-2. **Ask Claude: "resume agents"**: Claude creates fresh copies of the tasks in the table, with the same names, times and prompts, each set to start a new thread per run, push notifications only on the digest and freshness tasks. Writer, digest and freshness copies keep their switch_model first line (see Models above). The prompts follow one pattern: "<Agent> agent run for the repo shizrah/mblex-study-guide. Check out the latest main, read AGENTS.md, docs/agents/README.md and the agent's runbook, and follow them exactly for ONE run…". The paused copies stay off.
+2. **Ask Claude: "resume agents"**: Claude creates fresh copies of the tasks in the table, with the same names, times and prompts, each set to start a new thread per run, push notifications only on the digest and freshness tasks. Writer, digest and freshness copies keep their switch_model first line (see Models above). The prompts follow one pattern: "<Agent> agent run for the repo shizrah/mblex-study-guide. Check out the latest main and run python3 scripts/agent_gate.py <agent> --log first; if it prints SKIP, stop and report that line. Otherwise read AGENTS.md, docs/agents/README.md and the agent's runbook, and follow them exactly for ONE run…". The paused copies stay off.
 
 After either, check with `list_triggers` that exactly the eight tasks in the table are enabled.
