@@ -306,10 +306,12 @@ const newQuiz = (qs, misses, label, ids) => ({ qs, misses, label, ids, i: 0, rig
 
 // nav + panel
 const openT = new Set();
-let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, onlyLearning = false, MT = null;
+let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all', MT = null; // cf: flashcard filter 'all' | 'learning' (not known yet) | 'due' (due today)
 const dgMode = {};
-const nav = () => { $('nav').innerHTML = D.map((d, i) => `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`).join(''); };
-const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => !onlyLearning || !S.kc[d.k[i].id])); ci = 0; fl = false; };
+// cards due today come from the SM-2 schedule in study.js (null until it has loaded)
+const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
+const nav = () => { $('nav').innerHTML = D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
 // matching game: pair 6 flashcard fronts with their backs
@@ -331,7 +333,10 @@ const matchHTML = d => {
 const ivl = (id, q) => { const n = window.MBLEX_STUDY?.preview?.(id, q); return n ? `<small class="mut"> ${n}</small>` : ''; };
 const rateCard = q => { const id = D[cur].k[deck[ci]].id, st = window.MBLEX_STUDY;
   if (st?.rateCard) st.rateCard(id, q); else { if (q >= 4) S.kc[id] = 1; else if (q < 3) delete S.kc[id]; save(); }
-  ci = (ci + 1) % deck.length; fl = false; prog(); };
+  if (cf === 'due') { // a rated card leaves the due stack; Again brings it back a few cards later, as on Today
+    const j = deck.splice(ci, 1)[0]; if (q < 3) deck.splice(Math.min(ci + 3, deck.length), 0, j); if (ci >= deck.length) ci = 0;
+  } else ci = (ci + 1) % deck.length;
+  fl = false; prog(); nav(); };
 const body = () => {
   const d = D[cur];
   if (tab === 'notes') {
@@ -349,8 +354,8 @@ const body = () => {
   if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
     const known = d.k.filter(k => S.kc[k.id]).length;
-    const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${!onlyLearning}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${onlyLearning}">Not known yet (${d.k.length - known})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
-    if (!deck.length) return filt + `<p class="mut">${onlyLearning ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : 'No flashcards in this area yet.'}</p>`;
+    const filt = `<div class="row" style="margin:0 0 8px"><button class="btn" data-a="all" aria-pressed="${cf === 'all'}">All cards (${d.k.length})</button><button class="btn" data-a="learning" aria-pressed="${cf === 'learning'}">Not known yet (${d.k.length - known})</button><button class="btn" data-a="due" aria-pressed="${cf === 'due'}">Due today (${dueN(d)})</button><span class="mut">${d.k.filter(x => x.st === 'reviewed').length} of ${d.k.length} reviewed</span></div><p class="mut" style="margin:0 0 14px">Your rating schedules the card in your daily flashcards on Today, the same as rating it there.</p>`;
+    if (!deck.length) return filt + `<p class="mut">${cf === 'learning' ? 'You rated every card here Good or Easy last time. Switch to All cards to keep reviewing.' : cf === 'due' ? `Nothing due in this area today.${window.MBLEX_STUDY?.isDue ? ' Cards you rate come back here on their due date.' : ''} Switch to All cards to study ahead.` : 'No flashcards in this area yet.'}</p>`;
     const k = d.k[deck[ci]];
     return `${filt}${k.dg ? fig(k.dg, k.hl ? 'hl' : 'show', k.hl) : ''}<button class="flip${fl ? ' back' : ''}" id="flip" aria-live="polite">${fl ? k.b : k.f}<small>${fl ? 'Answer' : 'Tap to flip'}</small></button>
     <div class="row">${fl ? [[1, 'Again'], [3, 'Hard'], [4, 'Good'], [5, 'Easy']].map(([q, l]) => `<button class="btn${q === 4 ? ' pri' : ''}" data-a="rate" data-q="${q}">${l}${ivl(k.id, q)}</button>`).join('') : '<button class="btn pri" data-a="show">Show answer</button>'}<span class="sp"></span><button class="btn" data-a="shuffle">Shuffle</button>${star(k.id)}</div>
@@ -393,7 +398,7 @@ $('panel').addEventListener('click', e => {
   if (a === 'showall' || a === 'hideall') { const f = $('panel').querySelector(`figure[data-dg="${b.dataset.g}"]`); if (f) reveal(f, a === 'showall'); return; }
   if (a === 'show') { fl = true; panel(); $('panel').querySelector('[data-a=rate][data-q="4"]')?.focus(); return; }
   if (a === 'rate') { rateCard(+b.dataset.q); panel(); $('flip')?.focus(); return; }
-  if (a === 'all' || a === 'learning') { onlyLearning = a === 'learning'; startDeck(); }
+  if (a === 'all' || a === 'learning' || a === 'due') { cf = a; startDeck(); }
   if (a === 'shuffle') startDeck();
   if (a === 'next') { qz.i++; qz.ans = -1; if (qz.i >= qz.qs.length && !qz.misses) { const p = Math.round(qz.right / qz.qs.length * 100); S.best[d.id] = Math.max(S.best[d.id] || 0, p); save(); prog(); } if (qz.i >= qz.qs.length) prog(); }
   if (a === 'retry') startQuiz(qz.misses);
@@ -469,14 +474,14 @@ pick(0); prog(); tview(); plan();
 // small API for the add-on scripts: search.js (open a result, quiz starred questions) and speech.js (read flashcards aloud)
 // also: Today, spaced repetition, smart practice and the day-by-day plan (study.js)
 window.MBLEX_APP = {
-  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); if (tab === 'cards') panel(); },
+  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
   calm,
   go: ({ area, tab: t, card, topic }) => {
     const i = D.findIndex(d => d.id === area); if (i < 0) return;
     if (i !== cur) pick(i);
     tab = t || 'notes';
-    if (card) { onlyLearning = false; startDeck(); const at = deck.findIndex(j => D[cur].k[j].id === card); if (at >= 0) ci = at; }
+    if (card) { cf = 'all'; startDeck(); const at = deck.findIndex(j => D[cur].k[j].id === card); if (at >= 0) ci = at; }
     if (tab === 'quiz' && qz.misses) startQuiz();
     if (topic) openT.add(topic);
     nav(); panel();
@@ -492,5 +497,6 @@ window.MBLEX_APP = {
   next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
   quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); window.MBLEX_VIEWS?.reveal($('test')); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
 };
+document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); });
 document.dispatchEvent(new Event('mblex:ready'));
 })();

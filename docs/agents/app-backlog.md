@@ -7,10 +7,10 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [x] Interactive body map: a realistic front and back figure (from the illustrator's realistic diagrams) where tapping a region shows its muscles, endangerment sites and related flashcards.
 - [x] Play/pause control for animated diagrams, plus a global "reduce motion" toggle saved in localStorage (respect `prefers-reduced-motion` by default).
 - [x] Drag-and-drop label quiz: drag each label name onto its marker on a diagram; keyboard alternative (select label, then select marker).
-- [ ] Spaced repetition for flashcards (Leitner boxes 1 to 5, due dates in localStorage, a "Due today" count per area).
-- [ ] Matching game: pair 6 terms with 6 definitions from an area's flashcards against a timer.
+- [x] Spaced repetition for flashcards (Leitner boxes 1 to 5, due dates in localStorage, a "Due today" count per area). Built as SM-2 on Today (study.js); the per-area "N due" badge and "Due today" deck on the Flashcards tab came 2026-12-12.
+- [x] Matching game: pair 6 terms with 6 definitions from an area's flashcards against a timer. (Already built: the area Match tab, with a best time per area.)
 - [ ] Muscle drill: for kinesiology cards tagged as muscles, quiz origin, insertion and action separately.
-- [ ] Search box across study notes, flashcards and questions, with results grouped by area.
+- [x] Search box across study notes, flashcards and questions, with results grouped by area. (Already built: assets/js/search.js, filtered by type rather than grouped by area.)
 - [ ] Filter flashcards and questions by tag.
 - [ ] Progress dashboard: a per-area chart of mastery over time and weakest areas first, plus a "today's plan" from `data/study-plan.json`.
 - [ ] Scenario mode: a sequence of linked questions about one client (intake, assessment, treatment, documentation).
@@ -21,3 +21,4 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Find-it follow-up: have `validate.py` check that each `reg` `data-for` names a label in the same diagram (outlines themselves are queued for the illustrator as `outline` tasks).
 - [ ] Body map follow-ups: deep-layer muscles that have no marker on the two muscle plates (for example the foot and back-of-hand regions show none yet; needs atlas markers), a "quiz me on this region" button that starts the atlas Name-it quiz filtered to the region's muscles, and region outlines traced along the figure's real edges (`<path class="reg">`-style) instead of the current polygons.
 - [ ] Motion follow-up: when someone turns Reduce motion off while their system asks for reduced motion, the looping diagram art still stays still, because each SVG gates its own animation on the system setting. Switching the SVGs to a class hook (for example animating only under `svg:not(.rm-sys)`) would let the in-app choice win; needs the illustrator to change the SVG styles.
+- [ ] Due-today follow-up: on Today, split the "N cards due" line by area (tap an area to clear just its stack), and let the area "Due today" deck show the next due date when it is empty.
