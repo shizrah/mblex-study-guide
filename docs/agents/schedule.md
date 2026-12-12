@@ -21,14 +21,14 @@ Day by day (since 2026-12-12, to save usage now that every area is at target): o
 
 | Agent | When (UTC) | Work per run | Scheduled task | Model |
 |---|---|---|---|---|
-| Researcher | 00:08 odd days | 2 to 3 topics | MBLEx researcher (daily) | Opus 5.5 |
-| Writer | 02:14 odd days | every waiting note, up to 60 items; exits at once if none | MBLEx writer (batched daily) | Sonnet 5.5 |
+| Researcher | 00:08 odd days | 2 to 3 topics | MBLEx researcher (odd days) | Opus 5.5 |
+| Writer | 02:14 odd days | every waiting note, up to 60 items; exits at once if none | MBLEx writer (odd days) | Sonnet 5.5 |
 | Reviewer | 04:17 daily | up to 60 items (drafts and option rationales), cold checks batched about 15 per Perplexity call; exits at once if none | MBLEx reviewer (daily) | Opus 5.5 |
-| Illustrator | 06:23 even days | 2 diagrams | MBLEx illustrator (batched daily) | Opus 5.5 |
-| Builder | 08:29 on even days | 1 feature; pauses itself when the backlog is empty | MBLEx builder (batched even days) | Opus 5.5 |
+| Illustrator | 06:23 even days | 2 diagrams | MBLEx illustrator (even days) | Opus 5.5 |
+| Builder | 08:29 on even days | 1 feature; pauses itself when the backlog is empty | MBLEx builder (even days) | Opus 5.5 |
 | Auditor | 08:29 on odd days except the 1st (cron `29 8 3-31/2 * *`) | fixes from the site-audit issue + 10 reviewed items spot-checked | MBLEx auditor (odd days) | Opus 5.5 |
 | Digest | 11:37 daily | one summary of the last 24 hours | MBLEx daily digest | Sonnet 5.5 |
-| Freshness | 04:13 on the 1st | exam facts and stale sources | MBLEx freshness agent | Sonnet 5.5 |
+| Freshness | 04:13 on the 1st | exam facts and stale sources | MBLEx freshness (monthly) | Sonnet 5.5 |
 
 The auditor's mechanical half, the **Site audit** workflow (`.github/workflows/site-audit.yml`), runs every 12 hours at 03:47 and 15:47 UTC on GitHub Actions. It uses no AI and doesn't count toward the cap; it rewrites the rolling `site-audit` issue that the auditor run works from (see [`auditor.md`](auditor.md)).
 
