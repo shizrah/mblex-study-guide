@@ -421,6 +421,51 @@
     "Raynaud's phenomenon in the hands": "Raynaud's phenomenon is a contraindication to cold, because cold narrows blood vessels that already overreact to it.",
     "Diabetic neuropathy with numb feet": "Impaired sensation is a contraindication to cold: the client can't feel if the cold is damaging the skin."
    }
+  },
+  {
+   "id": "ben-q048",
+   "why": {
+    "Randomized controlled trials": "A single RCT is strong, but a review that pools many trials ranks above it.",
+    "Case reports": "Case reports describe single clients and sit near the base of the pyramid.",
+    "Expert opinion": "Opinion is the weakest level because it isn't tested."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "ben-q049",
+   "why": {
+    "Massage has been shown not to work for the condition": "An inconclusive review hasn't shown lack of benefit; it found too little good evidence to decide.",
+    "Massage is harmful for the condition": "Nothing in an insufficient-evidence finding points to harm.",
+    "Massage is proven to work, but more studies are planned": "Insufficient evidence means it isn't proven either way."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "ben-q050",
+   "why": {
+    "It cures low-back pain in most people": "No review shows a cure; benefits found were short-term.",
+    "It has been shown to have no effect at all": "Reviews did find short-term improvement, though the evidence quality was low.",
+    "It works only when combined with spinal manipulation": "The reviews looked at massage itself; manipulation is outside massage scope."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "ben-q051",
+   "why": {
+    "An active trigger point": "An active trigger point also hurts at rest and refers recognisable pain.",
+    "A local twitch response": "A twitch response is a quick contraction when the band is snapped, not a tender spot.",
+    "A referred pain zone": "A referral zone is where pain is felt away from the trigger point, not the spot itself."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "ben-q052",
+   "why": {
+    "Static stretching, the safest form": "Static stretching holds a position without bouncing.",
+    "PNF stretching, which uses a contraction before the stretch": "PNF adds a muscle contraction; it doesn't use bouncing.",
+    "Active isolated stretching, held for 30 seconds": "Bouncing isn't a held stretch."
+   },
+   "author": "claude"
   }
  ]
 }

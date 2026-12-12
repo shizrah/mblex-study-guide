@@ -2776,6 +2776,46 @@
       "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2020/scope-practice-what-it-and-why-it-matters",
       "tier": "professional",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-research-guide-2020",
+      "title": "Research: A Non-Scientist's Guide (Massage Therapy Journal, 2020)",
+      "publisher": "AMTA",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/nonscientist-research-guide/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "mtf-research-pyramid-2019",
+      "title": "Intro to the Research Pyramid (2019)",
+      "publisher": "Massage Therapy Foundation",
+      "url": "https://massagetherapyfoundation.org/research-pyramid-intro/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "pmc-trp-etiology-2012",
+      "title": "Etiology of Myofascial Trigger Points (Curr Pain Headache Rep 2012)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440564/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "page-2012-stretching",
+      "title": "Current Concepts in Muscle Stretching for Exercise and Rehabilitation (Int J Sports Phys Ther 2012)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273886/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-therapeutic-exercise",
+      "title": "Therapeutic Exercise (StatPearls)",
+      "publisher": "StatPearls via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK555914/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
     }
   ]
 }
