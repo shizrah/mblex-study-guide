@@ -681,6 +681,78 @@
     "Soft tissue approximation": "Soft tissue approximation is a normal soft stop where tissues meet, not muscle guarding.",
     "Bone to bone": "Bone to bone is a normal hard stop at the end of range, while this stop comes early from guarding muscles."
    }
+  },
+  {
+   "id": "asmt-q089",
+   "why": {
+    "Record \"less pain\" as the treatment goal": "Less pain is a symptom, not a goal, and it gives no activity or measure to track progress against.",
+    "Choose a goal for the client based on palpation findings": "Goals are set with the client from what they want to do; palpation informs the plan but doesn't replace the client's input.",
+    "Skip goal setting, since pain clients only want relief": "Every treatment plan needs measurable goals so progress can be tracked and the plan changed if needed."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q090",
+   "why": {
+    "Only if the client complains": "Waiting for a complaint misses sessions that aren't helping; progress is checked on a schedule.",
+    "After about six months of sessions": "Six months is far too long; ABMP suggests 3 to 4 session intervals, with goals reached within about two months.",
+    "Never; goals stay fixed once written": "Goals are reviewed and modified when they aren't being met or have been reached."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q091",
+   "why": {
+    "Longer sessions of 60 to 75 minutes every one to two weeks": "Longer, spaced-out sessions suit chronic conditions, not an acute injury.",
+    "One 90-minute session a month": "A long, infrequent session doesn't match the short, frequent care an acute injury needs.",
+    "Daily deep friction across the strain": "Deep work on a fresh strain risks further damage; the acute phase focuses on managing pain and inflammation."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q092",
+   "why": {
+    "Have the client sit up quickly to raise blood pressure": "Sitting up quickly is what causes dizziness from orthostatic hypotension; position changes should be slow.",
+    "End with long, slow strokes and leave the client to get up alone": "Slow, sedating strokes and no help getting up raise the risk of dizziness and a fall.",
+    "Tell the client to skip the next dose so they are less dizzy": "Advising on medication is outside massage scope."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q093",
+   "why": {
+    "Use deep stripping strokes to clear the bruises": "Stripping is one of the deep strokes AMTA says to avoid when bruising is present or likely.",
+    "Work normally, since aspirin is sold over the counter": "Over-the-counter aspirin still thins the blood and raises bruising risk.",
+    "Apply heat to the bruises before deep work": "Heat doesn't make deep work safe over bruised tissue in a client who bruises easily."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q094",
+   "why": {
+    "Use deeper pressure, since the client won't feel pain": "Dulled pain is the danger: the client can't tell you the pressure is too much, so tissue can be overtreated.",
+    "Cancel all future sessions while they take the medication": "Pain medication calls for adjustments, not refusal of all care.",
+    "Tell the client to stop the medication before the next visit": "Telling a client to change their medication is outside massage scope."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q095",
+   "why": {
+    "Under the ankles": "Under the ankles is the usual prone placement, not supine.",
+    "Under the lumbar spine": "A roll under the low back increases the lumbar curve rather than easing it.",
+    "Under the head only": "A head pillow helps the neck but does nothing for the low back."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q096",
+   "why": {
+    "A face cradle only, with legs stacked directly on each other": "Unsupported stacked legs pull the upper hip down and twist the spine.",
+    "A bolster under the ankles and nothing under the head": "That is a prone setup; side-lying needs head support to keep the neck in line.",
+    "One pillow under the lower hip": "Support goes under the head, in front of the chest and between the legs, not under the hip the client lies on."
+   },
+   "author": "claude"
   }
  ]
 }

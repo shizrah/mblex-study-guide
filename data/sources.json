@@ -2648,6 +2648,54 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK596743/",
       "tier": "textbook",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-treatment-planning-2024",
+      "title": "Guiding Your Client's Wellness Path Through Treatment Planning (Massage & Bodywork, Jan/Feb 2024)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/Massage-and-Bodywork-Magazine/Issues/januaryfebruary-2024/guiding-your-clients-wellness-path-through-treatment-planning",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-wellness-goals-2019",
+      "title": "Set Wellness Goals (Massage & Bodywork, Sep/Oct 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2019/set-wellness-goals-help-transition-injury-clients-wellness-clients-life",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-care-notes",
+      "title": "Documenting Massage Therapy with CARE Notes (ABMP member resource)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/img/members/business_management/documenting_with_care_notes.pdf",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-bolster-budget-2018",
+      "title": "6 Ways to Bolster on a Budget (Massage & Bodywork, Nov/Dec 2018)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2018/6-ways-bolster-budget",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-equipment-primer-2015",
+      "title": "Your Massage Equipment: A Primer (Massage & Bodywork, Jan/Feb 2015)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/januaryfebruary-2015/your-massage-equipment-primer",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-sidelying-2019",
+      "title": "Sidelying: Don't Leave It on the Sidelines (Massage & Bodywork, Sep/Oct 2019)",
+      "publisher": "ABMP",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/septemberoctober-2019/sidelying-dont-leave-it-sidelines",
+      "tier": "professional",
+      "accessed": "2026-12-12"
     }
   ]
 }
