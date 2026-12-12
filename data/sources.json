@@ -2898,11 +2898,267 @@
       "accessed": "2026-12-12"
     },
     {
-      "id": "pmc-2015-scapular-dyskinesia",
-      "title": "Scapular dyskinesia: evolution towards a systems-based approach (Willmore and Smith, Shoulder & Elbow 2016;8(1):61)",
+      "id": "willmore-2015-scapular-dyskinesia",
+      "title": "Scapular dyskinesia: evolution towards a systems-based approach (Willmore and Smith, Shoulder & Elbow 2016;8(1):61-70)",
       "publisher": "PubMed Central",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935167/",
       "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch4-respiratory",
+      "title": "Medical Terminology, 2nd ed., Ch. 4 Respiratory System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607438/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch9-cardiovascular",
+      "title": "Medical Terminology, 2nd ed., Ch. 9 Cardiovascular System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607442/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch13-skeletal",
+      "title": "Medical Terminology, 2nd ed., Ch. 13 Skeletal System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607450/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch14-muscular",
+      "title": "Medical Terminology, 2nd ed., Ch. 14 Muscular System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607446/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch16-nervous",
+      "title": "Medical Terminology, 2nd ed., Ch. 16 Nervous System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607437/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch17-endocrine",
+      "title": "Medical Terminology, 2nd ed., Ch. 17 Endocrine System Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607443/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-xray-positioning",
+      "title": "X-ray Radiographic Patient Positioning (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK565865/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-homeostasis",
+      "title": "Physiology, Homeostasis (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559138/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-histology-cell",
+      "title": "Histology, Cell (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554382/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-epithelial-cell",
+      "title": "Histology, Epithelial Cell (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559063/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-connective-tissue-anatomy",
+      "title": "Anatomy, Connective Tissue (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538534/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-connective-tissue-physiology",
+      "title": "Physiology, Connective Tissue (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-cartilage",
+      "title": "Anatomy, Cartilage (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532964/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-oxidative-phosphorylation",
+      "title": "Biochemistry, Oxidative Phosphorylation (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-epidermis",
+      "title": "Anatomy, Skin (Integument), Epidermis (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470464/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-skin",
+      "title": "Anatomy, Skin (Integument) (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK441980/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-integument-physiology",
+      "title": "Physiology, Integument (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554386/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-bones",
+      "title": "Anatomy, Bones (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537199/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-appendicular-skeleton",
+      "title": "Anatomy, Appendicular Skeleton (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535397/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-cardiac-muscle-physiology",
+      "title": "Physiology, Cardiac Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK572070/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-heart-muscles",
+      "title": "Anatomy, Thorax, Heart Muscles (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK545195/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-blood-volume",
+      "title": "Physiology, Blood Volume (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK526077/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-peristalsis",
+      "title": "Physiology, Peristalsis (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556137/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "pmc-1998-endocrine-overview",
+      "title": "The Endocrine System: An Overview (Hiller-Sturmhöfel and Bartke, Alcohol Health & Research World 1998;22(3):153)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761896/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "ncbi-skeletal-muscle-circulation-ch3",
+      "title": "Skeletal Muscle Circulation, Ch. 3 Regulation of Vascular Tone in Skeletal Muscle (3.11 The muscle pump)",
+      "publisher": "Morgan & Claypool Life Sciences via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK57142/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-venous-insufficiency",
+      "title": "Venous Insufficiency (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430975/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch10-blood",
+      "title": "Medical Terminology, 2nd ed., Ch. 10 Blood Terminology (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607436/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-hair-follicle",
+      "title": "Anatomy, Hair Follicle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470321/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-fascia-physiology",
+      "title": "Physiology, Fascia (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK568725/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-piriformis",
+      "title": "Anatomy, Bony Pelvis and Lower Limb: Piriformis Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK519497/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "ijerph-2022-movement-planes",
+      "title": "Kim et al. 2022, The Development of ICT-Based Exercise Rehabilitation Service Contents..., Table 2 \"Classification of joint movements by movement plane\" (IJERPH, CC BY)",
+      "publisher": "MDPI via PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106069/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "gray-1918-anatomy",
+      "title": "Gray, Anatomy of the Human Body, 20th ed. (1918), III. Syndesmology, 4. The Kind of Movement Admitted in Joints (public domain)",
+      "publisher": "Internet Archive scan",
+      "url": "https://archive.org/stream/anatomyofhumanbo1918gray/anatomyofhumanbo1918gray_djvu.txt",
+      "tier": "textbook",
       "accessed": "2026-12-12"
     }
   ]

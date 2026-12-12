@@ -8,17 +8,14 @@
       "body": [
         "Sagittal plane: divides the body into left and right. Midsagittal (median) makes equal halves; parasagittal makes unequal halves. Flexion and extension happen here.",
         "Frontal (coronal) plane: divides front from back. Abduction, adduction and lateral flexion of the spine happen here.",
-        "Transverse plane: divides upper from lower and produces cross sections. Medial and lateral rotation happen here.",
-        "A movement happens in a plane and turns around an axis at a right angle to that plane."
+        "Transverse plane: divides upper from lower and produces cross sections. Medial and lateral rotation happen here."
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "body planes"
+          "id": "openrn-medterm-ch2-whole-body"
         },
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "flexion/extension sagittal; abduction/adduction coronal"
+          "id": "ijerph-2022-movement-planes"
         }
       ],
       "status": "draft",
@@ -40,8 +37,16 @@
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "types of body movements"
+          "id": "statpearls-xray-positioning"
+        },
+        {
+          "id": "openrn-medterm-ch14-muscular"
+        },
+        {
+          "id": "gray-1918-anatomy"
+        },
+        {
+          "id": "ijerph-2022-movement-planes"
         }
       ],
       "status": "draft",
@@ -103,19 +108,18 @@
       "title": "Muscle roles and proprioceptors",
       "diagram": "kin-reflex-arc",
       "body": [
-        "Agonist (prime mover): the main muscle making a movement. Antagonist: opposes it and must relax or lengthen. Synergist: helps the agonist. Fixator: steadies the bone the agonist pulls from.",
+        "Agonist (prime mover): the main muscle making a movement. Antagonist: opposes it and must relax or lengthen. Synergist: assists the agonist, often by cancelling an unwanted movement. Fixator (stabilizer): steadies the bone the agonist pulls from.",
         "Muscle spindles sense length and speed of stretch; a quick stretch triggers the stretch reflex (the knee-jerk test).",
         "Golgi tendon organs sense tension; high tension relaxes the same muscle (autogenic inhibition).",
         "Reciprocal inhibition: contracting the agonist relaxes its antagonist. Muscle energy techniques use both reflexes."
       ],
       "sources": [
         {
-          "id": "openstax-ap2e-11-1",
-          "note": "prime mover, synergist, fixator, antagonist"
-        },
-        {
           "id": "statpearls-muscle-energy",
           "note": "spindles, GTOs, autogenic and reciprocal inhibition"
+        },
+        {
+          "id": "willmore-2015-scapular-dyskinesia"
         }
       ],
       "status": "draft",
@@ -291,8 +295,10 @@
       "text": "Muscle structure outside in: epimysium, fascicle (perimysium), fiber (endomysium), myofibril, sarcomere (actin and myosin).",
       "sources": [
         {
-          "id": "openstax-ap2e-10-2",
-          "note": "mysia, fascicle, sarcomere"
+          "id": "statpearls-skeletal-muscle-anatomy"
+        },
+        {
+          "id": "statpearls-skeletal-muscle-contraction"
         }
       ],
       "status": "draft",
@@ -303,8 +309,7 @@
       "text": "Contractions: isometric (no length change), concentric (shortening), eccentric (lengthening under load).",
       "sources": [
         {
-          "id": "openstax-ap-10-4",
-          "note": "isotonic concentric/eccentric, isometric"
+          "id": "statpearls-muscle-contraction"
         }
       ],
       "status": "draft",
@@ -315,8 +320,7 @@
       "text": "Roles: agonist, antagonist, synergist, fixator.",
       "sources": [
         {
-          "id": "openstax-ap2e-11-1",
-          "note": "prime mover, synergist, fixator, antagonist"
+          "id": "willmore-2015-scapular-dyskinesia"
         }
       ],
       "status": "draft",
@@ -367,8 +371,7 @@
       "text": "Synovial joints: hinge, pivot, ball-and-socket, saddle, condyloid, plane.",
       "sources": [
         {
-          "id": "openstax-ap2e-9-4",
-          "note": "six types of synovial joints"
+          "id": "statpearls-joints"
         }
       ],
       "status": "draft",
@@ -379,8 +382,7 @@
       "text": "Rotator cuff (SITS): supraspinatus, infraspinatus, teres minor, subscapularis.",
       "sources": [
         {
-          "id": "openstax-ap2e-11-5",
-          "note": "rotator cuff muscles"
+          "id": "statpearls-rotator-cuff"
         }
       ],
       "status": "draft",
@@ -394,8 +396,7 @@
       "back": "SITS: supraspinatus, infraspinatus, teres minor, subscapularis",
       "sources": [
         {
-          "id": "openstax-ap2e-11-5",
-          "note": "rotator cuff"
+          "id": "statpearls-rotator-cuff"
         }
       ],
       "status": "reviewed",
@@ -469,8 +470,7 @@
       "back": "The muscle lengthens while under tension",
       "sources": [
         {
-          "id": "openstax-ap-10-4",
-          "note": "eccentric contraction"
+          "id": "statpearls-muscle-contraction"
         }
       ],
       "status": "reviewed",
@@ -548,8 +548,7 @@
       "back": "Protracts the scapula",
       "sources": [
         {
-          "id": "openstax-ap2e-11-5",
-          "note": "Table 11.8 serratus anterior"
+          "id": "statpearls-thorax-muscles"
         }
       ],
       "status": "reviewed",
@@ -563,8 +562,7 @@
       "back": "Thumb carpometacarpal joint",
       "sources": [
         {
-          "id": "openstax-ap2e-9-4",
-          "note": "first carpometacarpal is a saddle joint"
+          "id": "statpearls-joints"
         }
       ],
       "status": "reviewed",
@@ -1863,7 +1861,7 @@
       "back": "Synergist cancels unwanted movement; stabilizer holds a body part steady so the mover has a firm base",
       "sources": [
         {
-          "id": "pmc-2015-scapular-dyskinesia",
+          "id": "willmore-2015-scapular-dyskinesia",
           "note": "Table 2"
         }
       ],
@@ -1917,12 +1915,14 @@
       "explanation": "The sciatic nerve runs under or through piriformis.",
       "sources": [
         {
-          "id": "openstax-ap2e-11-6",
-          "note": "piriformis laterally rotates femur"
-        },
-        {
           "id": "statpearls-sciatic-nerve",
           "note": "nerve exits below or through piriformis"
+        },
+        {
+          "id": "statpearls-piriformis"
+        },
+        {
+          "id": "statpearls-hip"
         }
       ],
       "status": "reviewed",
@@ -1942,8 +1942,7 @@
       "explanation": "They lengthen under load to control the descent.",
       "sources": [
         {
-          "id": "openstax-ap-10-4",
-          "note": "eccentric contraction lengthens under load"
+          "id": "statpearls-muscle-contraction"
         }
       ],
       "status": "reviewed",
@@ -2053,12 +2052,10 @@
       "explanation": "The transverse plane divides upper from lower; rotation happens in it. Flexion and extension are sagittal; abduction, adduction and lateral flexion are frontal.",
       "sources": [
         {
-          "id": "openstax-ap2e-1-6",
-          "note": "transverse plane"
+          "id": "openrn-medterm-ch2-whole-body"
         },
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "rotation"
+          "id": "ijerph-2022-movement-planes"
         }
       ],
       "status": "reviewed",
@@ -2081,8 +2078,7 @@
       "explanation": "Dorsiflexion lifts the top of the foot toward the shin; plantar flexion points the toes. Both happen at the ankle, a hinge joint.",
       "sources": [
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "dorsiflexion and plantar flexion"
+          "id": "openrn-medterm-ch14-muscular"
         }
       ],
       "status": "reviewed",
@@ -2103,8 +2099,7 @@
       "explanation": "Abduction moves a limb laterally away from the midline, in the frontal (coronal) plane.",
       "sources": [
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "abduction"
+          "id": "statpearls-xray-positioning"
         }
       ],
       "status": "reviewed",
@@ -2125,8 +2120,7 @@
       "explanation": "Pronation turns the palm backward and crosses the radius over the ulna. Supination returns the palm forward.",
       "sources": [
         {
-          "id": "openstax-ap2e-9-5",
-          "note": "pronation and supination"
+          "id": "statpearls-xray-positioning"
         }
       ],
       "status": "reviewed",
@@ -2814,7 +2808,7 @@
       "explanation": "The antagonist must relax or work eccentrically to allow the movement. The agonist (biceps) produces it; stabilizers give a firm base; synergists cancel unwanted movement.",
       "sources": [
         {
-          "id": "pmc-2015-scapular-dyskinesia",
+          "id": "willmore-2015-scapular-dyskinesia",
           "note": "Table 2, the varying roles of muscles"
         }
       ],

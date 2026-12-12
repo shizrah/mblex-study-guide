@@ -3,7 +3,7 @@
 - Area: kin
 - Date: 2026-12-12
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Task: `replace-sources`, 18 kin items that cite OpenStax (on hold since 2026-12-10)
 - Queries used: `perplexity_search` restricted to `ncbi.nlm.nih.gov` for body planes and movement terms; muscle roles (agonist, antagonist, synergist, fixator); epimysium/perimysium/endomysium; piriformis action; circumduction. One open web search for Gray's Anatomy (1918) on circumduction. Every source below was opened with `perplexity_context` (highlights) or read through a search extract of the page itself. No OpenStax page was opened.
 

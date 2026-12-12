@@ -16,11 +16,11 @@ Contraction types were well covered. Muscle roles had one card. Added a question
 | id | Title | Publisher | URL | Tier | Accessed |
 |---|---|---|---|---|---|
 | statpearls-muscle-contraction | Physiology, Muscle Contraction (StatPearls) | StatPearls / NCBI Bookshelf | https://www.ncbi.nlm.nih.gov/books/NBK537140/ | professional | 2026-12-10 |
-| pmc-2015-scapular-dyskinesia | Scapular dyskinesia: evolution towards a systems-based approach (Willmore and Smith, Shoulder & Elbow 2016;8(1):61) | PubMed Central | https://pmc.ncbi.nlm.nih.gov/articles/PMC4935167/ | professional | 2026-12-12 |
+| willmore-2015-scapular-dyskinesia | Scapular dyskinesia: evolution towards a systems-based approach (Willmore and Smith, Shoulder & Elbow 2016;8(1):61) | PubMed Central | https://pmc.ncbi.nlm.nih.gov/articles/PMC4935167/ | professional | 2026-12-12 |
 
 ## Findings
 
-- Agonist moves; antagonist relaxes or works eccentrically to allow the movement; stabilizer gives a firm base; synergist cancels unwanted movement. [pmc-2015-scapular-dyskinesia]
+- Agonist moves; antagonist relaxes or works eccentrically to allow the movement; stabilizer gives a firm base; synergist cancels unwanted movement. [willmore-2015-scapular-dyskinesia]
 
 ## Applied
 
