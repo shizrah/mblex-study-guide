@@ -76,7 +76,30 @@ def main():
         res["state"] = "down"
         res["problems"].append(f"The page loads ({res['kb']} KB) but doesn't contain the study guide's data.")
     elif args.save:
-        Path(args.save).write_bytes(body)
+        save = Path(args.save)
+        save.write_bytes(body)
+        # Since the live site keeps pictures as separate files (assets.json lists them), fetch them
+        # next to the saved page so the smoke test, which opens it from disk, can load them too.
+        c, b = get(url + "assets.json")
+        try:
+            assets = json.loads(b) if c == 200 else []
+        except ValueError:
+            assets = []
+        missing = []
+        for rel in assets:
+            if not isinstance(rel, str) or rel.startswith(("/", "\\")) or ".." in rel.split("/"):
+                continue
+            c, b = get(url + rel)
+            if c == 200:
+                dest = save.parent / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b)
+            else:
+                missing.append(rel)
+        if missing:
+            res["state"] = "down"
+            res["problems"].append(f"{len(missing)} of {len(assets)} pictures in assets.json don't load "
+                                   f"(first: `{missing[0]}`).")
 
     m = re.search(r'<meta name="mblex-build" content="([0-9a-f]{7,40})"', html)
     commit, how = (m.group(1), "page stamp") if m else (None, None)

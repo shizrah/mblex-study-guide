@@ -405,7 +405,8 @@
           "note": "refuse a client under the influence of drugs or alcohol"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f02",
@@ -424,7 +425,8 @@
           "note": "avoid local massage to skin irritations"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f03",
@@ -443,7 +445,8 @@
           "note": "avoid massage in a limb with DVT"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f04",
@@ -458,7 +461,8 @@
           "note": "course outline and objectives"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f05",
@@ -473,7 +477,8 @@
           "note": "sprain, strain"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f06",
@@ -488,7 +493,8 @@
           "note": "left side-lying"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f07",
@@ -503,7 +509,8 @@
           "note": "anticoagulants; position changes with BP meds"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-f08",
@@ -514,7 +521,8 @@
           "note": "injury at or above T6"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -533,6 +541,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -547,6 +556,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -565,6 +575,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -583,6 +594,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -597,6 +609,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -611,6 +624,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -625,6 +639,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -643,6 +658,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -661,6 +677,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -675,6 +692,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -689,6 +707,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -707,6 +726,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1688,6 +1708,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1709,6 +1730,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1730,6 +1752,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1755,6 +1778,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1776,6 +1800,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
@@ -1800,6 +1825,7 @@
         }
       ],
       "status": "reviewed",
+      "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },

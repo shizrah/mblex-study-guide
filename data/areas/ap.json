@@ -280,7 +280,8 @@
           "note": "206; axial 80; appendicular 126"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f02",
@@ -291,7 +292,8 @@
           "note": "four tissue types"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f03",
@@ -310,7 +312,8 @@
           "note": "massage raises HF-HRV"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f04",
@@ -321,7 +324,8 @@
           "note": "no pump; valves; subclavian veins"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f05",
@@ -332,7 +336,8 @@
           "note": "most important muscle of inspiration"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f06",
@@ -347,7 +352,8 @@
           "note": "ascending, transverse, descending"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f07",
@@ -366,7 +372,8 @@
           "note": "hemostasis sometimes included in inflammatory"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-f08",
@@ -385,7 +392,8 @@
           "note": "seven major chakras"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -399,7 +407,8 @@
           "note": "bone counts"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c002",
@@ -411,7 +420,8 @@
           "note": "four tissue types"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c003",
@@ -423,7 +433,8 @@
           "note": "divisions"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c004",
@@ -435,7 +446,8 @@
           "note": "thoracic duct, right lymphatic duct"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c005",
@@ -447,7 +459,8 @@
           "note": "inspiration"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c006",
@@ -459,7 +472,8 @@
           "note": "clockwise"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c007",
@@ -475,7 +489,8 @@
           "note": "cardinal signs"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c008",
@@ -491,7 +506,8 @@
           "note": "phase notes"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c009",
@@ -503,7 +519,8 @@
           "note": "arteries vs veins"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c010",
@@ -515,7 +532,8 @@
           "note": "body planes"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c011",
@@ -527,7 +545,8 @@
           "note": "12 major meridians"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-c012",
@@ -1262,7 +1281,8 @@
           "note": "drains interstitial fluid to bloodstream"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q002",
@@ -1284,7 +1304,8 @@
           "note": "parasympathetic response"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q003",
@@ -1303,7 +1324,8 @@
           "note": "frontal plane"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q004",
@@ -1325,7 +1347,8 @@
           "note": "proliferative day 4 to week 3"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q005",
@@ -1343,7 +1366,8 @@
           "note": "epidermis is avascular"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q006",
@@ -1366,7 +1390,8 @@
           "note": "doshas"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "ap-q007",
