@@ -419,10 +419,10 @@
           "id": "cdc-handwashing"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c002",
@@ -433,10 +433,10 @@
           "id": "cdc-disinfection-terms"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c003",
@@ -448,10 +448,10 @@
           "note": "item 26"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c004",
@@ -463,10 +463,10 @@
           "note": "Draping; The Breasts"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c005",
@@ -478,10 +478,10 @@
           "note": "Table height"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c006",
@@ -497,10 +497,10 @@
           "note": "The Chassé"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c007",
@@ -516,10 +516,10 @@
           "note": "horse stance for work directly in front"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c008",
@@ -531,8 +531,10 @@
           "note": "W-2 vs 1099-NEC FAQ"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c009",
@@ -544,10 +546,10 @@
           "note": "III.A Standard Precautions"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c010",
@@ -559,10 +561,10 @@
           "note": "1.5 Common Suffixes"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c011",
@@ -574,10 +576,10 @@
           "note": "1.3 Common Prefixes"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c012",
@@ -588,8 +590,10 @@
           "id": "cdc-handwashing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c013",
@@ -600,8 +604,10 @@
           "id": "cdc-handwashing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c014",
@@ -615,8 +621,10 @@
           "id": "abmp-healthy-practice-toolkit"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c015",
@@ -628,8 +636,10 @@
           "note": "checklist items 8 and 12"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c016",
@@ -640,8 +650,10 @@
           "id": "abmp-good-housekeeping"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c017",
@@ -653,8 +665,10 @@
           "note": "checklist item 16"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c018",
@@ -665,8 +679,10 @@
           "id": "amta-appropriate-guidelines"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c019",
@@ -680,8 +696,10 @@
           "id": "abmp-sexual-misconduct-2017"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c020",
@@ -692,8 +710,10 @@
           "id": "abmp-keeping-clients-safe-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c021",
@@ -705,20 +725,24 @@
           "note": "Side-lying Fundamentals"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c022",
-      "front": "Thumb joint massage therapists most often injure?",
+      "front": "Thumb joint massage therapists commonly overload?",
       "back": "The saddle (carpometacarpal) joint at the base of the thumb",
       "sources": [
         {
           "id": "amta-self-care-sidelined"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c023",
@@ -729,8 +753,10 @@
           "id": "amta-self-care-sidelined"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c024",
@@ -744,8 +770,10 @@
           "id": "abmp-why-people-faint-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c025",
@@ -756,8 +784,10 @@
           "id": "abmp-fainting-mystery-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c026",
@@ -768,8 +798,10 @@
           "id": "amta-hot-stone"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c027",
@@ -780,20 +812,24 @@
           "id": "sba-business-structure"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c028",
       "front": "Self-employment tax rate?",
-      "back": "15.3% (12.4% Social Security + 2.9% Medicare)",
+      "back": "15.3% of net self-employment earnings (12.4% Social Security, up to the yearly wage base, + 2.9% Medicare)",
       "sources": [
         {
           "id": "irs-self-employment-tax"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c029",
@@ -804,8 +840,10 @@
           "id": "irs-self-employment-tax"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c030",
@@ -819,8 +857,10 @@
           "id": "abmp-insurance-faq"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c031",
@@ -831,8 +871,10 @@
           "id": "ftc-advertising-faq"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c032",
@@ -846,21 +888,25 @@
           "id": "score-growing-business-workbook"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c033",
       "front": "SMART goals stand for?",
-      "back": "Specific, measurable, attainable, relevant, timely",
+      "back": "Specific, measurable, attainable, relevant, time-bound",
       "sources": [
         {
           "id": "score-growing-business-workbook",
           "note": "Strategic Planning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c034",
@@ -871,8 +917,10 @@
           "id": "openrn-medical-terminology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c035",
@@ -883,8 +931,10 @@
           "id": "openrn-medical-terminology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c036",
@@ -895,8 +945,10 @@
           "id": "openrn-medical-terminology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c037",
@@ -907,20 +959,24 @@
           "id": "ncbi-nbk36548-abbrev"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c038",
       "front": "Most tax records are kept how long?",
-      "back": "At least 3 years (6 if income was under-reported by more than 25%)",
+      "back": "At least 3 years (6 if more than 25% of gross income was left off the return)",
       "sources": [
         {
           "id": "irs-record-retention"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c039",
@@ -931,8 +987,10 @@
           "id": "irs-record-retention"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c040",
@@ -946,8 +1004,10 @@
           "id": "amta-liability-coverage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c041",
@@ -958,8 +1018,10 @@
           "id": "hhs-hipaa-covered-entities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c042",
@@ -970,8 +1032,10 @@
           "id": "abmp-prevention-policy-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c043",
@@ -982,8 +1046,10 @@
           "id": "eeoc-prohibited-practices"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c044",
@@ -995,8 +1061,10 @@
           "note": "A Stable Table"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c045",
@@ -1008,8 +1076,10 @@
           "note": "There's a Lot to a Lot"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c046",
@@ -1021,8 +1091,10 @@
           "note": "checklist item 24"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c047",
@@ -1033,8 +1105,10 @@
           "id": "amta-hot-stone"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c048",
@@ -1046,8 +1120,10 @@
           "note": "Draping"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c049",
@@ -1059,8 +1135,10 @@
           "note": "Sensitive Regions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-c050",
@@ -1071,8 +1149,83 @@
           "id": "irs-self-employment-tax"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-c051",
+      "front": "How do you show a client you've understood their intake?",
+      "back": "Summarise what they told you and give them a chance to correct it; keep eye contact and don't hurry them.",
+      "sources": [
+        {
+          "id": "amta-better-communication"
+        },
+        {
+          "id": "amta-safe-touch-2024"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-c052",
+      "front": "Signs a client may be feeling vulnerable during a session?",
+      "back": "Tensing, holding the breath, sniffling or teary eyes, moving limbs away, pulling the drape over an area.",
+      "sources": [
+        {
+          "id": "amta-safe-touch-2024"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-c053",
+      "front": "Should you wait for the client to mention pressure?",
+      "back": "No. Check in periodically, and more often with clients who have chronic conditions.",
+      "sources": [
+        {
+          "id": "amta-better-communication"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-c054",
+      "front": "Seizure: when to call 911?",
+      "back": "Over 5 minutes, another seizure soon after, trouble breathing or waking, injury, in water, a first seizure, or the person is pregnant or has diabetes.",
+      "sources": [
+        {
+          "id": "cdc-seizure-first-aid"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-c055",
+      "front": "IRS: three categories for employee vs contractor?",
+      "back": "Behavioral control, financial control, and the type of relationship.",
+      "sources": [
+        {
+          "id": "irs-contractor-or-employee"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -1096,10 +1249,10 @@
           "note": "The Chassé"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q002",
@@ -1117,10 +1270,10 @@
           "note": "item 26"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q003",
@@ -1139,10 +1292,10 @@
           "note": "Draping"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q004",
@@ -1160,10 +1313,10 @@
           "note": "behavioral and financial control"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q005",
@@ -1182,8 +1335,10 @@
           "note": "hx, dx, tx entries"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q006",
@@ -1200,10 +1355,10 @@
           "id": "cdc-disinfection-terms"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q007",
@@ -1227,8 +1382,10 @@
           "id": "amta-body-mechanics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q008",
@@ -1247,8 +1404,10 @@
           "note": "table height"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q009",
@@ -1267,8 +1426,10 @@
           "note": "hand rub before moving from feet to face"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q010",
@@ -1286,8 +1447,10 @@
           "id": "cdc-handwashing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q011",
@@ -1308,8 +1471,10 @@
           "id": "abmp-healthy-practice-toolkit"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q012",
@@ -1328,8 +1493,10 @@
           "note": "Between Clients"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q013",
@@ -1352,8 +1519,10 @@
           "note": "respiratory hygiene; avoid direct patient contact"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q014",
@@ -1372,8 +1541,10 @@
           "note": "checklist items 8 and 12"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q015",
@@ -1395,8 +1566,10 @@
           "note": "Disrobing"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q016",
@@ -1418,8 +1591,10 @@
           "note": "Draping"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q017",
@@ -1437,8 +1612,10 @@
           "id": "abmp-keeping-clients-safe-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q018",
@@ -1457,8 +1634,10 @@
           "note": "Side-lying Fundamentals"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q019",
@@ -1480,8 +1659,10 @@
           "note": "brace digits"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q020",
@@ -1499,8 +1680,10 @@
           "id": "amta-self-care-sidelined"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q021",
@@ -1519,8 +1702,10 @@
           "note": "avoid reaching across the client"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q022",
@@ -1538,8 +1723,10 @@
           "id": "abmp-fainting-mystery-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q023",
@@ -1560,8 +1747,10 @@
           "id": "abmp-fainting-mystery-2014"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q024",
@@ -1580,8 +1769,10 @@
           "note": "Heat stones properly"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q025",
@@ -1600,8 +1791,10 @@
           "note": "Compare business structures"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q026",
@@ -1619,8 +1812,10 @@
           "id": "irs-self-employment-tax"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q027",
@@ -1641,8 +1836,10 @@
           "id": "abmp-insurance-faq"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q028",
@@ -1660,8 +1857,10 @@
           "id": "ftc-advertising-faq"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q029",
@@ -1679,8 +1878,10 @@
           "id": "score-swot-questions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q030",
@@ -1699,8 +1900,10 @@
           "note": "Strategic Planning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q031",
@@ -1719,8 +1922,10 @@
           "note": "Market analysis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q032",
@@ -1738,8 +1943,10 @@
           "id": "eeoc-prohibited-practices"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q033",
@@ -1757,8 +1964,10 @@
           "id": "irs-record-retention"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q034",
@@ -1779,8 +1988,10 @@
           "id": "amta-liability-coverage"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q035",
@@ -1801,8 +2012,10 @@
           "id": "ncbtmb-code-of-ethics"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q036",
@@ -1824,8 +2037,10 @@
           "note": "sample business policies"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q037",
@@ -1843,8 +2058,10 @@
           "id": "abmp-prevention-policy-2022"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q038",
@@ -1863,8 +2080,10 @@
           "note": "A Stable Table"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q039",
@@ -1883,8 +2102,10 @@
           "note": "There's a Lot to a Lot"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q040",
@@ -1903,8 +2124,10 @@
           "note": "checklist item 24"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q041",
@@ -1923,8 +2146,10 @@
           "note": "Proper Hand Washing Procedure"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q042",
@@ -1943,8 +2168,10 @@
           "note": "Draping"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q043",
@@ -1962,8 +2189,10 @@
           "id": "openrn-medical-terminology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q044",
@@ -1981,8 +2210,10 @@
           "id": "openrn-medical-terminology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "prac-q045",
@@ -2001,8 +2232,97 @@
           "note": "Sole proprietorship"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-q046",
+      "stem": "As the therapist moves to the client's abdomen, the client tenses, holds their breath and pulls the drape higher. What should the therapist do?",
+      "options": [
+        "Pause and ask whether it's the pressure or whether they'd prefer to move to another area",
+        "Keep working so the client gets used to it",
+        "Increase pressure to release the tension",
+        "Say nothing and finish the area quickly"
+      ],
+      "answer": 0,
+      "explanation": "Tensing, breath-holding and re-covering with the drape can signal that the client feels vulnerable. Checking in reinforces boundaries and lets the client direct the session.",
+      "sources": [
+        {
+          "id": "amta-safe-touch-2024",
+          "note": "Noticing and Responding to a Client's Vulnerability"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-q047",
+      "stem": "Which question best opens a new client's intake interview?",
+      "options": [
+        "\"What brings you in today, and what would you like from this session?\"",
+        "\"Your back is sore, right?\"",
+        "\"Do you want a relaxing massage?\"",
+        "\"Have you had a massage before?\""
+      ],
+      "answer": 0,
+      "explanation": "Open-ended questions gather the most information; yes-or-no questions close the conversation down.",
+      "sources": [
+        {
+          "id": "abmp-connecting-client-2024",
+          "note": "Conduct a Client Interview"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-q048",
+      "stem": "A client on the table suddenly loses awareness and starts jerking. What should the therapist do?",
+      "options": [
+        "Protect them from injury, turn them onto their side, and time the seizure",
+        "Hold their arms and legs still until it stops",
+        "Put a rolled towel in their mouth",
+        "Give them water as soon as the shaking eases"
+      ],
+      "answer": 0,
+      "explanation": "Keep the person safe, turn them onto their side to keep the airway clear, and time the seizure; call 911 if it lasts over 5 minutes. Never restrain them or put anything in their mouth, and give nothing by mouth until they are fully alert.",
+      "sources": [
+        {
+          "id": "cdc-seizure-first-aid"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "prac-q049",
+      "stem": "Under IRS common-law rules, which set of factors decides whether a massage therapist is an employee or an independent contractor?",
+      "options": [
+        "Behavioral control, financial control and the type of relationship",
+        "Hours worked, number of clients and years of experience",
+        "State license type, education and certifications",
+        "Business name, location and advertising"
+      ],
+      "answer": 0,
+      "explanation": "The IRS groups the evidence into three categories: behavioral control (how the work is done), financial control (pay, expenses, tools) and the type of relationship (contracts, benefits, permanence).",
+      "sources": [
+        {
+          "id": "irs-contractor-or-employee",
+          "note": "Common law rules"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }
