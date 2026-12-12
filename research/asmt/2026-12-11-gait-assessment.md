@@ -3,13 +3,15 @@
 - Area: asmt
 - Date: 2026-12-11
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add gait patterns, safety and referral scenarios)
 - Question asked: perplexity_search (domains ncbi.nlm.nih.gov, medlineplus.gov): 'abnormal gait patterns steppage gait foot drop circumduction hemiplegic shuffling Parkinsonian waddling ataxic gait examination'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already covers the gait cycle (stance/swing, heel strike, toe-off), antalgic and Trendelenburg gait, and viewing from front, back and side. This note adds the other named gait patterns an MBLEx candidate is expected to recognise (steppage, festinating/shuffling, hemiparetic, ataxic, waddling, scissors), what else to watch besides the legs, fall risk, and the red flag of a new foot drop or loss of coordination. Items ask what a pattern "most suggests" and send new or changing findings to a physician; the therapist recognises and adapts, it does not diagnose.
+
+Applied 2026-12-12 by the writer agent: 16 items (asmt-f19 to asmt-q082). Clinical Methods (NBK391) could not be reopened (NCBI blocked the fetch), so its citations were dropped; card and question wording was trimmed to what StatPearls and MedlinePlus support (no stooped posture, flexed arm, lordosis or adductor claims).
 
 ## Sources
 

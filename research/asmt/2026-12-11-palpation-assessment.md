@@ -3,13 +3,15 @@
 - Area: asmt
 - Date: 2026-12-11
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add how to palpate and how to read temperature, hydration and edema findings)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbi.nlm.nih.gov, medlineplus.gov): 'massage therapist palpation assessment tissue texture temperature tone findings when to refer warm swollen calf pulsating mass'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already has the four tissue qualities (texture, tone, temperature, hydration), that palpation findings go in the Objective section, a hot swollen sprained ankle, and a warm red swollen calf (possible DVT). This note adds the two objectives of muscle palpation and how to find a muscle (contract it, add resistance), what cool versus warm tissue suggests, how dehydrated tissue feels, pitting versus nonpitting edema and how to record it, and referral for undiagnosed persistent edema. Sources are a massage educator (AMTA), ABMP articles and the Open RN nursing textbook (CC BY 4.0) on NCBI Bookshelf. Items say "suggests" because palpation alone does not diagnose.
+
+Applied 2026-12-12 by the writer agent: 14 items (asmt-f21 to asmt-q088).
 
 ## Sources
 
