@@ -564,6 +564,42 @@
       ],
       "status": "draft",
       "author": "claude"
+    },
+    {
+      "id": "asmt-f19",
+      "text": "Impaired gait is one of the leading causes of falls in older adults, so an abnormal gait is a cue to help the client on and off the table and to stand up slowly.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        },
+        {
+          "id": "medlineplus-walking-abnormalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f20",
+      "text": "A new or worsening foot drop or loss of coordination is a red flag for prompt medical referral before massage continues.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-f21",
+      "text": "Muscle palpation has two goals: first locate the target muscle, then assess its health (tone, texture, tenderness, trigger points, adhesions).",
+      "sources": [
+        {
+          "id": "amta-effective-palpation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -1742,6 +1778,193 @@
       "sources": [
         {
           "id": "abmp-assessment-biomechanics-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c083",
+      "front": "Steppage gait?",
+      "back": "High knee lift to clear a dropped foot; the toes touch down first. Cause: weak ankle dorsiflexors (foot drop).",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c084",
+      "front": "Festinating (shuffling) gait?",
+      "back": "Short, quick shuffling steps that tend to hurry forward, reduced arm swing, trouble turning; classic in Parkinson disease.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c085",
+      "front": "Hemiparetic gait?",
+      "back": "The stiff leg (hip and knee held straight) swings outward in an arc (circumduction); common after stroke.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c086",
+      "front": "Ataxic gait?",
+      "back": "Wide-based, unsteady walk; heel-to-toe (tandem) walking is hard. Usually a cerebellar problem.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c087",
+      "front": "Waddling gait?",
+      "back": "Duck-like walk, like a Trendelenburg gait on both sides, from weak proximal (hip and pelvic girdle) muscles.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c088",
+      "front": "Scissors gait?",
+      "back": "Knees and thighs hit or cross in a scissors-like movement with each step; often a more severe form of spastic gait.",
+      "sources": [
+        {
+          "id": "medlineplus-walking-abnormalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c089",
+      "front": "Besides the legs, what to watch when observing gait?",
+      "back": "Arm swing (reduced or uneven?), how the client turns, and whether they can walk heel to toe.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances",
+          "note": "History and Physical"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c090",
+      "front": "Gait finding that needs prompt referral?",
+      "back": "A new or worsening foot drop or loss of coordination.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c091",
+      "front": "How do you make a target muscle easier to palpate?",
+      "back": "Have the client do an action that contracts it so it hardens; add resistance if you still can't feel it.",
+      "sources": [
+        {
+          "id": "amta-effective-palpation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c092",
+      "front": "Cool tissue on palpation suggests?",
+      "back": "Reduced circulation.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
+        },
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c093",
+      "front": "A localised warm area on palpation suggests?",
+      "back": "Inflammation (or infection) in that area.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
+        },
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c094",
+      "front": "How does dehydrated tissue feel?",
+      "back": "Stuck and hard rather than full and plump; it doesn't yield easily to pressure.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c095",
+      "front": "Pitting vs nonpitting edema?",
+      "back": "Press swollen skin (ideally over bone): a dent that stays is pitting; no dent is nonpitting.",
+      "sources": [
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c096",
+      "front": "What to record about pitting edema?",
+      "back": "How deep the dent is and how long the skin takes to rebound.",
+      "sources": [
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-c097",
+      "front": "Swelling with no known cause that has lasted weeks?",
+      "back": "Refer the client to a medical professional before working the area.",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016"
         }
       ],
       "status": "draft",
@@ -3430,6 +3653,243 @@
       "sources": [
         {
           "id": "pmc-shoulder-stiffness-2015"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q077",
+      "stem": "As a new client walks to the treatment room, the right knee lifts unusually high and the toes slap down first. Which muscle group is most likely weak?",
+      "options": [
+        "Ankle dorsiflexors (tibialis anterior)",
+        "Hip abductors (gluteus medius)",
+        "Ankle plantar flexors (gastrocnemius)",
+        "Hip extensors (gluteus maximus)"
+      ],
+      "answer": 0,
+      "explanation": "This is steppage gait. Weak ankle dorsiflexors let the foot drop, so the client lifts the leg higher to keep the toes from dragging.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q078",
+      "stem": "A client who lists Parkinson disease on the intake form walks with short, quick shuffling steps and almost no arm swing. Which session adjustment is most appropriate?",
+      "options": [
+        "Help the client on and off the table and let them stand up slowly",
+        "Work deeply on the calves to lengthen the client's steps",
+        "Advise the client to skip their medication before sessions",
+        "Decline massage because Parkinson disease is a contraindication"
+      ],
+      "answer": 0,
+      "explanation": "Shuffling (festinating) gait raises fall risk, so the safe adjustment is help with transfers and time to stand. Medication advice is outside scope, and Parkinson disease is not a contraindication to massage.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        },
+        {
+          "id": "medlineplus-walking-abnormalities"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q079",
+      "stem": "A regular client who walked normally last month now drags the left foot and stumbles because the left leg won't coordinate. What should the therapist do?",
+      "options": [
+        "Refer the client promptly to a physician before continuing treatment",
+        "Massage the tibialis anterior to strengthen it",
+        "Note the change and reassess at next month's session",
+        "Tell the client it is probably sciatica"
+      ],
+      "answer": 0,
+      "explanation": "A new or progressing foot drop or loss of coordination is a red flag for a serious condition. It needs prompt medical referral, not waiting, and the therapist does not name a cause.",
+      "sources": [
+        {
+          "id": "abmp-superior-outcomes-2025"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q080",
+      "stem": "With each step, a client's stiff right leg (hip and knee held straight) swings outward in an arc. This gait is most often seen after:",
+      "options": [
+        "A stroke",
+        "An ankle sprain",
+        "A hamstring strain",
+        "Plantar fasciitis"
+      ],
+      "answer": 0,
+      "explanation": "Swinging a stiff leg outward in an arc (circumduction) is hemiparetic gait, which commonly follows a stroke.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q081",
+      "stem": "A client walks with feet wide apart, looks unsteady, and has trouble walking heel to toe in a straight line. This pattern most suggests a problem with the:",
+      "options": [
+        "Cerebellum",
+        "Ankle dorsiflexors",
+        "Hip abductors on one side",
+        "Plantar fascia"
+      ],
+      "answer": 0,
+      "explanation": "A broad-based, unsteady (ataxic) gait with poor tandem walking is typical of cerebellar dysfunction.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q082",
+      "stem": "A client walks with a duck-like waddle, as if the pelvis drops on alternate sides with each step. This waddling gait is most associated with weakness of the:",
+      "options": [
+        "Hip and pelvic girdle muscles on both sides",
+        "Ankle dorsiflexors on one side",
+        "Neck flexors",
+        "Muscles of the forearm"
+      ],
+      "answer": 0,
+      "explanation": "Waddling gait comes from weak proximal (hip and pelvic girdle) muscles that cannot hold the pelvis level, like a Trendelenburg gait on both sides.",
+      "sources": [
+        {
+          "id": "statpearls-gait-disturbances"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q083",
+      "stem": "While palpating a client's low back, the therapist finds one small area noticeably warmer than the tissue around it. This most suggests:",
+      "options": [
+        "Local inflammation",
+        "Reduced circulation",
+        "Dehydrated tissue",
+        "Normal resting muscle tone"
+      ],
+      "answer": 0,
+      "explanation": "A localised warm area points to inflammation (or infection). Cooler tissue, not warmer, suggests reduced circulation.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
+        },
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q084",
+      "stem": "A client's feet feel noticeably cool compared with the rest of the legs. This finding most suggests:",
+      "options": [
+        "Reduced circulation to the feet",
+        "Acute inflammation in the feet",
+        "A trigger point in the calf",
+        "Overhydrated tissue"
+      ],
+      "answer": 0,
+      "explanation": "Cool extremities suggest decreased blood flow (perfusion). Warmth, not coolness, suggests inflammation.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
+        },
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q085",
+      "stem": "A therapist can't clearly feel the borders of a client's deltoid. What is the best way to locate it?",
+      "options": [
+        "Ask the client to abduct the arm, adding gentle resistance if needed",
+        "Press deeper until bone is felt",
+        "Have the client relax completely while the therapist stretches the arm",
+        "Apply tapotement until the muscle twitches"
+      ],
+      "answer": 0,
+      "explanation": "Asking the client to do the muscle's action makes it contract and harden so it stands out; resistance makes the contraction stronger if needed. Abduction is a main action of the deltoid.",
+      "sources": [
+        {
+          "id": "amta-effective-palpation"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q086",
+      "stem": "A client's ankles have been swollen for several weeks. They don't know why and haven't seen a doctor. What should the therapist do?",
+      "options": [
+        "Refer the client to a physician before working on the swelling",
+        "Use lymphatic drainage strokes to reduce the swelling",
+        "Apply deep friction to break up the fluid",
+        "Apply heat to the ankles before massage"
+      ],
+      "answer": 0,
+      "explanation": "Undiagnosed persistent edema can have a serious cause and should prompt a referral before the area is treated.",
+      "sources": [
+        {
+          "id": "abmp-lymphatic-function-2016"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q087",
+      "stem": "Pressing on a client's swollen shin leaves a dent that slowly fills back in. How should the therapist describe this finding?",
+      "options": [
+        "Pitting edema, recorded with its depth and rebound time",
+        "Nonpitting edema, recorded with the client's pain rating",
+        "Hypertonicity, recorded as a subjective finding",
+        "A trigger point, recorded with its referral pattern"
+      ],
+      "answer": 0,
+      "explanation": "An indentation that stays after pressure is pitting edema. It is an objective finding; note how deep the dent is and how long the skin takes to rebound.",
+      "sources": [
+        {
+          "id": "openrn-nursing-skills-integumentary"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "asmt-q088",
+      "stem": "A client's hamstrings feel stuck and hard and do not yield to pressure the way plump, healthy tissue does. This most suggests the tissue is:",
+      "options": [
+        "Dehydrated",
+        "Inflamed",
+        "Overly lax",
+        "Normal for the area"
+      ],
+      "answer": 0,
+      "explanation": "Dehydrated tissue feels stuck and hard and resists pressure, rather than feeling full and plump.",
+      "sources": [
+        {
+          "id": "abmp-many-eyes-2019"
         }
       ],
       "status": "draft",

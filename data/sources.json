@@ -2576,6 +2576,78 @@
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK470577/",
       "tier": "professional",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "abmp-dual-relationships-2018",
+      "title": "Dual Relationships: Avoid Combining Professional and Personal (Laura Allen)",
+      "publisher": "ABMP, Massage & Bodywork",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/julyaugust-2018/dual-relationships-avoid-combining-professional-and-personal",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-dual-relationships-pricing-2019",
+      "title": "Dual Relationships and Pricing (Allissa Haines and Michael Reynolds)",
+      "publisher": "ABMP, Massage & Bodywork",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/marchapril-2019/dual-relationships-and-pricing",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-ethics-in-profession-2021",
+      "title": "Ethics in the Massage Therapy Profession",
+      "publisher": "AMTA, Massage Therapy Journal",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/ethics-in-massage-profession/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-massage-and-ethics-2014",
+      "title": "Massage and Ethics (Christian Bond)",
+      "publisher": "AMTA, Massage Therapy Journal",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/massage-and-ethics/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-gait-disturbances",
+      "title": "Gait Disturbances (Rissardo and Lui), StatPearls",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "medlineplus-walking-abnormalities",
+      "title": "Walking abnormalities",
+      "publisher": "MedlinePlus (NLM)",
+      "url": "https://medlineplus.gov/ency/article/003199.htm",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "amta-effective-palpation",
+      "title": "Effective Palpation (Joseph E. Muscolino)",
+      "publisher": "AMTA, Massage Therapy Journal",
+      "url": "https://www.amtamassage.org/publications/massage-therapy-journal/effective-palpation/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "abmp-many-eyes-2019",
+      "title": "The Many Eyes of a Massage Therapist (Cynthia Williams)",
+      "publisher": "ABMP, Massage & Bodywork",
+      "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/novemberdecember-2019/the-many-eyes-of-a-massage-therapist",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-nursing-skills-integumentary",
+      "title": "Nursing Skills 2e, Chapter 14 Integumentary Assessment (Open RN, CC BY 4.0)",
+      "publisher": "Open RN via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596743/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
     }
   ]
 }

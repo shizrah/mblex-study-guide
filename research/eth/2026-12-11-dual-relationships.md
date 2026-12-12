@@ -3,13 +3,15 @@
 - Area: eth
 - Date: 2026-12-11
 - Researcher: claude (Perplexity connector, research agent)
-- Status: new
+- Status: applied
 - Kind: depth (area already at target; items add scenarios on managing dual relationships)
 - Question asked: perplexity_search (domains abmp.com, amtamassage.org, ncbtmb.org, fsmtb.org): 'massage therapist dual relationships friends family bartering power differential ethics'; pages then opened with perplexity_context.
 
 ## Summary
 
 The area already defines a dual relationship, lists examples, and has items on bartering, a friend becoming a client, and social media. This note adds how to manage a dual relationship that a therapist accepts (same policies, same professionalism, no personal talk), why friend-clients may not give honest feedback, how to decline, and NCBTMB's exact standard (avoid dual relationships that could impair judgment or exploit). Sources differ on whether to treat friends and family at all: some therapists refuse, others accept with clear structure. Items therefore test how to handle the relationship, not a blanket ban. The NCBTMB six-month rule on sexual relationships belongs to the sexual-misconduct topic and is not repeated here.
+
+Applied 2026-12-12 by the writer agent: 14 items (eth-f13 to eth-q067).
 
 ## Sources
 
