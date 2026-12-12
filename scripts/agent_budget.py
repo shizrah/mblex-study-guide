@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Enforce the agents' daily run cap (docs/agents/README.md rule 0, docs/agents/schedule.md).
 
-Counts today's (UTC) `agent-run` comments on the run log issue named in
+Counts today's (UTC) `agent-run` comments that did work (not no-work, paused or over-cap) on the run log issue named in
 dashboard/agents.json (control.runLog) and compares them with control.capPerDay.
 
     python3 scripts/agent_budget.py            # prints "N of CAP runs logged today"; exit 1 if the cap is reached
@@ -43,8 +43,8 @@ def main(argv):
                     j = json.loads(first[len("agent-run "):].strip().strip("`"))
                 except ValueError:
                     j = {}
-                # a run that stopped because of the cap did no work; don't count it
-                if j.get("outcome") != "over-cap":
+                # runs that stopped at the gate did no work; don't count them
+                if j.get("outcome") not in ("over-cap", "no-work", "paused"):
                     runs.append(j.get("ranAs") or j.get("agent") or "?")
         if len(batch) < 100:
             break

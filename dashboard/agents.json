@@ -50,7 +50,8 @@
       "does": "Researches 2 to 3 topics with verified sources, one research note each.",
       "schedule": {
         "hourUTC": 0,
-        "minuteUTC": 8
+        "minuteUTC": 8,
+        "dayParity": "odd"
       },
       "runbook": "docs/research-agent.md"
     },
@@ -63,7 +64,8 @@
       "does": "Turns every waiting research note into flashcards, questions, facts and study notes.",
       "schedule": {
         "hourUTC": 2,
-        "minuteUTC": 14
+        "minuteUTC": 14,
+        "dayParity": "odd"
       },
       "runbook": "docs/agents/writer.md"
     },
@@ -89,7 +91,8 @@
       "does": "Redraws two diagrams realistically per run, or draws new realistic ones.",
       "schedule": {
         "hourUTC": 6,
-        "minuteUTC": 23
+        "minuteUTC": 23,
+        "dayParity": "even"
       },
       "runbook": "docs/agents/illustrator.md"
     },

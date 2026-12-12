@@ -14,7 +14,7 @@ The owner remains the final reviewer; `reviewed` means "passed the checklist", n
 
 ## One run
 
-1. Sync with `main`; validate must print `OK`. Check open PRs and collect busy areas.
+1. Sync with `main`; validate must print `OK`. Busy areas come from the gate's `skipAreas` (shared rule 0).
 2. **Flags first.** Open issues labelled `content-flag` come from the "Flag this item" link in the app (title `Flag: <item id>`). For each one, re-check that item against its sources and the checklist below: fix it (same rules as step 4), or reply on the issue with why it stands. Set a flagged item back to `draft` until it passes again. Close the issue in the PR that fixes it (`Fixes #n`), or close it with the reply. Flagged items count toward the 60-item limit.
 3. `python3 scripts/agent_queue.py reviewer --json --skip-area <busy>...` gives one area and up to 60 entries: draft items (`kind` questions, flashcards, facts, topics) and option rationales (`kind: "rationale"`, one entry per question in `data/rationales/<area>.json`). **If it returns nothing and there were no flags, report "nothing to review" and stop at once.**
    Then run `python3 scripts/review_batch.py prompts --skip-area <busy>... > /tmp/review-prompts.txt` once. It lists every cited source once with the items that use it, and packs the Claude-drafted items into ready-made Perplexity prompts (see "Token budget").
