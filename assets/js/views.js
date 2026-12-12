@@ -17,10 +17,11 @@ let cur = null;
 const calm = () => (window.MBLEX_APP?.calm ? window.MBLEX_APP.calm() : matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // laptop: if the reader has scrolled past the bar, bring the new view's top back up to it.
-// phone (bar fixed at the bottom): always open the new view at its top, past the header and search.
-const main = document.getElementById('main');
+// phone (bar fixed at the bottom): open the new view at its top, past the header but with the
+// (compact) search bar still showing above it, so search stays one tap away on every view.
+const main = document.getElementById('main'), find = document.querySelector('.band.find') || main;
 const toTop = () => { const fixed = getComputedStyle(bar).position === 'fixed';
-  const y = fixed ? main.getBoundingClientRect().top + scrollY : bar.getBoundingClientRect().top + scrollY;
+  const y = fixed ? find.getBoundingClientRect().top + scrollY : bar.getBoundingClientRect().top + scrollY;
   if (fixed || scrollY > y) scrollTo({ top: y, behavior: 'auto' }); };
 
 const atlasProg = () => { const el = document.getElementById('atlas-prog'), A = window.MBLEX_ATLAS;
@@ -31,7 +32,7 @@ const show = (v, opts = {}) => {
   if (v !== cur) {
     VIEWS.forEach(n => { if (sec[n]) sec[n].hidden = n !== v; });
     bar.querySelectorAll('a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    cur = v;
+    cur = v; document.documentElement.dataset.on = v;
     if (opts.scroll !== false) toTop();
   }
   if (v === 'progress') atlasProg();
