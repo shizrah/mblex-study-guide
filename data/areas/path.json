@@ -67,7 +67,8 @@
         }
       ],
       "status": "draft",
-      "author": "claude"
+      "author": "claude",
+      "diagram": "path-contraindication-triage"
     },
     {
       "id": "path-t03",
@@ -2700,6 +2701,80 @@
       "author": "claude",
       "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "path-q044",
+      "stem": "A condition falls in the highlighted lane of the triage diagram. What does the therapist do?",
+      "diagram": "path-contraindication-triage",
+      "highlight": "Absolute contraindication",
+      "options": [
+        "Give no massage this session and reschedule",
+        "Avoid that area and massage the rest of the body",
+        "Use lighter pressure and check in more often",
+        "Massage as planned but shorten the session"
+      ],
+      "answer": 0,
+      "explanation": "An absolute (general) contraindication such as fever, an acute contagious infection or suspected deep vein thrombosis (DVT) rules out massage for that session. Avoiding one area is the response to a local contraindication, and adapting pressure or length is the response to a caution.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: DVT, fever, acute infection or contagious condition"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "acute contagious systemic infections: risks outweigh benefits"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q045",
+      "stem": "Which client finding belongs in the highlighted lane of the triage diagram?",
+      "diagram": "path-contraindication-triage",
+      "highlight": "Local contraindication",
+      "options": [
+        "A healing cut on the forearm",
+        "A fever of 38.6 °C (101.5 °F)",
+        "Flu with coughing and sneezing",
+        "Suspected deep vein thrombosis (DVT)"
+      ],
+      "answer": 0,
+      "explanation": "An open wound is a local contraindication: avoid that area and massage the rest. Fever, a contagious illness and suspected deep vein thrombosis (DVT) are absolute contraindications that rule out massage for the session.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 2: open wounds vs DVT, fever, contagious condition"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
+    },
+    {
+      "id": "path-q046",
+      "stem": "A client reports numbness in both feet. Using the highlighted lane of the triage diagram, how should the therapist adapt the session?",
+      "diagram": "path-contraindication-triage",
+      "highlight": "Caution",
+      "options": [
+        "Use light pressure on the feet and check in often",
+        "Work deeper on the feet to restore feeling",
+        "Cancel the session and reschedule",
+        "Use the client's usual deep pressure everywhere"
+      ],
+      "answer": 0,
+      "explanation": "Reduced sensation is a caution: the client can't give accurate feedback about pressure, so the therapist uses conservative pressure there rather than trying to change the tissue. It does not by itself rule out the session.",
+      "sources": [
+        {
+          "id": "ijspt-2018-roller-massage",
+          "note": "Table 1: abnormal sensations (numbness) as a precaution"
+        },
+        {
+          "id": "abmp-indications-contraindications-2018",
+          "note": "impaired sensation: don't try to change tissue where the client can't give feedback"
+        }
+      ],
+      "status": "draft",
+      "author": "claude"
     }
   ]
 }

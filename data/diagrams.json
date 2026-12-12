@@ -714,6 +714,40 @@
      "note": "abdominal massage follows the colon clockwise"
     }
    ]
+  },
+  {
+   "id": "path-contraindication-triage",
+   "area": "path",
+   "title": "Contraindication triage: absolute, local, caution",
+   "file": "diagrams/path-contraindication-triage.svg",
+   "alt": "An intake banner says to weigh the risks and benefits of massage for this client today. Below it, three colour-coded lanes. Absolute contraindication (red): a thermometer reading 38.6 °C and a calendar with today crossed out and an arrow to a later day; no massage this session, reschedule; examples fever, acute contagious infection, suspected deep vein thrombosis. Local contraindication (orange): a draped client lying face down with a bandage on one shoulder blade circled by a dashed avoid ring; avoid the area and massage the rest; examples open wound, rash or blister, recent injury or surgery site, varicose veins, tumor site. Caution (teal): a hand pressing lightly beside a pressure dial set near light; adapt pressure, position or length; examples reduced sensation, medicines that cause dizziness, controlled high blood pressure, pregnancy, older or frail clients. A footnote says some conditions can be a caution for one client and a contraindication for another.",
+   "credit": "Original illustration for this guide (MIT).",
+   "style": "realistic",
+   "sources": [
+    {
+     "id": "ijspt-2018-roller-massage",
+     "note": "Tables 1-2: precautions vs contraindications; some conditions fall in either"
+    },
+    {
+     "id": "abmp-indications-contraindications-2018",
+     "note": "weigh risks and benefits; acute contagious infection; impaired sensation; medications causing dizziness"
+    }
+   ]
+  },
+  {
+   "id": "ben-hot-cold",
+   "area": "ben",
+   "title": "Heat vs cold: effects and uses (animated)",
+   "file": "diagrams/ben-hot-cold.svg",
+   "alt": "Two skin cross-sections side by side, each showing epidermis, dermis with a small artery, fat and muscle. Heat: a moist hot pack over towel layers, wavy heat lines in the skin, a wide artery labelled vasodilation (more blood flow) and the muscle labelled relaxes (less spasm and stiffness). Cold: a frosted cold pack over a thin towel, arrows of cold into the skin, a narrow artery labelled vasoconstriction (less blood flow) and less swelling and pain. When motion is allowed, the heat artery slowly widens and its blood cells move quickly, while the cold artery narrows and its cells move slowly. Below each: end-view circles of the vessel before and after, what to use it for, and what to avoid it with. A footer says to keep a towel between pack and skin and use cold packs for no more than 20 minutes at a time.",
+   "credit": "Original illustration for this guide (MIT).",
+   "style": "realistic",
+   "sources": [
+    {
+     "id": "aapmr-thermal-modalities",
+     "note": "effects, indications, contraindications and durations of heat and cold"
+    }
+   ]
   }
  ]
 }
