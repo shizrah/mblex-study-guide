@@ -295,7 +295,8 @@
           "note": "mysia, fascicle, sarcomere"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f02",
@@ -306,7 +307,8 @@
           "note": "isotonic concentric/eccentric, isometric"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f03",
@@ -317,7 +319,8 @@
           "note": "prime mover, synergist, fixator, antagonist"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f04",
@@ -328,7 +331,8 @@
           "note": "spindles sense stretch; GTOs sense force; autogenic reflex"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f05",
@@ -339,7 +343,8 @@
           "note": "reciprocal inhibition"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f06",
@@ -354,7 +359,8 @@
           "note": "manual resistance loads the muscle"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f07",
@@ -365,7 +371,8 @@
           "note": "six types of synovial joints"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-f08",
@@ -376,7 +383,8 @@
           "note": "rotator cuff muscles"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     }
   ],
   "flashcards": [
@@ -390,7 +398,8 @@
           "note": "rotator cuff"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c002",
@@ -402,7 +411,8 @@
           "note": "supraspinatus initiates abduction"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c003",
@@ -414,7 +424,8 @@
           "note": "muscle spindles"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c004",
@@ -426,7 +437,8 @@
           "note": "GTO, autogenic reflex"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c005",
@@ -438,7 +450,8 @@
           "note": "reciprocal inhibition"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c006",
@@ -450,7 +463,8 @@
           "note": "eccentric contraction"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c007",
@@ -466,7 +480,8 @@
           "note": "origin AIIS"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c008",
@@ -478,7 +493,8 @@
           "note": "hamstrings arise from ischial tuberosity"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c009",
@@ -490,7 +506,8 @@
           "note": "pes anserine tendons"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c010",
@@ -502,7 +519,8 @@
           "note": "unilateral contraction"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c011",
@@ -514,7 +532,8 @@
           "note": "Table 11.8 serratus anterior"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c012",
@@ -526,7 +545,8 @@
           "note": "first carpometacarpal is a saddle joint"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-c013",
@@ -1605,7 +1625,8 @@
           "note": "nerve exits below or through piriformis"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q002",
@@ -1623,7 +1644,8 @@
           "note": "eccentric contraction lengthens under load"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q003",
@@ -1642,7 +1664,8 @@
           "note": "GTO autogenic reflex"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q004",
@@ -1660,7 +1683,8 @@
           "note": "passive ROM assesses inert tissue"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q005",
@@ -1679,7 +1703,8 @@
           "note": "iliopsoas most powerful hip flexor"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q006",
@@ -1698,7 +1723,8 @@
           "note": "elevators: levator scapulae, upper trapezius, rhomboids"
         }
       ],
-      "status": "draft"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "kin-q007",
