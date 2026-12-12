@@ -573,6 +573,114 @@
     "The client's insurance policy number": "A billing detail, not part of the minimum health intake.",
     "Which other massage therapists the client has seen": "Not part of AMTA's minimum intake."
    }
+  },
+  {
+   "id": "asmt-q065",
+   "author": "claude",
+   "why": {
+    "Flat-back": "Flat-back flattens the low back curve with a near-neutral pelvis; it doesn't push the pelvis forward or lengthen the thoracic curve.",
+    "Lordotic": "Lordotic posture exaggerates the lumbar curve with more anterior pelvic tilt, while this client's lumbar curve looks shorter.",
+    "Kyphotic": "Kyphotic posture is an increased thoracic curve alone; it doesn't describe the pelvis shifting forward of the plumb line."
+   }
+  },
+  {
+   "id": "asmt-q066",
+   "author": "claude",
+   "why": {
+    "Sway-back": "Sway-back shifts the pelvis forward of the plumb line and lengthens the thoracic curve, rather than a flat low back with a neutral pelvis.",
+    "Lordotic": "Lordotic means an exaggerated lumbar curve, the opposite of a flattened one.",
+    "Upper crossed": "Upper crossed syndrome is a neck and shoulder muscle imbalance pattern, not a description of the low back curve."
+   }
+  },
+  {
+   "id": "asmt-q067",
+   "author": "claude",
+   "why": {
+    "Posterior pelvic tilt": "A posterior tilt flattens the lumbar curve; an exaggerated lumbar curve goes with the pelvis tilting forward.",
+    "Flattened thoracic curve": "A flattened thoracic curve is not the usual partner of lordotic posture; the key pairing is with the pelvis.",
+    "Knees held in flexion": "In lordotic posture the knees tend to hyperextend, not stay bent."
+   }
+  },
+  {
+   "id": "asmt-q068",
+   "author": "claude",
+   "why": {
+    "A rigid structural deformity": "Structural deformities correct poorly with active movement; this curve flattened when the client extended.",
+    "Scoliosis": "Scoliosis is a side-to-side (frontal plane) curve, while this finding is a rounded upper back that corrects with extension.",
+    "A fracture": "A curve that corrects with active movement points to a flexible posture habit, and naming a fracture would be diagnosing."
+   }
+  },
+  {
+   "id": "asmt-q069",
+   "author": "claude",
+   "why": {
+    "Tell the client they have scoliosis": "A rib hump is a screening sign only, and telling a client what condition they have is diagnosing, which is outside massage scope.",
+    "Apply deep pressure to level the ribs": "Pressure can't level a spinal curve and skips the referral a possible scoliosis needs.",
+    "Ignore it because teens grow out of it": "A rib hump on forward bending is a screening sign that should be recorded and referred, not dismissed."
+   }
+  },
+  {
+   "id": "asmt-q070",
+   "author": "claude",
+   "why": {
+    "Congenital vertebral malformation": "A malformed vertebra is a structural cause present from birth; it doesn't resolve as pain settles.",
+    "Idiopathic structural scoliosis": "Structural scoliosis is a fixed curve, not a lean that comes with acute pain.",
+    "Scheuermann kyphosis": "Scheuermann kyphosis is a structural thoracic curve; it doesn't cause a sudden sideways lean that resolves."
+   }
+  },
+  {
+   "id": "asmt-q071",
+   "author": "claude",
+   "why": {
+    "A complete tendon rupture": "A complete rupture would make the muscle weak, not strong, on resisted testing.",
+    "A ligament sprain only": "Ligaments are inert tissue; pain on a resisted test with the joint still points to the contractile unit.",
+    "A normal finding": "A normal muscle tests strong and painless; pain on resistance is a positive finding."
+   }
+  },
+  {
+   "id": "asmt-q072",
+   "author": "claude",
+   "why": {
+    "Massage deeply to restore strength": "Weak and painless after a fall can mean a rupture or nerve involvement, which needs medical evaluation before hands-on work.",
+    "Stretch the shoulder to full range": "Stretching an area that may have a rupture or nerve injury could worsen it; refer first.",
+    "Repeat the test with more force": "More force adds risk without changing what to do: the weak, painless finding already calls for a referral."
+   }
+  },
+  {
+   "id": "asmt-q073",
+   "author": "claude",
+   "why": {
+    "The client does all the work": "That describes active range of motion. In passive range the therapist moves the joint while the client relaxes.",
+    "It loads the muscle maximally": "Loading the muscle is what resisted testing does; passive testing keeps the muscle relaxed.",
+    "It tests muscle strength": "Strength is checked with resisted testing, not passive range of motion."
+   }
+  },
+  {
+   "id": "asmt-q074",
+   "author": "claude",
+   "why": {
+    "Pain sharply increases": "Pain increases when a strained muscle is stretched or contracts; bending the knee shortens the hamstrings and takes tension off.",
+    "The leg feels weak": "Weakness is judged on resisted testing, not during a passive movement the therapist performs.",
+    "A springy block is felt": "A springy block is an abnormal end feel from a joint problem such as a loose body, not the response of a strained muscle."
+   }
+  },
+  {
+   "id": "asmt-q075",
+   "author": "claude",
+   "why": {
+    "Soft tissue approximation": "Soft tissue approximation is a normal soft stop where tissues meet, such as at full knee flexion, not a rebound at full extension.",
+    "Bone to bone": "Bone to bone is a normal hard, clean stop, not a rebound.",
+    "Capsular": "A capsular end feel is a firm, leathery stop from the joint capsule, not a springy rebound."
+   }
+  },
+  {
+   "id": "asmt-q076",
+   "author": "claude",
+   "why": {
+    "Capsular": "A capsular end feel is a firm, leathery stop at the joint capsule, not a sudden stop caused by muscle guarding.",
+    "Soft tissue approximation": "Soft tissue approximation is a normal soft stop where tissues meet, not muscle guarding.",
+    "Bone to bone": "Bone to bone is a normal hard stop at the end of range, while this stop comes early from guarding muscles."
+   }
   }
  ]
 }

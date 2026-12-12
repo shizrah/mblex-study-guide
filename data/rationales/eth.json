@@ -484,6 +484,60 @@
     "Accept it but don't post about work": "The connection itself blurs the relationship.",
     "Block the client and cancel future appointments": "Too harsh for a first request; redirect them to the business page."
    }
+  },
+  {
+   "id": "eth-q055",
+   "author": "claude",
+   "why": {
+    "Countertransference": "Countertransference is the therapist's own feelings shaping their behaviour; here it is the client personalising the relationship.",
+    "Informed consent": "Informed consent is the client agreeing to treatment after it is explained, not a behaviour pattern after sessions.",
+    "Resistance": "Resistance is pushing back against treatment or change; this client wants more time and contact, not less."
+   }
+  },
+  {
+   "id": "eth-q056",
+   "author": "claude",
+   "why": {
+    "Transference": "Transference is the client's feelings toward the therapist; here the therapist's own feelings are driving the change.",
+    "A dual relationship": "A dual relationship is a second role with the client, such as friend or business partner; none exists here.",
+    "Appropriate client care": "Giving free extra time because of personal feelings treats this client differently and blurs the boundary."
+   }
+  },
+  {
+   "id": "eth-q057",
+   "author": "claude",
+   "why": {
+    "Tell the client and let them decide": "Disclosing the attraction puts the therapist's feelings on the client and crosses the professional boundary.",
+    "Ask the client out once the session is over": "Sexual or romantic relationships with clients are prohibited, even if the client agrees.",
+    "Do nothing; the feeling will pass": "Countertransference needs to be recognised and managed, and supervision or consultation helps with that."
+   }
+  },
+  {
+   "id": "eth-q058",
+   "author": "claude",
+   "why": {
+    "Give advice, since the client trusts them": "Advising on personal decisions is outside massage scope and deepens the transference.",
+    "Psychoanalyse why the client feels this way": "Analysing the client's feelings is outside massage scope; the therapist only needs to hold the boundary.",
+    "End the relationship at once without explanation": "Ending abruptly isn't needed for transference signs like these; kindly keeping boundaries comes first."
+   }
+  },
+  {
+   "id": "eth-q059",
+   "author": "claude",
+   "why": {
+    "Proof the boundary was wrong": "A client being hurt doesn't make a boundary wrong; the boundary still stands.",
+    "Countertransference": "Countertransference is the therapist's reaction, while this is the client's reaction to the boundary.",
+    "A sign the client should be discharged": "Hurt or anger at a boundary is a common response and isn't by itself a reason to end care."
+   }
+  },
+  {
+   "id": "eth-q060",
+   "author": "claude",
+   "why": {
+    "Deciding the whole treatment plan without the client": "Leaving the client out of decisions widens the power differential instead of reducing it.",
+    "Telling the client massage will cure their condition": "Promising a cure overstates what massage can do and puts the therapist's authority above the client's judgement.",
+    "Discouraging questions during the session": "Discouraging questions keeps the client from voicing concerns, which widens the power differential."
+   }
   }
  ]
 }

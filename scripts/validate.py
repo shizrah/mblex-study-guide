@@ -205,6 +205,13 @@ def check_rationales(index):
                     err(f"{where}: plain text only, no markup")
             if not e.get("author"):
                 err(f"{where}: author is required")
+            gaps = [o for o in opts if o != correct and o not in why]
+            if gaps and q.get("status") != "retired":
+                warn(f"{where}: no reason for {len(gaps)} wrong option(s)")
+        # a question without rationales shows no "Why not" notes after answering, unlike the rest of the bank
+        bare = [qid for qid, q in qs.items() if qid not in seen and q.get("status") != "retired"]
+        if bare:
+            warn(f"{rel}: {len(bare)} question(s) have no option rationales: {', '.join(bare[:8])}{'…' if len(bare) > 8 else ''}")
 
 
 def main():

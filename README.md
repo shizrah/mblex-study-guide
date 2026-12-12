@@ -39,7 +39,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study plan**: five phases that stretch or shrink to fit your exam date (current phase highlighted), plus a day-by-day calendar you can export as an .ics file.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content (Dec 11, 2026; `python3 scripts/validate.py` prints the live counts): 63 study-note topics, 33 diagrams, 70 key facts, 490 flashcards and 340 quiz questions across 7 areas, plus an atlas of 63 bone entries (all 206 bones), 105 muscles and 73 nervous-system structures on 24 plates. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
+Current content (Dec 12, 2026; `python3 scripts/validate.py` prints the live counts): 63 study-note topics, 34 diagrams, 70 key facts, 490 flashcards and 342 quiz questions across 7 areas, plus an atlas of 63 bone entries (all 206 bones), 105 muscles and 73 nervous-system structures on 24 plates. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 

@@ -379,7 +379,12 @@ let todayOk = false;
 
 await view('practice');
 const start = await page.$('#test button');
-if (start) { await start.click(); await a11y('timed test'); }
+if (start) { await start.click(); await a11y('timed test');
+  // End test asks once, then scores what was answered; an early full exam stays out of the mock history
+  await page.click('#test .opt'); await page.click('#test [data-a=tend]'); await a11y('timed test end confirm'); await page.click('#test [data-a=tquit]');
+  if (!/ended early with 1 answered/.test(await page.textContent('#test'))) problems.push('timed test: End test did not score the test');
+  const mk = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
+  if (mk) problems.push('timed test: a full exam ended early was saved as a mock exam'); }
 else problems.push('timed test: no start button');
 problems.push(...a11yViolations.values());
 
