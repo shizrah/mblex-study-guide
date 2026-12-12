@@ -2880,6 +2880,30 @@
       "url": "https://www.abmp.com/massage-and-bodywork-magazine/issues/spring-2026/working-with-clients-with-hypothyroidism",
       "tier": "professional",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "openrn-medterm-ch2-whole-body",
+      "title": "Medical Terminology, 2nd ed., Ch. 2 Medical Language Related to the Whole Body (Open RN, CC BY 4.0)",
+      "publisher": "Chippewa Valley Technical College via NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK607445/",
+      "tier": "textbook",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "statpearls-skeletal-muscle-anatomy",
+      "title": "Anatomy, Skeletal Muscle (StatPearls)",
+      "publisher": "StatPearls / NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK537236/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "pmc-2015-scapular-dyskinesia",
+      "title": "Scapular dyskinesia: evolution towards a systems-based approach (Willmore and Smith, Shoulder & Elbow 2016;8(1):61)",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935167/",
+      "tier": "professional",
+      "accessed": "2026-12-12"
     }
   ]
 }

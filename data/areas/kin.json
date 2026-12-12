@@ -398,8 +398,10 @@
           "note": "rotator cuff"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c002",
@@ -411,8 +413,10 @@
           "note": "supraspinatus initiates abduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c003",
@@ -424,8 +428,10 @@
           "note": "muscle spindles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c004",
@@ -437,8 +443,10 @@
           "note": "GTO, autogenic reflex"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c005",
@@ -450,8 +458,10 @@
           "note": "reciprocal inhibition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c006",
@@ -463,8 +473,10 @@
           "note": "eccentric contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c007",
@@ -480,8 +492,10 @@
           "note": "origin AIIS"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c008",
@@ -493,8 +507,10 @@
           "note": "hamstrings arise from ischial tuberosity"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c009",
@@ -506,8 +522,10 @@
           "note": "pes anserine tendons"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c010",
@@ -519,8 +537,10 @@
           "note": "unilateral contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c011",
@@ -532,8 +552,10 @@
           "note": "Table 11.8 serratus anterior"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c012",
@@ -545,8 +567,10 @@
           "note": "first carpometacarpal is a saddle joint"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c013",
@@ -558,8 +582,10 @@
           "note": "deltoid function"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c014",
@@ -571,8 +597,10 @@
           "note": "deltoid function"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c015",
@@ -584,8 +612,10 @@
           "note": "deltoid function"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c016",
@@ -597,8 +627,10 @@
           "note": "deltoid insertion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c017",
@@ -610,8 +642,10 @@
           "note": "lateral rotators"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c018",
@@ -623,8 +657,10 @@
           "note": "subscapularis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c019",
@@ -636,8 +672,10 @@
           "note": "insertions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c020",
@@ -649,8 +687,10 @@
           "note": "trapezius fibers"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c021",
@@ -662,8 +702,10 @@
           "note": "trapezius origin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c022",
@@ -679,8 +721,10 @@
           "note": "latissimus dorsi"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c023",
@@ -692,8 +736,10 @@
           "note": "latissimus dorsi insertion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c024",
@@ -705,8 +751,10 @@
           "note": "rhomboid major and minor"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c025",
@@ -718,8 +766,10 @@
           "note": "rhomboid origins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c026",
@@ -731,8 +781,10 @@
           "note": "levator scapulae"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c027",
@@ -748,8 +800,10 @@
           "note": "pectoralis major"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c028",
@@ -761,8 +815,10 @@
           "note": "pectoralis minor"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c029",
@@ -774,8 +830,10 @@
           "note": "teres major"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c030",
@@ -787,21 +845,25 @@
           "note": "serratus anterior origin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c031",
       "front": "Biceps brachii actions?",
-      "back": "Flexes the elbow and supinates the forearm",
+      "back": "Flexes the elbow and supinates the forearm; also helps flex the shoulder",
       "sources": [
         {
           "id": "statpearls-arm-muscles",
           "note": "biceps brachii"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c032",
@@ -813,8 +875,10 @@
           "note": "biceps origins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c033",
@@ -826,8 +890,10 @@
           "note": "brachialis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c034",
@@ -839,8 +905,10 @@
           "note": "triceps"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c035",
@@ -852,8 +920,10 @@
           "note": "triceps long head"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c036",
@@ -865,8 +935,10 @@
           "note": "common flexor origin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c037",
@@ -878,8 +950,10 @@
           "note": "common extensor origin"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c038",
@@ -891,13 +965,15 @@
           "note": "pronator teres (flexor group), pronator quadratus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c039",
       "front": "Psoas major attachments?",
-      "back": "T12 to L5 vertebrae to the lesser trochanter",
+      "back": "Bodies and transverse processes of T12 to L5 to the lesser trochanter",
       "sources": [
         {
           "id": "statpearls-hip",
@@ -908,8 +984,10 @@
           "note": "psoas major"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c040",
@@ -921,21 +999,25 @@
           "note": "iliacus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c041",
       "front": "Gluteus maximus attachments?",
-      "back": "Ilium and dorsal sacrum to the iliotibial band and gluteal tuberosity",
+      "back": "Posterior ilium, sacrum and coccyx to the iliotibial band and gluteal tuberosity",
       "sources": [
         {
           "id": "statpearls-hip",
           "note": "gluteus maximus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c042",
@@ -947,8 +1029,10 @@
           "note": "hip extensors and external rotators"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c043",
@@ -960,8 +1044,10 @@
           "note": "primary hip abductor"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c044",
@@ -973,21 +1059,25 @@
           "note": "gluteus medius, minimus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c045",
       "front": "Tensor fasciae latae attachments?",
-      "back": "Iliac crest and ASIS (anterior superior iliac spine) to the iliotibial band",
+      "back": "ASIS (anterior superior iliac spine) and anterior iliac crest to the iliotibial band",
       "sources": [
         {
           "id": "statpearls-hip",
           "note": "tensor fascia latae"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c046",
@@ -1003,8 +1093,10 @@
           "note": "adductor origins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c047",
@@ -1016,8 +1108,10 @@
           "note": "sartorius"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c048",
@@ -1029,8 +1123,10 @@
           "note": "quadriceps femoris"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c049",
@@ -1042,8 +1138,10 @@
           "note": "quadriceps tendon, patellar ligament"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c050",
@@ -1055,8 +1153,10 @@
           "note": "vastus lateralis largest"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c051",
@@ -1068,13 +1168,15 @@
           "note": "posterior compartment"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c052",
       "front": "Hamstring actions?",
-      "back": "Flex the knee and extend the hip",
+      "back": "Flex the knee and extend the hip (the short head of biceps femoris crosses only the knee)",
       "sources": [
         {
           "id": "statpearls-femoral-muscles",
@@ -1085,8 +1187,10 @@
           "note": "hamstrings"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c053",
@@ -1098,8 +1202,10 @@
           "note": "tibialis anterior"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c054",
@@ -1111,8 +1217,10 @@
           "note": "tibialis anterior insertion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c055",
@@ -1124,8 +1232,10 @@
           "note": "lateral compartment"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c056",
@@ -1137,8 +1247,10 @@
           "note": "fibularis brevis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c057",
@@ -1154,8 +1266,10 @@
           "note": "gastrocnemius"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c058",
@@ -1171,8 +1285,10 @@
           "note": "calcaneal tendon"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c059",
@@ -1184,8 +1300,10 @@
           "note": "triceps surae"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c060",
@@ -1197,8 +1315,10 @@
           "note": "biarticular; assists knee flexion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c061",
@@ -1214,8 +1334,10 @@
           "note": "tibialis posterior"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c062",
@@ -1227,8 +1349,10 @@
           "note": "popliteus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c063",
@@ -1240,8 +1364,10 @@
           "note": "rectus abdominis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c064",
@@ -1253,8 +1379,10 @@
           "note": "powerful flexor of the vertebral column"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c065",
@@ -1266,8 +1394,10 @@
           "note": "transversus abdominis deepest"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c066",
@@ -1279,8 +1409,10 @@
           "note": "external oblique most superficial"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c067",
@@ -1292,8 +1424,10 @@
           "note": "erector spinae group"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c068",
@@ -1305,8 +1439,10 @@
           "note": "erector spinae extend spine"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c069",
@@ -1322,8 +1458,10 @@
           "note": "posterior abdominal wall"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c070",
@@ -1335,8 +1473,10 @@
           "note": "primary muscle of inspiration"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c071",
@@ -1348,8 +1488,10 @@
           "note": "origin and insertion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c072",
@@ -1361,21 +1503,25 @@
           "note": "accessory breathing, lateral inclination"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c073",
       "front": "What passes between the anterior and middle scalenes?",
-      "back": "The brachial plexus",
+      "back": "The brachial plexus (and the subclavian artery)",
       "sources": [
         {
           "id": "statpearls-scalenes",
           "note": "interscalene gap"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c074",
@@ -1387,8 +1533,10 @@
           "note": "primary muscles of mastication"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c075",
@@ -1400,8 +1548,10 @@
           "note": "masseter"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c076",
@@ -1413,8 +1563,10 @@
           "note": "temporalis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c077",
@@ -1426,21 +1578,25 @@
           "note": "sole depressor among muscles of mastication"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c078",
-      "front": "Fibrous, cartilaginous and synovial joints by movement?",
-      "back": "Synarthrosis (immovable), amphiarthrosis (slight), diarthrosis (free)",
+      "front": "Joint classes by amount of movement?",
+      "back": "Synarthrosis (immovable, mostly fibrous), amphiarthrosis (slight, mostly cartilaginous), diarthrosis (free, synovial)",
       "sources": [
         {
           "id": "statpearls-joints",
           "note": "functional vs histological classes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c079",
@@ -1452,8 +1608,10 @@
           "note": "hinge"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c080",
@@ -1465,8 +1623,10 @@
           "note": "pivot"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c081",
@@ -1478,8 +1638,10 @@
           "note": "condyloid"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c082",
@@ -1491,8 +1653,10 @@
           "note": "planar"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c083",
@@ -1504,8 +1668,10 @@
           "note": "ball-and-socket"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c084",
@@ -1517,8 +1683,10 @@
           "note": "hinge uniaxial"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c085",
@@ -1530,8 +1698,10 @@
           "note": "isometric"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c086",
@@ -1547,8 +1717,10 @@
           "note": "concentric"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c087",
@@ -1560,8 +1732,10 @@
           "note": "thin filaments"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c088",
@@ -1573,8 +1747,10 @@
           "note": "calcium binds troponin C"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c089",
@@ -1586,21 +1762,145 @@
           "note": "rigor and ATP"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-c090",
       "front": "Isotonic contraction?",
-      "back": "Muscle tension stays constant while its length changes",
+      "back": "Muscle length changes while it moves a constant load",
       "sources": [
         {
           "id": "statpearls-muscle-contraction",
           "note": "isotonic"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c091",
+      "front": "Sagittal plane divides the body into?",
+      "back": "Right and left parts (midsagittal = equal halves)",
+      "sources": [
+        {
+          "id": "openrn-medterm-ch2-whole-body",
+          "note": "2.3"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c092",
+      "front": "Transverse (axial) plane divides the body into?",
+      "back": "Upper and lower parts (a cross-section)",
+      "sources": [
+        {
+          "id": "openrn-medterm-ch2-whole-body",
+          "note": "2.3"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c093",
+      "front": "Muscle connective tissue layers, outside in?",
+      "back": "Epimysium (whole muscle), perimysium (fascicle), endomysium (each fiber)",
+      "sources": [
+        {
+          "id": "statpearls-skeletal-muscle-anatomy",
+          "note": "Structure and Function"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c094",
+      "front": "Basic contractile unit of skeletal muscle?",
+      "back": "The sarcomere, built of actin and myosin filaments",
+      "sources": [
+        {
+          "id": "statpearls-skeletal-muscle-anatomy",
+          "note": "Structure and Function"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c095",
+      "front": "Stretch (myotatic) reflex?",
+      "back": "Sudden stretch excites muscle spindles, and the same muscle contracts to resist it",
+      "sources": [
+        {
+          "id": "statpearls-deep-tendon-reflexes",
+          "note": "Mechanism"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c096",
+      "front": "Synergist vs stabilizer?",
+      "back": "Synergist cancels unwanted movement; stabilizer holds a body part steady so the mover has a firm base",
+      "sources": [
+        {
+          "id": "pmc-2015-scapular-dyskinesia",
+          "note": "Table 2"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c097",
+      "front": "The three thenar muscles?",
+      "back": "Abductor pollicis brevis, flexor pollicis brevis, opponens pollicis",
+      "sources": [
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "Thenar muscles"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-c098",
+      "front": "Hypothenar eminence acts on?",
+      "back": "The little finger (fifth digit)",
+      "sources": [
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "Hypothenar muscles"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ],
   "questions": [
@@ -1625,8 +1925,10 @@
           "note": "nerve exits below or through piriformis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q002",
@@ -1644,8 +1946,10 @@
           "note": "eccentric contraction lengthens under load"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q003",
@@ -1664,8 +1968,10 @@
           "note": "GTO autogenic reflex"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q004",
@@ -1683,8 +1989,10 @@
           "note": "passive ROM assesses inert tissue"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q005",
@@ -1703,8 +2011,10 @@
           "note": "iliopsoas most powerful hip flexor"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q006",
@@ -1723,8 +2033,10 @@
           "note": "elevators: levator scapulae, upper trapezius, rhomboids"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q007",
@@ -1749,8 +2061,10 @@
           "note": "rotation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q008",
@@ -1771,8 +2085,10 @@
           "note": "dorsiflexion and plantar flexion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q009",
@@ -1791,8 +2107,10 @@
           "note": "abduction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q010",
@@ -1811,8 +2129,10 @@
           "note": "pronation and supination"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q011",
@@ -1831,8 +2151,10 @@
           "note": "insertions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q012",
@@ -1851,8 +2173,10 @@
           "note": "0-15 degrees then deltoid"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q013",
@@ -1871,8 +2195,10 @@
           "note": "trapezius, rhomboids, serratus, pectoralis minor, levator"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q014",
@@ -1895,8 +2221,10 @@
           "note": "latissimus dorsi"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q015",
@@ -1919,8 +2247,10 @@
           "note": "brachioradialis insertion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q016",
@@ -1943,8 +2273,10 @@
           "note": "pronator teres"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q017",
@@ -1963,8 +2295,10 @@
           "note": "common flexor and extensor origins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q018",
@@ -1987,8 +2321,10 @@
           "note": "hip extensors, flexors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q019",
@@ -2007,8 +2343,10 @@
           "note": "psoas major, gluteus medius insertions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q020",
@@ -2031,8 +2369,10 @@
           "note": "adductors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q021",
@@ -2050,8 +2390,10 @@
           "note": "concentric: standing up from a squat; eccentric braking"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q022",
@@ -2070,8 +2412,10 @@
           "note": "quadriceps tendon, patellar ligament, pes anserinus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q023",
@@ -2094,8 +2438,10 @@
           "note": "abductors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q024",
@@ -2114,8 +2460,10 @@
           "note": "tibialis anterior, fibularis, soleus, tibialis posterior"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q025",
@@ -2134,8 +2482,10 @@
           "note": "lateral compartment; tibialis anterior and posterior invert"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q026",
@@ -2158,8 +2508,10 @@
           "note": "Achilles tendon"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q027",
@@ -2178,8 +2530,10 @@
           "note": "origin, biarticular, assists knee flexion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q028",
@@ -2202,8 +2556,10 @@
           "note": "lateral flexion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q029",
@@ -2222,8 +2578,10 @@
           "note": "flat and vertical muscles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q030",
@@ -2242,8 +2600,10 @@
           "note": "erector spinae group"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q031",
@@ -2262,8 +2622,10 @@
           "note": "unilateral contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q032",
@@ -2282,8 +2644,10 @@
           "note": "interscalene gap"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q033",
@@ -2302,8 +2666,10 @@
           "note": "actions of the four muscles"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q034",
@@ -2322,8 +2688,10 @@
           "note": "pivot, hinge, ball-and-socket, planar"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q035",
@@ -2342,8 +2710,10 @@
           "note": "ball-and-socket, hinge"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     },
     {
       "id": "kin-q036",
@@ -2361,8 +2731,119 @@
           "note": "isometric: pushing against an immovable object"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-q037",
+      "stem": "Which plane divides the body into front (anterior) and back (posterior) parts?",
+      "options": [
+        "Frontal (coronal) plane",
+        "Sagittal plane",
+        "Transverse (axial) plane"
+      ],
+      "answer": 0,
+      "explanation": "The frontal or coronal plane runs side to side and splits the body into anterior and posterior parts. The sagittal plane splits right from left; the transverse plane splits upper from lower.",
+      "sources": [
+        {
+          "id": "openrn-medterm-ch2-whole-body",
+          "note": "2.3 Body planes"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-q038",
+      "stem": "Which connective tissue layer wraps a bundle of muscle fibers (a fascicle)?",
+      "options": [
+        "Perimysium",
+        "Epimysium",
+        "Endomysium",
+        "Periosteum"
+      ],
+      "answer": 0,
+      "explanation": "Epimysium surrounds the whole muscle, perimysium surrounds each fascicle, and endomysium surrounds each muscle fiber. Periosteum covers bone.",
+      "sources": [
+        {
+          "id": "statpearls-skeletal-muscle-anatomy",
+          "note": "Structure and Function"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-q039",
+      "stem": "A quick tap on the patellar tendon stretches the quadriceps and the knee kicks. Which receptor detects that stretch?",
+      "options": [
+        "Muscle spindle",
+        "Golgi tendon organ",
+        "Pacinian corpuscle",
+        "Meissner corpuscle"
+      ],
+      "answer": 0,
+      "explanation": "The tap stretches the muscle; muscle spindles sense the change in length and trigger a reflex contraction (the stretch or myotatic reflex). Golgi tendon organs sense tension.",
+      "sources": [
+        {
+          "id": "statpearls-deep-tendon-reflexes",
+          "note": "Mechanism"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-q040",
+      "stem": "During a biceps curl, the triceps relaxes to let the elbow bend. In this movement the triceps is the:",
+      "options": [
+        "Antagonist",
+        "Agonist",
+        "Synergist",
+        "Stabilizer"
+      ],
+      "answer": 0,
+      "explanation": "The antagonist must relax or work eccentrically to allow the movement. The agonist (biceps) produces it; stabilizers give a firm base; synergists cancel unwanted movement.",
+      "sources": [
+        {
+          "id": "pmc-2015-scapular-dyskinesia",
+          "note": "Table 2, the varying roles of muscles"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
+    },
+    {
+      "id": "kin-q041",
+      "stem": "Which thenar muscle brings the thumb across the palm toward the little finger (opposition)?",
+      "options": [
+        "Opponens pollicis",
+        "Adductor pollicis",
+        "Abductor digiti minimi",
+        "Extensor pollicis longus"
+      ],
+      "answer": 0,
+      "explanation": "Opponens pollicis flexes and medially rotates the thumb metacarpal to oppose the thumb. Adductor pollicis is not a thenar muscle; abductor digiti minimi is hypothenar; extensor pollicis longus is a forearm muscle.",
+      "sources": [
+        {
+          "id": "statpearls-hand-muscles",
+          "note": "Thenar muscles"
+        }
+      ],
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-12"
     }
   ]
 }
