@@ -64,6 +64,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font
 @media(prefers-reduced-motion:reduce){.pipe li.on,.pulse,.pulsep,.dot,#feed .new{animation:none}}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 pre,.scroll{overflow-x:auto}
+.tbar{display:grid;gap:8px;margin-top:20px}.tbtns{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.tbtns .lab{font:600 15px Outfit,Inter,sans-serif;margin-right:4px}
+.tbtns label{display:flex;gap:6px;align-items:center;font-size:14px}.tbtns select{border-color:currentColor;min-width:11em}
+#tlive[aria-pressed=true]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px}
+.tstrip{position:relative;height:66px;border-radius:12px;background:light-dark(rgba(255,255,255,.22),rgba(255,255,255,.06))}.tstrip svg{position:absolute;inset:0;width:100%;height:100%}
+.tstrip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.tstrip:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.twhen{font-size:14px;min-height:1.5em}
+/* the time bar must not jump under a dragging pointer when the headline's text changes length */
+#sub{min-height:3.1em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}@media(max-width:600px){#sub{min-height:4.65em;-webkit-line-clamp:3}}.twhen b{font-weight:600}
 a.btn{display:inline-flex;align-items:center;font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;text-decoration:none;white-space:nowrap}
 a.btn.hot{background:var(--hot);border-color:var(--hot);color:#fff}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:14px 0}.ctl label{display:flex;gap:8px;align-items:center;font-weight:600}
@@ -94,6 +102,13 @@ select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
   <div class="topline">
     <div><h1 id="headline">Checking GitHub for agent activity</h1><p class="sub" id="sub">The MBLEx study guide's agents show up here when they open pull requests, run checks, merge and deploy.</p></div>
     <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">Connecting</span><span id="replay"></span><button id="now" type="button">Check now</button></div>
+  </div>
+  <div class="tbar" id="tbar">
+    <div class="tbtns"><span class="lab">Time travel</span><button type="button" id="tlive" aria-pressed="true">Live</button><button type="button" id="tback" aria-label="Back one hour">&minus;1 h</button><button type="button" id="tfwd" aria-label="Forward one hour">+1 h</button><button type="button" id="tplay">Play</button>
+      <span class="btns" id="tspan" aria-label="Strip shows"><button type="button" data-d="1">24 h</button><button type="button" data-d="7">7 days</button><button type="button" data-d="0">All</button></span>
+      <label for="tday">Day <select id="tday"><option value="">Pick a day</option></select></label></div>
+    <div class="tstrip"><svg id="tstrip" aria-hidden="true"></svg><input type="range" id="tscrub" min="0" max="1000" value="1000" aria-label="Rewind the agent board to a past moment"></div>
+    <div class="twhen" id="twhen">Drag along the activity strip to see the board as it was at any moment. Taller bars mean busier hours; green is merges.</div>
   </div>
   <div class="fig net" id="netbox"><svg id="net" role="img" aria-label="Agent network: agents on the left connect to the main branch, which feeds checks and the live site"></svg></div>
   <div class="figs" id="figs"></div>
@@ -134,7 +149,7 @@ select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
 
 <section class="band" id="history" style="padding-top:0"><div class="wrap">
   <div class="row"><h2 style="margin:0">History</h2><div class="btns"><button type="button" id="hplay">Play</button><button type="button" id="hnow">Now</button></div></div>
-  <p class="note" style="margin-top:-2px">Every pull request since the project began, replayed: bars grow while a PR is open, merges drop into main, and the counts and chart climb with them. Drag the slider to scrub through time.</p>
+  <p class="note" style="margin-top:-2px">Every pull request since the project began, replayed: bars grow while a PR is open, merges drop into main, and the counts and chart climb with them. Drag the slider to scrub through time. To see the agent board itself at any past moment, use <a href="#tbar">Time travel</a> at the top.</p>
   <div class="hctl"><input type="range" id="hscrub" min="0" max="1000" value="1000" aria-label="Point in time"><b id="hwhen">Now</b><div class="btns" id="hspeed" aria-label="Replay speed"><button type="button" data-s="0.5" aria-pressed="false">Slow</button><button type="button" data-s="1" aria-pressed="true">Normal</button><button type="button" data-s="3" aria-pressed="false">Fast</button></div></div>
   <div class="figs hf" id="hfigs"></div>
   <p id="hlast" class="hlast"></p>
@@ -222,10 +237,18 @@ function agentOf(branch,repo,title){
     if((a.repo||'main')!==repo)continue;
     const m=rx(a.match,branch);
     if(!m)continue;
-    if(a.perBranch){const nm=(a.branches&&a.branches[branch])||m[1]||branch.split('/').pop();return{id:a.id+':'+branch,name:nm,color:a.color,def:a,group:a.name}}
+    if(a.perBranch){const nm=(a.branches&&a.branches[branch])||(a.nameFromPR&&BRT.get(branch))||m[1]||branch.split('/').pop();return{id:a.id+':'+branch,name:nm,color:a.color,def:a,group:a.name,branch}}
     return{id:a.id,name:a.name,color:a.color,def:a}
   }
   return{id:'other',name:'Other branches',color:'#868e96',def:{does:'Branches no registry rule matches.'}}
+}
+/* Per-branch nodes (Claude threads) are named after the first pull request their branch opened, e.g.
+   claude/project-thread-4guofx -> "Add auditor agent and 12-hour site audit workflow". */
+const BRT=new Map();
+function nameBranches(){
+  BRT.clear();
+  const all=[...((HS.data&&HS.data.prs)||[]).map(p=>({b:p.branch,t:p.title,a:T(p.created)})),...S.pulls.map(p=>({b:p.head&&p.head.ref,t:p.title,a:T(p.created_at)}))].sort((x,y)=>x.a-y.a);
+  for(const p of all)if(p.b&&!BRT.has(p.b)){const s=String(p.t||'').replace(/^[a-z][\w -]{0,20}:\s*/i,'').trim();if(s)BRT.set(p.b,s.charAt(0).toUpperCase()+s.slice(1))}
 }
 const fromTitle=t=>{const m=String(t||'').match(/from [^/\s]+\/(\S+)/);return m?m[1]:null};
 const prNum=t=>{const m=String(t||'').match(/pull request #(\d+)/i);return m?+m[1]:0};
@@ -288,36 +311,41 @@ function nodes(list){
 let NODES=[],PATHS={},HUBPOS=null;const svg=$('net');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function drawNet(){
   const W=svg.clientWidth;if(!W)return;
-  let narrow=W<560,want=Math.max(340,NODES.length*(narrow?40:44)+30);if(Math.abs($('netbox').clientHeight-want)>2)$('netbox').style.height=want+'px';const H=svg.clientHeight;
-  const pw=Math.min(narrow?150:230,W*0.42),ph=narrow?40:46,n=Math.max(NODES.length,1);
+  const V=HT.on&&HT.view?HT.view:null,NN=V?V.nodes:NODES;
+  const ago=t=>V?'since '+shortWhen(t,V.t):rel(t),agoDp=t=>V?shortWhen(t,V.t):rel(t);
+  let narrow=W<560,want=Math.max(340,NN.length*(narrow?40:44)+30);if(Math.abs($('netbox').clientHeight-want)>2)$('netbox').style.height=want+'px';const H=svg.clientHeight;
+  const pw=Math.min(narrow?150:230,W*0.42),ph=narrow?40:46,n=Math.max(NN.length,1);
   const gap=Math.min(ph+12,(H-10)/n),y0=(H-gap*n)/2+gap/2;
   const hub={x:pw+(W-pw)*(narrow?0.38:0.42),y:H/2},ci={x:hub.x,y:narrow?H*0.16:H*0.17},site={x:W-(narrow?42:90),y:H/2};HUBPOS=hub;
-  const R=narrow?24:34,running=S.runs.some(r=>r.name!==DEPWF()&&r.status!=='completed'),deploying=S.site.some(r=>r.status!=='completed')||S.runs.some(r=>r.name===DEPWF()&&r.status!=='completed');
-  const lastCI=S.runs.find(r=>r.name!==DEPWF()&&r.status==='completed'),lastDp=S.site.find(r=>r.status==='completed');
+  const R=narrow?24:34,running=V?V.ci.running:S.runs.some(r=>r.name!==DEPWF()&&r.status!=='completed'),deploying=V?V.site.deploying:S.site.some(r=>r.status!=='completed')||S.runs.some(r=>r.name===DEPWF()&&r.status!=='completed');
+  const lastCIr=S.runs.find(r=>r.name!==DEPWF()&&r.status==='completed'),lastDpr=S.site.find(r=>r.status==='completed');
+  const lastC=V?V.ci.last:lastCIr&&lastCIr.conclusion,lastDpT=V?V.site.last:lastDpr?T(lastDpr.updated_at):0,lastDpC=V?(V.site.last?'success':null):lastDpr&&lastDpr.conclusion;
   const col=c=>c==='success'?'var(--ok)':c?'var(--bad)':'var(--mut)';
   PATHS={};let wires='',pills='';
-  NODES.forEach((nd,i)=>{
+  NN.forEach((nd,i)=>{
     const y=y0+i*gap,x=8;nd.pos={x:x+pw,y};
     const d=`M${x+pw},${y} C${(x+pw+hub.x)/2},${y} ${(x+pw+hub.x)/2},${hub.y} ${hub.x-R},${hub.y}`;PATHS[nd.id+'>hub']=d;
     wires+=`<path d="${d}" fill="none" stroke="${esc(nd.color)}" stroke-opacity="${nd.working?0.9:0.35}" stroke-width="${nd.working?2.5:1.5}" ${nd.st==='pr'?'stroke-dasharray="5 5"':''}/>`;
     const hot=nd.working;
-    pills+=`<g>${hot?`<rect class="pulsep" x="${x}" y="${y-ph/2+4}" width="${pw}" height="${ph-8}" rx="${(ph-8)/2}" fill="none" stroke="var(--hot)" stroke-width="2"/>`:''}
+    pills+=`<g><title>${esc(nd.name+(nd.branch?' ('+nd.branch+')':'')+(V&&nd.lastTxt?'. Last: '+nd.lastTxt:''))}</title>${hot?`<rect class="pulsep" x="${x}" y="${y-ph/2+4}" width="${pw}" height="${ph-8}" rx="${(ph-8)/2}" fill="none" stroke="var(--hot)" stroke-width="2"/>`:''}
       <rect x="${x}" y="${y-ph/2+4}" width="${pw}" height="${ph-8}" rx="${(ph-8)/2}" fill="var(--pill)" stroke="${hot?'var(--hot)':esc(nd.color)}" stroke-width="${hot?2.5:1.5}"/>
       <circle cx="${x+16}" cy="${y}" r="6" fill="${esc(nd.color)}"/>
       <text x="${x+30}" y="${y-(narrow?2:3)}" font-size="${narrow?12:14}" font-weight="600" fill="var(--ink)">${esc(trunc(nd.name,narrow?15:24))}</text>
-      <text x="${x+30}" y="${y+(narrow?11:13)}" font-size="${narrow?10.5:12}" fill="${hot?'var(--hot)':'var(--mut)'}">${esc(trunc(nd.stTxt==='No activity yet'&&nd.next?'Next run '+new Date(nd.next).toLocaleDateString([],nd.next-Date.now()>6*864e5?{month:'short',day:'numeric'}:{weekday:'short'})+' '+new Date(nd.next).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):nd.stTxt+(nd.last&&!hot?' · '+rel(nd.last):''),narrow?20:32))}</text></g>`;
+      <text x="${x+30}" y="${y+(narrow?11:13)}" font-size="${narrow?10.5:12}" fill="${hot?'var(--hot)':'var(--mut)'}">${esc(trunc(nd.stTxt==='No activity yet'&&nd.next?'Next run '+new Date(nd.next).toLocaleDateString([],nd.next-Date.now()>6*864e5?{month:'short',day:'numeric'}:{weekday:'short'})+' '+new Date(nd.next).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):nd.stTxt+(nd.last&&!hot?(V?' ':' · ')+ago(nd.last):''),narrow?20:32))}</text></g>`;
   });
   PATHS['hub>ci']=`M${hub.x},${hub.y-R} L${ci.x},${ci.y+R*0.7}`;
   PATHS['hub>site']=`M${hub.x+R},${hub.y} L${site.x-R*0.85},${site.y}`;
   const svc=(p,r,label,sub,on,stroke)=>`${on?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="var(--hot)" stroke-width="2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--pill)" stroke="${on?'var(--hot)':stroke}" stroke-width="3"/>
     <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="${narrow?11:13}" font-weight="600" fill="var(--ink)">${label}</text>
     <text x="${p.x}" y="${p.y+r+16}" text-anchor="middle" font-size="${narrow?10.5:12}" fill="var(--skyink)">${esc(sub)}</text>`;
+  const keep=$('fx')?[...$('fx').childNodes]:[];
   svg.innerHTML=`<g>${wires}<path d="${PATHS['hub>ci']}" stroke="var(--skyink)" stroke-opacity=".45" stroke-width="1.5"/><path d="${PATHS['hub>site']}" stroke="var(--skyink)" stroke-opacity=".45" stroke-width="1.5"/></g>${pills}
-    ${svc(ci,R*0.7,'CI',running?ciStepNow():lastCI?'last '+(lastCI.conclusion==='success'?'passed':lastCI.conclusion):'',running,col(lastCI&&lastCI.conclusion))}
-    ${svc(site,R*0.85,'Site',deploying?'deploying':lastDp?(narrow?'':'deployed ')+rel(T(lastDp.updated_at)):'',deploying,col(lastDp&&lastDp.conclusion))}
+    ${svc(ci,R*0.7,'CI',running?(V?'checking':ciStepNow()):lastC?'last '+(lastC==='success'?'passed':lastC):'',running,col(lastC))}
+    ${svc(site,R*0.85,'Site',deploying?'deploying':lastDpT?(narrow?'':'deployed ')+agoDp(lastDpT):'',deploying,col(lastDpC))}
     <circle id="hubglow" cx="${hub.x}" cy="${hub.y}" r="${R}" fill="var(--hot)" opacity="0"/>
     <circle cx="${hub.x}" cy="${hub.y}" r="${R}" fill="var(--ink)"/><text x="${hub.x}" y="${hub.y+5}" text-anchor="middle" font-size="${narrow?12:15}" font-weight="600" fill="var(--bg)">main</text>
     <text x="${hub.x}" y="${hub.y+R+16}" text-anchor="middle" font-size="${narrow?10.5:12}" fill="var(--skyink)">repo</text><g id="fx"></g>`;
+  for(const c of keep)$('fx').appendChild(c);  // sparks in flight survive a redraw
 }
 const ciStepNow=()=>{const r=S.runs.find(r=>r.name!==DEPWF()&&r.status!=='completed');const j=r&&JOBS[r.id];const x=j&&j.steps.find(x=>x.st==='in_progress');return x?trunc(x.name.toLowerCase(),18):'checking'};
 const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
@@ -541,6 +569,126 @@ $('hnow').addEventListener('click',()=>{HS.playing=false;HS.p=1;drawHist()});
 new ResizeObserver(()=>{if(firstDone)drawHist()}).observe($('hstage'));
 new IntersectionObserver((es,ob)=>{for(const e of es)if(e.isIntersecting&&firstDone&&!HS.auto){HS.auto=true;ob.disconnect();histPlay()}},{threshold:.35}).observe($('history'));
 
+/* ---------- Time travel: rewind the board at the top to any past moment ----------
+   Uses the same history.json as the History replay (every PR, every CI run, every site build and deploy)
+   plus whatever live polling has seen since it was published, so rewinding costs no API calls. */
+const HT={on:false,t:0,days:7,day:null,playing:false,last:0,M:null,view:null,sig:'',daysKey:''};
+try{const d=localStorage.getItem('agdash-tspan');if(d!=null&&d!=='')HT.days=+d}catch(e){}
+const shortWhen=(t,base)=>{const d=new Date(t),b=new Date(base);const hm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===b.toDateString()?hm:d.toLocaleDateString([],{month:'short',day:'numeric'})};
+const longWhen=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function ciAgent(br,ti,prs){if(br==='main'){const n=prNum(ti),p=n&&prs.find(x=>x.n===n);br=p?p.branch:(fromTitle(ti)||'main');if(p)ti=p.title}return br==='main'?null:agentOf(br,'main',ti)}
+function tModel(){
+  const H=HS.data||{},byN=new Map();
+  for(const p of H.prs||[])byN.set(p.n,{n:p.n,title:p.title,branch:p.branch,a:T(p.created),m:T(p.merged),c:T(p.closed)});
+  for(const p of S.pulls)byN.set(p.number,{n:p.number,title:p.title,branch:p.head&&p.head.ref,a:T(p.created_at),m:T(p.merged_at),c:T(p.closed_at)});
+  const prs=[...byN.values()].filter(p=>p.a);for(const p of prs)p.ag=agentOf(p.branch,'main',p.title);
+  const key=(s,b)=>(b||'')+'@'+Math.round(s/1e4),ci=new Map(),bl=new Map(),civ=REG.ci&&REG.ci.workflow;
+  // a run still going when history.json was built has no end; cap it at 15 min unless live polling knows better
+  for(const r of H.ci||[]){const s=T(r.s);ci.set(key(s,r.b),{s,e:T(r.e)||s+9e5,c:r.c,b:r.b,t:r.t})}
+  for(const r of H.builds||[]){const s=T(r.s);bl.set(key(s),{s,e:T(r.e)||s+9e5,c:r.c})}
+  for(const r of S.runs){const s=T(r.run_started_at||r.created_at),done=r.status==='completed',o={s,e:done?T(r.updated_at):0,c:done?r.conclusion:null};
+    if(r.name===DEPWF()){if(r.conclusion!=='skipped')bl.set(key(s),o)}else if(!civ||r.name===civ)ci.set(key(s,r.head_branch),{...o,b:r.head_branch,t:r.display_title})}
+  const cis=[...ci.values()];for(const r of cis)r.ag=ciAgent(r.b,r.t,prs);
+  const pages=(H.deploys||[]).map(d=>T(d.t));for(const r of S.site)if(r.status==='completed'&&r.conclusion==='success'&&!pages.some(x=>Math.abs(x-T(r.updated_at))<6e4))pages.push(T(r.updated_at));
+  pages.sort((a,b)=>a-b);
+  const first=Math.min(NOW()-864e5,...prs.map(p=>p.a),...cis.map(r=>r.s));
+  return{prs,ci:cis,builds:[...bl.values()],pages,growth:histModel().growth,first};
+}
+const stepAt=(g,t,k)=>{let v=null;for(const p of g){if(p.t>t)break;v=p[k]}return v};
+function boardAt(t){
+  const M=HT.M,map=new Map();
+  for(const a of REG.agents)if(!a.perBranch)map.set(a.id,{id:a.id,name:a.name,color:a.color,def:a,last:0,lastTxt:'',open:[],run:null});
+  const node=ag=>{if(!ag||ag.id==='hub')return null;let n=map.get(ag.id);if(!n){n={...ag,last:0,lastTxt:'',open:[],run:null};map.set(ag.id,n)}return n};
+  const touch=(ag,tt,txt)=>{const n=node(ag);if(n&&tt>=n.last){n.last=tt;n.lastTxt=txt}return n};
+  for(const p of M.prs){if(p.a>t)continue;touch(p.ag,p.a,'opened PR #'+p.n+': '+p.title);
+    if(p.m&&p.m<=t)touch(p.ag,p.m,'merged PR #'+p.n+': '+p.title);else if(p.c&&p.c<=t)touch(p.ag,p.c,'closed PR #'+p.n);else{const n=node(p.ag);if(n)n.open.push(p)}}
+  for(const r of M.ci){if(r.s>t||!r.ag)continue;const go=!r.e||r.e>t,n=touch(r.ag,go?r.s:r.e,go?'check started':'check '+(r.c==='success'?'passed':r.c));if(n&&go)n.run=r}
+  let arr=[...map.values()];
+  for(const n of arr){
+    if(n.run){n.st='run';n.stTxt='Check running'}
+    else if(n.open.length){n.st='pr';n.stTxt=n.open.length>1?n.open.length+' PRs open':'PR #'+n.open[0].n+' open'}
+    else if(n.last&&t-n.last<15*6e4){n.st='run';n.stTxt='Active'}
+    else{n.st='idle';n.stTxt='Idle'}
+    n.working=n.st==='run'||(n.st==='pr'&&t-n.last<15*6e4);
+  }
+  const fixed=arr.filter(n=>!n.def.perBranch&&n.last),dyn=arr.filter(n=>n.def.perBranch&&n.last&&(n.open.length||t-n.last<7*864e5)).sort((a,b)=>b.last-a.last).slice(0,7);
+  arr=[...fixed,...dyn].sort((a,b)=>(b.working-a.working)||(b.last-a.last)).slice(0,12);
+  const ciRun=M.ci.some(r=>r.s<=t&&(!r.e||r.e>t)),ciLast=M.ci.filter(r=>r.e&&r.e<=t).sort((a,b)=>b.e-a.e)[0];
+  const d=new Date(t);d.setHours(0,0,0,0);const d0=d.getTime();
+  const cd=M.ci.filter(r=>r.e&&r.e>=d0&&r.e<=t);
+  return{t,nodes:arr,ci:{running:ciRun,last:ciLast?ciLast.c:null},site:{deploying:M.builds.some(r=>r.s<=t&&(!r.e||r.e>t)),last:M.pages.filter(x=>x<=t).pop()||0},
+    open:M.prs.filter(p=>p.a<=t&&!(p.m&&p.m<=t)&&!(p.c&&p.c<=t)).length,merged:M.prs.filter(p=>p.m>=d0&&p.m<=t).length,checks:cd.length,passed:cd.filter(r=>r.c==='success').length,
+    deploys:M.pages.filter(x=>x>=d0&&x<=t).length,q:stepAt(M.growth,t,'q'),c:stepAt(M.growth,t,'c')};
+}
+function heroPast(){
+  const V=HT.view,w=V.nodes.filter(n=>n.working),tg=REG.targets||{};
+  $('headline').textContent=w.length?w.length+(w.length>1?' agents were':' agent was')+' working':'Quiet at that moment';
+  $('sub').textContent=longWhen(V.t)+'. '+(w.length?w.map(n=>n.name+' ('+n.stTxt.toLowerCase()+')').join(', ')+'.':'No agent was working.');
+  $('figs').innerHTML=[[w.length,'working then'],[V.open,'open pull requests then'],[V.merged,'merged that day by then'],[V.checks?V.passed+'/'+V.checks:'0','checks passed that day by then'],[V.q==null?'…':V.q+'/'+(tg.questions||300),'questions then'],[V.c==null?'…':V.c+'/'+(tg.flashcards||450),'flashcards then']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('replay').innerHTML='<span class="replay">Rewound</span>';
+  $('twhen').innerHTML=`Showing <b>${esc(longWhen(V.t))}</b>. That day up to then: ${esc(V.merged)} merged, ${esc(V.checks)} checks, ${esc(V.deploys)} site deploys. Press <b>Live</b> to return.`;
+}
+function span(){const t1=NOW();if(HT.day!=null)return[HT.day,Math.min(HT.day+864e5,t1)];if(!HT.days)return[Math.min(HT.M?HT.M.first:t1-864e5,t1-864e5),t1];const d=new Date(HT.M?HT.M.first:0);d.setHours(0,0,0,0);return[Math.max(t1-HT.days*864e5,Math.min(d.getTime(),t1-864e5)),t1]}
+function drawStrip(){
+  const sv=$('tstrip');if(!sv||!HT.M)return;const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const [a,b]=span(),M=HT.M,nb=Math.max(24,Math.min(Math.floor(W/6),240)),bw=(b-a)/nb,ev=new Array(nb).fill(0),mg=new Array(nb).fill(0);
+  const add=(t,arr)=>{if(t>=a&&t<=b)arr[Math.min(nb-1,Math.floor((t-a)/bw))]++};
+  for(const p of M.prs){add(p.a,ev);if(p.m){add(p.m,ev);add(p.m,mg)}else if(p.c)add(p.c,ev)}
+  for(const r of M.ci)add(r.s,ev);for(const x of M.pages)add(x,ev);
+  const mx=Math.max(1,...ev),x=t=>(t-a)/(b-a)*W,top=6,base=H-18,px=W/nb;
+  let g='';const days=(b-a)/864e5;
+  if(days<=1.5){const h=new Date(a);h.setMinutes(0,0,0);for(let t=h.getTime()+36e5;t<b;t+=36e5){const hr=new Date(t).getHours();if(hr%3)continue;g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${base}" stroke="var(--skyink)" stroke-opacity="${hr?0.12:0.35}"/><text x="${x(t)}" y="${H-5}" font-size="11" text-anchor="middle" fill="var(--skyink)">${esc(new Date(t).toLocaleTimeString([],{hour:'numeric'}))}</text>`}}
+  else{const k=Math.ceil(days/(W/70)),d=new Date(a);d.setHours(24,0,0,0);if(x(d.getTime())>80)g+=`<text x="4" y="${H-5}" font-size="11" fill="var(--skyink)">${esc(new Date(a).toLocaleDateString([],{weekday:'short',day:'numeric'}))}</text>`;for(let t=d.getTime(),i=0;t<b;t+=864e5,i++){g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${base}" stroke="var(--skyink)" stroke-opacity=".25"/>`;if(i%k===0)g+=`<text x="${x(t)+3}" y="${H-5}" font-size="11" fill="var(--skyink)">${esc(new Date(t).toLocaleDateString([],{weekday:'short',day:'numeric'}))}</text>`}}
+  for(let i=0;i<nb;i++){if(!ev[i])continue;const h=Math.max(2,(base-top)*ev[i]/mx),hm=h*mg[i]/ev[i];g+=`<rect x="${i*px+0.5}" y="${base-h}" width="${Math.max(1,px-1)}" height="${h-hm}" fill="var(--skyink)" fill-opacity=".45"/>`;if(hm)g+=`<rect x="${i*px+0.5}" y="${base-hm}" width="${Math.max(1,px-1)}" height="${hm}" fill="var(--ok)"/>`}
+  g+=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--skyink)" stroke-opacity=".4"/>`;
+  const pt=HT.on?Math.max(a,Math.min(b,HT.t)):b,xx=Math.min(W-2,Math.max(2,x(pt)));
+  g+=`<line x1="${xx}" x2="${xx}" y1="2" y2="${base+2}" stroke="var(--hot)" stroke-width="3"/><circle cx="${xx}" cy="${top}" r="6" fill="var(--hot)" stroke="var(--pill)" stroke-width="2"/>`;
+  sv.innerHTML=g;
+  if(document.activeElement!==$('tscrub'))$('tscrub').value=Math.round((pt-a)/Math.max(1,b-a)*1000);
+  $('tlive').setAttribute('aria-pressed',!HT.on);$('tplay').textContent=HT.playing?'Pause':'Play';
+  for(const c of $('tspan').children)c.setAttribute('aria-pressed',HT.day==null&&+c.dataset.d===HT.days);
+  if(!HT.on)$('twhen').textContent='Live. Drag along the activity strip, pick a day or press Play to see the board as it was at any moment. Taller bars are busier times; green is merges.';
+}
+function fillDays(){
+  const M=HT.M,cnt=new Map(),day=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+  const add=t=>{if(t)cnt.set(day(t),(cnt.get(day(t))||0)+1)};for(const p of M.prs){add(p.a);add(p.m||p.c)}for(const r of M.ci)add(r.s);for(const x of M.pages)add(x);
+  const today=day(NOW());cnt.set(today,cnt.get(today)||0);
+  const ds=[...cnt.entries()].sort((a,b)=>b[0]-a[0]),k=ds.map(d=>d.join(':')).join(',')+'|'+HT.day;if(k===HT.daysKey)return;HT.daysKey=k;
+  $('tday').innerHTML='<option value="">Pick a day</option>'+ds.map(([t,n])=>`<option value="${t}"${HT.day===t?' selected':''}>${esc((t===today?'Today':new Date(t).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))+' · '+n+' events')}</option>`).join('');
+}
+function setT(t){
+  const [a,b]=span();t=Math.max(Math.min(a,HT.M.first),t);
+  if(t>=NOW()-3e4){goLive();return}
+  HT.on=true;HT.t=t;HT.view=boardAt(t);heroPast();
+  const sig=JSON.stringify([HT.view.nodes.map(n=>[n.id,n.stTxt,n.working,n.lastTxt]),HT.view.ci,HT.view.site.deploying,HT.view.site.last]);
+  if(sig!==HT.sig||!HT.playing){HT.sig=sig;drawNet()}
+  drawStrip();
+}
+function goLive(){HT.on=false;HT.playing=false;HT.view=null;HT.sig='';$('replay').innerHTML='';render(false)}
+function crossed(t0,t1){
+  const M=HT.M,out=[],hub={id:'hub'},in_=t=>t>t0&&t<=t1;
+  for(const p of M.prs){if(in_(p.a))out.push({ag:p.ag,kind:'open'});if(in_(p.m))out.push({ag:p.ag,kind:'merge'})}
+  for(const r of M.ci){if(in_(r.s))out.push({ag:r.ag||hub,kind:'ci',res:'running'});if(in_(r.e))out.push({ag:r.ag||hub,kind:'ci',res:r.c})}
+  for(const r of M.builds)if(in_(r.s))out.push({kind:'deploy',res:'running'});for(const x of M.pages)if(in_(x))out.push({kind:'deploy',res:'success'});
+  return out;
+}
+function tTick(ts){
+  if(!HT.playing)return;const dt=HT.last?Math.min(100,ts-HT.last):16;HT.last=ts;
+  const [a,b]=span(),t0=HT.t,t1=Math.min(b,t0+(b-a)*dt/40000);
+  setT(t1);if(!HT.on)return;
+  crossed(t0,t1).slice(0,4).forEach(animate);
+  if(t1>=b){HT.playing=false;drawStrip();return}
+  requestAnimationFrame(tTick);
+}
+$('tscrub').addEventListener('input',e=>{if(!HT.M)return;const [a,b]=span(),p=+e.target.value/1000;HT.playing=false;if(p>=0.999&&b>=NOW()-1e3)goLive();else setT(a+(b-a)*p)});
+$('tlive').addEventListener('click',()=>{HT.day=null;HT.daysKey='';goLive()});
+$('tback').addEventListener('click',()=>{if(HT.M){HT.playing=false;setT((HT.on?HT.t:NOW())-36e5)}});
+$('tfwd').addEventListener('click',()=>{if(HT.M&&HT.on){HT.playing=false;setT(HT.t+36e5)}});
+$('tplay').addEventListener('click',()=>{if(!HT.M)return;if(HT.playing){HT.playing=false;drawStrip();return}const [a,b]=span();if(!HT.on||HT.t>=b-6e4)setT(a);HT.playing=true;HT.last=0;drawStrip();requestAnimationFrame(tTick)});
+$('tspan').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;HT.days=+bt.dataset.d;HT.day=null;HT.daysKey='';try{localStorage.setItem('agdash-tspan',HT.days)}catch(_){}if(HT.M){fillDays();drawStrip()}});
+$('tday').addEventListener('change',e=>{if(!HT.M)return;const v=e.target.value;HT.playing=false;HT.daysKey='';if(!v){HT.day=null;drawStrip();return}HT.day=+v;const end=HT.day+864e5;if(end>NOW())goLive();else setT(end-6e4)});
+new ResizeObserver(()=>{if(HT.M)drawStrip()}).observe($('tstrip'));
+
 /* ---------- owner controls (agent-control issues), run log, usage, coverage, deploy token ---------- */
 const DJ={};let CS={pause:[],resume:[],run:[]};
 try{Object.assign(DJ,JSON.parse(localStorage.getItem('agdash-token-v1')||'{}'))}catch(e){}
@@ -701,7 +849,7 @@ new ResizeObserver(()=>{if(firstDone)drawUsage()}).observe($('usechart'));
 /* ---------- render everything ---------- */
 function render(fresh){
   if(!REG)return;
-  const list=items();NODES=nodes(list);CS=controls();
+  nameBranches();const list=items();NODES=nodes(list);CS=controls();
   const working=NODES.filter(n=>n.working),open=S.pulls.filter(p=>p.state==='open');
   const today=new Date();today.setHours(0,0,0,0);const merged=S.pulls.filter(p=>T(p.merged_at)>=today.getTime()).length;
   const ciToday=S.runs.filter(r=>T(r.created_at)>=today.getTime()&&r.status==='completed'),fail=ciToday.filter(r=>r.conclusion!=='success').length;
@@ -710,12 +858,14 @@ function render(fresh){
   else{$('headline').textContent='Quiet right now';const r=NODES.filter(n=>n.next).sort((a,b)=>a.next-b.next)[0];$('sub').textContent=(last?'Last activity '+rel(last.t)+': '+last.text+'. ':'')+(r?'Next scheduled: '+r.name+', '+new Date(r.next).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})+'.':'')}
   const tot=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].q:0),0):null,totc=S.content?AREAS.reduce((s,[id])=>s+(S.content.areas[id]?S.content.areas[id].c:0),0):null;
   $('figs').innerHTML=[[working.length,'working now'],[open.length,'open pull requests'],[merged,'merged today'],[ciToday.length?ciToday.length-fail+'/'+ciToday.length:'0','checks passed today'],[tot==null?'…':tot+'/300','questions'],[totc==null?'…':totc+'/450','flashcards']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  drawNet();drawTL(list);drawProg();drawCI();drawLive();drawControls();drawUsage();drawCoverage();drawToken();drawAudit();if(!HS.playing)drawHist();
+  HT.M=tModel();fillDays();
+  if(HT.on){HT.view=boardAt(HT.t);heroPast()}
+  drawNet();drawStrip();drawTL(list);drawProg();drawCI();drawLive();drawControls();drawUsage();drawCoverage();drawToken();drawAudit();if(!HS.playing)drawHist();
   $('feed').innerHTML=list.slice(0,40).map(i=>`<li class="${fresh&&!seen.has(i.k)&&firstDone?'new':''}"><time datetime="${new Date(i.t).toISOString()}">${esc(clock(i.t))}</time><div><span class="chip" style="background:${esc(i.ag?i.ag.color:'#868e96')}"></span><b>${esc(i.ag?i.ag.name:'')}</b> <a href="${esc(i.url)}">${esc(i.text)}</a></div></li>`).join('')||'<li><span></span><span class="note">No activity found yet.</span></li>';
   $('agents').innerHTML=NODES.map(n=>`<tr><td><span class="chip" style="background:${esc(n.color)}"></span><b>${esc(n.name)}</b>${n.group?`<br><small class="note">${esc(n.group)}</small>`:''}</td><td><span class="st ${n.working?'run':n.st}">${esc(n.stTxt)}</span>${n.def&&pausedOf(CS,n.def.id)?' <span class="tag inf">Paused</span>':''} ${n.src?`<span class="tag ${n.src}">${n.src==='live'?'Live':'Inferred'}</span>`:''}${n.sched?`<br><small>${esc(n.sched)}</small> <span class="tag sch">Scheduled</span>`:''}</td><td>${esc(n.evid)}</td><td>${esc(n.def.does||'')}</td></tr>`).join('');
   for(const b of $('ranges').children)b.setAttribute('aria-pressed',+b.dataset.h===range);
   if(fresh){const nw=list.filter(i=>!seen.has(i.k));list.forEach(i=>seen.add(i.k));
-    if(firstDone)nw.reverse().forEach((it,j)=>setTimeout(()=>animate(it),j*700));
+    if(HT.on){}else if(firstDone)nw.reverse().forEach((it,j)=>setTimeout(()=>animate(it),j*700));
     else{const rp=list.filter(i=>Date.now()-i.t<3600e3).reverse().slice(-12);if(rp.length){$('replay').innerHTML='<span class="replay">Replaying the last hour</span>';rp.forEach((it,j)=>setTimeout(()=>animate(it),400+j*650));setTimeout(()=>$('replay').innerHTML='',600+rp.length*650+1200)}}
     firstDone=true}
   liveText();
