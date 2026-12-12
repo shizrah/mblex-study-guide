@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Validate data
@@ -36,7 +36,7 @@ jobs:
         id: images
         # Warns on oversized SVGs and images, fails over the hard limits (scripts/check_images.py --fix shrinks them).
         run: python3 scripts/check_images.py --github
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
       - name: Install Playwright and Chromium
@@ -55,7 +55,7 @@ jobs:
           # the live-site variant (pictures as separate files) must work the same
           node scripts/smoke_test.mjs dist/site/index.html
       - name: Upload built guide
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mblex-study-guide
           path: dist/mblex-study-guide.html

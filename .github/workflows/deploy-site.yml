@@ -40,12 +40,12 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.token.outputs.ok == 'true'
         with:
           ref: ${{ env.SHA }}
           fetch-depth: 0  # build_history.py walks main's history
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.token.outputs.ok == 'true'
         with:
           python-version: "3.12"
@@ -60,7 +60,7 @@ jobs:
           python3 scripts/build_dashboard.py --snapshot
       - name: Check out the site repo
         if: steps.token.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: shizrah/shizrah_dev
           token: ${{ secrets.SITE_DEPLOY_TOKEN }}
