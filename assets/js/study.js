@@ -229,7 +229,7 @@ const notYet = r => r.N < 30 ? `Answer ${30 - r.N} more questions (or take a moc
   : `Your answers so far cover ${r.areas} of 7 areas. Answer at least ${MIN_PER} questions in ${MIN_AREAS - r.areas} more ${MIN_AREAS - r.areas === 1 ? 'area' : 'areas'} (or take a mock exam) for an estimate.`;
 const readyFull = r => {
   const est = r.ok ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
+    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<h3>Readiness estimate</h3>${est}
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
     <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
@@ -238,7 +238,7 @@ const readyFull = r => {
 const tiles = () => {
   const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
   const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big">–</p><p class="mut">${notYet(r)}</p>`;
+    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
