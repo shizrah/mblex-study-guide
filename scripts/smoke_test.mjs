@@ -371,8 +371,18 @@ let todayOk = false;
   await page.setViewportSize({ width: 390, height: 844 });
   if ((await page.evaluate(() => getComputedStyle(document.getElementById('views')).position)) !== 'fixed') problems.push('views: no bottom bar on a phone');
   await view('study');
-  const vis = await page.$$eval('#nav button', bs => bs.filter(b => { const r = b.getBoundingClientRect(); return r.width && r.right <= innerWidth; }).length);
-  if (vis !== (await page.$$('#nav button')).length) problems.push(`phone: only ${vis} area buttons fit on screen`);
+  // phones pick the area from a one-line select instead of the button list: every area must be in it, it must
+  // fit on screen, and choosing one must open that area
+  const pickOk = await page.evaluate(() => { const s = document.getElementById('nav-sel'); if (!s) return 'no area picker';
+    const r = s.getBoundingClientRect(); if (!r.width || r.right > innerWidth) return 'area picker does not fit on screen';
+    if (s.options.length !== document.querySelectorAll('#nav button').length) return `area picker has ${s.options.length} areas`; return ''; });
+  if (pickOk) problems.push(`phone: ${pickOk}`);
+  else {
+    const before = await page.textContent('#panel h2');
+    await page.selectOption('#nav-sel', '2');
+    if ((await page.textContent('#panel h2')) === before) problems.push('phone: choosing an area in the picker did not open it');
+    await page.selectOption('#nav-sel', '0');
+  }
   await a11y('phone study');
   await page.setViewportSize({ width: 1280, height: 900 });
 }
