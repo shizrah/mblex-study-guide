@@ -517,7 +517,7 @@
     },
     {
       "id": "asmt-f15",
-      "text": "Non-structural (functional) postural faults are flexible and usually reversible; structural deformities involve changes in bone or soft tissue and correct poorly.",
+      "text": "Non-structural (functional) postural faults are flexible and usually reversible; structural deformities involve changes in bone or soft tissue and are less flexible and harder to correct.",
       "sources": [
         {
           "id": "pmc-nonstructural-posture-2018"
@@ -526,8 +526,10 @@
           "id": "statpearls-kyphoscoliosis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f16",
@@ -537,8 +539,10 @@
           "id": "pmc-nonstructural-posture-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f17",
@@ -551,8 +555,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f18",
@@ -562,8 +568,10 @@
           "id": "pmc-shoulder-stiffness-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f19",
@@ -576,8 +584,10 @@
           "id": "medlineplus-walking-abnormalities"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f20",
@@ -587,8 +597,10 @@
           "id": "abmp-superior-outcomes-2025"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     },
     {
       "id": "asmt-f21",
@@ -598,8 +610,10 @@
           "id": "amta-effective-palpation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-13"
     }
   ],
   "flashcards": [
