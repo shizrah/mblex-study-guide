@@ -155,8 +155,10 @@ const bar = () => {
     return `<option value="${v}"${v === grp ? ' selected' : ''}${quizzing && !here && v !== grp ? ' disabled' : ''}>${esc(l)} (${n})</option>`;
   };
   const og = (label, xs) => xs.length ? `<optgroup label="${esc(label)}">${xs.map(opt).join('')}</optgroup>` : '';
-  return `<div class="at-bar"><div class="tabs" aria-label="System">${sysBtns}</div><div class="tabs" aria-label="View">${pBtns}</div>
-  <div class="tabs" aria-label="Mode">${modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join('')}</div>
+  // three labelled rows so filters (what to show) read differently from activities (what to do)
+  const row = (id, label, cls, btns) => `<div class="at-row${cls}"><span class="at-lab" id="at-lab-${id}">${label}</span><div class="tabs" role="group" aria-labelledby="at-lab-${id}">${btns}</div></div>`;
+  return `<div class="at-bar">${row('sys', 'Show', '', sysBtns)}${row('view', 'View', ' at-views', pBtns)}
+  ${row('mode', 'Activity', ' at-modes', modes.map(([m, l]) => `<button class="btn" data-mode="${m}" aria-pressed="${mode === m}">${l}</button>`).join(''))}
   <div class="at-filt"><label><span class="mut">Search</span><input type="search" id="at-q" value="${esc(q)}" placeholder="e.g. scapula, tarsal, landmark"></label>
   <label><span class="mut">Filter</span><select id="at-g">${opt(['', `All ${sys.label.toLowerCase()}`])}${og('Collections', (sys.filters || []).map(f => [f.id, f.name]))}${og('Groups', sys.groups.map(g => [g.id, g.name]))}</select></label></div></div>`;
 };

@@ -310,7 +310,9 @@ let cur = 0, tab = 'notes', deck = [], ci = 0, fl = false, qz = null, cf = 'all'
 const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
-const nav = () => { $('nav').innerHTML = D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+// phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
+const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%)${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
+const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -372,6 +374,7 @@ const panel = () => {
 };
 const onRender = [];
 const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+$('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
   const m = $('panel').querySelector('.toc .mut'), d = D[cur]; if (m) m.textContent = m.textContent.replace(/\d+ open/, `${d.t.filter(x => openT.has(x.id)).length} open`); }, true);

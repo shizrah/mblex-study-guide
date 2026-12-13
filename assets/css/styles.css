@@ -282,8 +282,8 @@ mark{background:light-dark(#ffe58a,#6b5600);color:inherit;border-radius:3px;padd
 .appbar-up .btn{--c:#fff}.appbar-up .btn.pri{background:#fff;color:#7d1f2b;border-color:#fff}
 .appbar-st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 12px}
 
-/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens (not sticky: it would
-   cover controls as they scroll under it, and each view is short now), a fixed bottom bar on phones */
+/* views: one section at a time (assets/js/views.js). A tab bar under the search on wide screens, pinned to the top
+   while you scroll (Dec 13: everything else that sticks or scrolls into view sits below it, see --vbar), a fixed bottom bar on phones */
 .views{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .views .wrap{display:flex;gap:4px;overflow-x:auto}
 .views a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;font:700 16px "Source Sans 3",sans-serif;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
@@ -366,4 +366,32 @@ details.topic[open]{padding-bottom:18px}
   .find-bar .btn{flex:none;padding:8px 12px}
   .find-hint{display:none}
   .ph svg{max-height:120px}
+}
+
+/* Dec 13 design pass */
+:root{--vbar:0px}
+@media(min-width:701px){
+  :root{--vbar:53px}
+  .views{position:sticky;top:0}
+  html{scroll-padding-top:calc(var(--vbar) + 16px)}
+  .bm-info{top:calc(var(--vbar) + 12px);max-height:calc(100vh - var(--vbar) - 24px)}
+}
+@media(min-width:861px){.nav{top:calc(var(--vbar) + 16px)}}
+/* Study: one-line area picker on phones */
+.nav-pick{display:none}
+@media(max-width:700px){
+  .nav{display:block}
+  .nav button{display:none}
+  .nav-pick{display:grid;gap:4px}
+  .nav-pick span{font-size:14px}
+  .nav-pick select{font:600 17px "Source Sans 3",sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--bg);color:var(--ink);width:100%}
+  .nav-pick select:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
+}
+/* Today on phones: the work (due cards, weak-area practice) comes before the plan and readiness */
+@media(max-width:700px){
+  #today{display:flex;flex-direction:column}
+  #today>.td-work{order:-1;margin-top:16px}
+  .td-tiles>[aria-labelledby=td-weak]{order:1}
+  .td-tiles>[aria-labelledby=td-plan]{order:2}
+  .td-tiles>[aria-labelledby=td-ready]{order:3}
 }
