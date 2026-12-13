@@ -3133,7 +3133,7 @@
       "stem": "Which therapist behaviour best reduces the power differential?",
       "options": [
         "Inviting the client to speak up if any technique is uncomfortable",
-        "Deciding the whole treatment plan without the client",
+        "Deciding the whole treatment plan on their own, without the client",
         "Telling the client massage will cure their condition",
         "Discouraging questions during the session"
       ],
@@ -3144,10 +3144,8 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q061",
@@ -3179,7 +3177,7 @@
       "options": [
         "The session's focus shifts from the client's needs to the therapist's",
         "Friends are not allowed to receive massage by law",
-        "It cancels the therapist's liability insurance",
+        "It automatically cancels the therapist's professional liability insurance",
         "It is not a problem because the friendship came first"
       ],
       "answer": 0,
@@ -3192,17 +3190,15 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q063",
       "stem": "A therapist's own accountant becomes a client. During the massage the therapist wants to ask a tax question. What is best?",
       "options": [
         "Keep the session about the massage and ask business questions at a separate time",
-        "Ask briefly, since the client is a professional",
+        "Ask the question briefly during the massage, since the client is also a professional",
         "Offer a discount on the massage in exchange for tax advice",
         "Wait until the client is relaxed near the end, then ask"
       ],
@@ -3213,10 +3209,8 @@
           "id": "abmp-dual-relationships-2018"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q064",
@@ -3225,7 +3219,7 @@
         "Those that could impair professional judgment or lead to exploitation",
         "Any client who lives in the same town",
         "Any client referred by a friend",
-        "Any client who buys a gift certificate for someone else"
+        "Any client who buys a gift certificate for a friend or family member"
       ],
       "answer": 0,
       "explanation": "Standard V(d) targets dual relationships that could impair judgment or exploit someone, given the power differential. Living nearby or being referred is not itself a dual relationship.",
@@ -3235,19 +3229,17 @@
           "note": "Standard V(d)"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q065",
       "stem": "A friend who recently became a client winced during deep work but said afterwards that everything was fine. What is the best next step?",
       "options": [
-        "Check in on pressure during sessions, and offer to refer them to another therapist if speaking up is hard",
+        "Check in on pressure often, and offer a referral to another therapist if speaking up is hard",
         "Assume they are fine because they said so",
         "Use more pressure next time to build their tolerance",
-        "End the friendship so the professional relationship is clear"
+        "End the friendship so that the professional relationship stays clear and separate"
       ],
       "answer": 0,
       "explanation": "Friends may hide discomfort to protect the friendship. The therapist makes feedback easy and offers a referral if the dual relationship gets in the way of honest communication.",
@@ -3256,18 +3248,16 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q066",
       "stem": "A therapist wants to give regular sessions to their long-term partner, with whom they had an ongoing sexual relationship well before any massage. Under the NCBTMB Standards of Practice, this is:",
       "options": [
-        "Discouraged, but allowed with informed consent that acknowledges the power differential and dual relationship",
+        "Discouraged, but allowed with informed consent covering the power differential and dual relationship",
         "Always prohibited",
-        "Allowed only after the partner files a report with the state board",
+        "Allowed only after the couple files a written report about the relationship with the state board",
         "No different from treating any other client"
       ],
       "answer": 0,
@@ -3278,17 +3268,15 @@
           "note": "Standard VI(a)"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q067",
       "stem": "A therapist has decided not to treat friends. A neighbour asks for a massage. What is an appropriate response?",
       "options": [
         "\"I don't work on friends, but I can recommend a great therapist nearby.\"",
-        "\"I'll do it, but only for free so it stays personal.\"",
+        "\"I'll do it, but only for free so it stays a personal favour between us.\"",
         "\"I'll do it after hours at your house.\"",
         "\"I'll massage you if you help with my yard work.\""
       ],
@@ -3299,10 +3287,8 @@
           "id": "abmp-dual-relationships-pricing-2019"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "eth-q068",

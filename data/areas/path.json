@@ -2374,7 +2374,7 @@
       "options": [
         "Do not massage; refer the client promptly",
         "Use effleurage toward the heart",
-        "Massage around the red area only",
+        "Massage gently around the red area only",
         "Apply a cold pack and continue"
       ],
       "answer": 0,
@@ -2393,10 +2393,8 @@
           "note": "symptoms"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-q019",
@@ -2474,7 +2472,7 @@
       "options": [
         "Firm pressure on the swollen area leaves an indentation",
         "The skin springs back at once",
-        "The swelling feels hard and leaves no mark",
+        "The swelling feels hard and leaves no mark after pressing",
         "The area is red and hot"
       ],
       "answer": 0,
@@ -2485,10 +2483,8 @@
           "note": "pitting definition"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-q023",
@@ -2525,7 +2521,7 @@
       "stem": "A client with osteoporosis asks for deep pressure on the back. What should the therapist do?",
       "options": [
         "Angle pressure so it doesn't compress the vertebrae and ribs",
-        "Apply deep compression on the spinous processes",
+        "Apply deep, direct compression on the spinous processes",
         "Suggest an automated massage chair instead",
         "Give full deep tissue work as requested"
       ],
@@ -2541,10 +2537,8 @@
           "note": "osteoporosis example"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-12"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "path-q025",
