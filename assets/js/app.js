@@ -205,6 +205,12 @@ document.addEventListener('pointercancel', () => { if (drag?.g) drag.g.remove();
 document.addEventListener('keydown', e => { const l = e.target.closest?.('figure.quiz .lbl[tabindex]'); if (!l || !(e.key === 'Enter' || e.key === ' ')) return; e.preventDefault();
   const f = l.closest('figure'); if (f.classList.contains('drag')) { if (sel && figOf(sel) === f) { const c = sel; place(c, l); if (l.classList.contains('show')) { const next = f.closest('.pb, .test')?.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); (next || l).focus(); } } else { const b = document.querySelector(`.bank[data-g="${f.dataset.dg}"] .chip`); if (b) b.focus(); } }
   else { l.classList.toggle('show'); reveal(f); } });
+// Find it by keyboard: focusing a spot scrolls it just under the sticky tab bar, which can leave the mode buttons and the
+// "Tap the ..." prompt half hidden behind the bar. Bring them back into view when the focused spot still fits on screen.
+document.addEventListener('focusin', e => { const t = e.target.closest?.('figure.tap .tt'); if (!t) return;
+  requestAnimationFrame(() => { const f = t.closest('figure'), row = f.parentElement?.querySelector(`.row.dgm:has([data-g="${f.dataset.dg}"])`); if (!row) return;
+    const bar = $('views'), top = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0, r = row.getBoundingClientRect(), tr = t.getBoundingClientRect(), d = r.top - top - 8;
+    if (d < 0 && r.bottom > 0 && tr.bottom - d < innerHeight) scrollBy({ top: d, behavior: 'instant' }); }); });
 document.addEventListener('keydown', e => { const t = e.target.closest?.('figure.tap .tt'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapPick(t.closest('figure'), +t.dataset.t); } });
 document.addEventListener('keydown', e => { const c = e.target.closest?.('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); document.querySelectorAll('.chip[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false')); sel = c; c.setAttribute('aria-pressed', 'true'); figOf(c)?.querySelector('.lbl:not(.show)')?.focus(); } });
 

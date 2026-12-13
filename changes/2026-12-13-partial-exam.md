@@ -3,3 +3,6 @@
 
 ### Changed
 - The Practice heading is now "Practice exams" and explains both the full and partial exam.
+
+### Fixed
+- Diagram "Find it" by keyboard: focusing a spot no longer leaves the mode buttons half hidden behind the sticky tab bar on laptops (this also made the smoke test's accessibility scan fail about one run in four).
