@@ -428,6 +428,32 @@ if (start) { await start.click(); await a11y('timed test');
   const mk = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
   if (mk) problems.push('timed test: a full exam ended early was saved as a mock exam'); }
 else problems.push('timed test: no start button');
+
+// Partial exam: pick length and areas; one area means every question comes from it; untimed hides the clock
+await page.evaluate(() => document.querySelector('#test [data-a=reset]')?.click());
+if (!(await page.$('#pt'))) problems.push('partial exam: no setup panel on Practice');
+else { await a11y('partial exam setup');
+  await page.click('#pt [data-a=ptnone]');
+  if (!(await page.$eval('#pt [data-a=pstart]', b => b.disabled))) problems.push('partial exam: Start is enabled with no area picked');
+  await page.check('#pt [data-pt=a][value=eth]'); await page.check('#pt [data-pt=n][value="10"]'); await page.uncheck('#pt [data-pt=tm]');
+  if (!/10 questions · untimed/.test(await page.textContent('#pt .pt-sum'))) problems.push('partial exam: summary does not show 10 untimed questions');
+  await page.click('#pt [data-a=pstart]');
+  const hd = await page.textContent('#test .row .mut');
+  if (!/Question 1 of 10 · Ethics/.test(hd || '')) problems.push(`partial exam: run header "${hd}" is not 10 Ethics questions`);
+  if (await page.$('#test #tm')) problems.push('partial exam: untimed run shows a timer');
+  const seen = new Set(); for (let i = 0; i < 10; i++) { seen.add((await page.textContent('#test .row .mut')).split('·')[1]?.trim()); await page.click('#test .opt'); await page.click('#test [data-a=tnext]'); }
+  if (seen.size !== 1) problems.push(`partial exam: questions came from ${[...seen].join(', ')}, not just Ethics`);
+  if (!/Partial exam · Ethics/.test(await page.textContent('#test'))) problems.push('partial exam: results do not name the partial exam');
+  const mk2 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
+  if (mk2) problems.push('partial exam: a partial exam was saved as a full mock exam');
+  await page.click('#test [data-a=reset]');
+  // several areas: split by exam weight (Assessment 17 vs A&P 11 -> 6 and 4 of 10)
+  await page.click('#pt [data-a=ptnone]'); await page.check('#pt [data-pt=a][value=asmt]'); await page.check('#pt [data-pt=a][value=ap]');
+  const sum = await page.textContent('#pt .pt-sum');
+  if (!/6 Assessment, 4 Anatomy/.test(sum)) problems.push(`partial exam: two areas not split by weight: "${sum}"`);
+  await page.click('#pt [data-a=ptweak]');
+  if ((await page.$$eval('#pt [data-pt=a]:checked', c => c.length)) !== 3) problems.push('partial exam: My 3 weakest did not pick three areas');
+  await page.click('#pt [data-a=ptall]'); }
 problems.push(...a11yViolations.values());
 
 await browser.close();
@@ -435,4 +461,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, partial exam ${problems.some(p => /^partial/.test(p)) ? 'broken' : 'works'}, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);

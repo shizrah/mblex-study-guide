@@ -69,7 +69,11 @@ h3{font-size:21px;font-weight:700}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 .test{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);margin-top:16px}
 .timer{font:800 22px Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-#practice-band.running .wrap>p{display:none} /* the intro hides while a test runs, so the question and Next fit on a phone */
+#practice-band.running .wrap>p{display:none}
+.pt-set{border:0;padding:0;margin:14px 0 0}.pt-set legend{font-weight:700;padding:0;margin-bottom:6px}
+.pt-opts,.pt-ar{display:flex;flex-wrap:wrap;gap:6px 18px}.pt-ar .chk input{accent-color:var(--c)}.pt-ar .chk{min-width:12em}
+.chk .pt-num{width:5.5em;height:auto;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;min-height:36px}
+.pt>.chk{margin-top:14px}.pt-sum{margin:14px 0 0} /* the intro hides while a test runs, so the question and Next fit on a phone */
 .prog{display:grid;gap:12px;margin-top:16px}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;align-items:center}
 .pr .nm{font-weight:600;font-size:15px}
