@@ -41,7 +41,7 @@ In the Live site section: whether `SITE_DEPLOY_TOKEN` works (from the steps of t
 
 ## Time travel
 
-The bar under the headline rewinds the top of the page (the agent board, the CI and Site nodes, the headline and the six figures) to any past moment. Drag along the activity strip (one bar per time slice, taller = more PRs, checks and deploys, green = merges), press -1 h / +1 h, pick a day, or press Play to sweep through the strip with sparks on the wires. 24 h / 7 days / All set what the strip covers; Live (or dragging to the right end) returns to the live board. The rest of the page stays live.
+The bar under the headline rewinds the top of the page (the agent board, the CI and Site nodes, the headline and the six figures) to any past moment. Drag along the activity strip (one bar per time slice, taller = more PRs, checks and deploys, green = merges), press -1 h / +1 h, pick a day, or press the round orange play button beside the strip to animate the board forward from the strip's start (or from where you paused), with sparks on the wires. 1×, 4× and 16× set the speed: 1× crosses the whole strip in a minute. 24 h / 7 days / All set what the strip covers; Live (or dragging to the right end) returns to the live board. The rest of the page stays live.
 
 A rewound board is rebuilt from `history.json` (every PR, every `Validate content` run, every `Deploy site` build and every Pages deploy) plus what live polling has seen since, with the same rules as live: a running check or activity in the last 15 minutes makes an agent "working", an open PR shows as "PR #n open". It costs no API calls.
 
