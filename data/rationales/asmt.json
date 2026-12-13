@@ -8,7 +8,8 @@
     "Objective": "Objective holds what the therapist observes, measures or palpates. A pain rating the client gives is their own report.",
     "Assessment": "Assessment holds the therapist's interpretation of findings and how the client responded, not the client's words.",
     "Plan": "Plan holds next steps such as future sessions, self-care and referrals."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q002",
@@ -16,7 +17,8 @@
    "why": {
     "Subjective": "Subjective is what the client reports. An elevated shoulder and tenderness found on palpation are the therapist's findings.",
     "Plan": "Plan records what happens next, not what the therapist found today."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q003",
@@ -24,8 +26,9 @@
    "why": {
     "Lower crossed syndrome": "Lower crossed is a pelvic pattern: anterior tilt with tight hip flexors and weak abdominals, not a head and shoulder pattern.",
     "Flat back posture": "Flat back is a reduced lumbar curve; it doesn't describe the head and shoulders.",
-    "Scoliosis": "Scoliosis is a sideways curve seen from behind, not a forward head and rounded shoulders seen from the side."
-   }
+    "Scoliosis": "Scoliosis is a sideways curve of the spine, judged from behind; it doesn't explain a forward head and rounded shoulders."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q004",
@@ -34,7 +37,8 @@
     "Choose a modality": "A technique is chosen only after the therapist knows massage is safe for this client.",
     "Book the next session": "Scheduling follows the plan; it can't come before deciding whether and how to treat.",
     "Begin deep work": "Touching before screening could harm a client with a contraindication."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q005",
@@ -42,7 +46,8 @@
    "why": {
     "Upper crossed syndrome": "Upper crossed involves the neck and shoulders: tight pectorals and upper trapezius, weak deep neck flexors.",
     "Kyphosis": "Kyphosis is an increased rounding of the thoracic spine, not a pelvic tilt with weak abdominals."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q006",
@@ -50,7 +55,8 @@
    "why": {
     "Collected only at the first visit": "Health and medications change between visits, so a first-visit form alone goes out of date.",
     "Checked only if the client complains": "Clients may not mention changes unless asked, so waiting for a complaint misses contraindications."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q007",
@@ -59,7 +65,8 @@
     "Subjective": "Subjective is what the client says. A taut band is something the therapist palpated.",
     "Assessment": "Assessment interprets findings and the client's response; the raw palpation finding goes in Objective.",
     "Plan": "Plan records next steps, not today's findings."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q008",
@@ -68,14 +75,15 @@
     "Assessment": "Assessment records interpretation and response to treatment, not homework or rebooking.",
     "Objective": "Objective holds what the therapist observed and did during the session.",
     "Subjective": "Subjective is the client's report, not instructions for what comes next."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q009",
    "author": "claude",
    "why": {
-    "Start with light effleurage to help the client relax": "Any touch before the health history could miss a contraindication.",
-    "Palpate the area of complaint": "Palpation is part of assessment, which follows the intake interview.",
+    "Start with light effleurage to help the client relax": "Hands-on work before the health history is reviewed could miss a contraindication.",
+    "Palpate the area of complaint": "Palpation is part of the assessment, which the health history and interview guide; it doesn't come first.",
     "Choose a technique from the client's job": "Technique choice comes after intake shows what is safe and what the client wants."
    }
   },
@@ -83,19 +91,21 @@
    "id": "asmt-q010",
    "author": "claude",
    "why": {
-    "Over 21 years old": "Consent depends on competence and free choice, not on being 21. Minors need a parent or guardian to consent.",
+    "Over 21 years old": "Consent depends on competence and free choice, not on being 21. The age at which someone can consent alone varies by state.",
     "Carrying a physician's referral": "Most massage needs no referral; a referral doesn't make consent valid.",
     "Paid in advance for the session": "Payment has nothing to do with whether consent is informed and voluntary."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q011",
    "author": "claude",
    "why": {
-    "The minor alone": "A minor can't give legal consent on their own; a parent or guardian must.",
+    "The minor alone": "In most US states a 15-year-old can't consent alone to massage; a parent or guardian gives consent (rules vary by state).",
     "The therapist's supervisor": "A supervisor has no authority to consent for a client.",
     "No consent is needed for minors": "Consent is always needed; for minors it comes from a parent or guardian."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q012",
@@ -104,7 +114,8 @@
     "Finish the current area first": "Continuing after the client asks to stop ignores their right to end the session.",
     "Switch to lighter pressure without asking": "Changing pressure isn't stopping; the client asked to stop.",
     "Explain why continuing would help": "Pressuring a client to continue overrides their withdrawal of consent."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q013",
@@ -112,7 +123,7 @@
    "why": {
     "Decide what the condition is and treat it": "Massage therapists don't diagnose.",
     "Massage with deep pressure to test the area": "Testing an uncertain condition with pressure risks harm.",
-    "Proceed and watch for a reaction": "When safety is uncertain, the conservative choice is to get medical clearance first."
+    "Proceed and watch for a reaction": "When safety is uncertain, the conservative choice is to get guidance from the client's physician before treating, not to test it on the table."
    }
   },
   {
@@ -121,8 +132,9 @@
    "why": {
     "A guarantee that symptoms will resolve": "Promising results is misleading; consent covers realistic benefits and limits.",
     "The therapist's personal medical history": "The therapist's own health isn't part of the client's decision.",
-    "Other clients' results": "Other clients' outcomes are confidential and don't inform this client's risks."
-   }
+    "Other clients' results": "Other clients' results are confidential and don't describe this client's own risks and benefits."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q015",
@@ -131,7 +143,8 @@
     "Ignore it; medications don't affect massage": "Many medications change how a client responds to massage, so they matter.",
     "Tell the client to stop taking it": "Advising on medication is outside the therapist's scope.",
     "Cancel all future sessions": "A new medication calls for an update and possible adjustment, not ending care."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q016",
@@ -139,8 +152,9 @@
    "why": {
     "Feel better": "Not measurable and has no time frame.",
     "Be more relaxed": "Vague: there's no way to tell when it's achieved.",
-    "Have less tight muscles": "Not functional or time-bound, and hard to measure."
-   }
+    "Have less tight muscles": "Vague and not tied to a function or a time frame, so there's no clear way to tell when it's met."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q017",
@@ -149,7 +163,8 @@
     "Objective": "The therapist didn't observe this; the client reported it.",
     "Assessment": "Assessment is the therapist's interpretation, not the client's description of limits.",
     "Plan": "Plan records next steps, not the client's current limitations."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q018",
@@ -158,7 +173,8 @@
     "Only the area the client wants massaged": "The area alone says nothing about onset, duration or intensity.",
     "The client's favorite pressure": "A preference, not a description of the symptom.",
     "The cost of the session": "A business detail, not clinical information."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q019",
@@ -167,7 +183,8 @@
     "No, notes are only for medical massage": "Wellness sessions should be documented too, with less detail if needed.",
     "Only if the client complains": "Documentation is routine, not a reaction to complaints.",
     "Only the first session": "Each session should be documented, not just the first."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q020",
@@ -176,25 +193,28 @@
     "Mild pain": "Mild pain sits low on the scale but above 0.",
     "Moderate pain": "Moderate pain falls in the middle of the scale.",
     "The worst possible pain": "That is 10, the top of the scale."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q021",
    "author": "claude",
    "why": {
-    "Tip of the nose": "The nose is in front of the plumb line in good posture.",
+    "Tip of the nose": "The ideal line passes through the earlobe; the tip of the nose is well in front of it.",
     "Back of the skull": "The back of the skull lies behind the line.",
     "Chin": "The chin is in front of the line."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q022",
    "author": "claude",
    "why": {
     "Iliac crest": "The iliac crest is the top of the hip bone, above the marked point.",
-    "Lateral malleolus": "The lateral malleolus is at the ankle; the line falls slightly in front of it.",
-    "Acromion of the shoulder": "The line passes through the shoulder joint, not the hip."
-   }
+    "Lateral malleolus": "The lateral malleolus is at the ankle, not the hip; the line falls slightly in front of it.",
+    "Acromion of the shoulder": "The acromion is at the shoulder, well above the marked point at the hip."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q023",
@@ -203,7 +223,8 @@
     "Through the heel": "The heel is behind the ideal line.",
     "Through the toes": "The toes are well in front of it.",
     "Behind the Achilles tendon": "That would be far behind the ankle joint."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q024",
@@ -212,7 +233,8 @@
     "Hyperlordosis": "Hyperlordosis is an increased inward curve, usually of the lumbar spine.",
     "Scoliosis": "Scoliosis is a sideways curve, not forward rounding.",
     "Lateral flexion": "Lateral flexion is a side-bending movement, not a postural curve."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q025",
@@ -221,16 +243,18 @@
     "Hyperkyphosis": "Hyperkyphosis is increased upper-back rounding seen from the side, not a sideways curve.",
     "Hyperlordosis": "Hyperlordosis is an increased inward lumbar curve seen from the side.",
     "Normal curves": "Normal curves are seen from the side; from behind, a healthy spine looks straight."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q026",
    "author": "claude",
    "why": {
-    "Hyperlordosis": "An increased lumbar curve is seen from the side and doesn't make shoulders and hips uneven.",
-    "Upper crossed syndrome": "Upper crossed shows as forward head and rounded shoulders, not side-to-side unevenness.",
+    "Hyperlordosis": "Hyperlordosis is an increased lumbar curve judged from the side; uneven shoulders and hips seen from behind point to a sideways curve.",
+    "Upper crossed syndrome": "Upper crossed is mainly a front-to-back pattern of forward head and rounded shoulders, not the usual cause of uneven shoulders and hips seen from behind.",
     "Antalgic gait": "Antalgic gait is a limp, seen while walking, not a standing posture."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q027",
@@ -239,16 +263,18 @@
     "Hyperkyphosis": "Hyperkyphosis is an increased outward curve of the thoracic spine.",
     "Scoliosis": "Scoliosis is a sideways curve.",
     "Flat back": "Flat back is a reduced lumbar curve, the opposite of this finding."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q028",
    "author": "claude",
    "why": {
     "Sagittal": "Kyphosis and lordosis are sagittal-plane curves seen from the side.",
-    "Transverse": "The transverse plane is for rotation, not the sideways curve itself.",
+    "Transverse": "Scoliosis often includes some rotation in the transverse plane, but its defining sideways curve is in the frontal plane.",
     "Oblique": "Oblique isn't one of the three cardinal planes used to describe these curves."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q029",
@@ -257,7 +283,8 @@
     "A rigid, structural kyphosis": "A structural curve stays rigid lying down; this one straightened.",
     "Scoliosis": "Scoliosis is a sideways curve, not upper-back rounding.",
     "Hyperlordosis": "Hyperlordosis is an increased lumbar curve, not a rounded upper back."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q030",
@@ -266,7 +293,8 @@
     "Cervical kyphosis, thoracic lordosis, lumbar kyphosis": "This reverses every normal curve.",
     "A completely straight spine": "A healthy adult spine has gentle curves seen from the side.",
     "Thoracic scoliosis": "Scoliosis is a deviation, not a normal curve."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q031",
@@ -275,7 +303,8 @@
     "Pectorals and upper trapezius": "These are the tight muscles in upper crossed.",
     "Hip flexors and lumbar erectors": "These are tight in lower crossed syndrome.",
     "Hamstrings and calves": "These aren't part of the upper crossed pattern."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q032",
@@ -284,7 +313,8 @@
     "Abdominals and gluteals": "These are the weak muscles in lower crossed.",
     "Deep neck flexors": "These are weak in upper crossed syndrome.",
     "Rhomboids": "Weak rhomboids belong to upper crossed syndrome."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q033",
@@ -293,7 +323,8 @@
     "40%": "About 40% is the swing phase.",
     "25%": "Too little; stance takes most of the cycle.",
     "90%": "Too much; the leg spends about 40% of the cycle swinging."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q034",
@@ -302,7 +333,8 @@
     "Heel strike": "Heel strike begins stance.",
     "Mid-swing": "Mid-swing is part of the swing phase.",
     "Foot flat": "Foot flat happens early in stance, not at its end."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q035",
@@ -311,16 +343,18 @@
     "Trendelenburg gait": "Trendelenburg gait is a pelvic drop from weak hip abductors.",
     "Parkinsonian gait": "Parkinsonian gait is shuffling with short steps, not a pain-driven limp.",
     "Steppage gait": "Steppage gait lifts the knee high to clear a dropped foot."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q036",
    "author": "claude",
    "why": {
-    "Rectus abdominis": "The abdominals don't hold the pelvis level in single-leg stance.",
+    "Rectus abdominis": "The abdominals help steady the trunk, but the hip abductors are the main muscles that keep the pelvis level in single-leg stance.",
     "Gastrocnemius": "The calf works at the ankle, not on pelvic level.",
     "Biceps femoris": "A hamstring extends the hip and flexes the knee; it doesn't stop the pelvis dropping."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q037",
@@ -329,7 +363,8 @@
     "\"My neck hurts when I drive\"": "This is the client's report, so it's subjective.",
     "Pain rated 6/10 by the client": "A pain rating comes from the client, so it's subjective.",
     "The client wants to relax": "A goal the client states, not a palpation finding."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q038",
@@ -338,7 +373,8 @@
     "Use deep friction to break up swelling": "Deep work on acute inflammation can worsen the injury.",
     "Apply heat and massage it": "Heat and direct massage add to acute inflammation.",
     "Cancel massage everywhere": "A local contraindication means avoiding the area; the rest of the body can be worked."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q039",
@@ -347,7 +383,8 @@
     "Muscle strength": "Strength is tested with resisted movement, not passive.",
     "The client's willingness to move": "In passive ROM the client stays relaxed, so it doesn't test willingness.",
     "Skin temperature": "Temperature is found by palpation, not range of motion."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q040",
@@ -356,7 +393,8 @@
     "Ligament laxity": "Ligaments are inert tissue, tested passively.",
     "Joint capsule end feel": "End feel is judged during passive movement.",
     "Skin hydration": "Hydration is a palpation finding."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q041",
@@ -364,8 +402,9 @@
    "why": {
     "Active": "In active movement the client moves the joint alone, with no counterforce.",
     "Passive": "In passive movement the therapist moves a relaxed limb.",
-    "Circumduction": "Circumduction is a circular movement, not a type of range-of-motion test."
-   }
+    "Circumduction": "Circumduction is a circular movement pattern, not one of the active, passive or resisted test types."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q042",
@@ -374,7 +413,8 @@
     "Push past it quickly": "Forcing past resistance risks injury.",
     "Ask the client to hold their breath": "Breath-holding adds tension and doesn't make forcing safe.",
     "Switch to joint manipulation": "Joint manipulation is outside massage therapy scope."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q043",
@@ -383,7 +423,8 @@
     "Soft tissue approximation": "Soft tissue approximation is the feel of muscle bulk meeting, as in elbow flexion.",
     "Empty": "An empty end feel is abnormal: pain stops movement first.",
     "Springy block": "A springy block is abnormal, often something caught inside the joint."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q044",
@@ -392,7 +433,8 @@
     "The joint moves farther than normal with no pain": "That describes hypermobility, not an empty end feel.",
     "Bone meets bone at end range": "That is a hard end feel.",
     "Muscle bulk stops the movement": "That is soft tissue approximation."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q045",
@@ -401,7 +443,8 @@
     "The pain must be coming from the joint surfaces": "Active movement loads muscles, tendons and joint structures together, so it can't single out the joint surfaces.",
     "Massage to the shoulder is contraindicated": "A painful movement guides where to work or what to avoid; it doesn't rule out shoulder massage.",
     "Passive testing of the shoulder is no longer needed": "Findings should be cross-checked with other movements, such as passive and resisted tests."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q046",
@@ -410,7 +453,8 @@
     "Name the most likely condition": "Naming a condition is diagnosing, which is outside scope.",
     "Recommend a medication": "Prescribing or recommending medication is outside scope.",
     "Order an X-ray": "Ordering imaging is a medical act outside scope."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q047",
@@ -419,7 +463,8 @@
     "Keep the same plan indefinitely": "A plan that isn't working should change.",
     "Increase pressure until it hurts": "More pain isn't a valid strategy and risks harm.",
     "Stop documenting the sessions": "Documentation is how lack of progress shows; it must continue."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q048",
@@ -428,7 +473,8 @@
     "The therapist alone": "Goals reflect the client's concerns, so the client takes part.",
     "The client's employer": "An employer has no role in the client's treatment goals.",
     "The insurance company": "An insurer may pay for care but doesn't set the client's goals with the therapist."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q049",
@@ -436,7 +482,7 @@
    "why": {
     "Informed consent": "Consent comes before treatment.",
     "Intake interview": "Intake is at the start of the session.",
-    "Booking the next client": "The client must be reassessed and the session documented first."
+    "Booking the next client": "Reassessment comes straight after treatment, before the client leaves or the next client is booked."
    }
   },
   {
@@ -446,7 +492,8 @@
     "Judge it from their facial expression": "Expressions vary and may hide or exaggerate pain.",
     "Estimate it from palpation": "Palpation finds tissue changes but can't measure how much pain the client feels.",
     "Use the therapist's own experience": "Pain is subjective; only the client can rate it."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q051",
@@ -455,7 +502,8 @@
     "The front only": "A single view misses side-to-side and front-to-back deviations.",
     "Above, with the client lying down": "Gait is observed while the client walks.",
     "Behind only": "One view misses deviations seen from the front and side."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q052",
@@ -464,7 +512,8 @@
     "Proceed, since the client agreed to a full-body massage": "The gluteals weren't discussed and are a sensitive area, so they need specific permission.",
     "Work through the drape without mentioning it": "Working a sensitive area without asking skips consent.",
     "Undrape both gluteals to assess the area first": "Undraping a sensitive area needs explicit permission, usually one side at a time."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q053",
@@ -473,7 +522,8 @@
     "The client gives verbal permission at the start of the session": "NCBTMB requires written consent, plus a plan of care and state permission.",
     "A physician has diagnosed a breast condition": "A diagnosis isn't the requirement; the plan of care, written consent and state law are.",
     "The client's partner is present in the room": "A partner's presence isn't part of the standard."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q054",
