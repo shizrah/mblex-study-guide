@@ -70,6 +70,9 @@ pre,.scroll{overflow-x:auto}
 .tstrip{position:relative;height:66px;border-radius:12px;background:light-dark(rgba(255,255,255,.22),rgba(255,255,255,.06))}.tstrip svg{position:absolute;inset:0;width:100%;height:100%}
 .tstrip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.tstrip:focus-within{outline:3px solid var(--hot);outline-offset:2px}
 .twhen{font-size:14px;min-height:1.5em}
+.tplayrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.tplay{width:60px;height:60px;min-height:60px;padding:0;border-radius:50%;background:var(--hot);border-color:var(--hot);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(16,34,58,.25)}
+.tplay span{display:block;margin-left:3px}.tplay.on span{margin-left:0;letter-spacing:-2px}.tplay:hover{filter:brightness(1.08)}
 /* the time bar must not jump under a dragging pointer when the headline's text changes length */
 #sub{min-height:3.1em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}@media(max-width:600px){#sub{min-height:4.65em;-webkit-line-clamp:3}}.twhen b{font-weight:600}
 a.btn{display:inline-flex;align-items:center;font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;text-decoration:none;white-space:nowrap}
@@ -104,10 +107,12 @@ select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
     <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">Connecting</span><span id="replay"></span><button id="now" type="button">Check now</button></div>
   </div>
   <div class="tbar" id="tbar">
-    <div class="tbtns"><span class="lab">Time travel</span><button type="button" id="tlive" aria-pressed="true">Live</button><button type="button" id="tback" aria-label="Back one hour">&minus;1 h</button><button type="button" id="tfwd" aria-label="Forward one hour">+1 h</button><button type="button" id="tplay">Play</button>
+    <div class="tbtns"><span class="lab">Time travel</span><button type="button" id="tlive" aria-pressed="true">Live</button><button type="button" id="tback" aria-label="Back one hour">&minus;1 h</button><button type="button" id="tfwd" aria-label="Forward one hour">+1 h</button>
+      <span class="btns" id="tspeed" aria-label="Playback speed"><button type="button" data-s="1">1&times;</button><button type="button" data-s="4">4&times;</button><button type="button" data-s="16">16&times;</button></span>
       <span class="btns" id="tspan" aria-label="Strip shows"><button type="button" data-d="1">24 h</button><button type="button" data-d="7">7 days</button><button type="button" data-d="0">All</button></span>
       <label for="tday">Day <select id="tday"><option value="">Pick a day</option></select></label></div>
-    <div class="tstrip"><svg id="tstrip" aria-hidden="true"></svg><input type="range" id="tscrub" min="0" max="1000" value="1000" aria-label="Rewind the agent board to a past moment"></div>
+    <div class="tplayrow"><button type="button" id="tplay" class="tplay" aria-label="Play the history forward"><span aria-hidden="true">&#9654;</span></button>
+    <div class="tstrip"><svg id="tstrip" aria-hidden="true"></svg><input type="range" id="tscrub" min="0" max="1000" value="1000" aria-label="Rewind the agent board to a past moment"></div></div>
     <div class="twhen" id="twhen">Drag along the activity strip to see the board as it was at any moment. Taller bars mean busier hours; green is merges.</div>
   </div>
   <div class="fig net" id="netbox"><svg id="net" role="img" aria-label="Agent network: agents on the left connect to the main branch, which feeds checks and the live site"></svg></div>
@@ -572,7 +577,7 @@ new IntersectionObserver((es,ob)=>{for(const e of es)if(e.isIntersecting&&firstD
 /* ---------- Time travel: rewind the board at the top to any past moment ----------
    Uses the same history.json as the History replay (every PR, every CI run, every site build and deploy)
    plus whatever live polling has seen since it was published, so rewinding costs no API calls. */
-const HT={on:false,t:0,days:7,day:null,playing:false,last:0,M:null,view:null,sig:'',daysKey:''};
+const HT={on:false,t:0,speed:1,days:7,day:null,playing:false,last:0,M:null,view:null,sig:'',daysKey:''};
 try{const d=localStorage.getItem('agdash-tspan');if(d!=null&&d!=='')HT.days=+d}catch(e){}
 const shortWhen=(t,base)=>{const d=new Date(t),b=new Date(base);const hm=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===b.toDateString()?hm:d.toLocaleDateString([],{month:'short',day:'numeric'})};
 const longWhen=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -645,9 +650,10 @@ function drawStrip(){
   g+=`<line x1="${xx}" x2="${xx}" y1="2" y2="${base+2}" stroke="var(--hot)" stroke-width="3"/><circle cx="${xx}" cy="${top}" r="6" fill="var(--hot)" stroke="var(--pill)" stroke-width="2"/>`;
   sv.innerHTML=g;
   if(document.activeElement!==$('tscrub'))$('tscrub').value=Math.round((pt-a)/Math.max(1,b-a)*1000);
-  $('tlive').setAttribute('aria-pressed',!HT.on);$('tplay').textContent=HT.playing?'Pause':'Play';
+  $('tlive').setAttribute('aria-pressed',!HT.on);const pb=$('tplay');pb.classList.toggle('on',HT.playing);pb.firstElementChild.innerHTML=HT.playing?'&#10074;&#10074;':'&#9654;';pb.setAttribute('aria-label',HT.playing?'Pause playback':'Play the history forward');
+  for(const c of $('tspeed').children)c.setAttribute('aria-pressed',+c.dataset.s===HT.speed);
   for(const c of $('tspan').children)c.setAttribute('aria-pressed',HT.day==null&&+c.dataset.d===HT.days);
-  if(!HT.on)$('twhen').textContent='Live. Drag along the activity strip, pick a day or press Play to see the board as it was at any moment. Taller bars are busier times; green is merges.';
+  if(!HT.on)$('twhen').textContent='Live. Press the orange play button to replay the strip from its start, drag along the strip, or pick a day to see the board as it was at any moment. Taller bars are busier times; green is merges.';
 }
 function fillDays(){
   const M=HT.M,cnt=new Map(),day=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
@@ -674,7 +680,7 @@ function crossed(t0,t1){
 }
 function tTick(ts){
   if(!HT.playing)return;const dt=HT.last?Math.min(100,ts-HT.last):16;HT.last=ts;
-  const [a,b]=span(),t0=HT.t,t1=Math.min(b,t0+(b-a)*dt/40000);
+  const [a,b]=span(),t0=HT.t,t1=Math.min(b,t0+(b-a)*dt*HT.speed/60000);  // 1x sweeps the whole strip in a minute
   setT(t1);if(!HT.on)return;
   crossed(t0,t1).slice(0,4).forEach(animate);
   if(t1>=b){HT.playing=false;drawStrip();return}
@@ -685,6 +691,8 @@ $('tlive').addEventListener('click',()=>{HT.day=null;HT.daysKey='';goLive()});
 $('tback').addEventListener('click',()=>{if(HT.M){HT.playing=false;setT((HT.on?HT.t:NOW())-36e5)}});
 $('tfwd').addEventListener('click',()=>{if(HT.M&&HT.on){HT.playing=false;setT(HT.t+36e5)}});
 $('tplay').addEventListener('click',()=>{if(!HT.M)return;if(HT.playing){HT.playing=false;drawStrip();return}const [a,b]=span();if(!HT.on||HT.t>=b-6e4)setT(a);HT.playing=true;HT.last=0;drawStrip();requestAnimationFrame(tTick)});
+try{const v=+localStorage.getItem('agdash-tspeed');if([1,4,16].includes(v))HT.speed=v}catch(e){}
+$('tspeed').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;HT.speed=+bt.dataset.s;try{localStorage.setItem('agdash-tspeed',HT.speed)}catch(_){}drawStrip()});
 $('tspan').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;HT.days=+bt.dataset.d;HT.day=null;HT.daysKey='';try{localStorage.setItem('agdash-tspan',HT.days)}catch(_){}if(HT.M){fillDays();drawStrip()}});
 $('tday').addEventListener('change',e=>{if(!HT.M)return;const v=e.target.value;HT.playing=false;HT.daysKey='';if(!v){HT.day=null;drawStrip();return}HT.day=+v;const end=HT.day+864e5;if(end>NOW())goLive();else setT(end-6e4)});
 new ResizeObserver(()=>{if(HT.M)drawStrip()}).observe($('tstrip'));
