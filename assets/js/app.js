@@ -423,7 +423,7 @@ const bank = () => D.reduce((s, d) => s + d.q.length, 0);
 const weighted = () => sh(D.flatMap(d => sh(d.q).slice(0, d.w).map(q => mkQ(d, q))));
 // partial exam: a chosen length from chosen areas, split by outline weight (largest share still owed goes next)
 const PL = [10, 25, 50, 75];
-const ptSet = () => { const p = S.pt = S.pt || {}; if (!Array.isArray(p.a)) p.a = D.map(d => d.id); p.a = p.a.filter(id => D.some(d => d.id === id && d.q.length)); if (!(p.n > 0)) p.n = 25; if (p.tm === undefined) p.tm = 1; return p; };
+const ptSet = () => { const p = S.pt = S.pt || {}; if (!Array.isArray(p.a)) p.a = D.map(d => d.id); p.a = p.a.filter(id => D.some(d => d.id === id && d.q.length)); p.n = Math.round(Number(p.n)); if (!(p.n > 0)) p.n = 25; p.tm = p.tm === 0 ? 0 : 1; return p; };
 const ptAlloc = (ids, n) => { const ds = D.filter(d => ids.includes(d.id) && d.q.length), W = ds.reduce((s, d) => s + d.w, 0), got = new Map(ds.map(d => [d, 0]));
   n = Math.min(n, ds.reduce((s, d) => s + d.q.length, 0));
   for (let i = 0; i < n; i++) { let best = null, bv = -Infinity; ds.forEach(d => { if (got.get(d) >= d.q.length) return; const v = d.w / W * (i + 1) - got.get(d); if (v > bv) { bv = v; best = d; } }); got.set(best, got.get(best) + 1); }
@@ -434,7 +434,7 @@ const ptSum = () => { const p = ptSet(), al = ptAlloc(p.a, p.n), n = al.reduce((
   return `<strong>${pl(n, 'question')}${p.tm ? ` · ${Math.max(1, Math.round(n * PER / 60))} minutes` : ' · untimed'}</strong>${n < p.n ? ` (the areas you picked have ${n} so far)` : ''}: ${al.map(([d, k]) => `${k} ${d.s}`).join(', ')}`; };
 const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
   return `<div class="test pt" id="pt"><p><strong>Partial exam</strong></p><p class="mut">A shorter test from the areas you pick. With more than one area, questions are split by FSMTB's exam weights. Same report and answer review as the full exam.</p>
-  <fieldset class="pt-set"><legend>Length</legend><div class="pt-opts">${PL.map(k => `<label class="chk"><input type="radio" name="pt-n" data-pt="n" value="${k}"${p.n === k ? ' checked' : ''}> ${k}</label>`).join('')}<label class="chk">Other <input type="number" class="pt-num" data-pt="nc" min="1" max="${bank()}" inputmode="numeric" value="${cust ? p.n : ''}" aria-label="Other number of questions"></label></div></fieldset>
+  <fieldset class="pt-set"><legend>Length</legend><div class="pt-opts">${PL.map(k => `<label class="chk"><input type="radio" name="pt-n" data-pt="n" value="${k}"${p.n === k ? ' checked' : ''}> ${k}</label>`).join('')}<label class="chk">Other <input type="number" class="pt-num" data-pt="nc" min="1" max="${bank()}" inputmode="numeric" value="${cust ? Number(p.n) : ''}" aria-label="Other number of questions"></label></div></fieldset>
   <fieldset class="pt-set"><legend>Content areas</legend><div class="pt-ar">${D.map(d => `<label class="chk" style="--c:${d.c}"><input type="checkbox" data-pt="a" value="${d.id}"${p.a.includes(d.id) ? ' checked' : ''}${d.q.length ? '' : ' disabled'}> ${d.s} <span class="mut">${d.w}% · ${d.q.length}</span></label>`).join('')}</div>
   <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My 3 weakest</button></div></fieldset>
   <label class="chk"><input type="checkbox" data-pt="tm"${p.tm ? ' checked' : ''}> Timed at exam pace (66 seconds a question)</label>
@@ -462,9 +462,9 @@ const keepInView = () => { const el = $('test'), r = el.getBoundingClientRect();
 const startList = (ids, label) => { MQ = newQuiz(sh(ids.filter(id => byId[id]).map(id => mkQ(...byId[id]))), true, label, ids); tview(); };
 const startMisses = () => { MQ = newQuiz(sh(Object.keys(S.miss).filter(id => byId[id]).map(id => mkQ(...byId[id]))), true); tview(); };
 $('test').addEventListener('change', e => { const t = e.target, k = t.dataset?.pt; if (!k || T || MQ) return; const p = ptSet();
-  if (k === 'n') { p.n = +t.value; const c = $('pt').querySelector('.pt-num'); if (c) c.value = ''; }
+  if (k === 'n') { p.n = PL.find(x => String(x) === t.value) || 25; const c = $('pt').querySelector('.pt-num'); if (c) c.value = ''; }
   if (k === 'nc') { const v = Math.round(+t.value); if (v > 0) { p.n = Math.min(v, bank()); t.value = p.n; $('pt').querySelectorAll('[data-pt=n]').forEach(r => { r.checked = r.value == p.n; }); } }
-  if (k === 'a') p.a = D.filter(d => d.id === t.value ? t.checked : p.a.includes(d.id)).map(d => d.id);
+  if (k === 'a') { const v = t.value; p.a = D.filter(d => d.id === v ? t.checked : p.a.includes(d.id)).map(d => d.id); }
   if (k === 'tm') p.tm = t.checked ? 1 : 0;
   save(); ptSync(); });
 $('test').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
