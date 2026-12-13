@@ -8,7 +8,7 @@ There is no separate software. An agent is Claude plus a runbook plus tools (Per
 |---|---|---|---|---|
 | Researcher | [`../research-agent.md`](../research-agent.md) | Researches 2 to 3 topics with verified sources, one research note each | `research/` | odd days 00:08 (exits at the gate if nothing is queued) |
 | Writer | [`writer.md`](writer.md) | Turns every waiting research note into flashcards, questions, facts and study notes (exits at once if none) | `data/areas/`, `data/sources.json`, the note's status | odd days 02:14, after the researcher |
-| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 60 draft items and option rationales against the checklist and fixes or promotes them (exits at once if none) | `data/areas/`, `research/reviews/` | daily 04:17 |
+| Reviewer | [`reviewer.md`](reviewer.md) | Reviews up to 60 draft items and option rationales against the checklist and fixes or promotes them (exits at once if none) | `data/areas/`, `data/rationales/`, `research/reviews/` | daily 04:17 |
 | Illustrator | [`illustrator.md`](illustrator.md) | Redraws two existing diagrams realistically, or draws new realistic (often animated) ones | `data/diagrams/`, `data/diagrams.json`, `data/sources.json`, image items in `data/areas/` | even days 06:23 |
 | Builder | [`builder.md`](builder.md) | Builds one interactive feature from the app backlog | `index.html`, `assets/`, `scripts/build.py`, `scripts/smoke_test.mjs`, `docs/agents/app-backlog.md` | even days 08:29 (pauses itself when its backlog is empty) |
 | Digest | [`digest.md`](digest.md) | Sends one summary of the last 24 hours (the only agent that notifies) | nothing | daily 11:37 (one line on a quiet day) |

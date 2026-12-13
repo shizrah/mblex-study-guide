@@ -2446,22 +2446,21 @@
       "id": "asmt-q013",
       "stem": "During intake a client describes a condition and the therapist is unsure massage is safe. Best action?",
       "options": [
-        "Ask for a note from the client's physician before treating",
+        "Hold off and get guidance from the client's physician before treating",
         "Decide what the condition is and treat it",
         "Massage with deep pressure to test the area",
         "Proceed and watch for a reaction"
       ],
       "answer": 0,
-      "explanation": "When safety is uncertain, request a physician's note. Therapists don't diagnose.",
+      "explanation": "When safety is uncertain, the conservative step is to wait and get medical guidance, for example a physician's note saying massage is safe. Therapists don't diagnose.",
       "sources": [
         {
-          "id": "abmp-informed-consent"
+          "id": "abmp-informed-consent",
+          "note": "sample consent form: therapist may ask for a physician's note when unsure"
         }
       ],
-      "status": "reviewed",
-      "author": "claude",
-      "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "status": "draft",
+      "author": "claude"
     },
     {
       "id": "asmt-q014",
