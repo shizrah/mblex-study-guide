@@ -534,7 +534,7 @@
    "id": "eth-q060",
    "author": "claude",
    "why": {
-    "Deciding the whole treatment plan without the client": "Leaving the client out of decisions widens the power differential instead of reducing it.",
+    "Deciding the whole treatment plan on their own, without the client": "Leaving the client out of decisions widens the power differential instead of reducing it.",
     "Telling the client massage will cure their condition": "Promising a cure overstates what massage can do and puts the therapist's authority above the client's judgement.",
     "Discouraging questions during the session": "Discouraging questions keeps the client from voicing concerns, which widens the power differential."
    }
@@ -628,6 +628,69 @@
     "Yes, if they watch a video first": "Watching a video isn't adequate training for a new technique."
    },
    "author": "claude"
+  },
+  {
+   "id": "eth-q061",
+   "author": "claude",
+   "why": {
+    "Give her the full hour and make the next client wait": "Running over makes another client pay for a family member's lateness, which is unfair and blurs the professional role.",
+    "Charge her double for the inconvenience": "A penalty fee made up on the spot is not the same policy other clients get; the point is consistent rules, not punishment.",
+    "Cancel the session and stop seeing family members": "Treating family can be managed with clear, consistent policies, so ending the session and the arrangement is more than the situation calls for."
+   }
+  },
+  {
+   "id": "eth-q062",
+   "author": "claude",
+   "why": {
+    "Friends are not allowed to receive massage by law": "Friends can be clients; the issue is keeping the session professional, not a legal ban.",
+    "It automatically cancels the therapist's professional liability insurance": "Personal chat doesn't void insurance. The problem is that the session stops being about the client.",
+    "It is not a problem because the friendship came first": "A session with a friend is still a professional session, so the therapist's personal life stays out of it."
+   }
+  },
+  {
+   "id": "eth-q063",
+   "author": "claude",
+   "why": {
+    "Ask the question briefly during the massage, since the client is also a professional": "Even a short question turns the client's session into work for them and mixes the two roles.",
+    "Offer a discount on the massage in exchange for tax advice": "Trading services deepens the dual relationship and makes the boundaries harder to keep.",
+    "Wait until the client is relaxed near the end, then ask": "Timing doesn't fix it: the session is still being used for the therapist's own business."
+   }
+  },
+  {
+   "id": "eth-q064",
+   "author": "claude",
+   "why": {
+    "Any client who lives in the same town": "Living nearby is not itself a dual relationship; the standard targets relationships that could impair judgment or exploit someone.",
+    "Any client referred by a friend": "A referral is not a dual relationship; the concern is a second relationship that could impair judgment or lead to exploitation.",
+    "Any client who buys a gift certificate for a friend or family member": "Buying a gift certificate creates no second relationship with the therapist, so it is not what the standard addresses."
+   }
+  },
+  {
+   "id": "eth-q065",
+   "author": "claude",
+   "why": {
+    "Assume they are fine because they said so": "A friend may hide discomfort to protect the friendship, so the wince is a cue to make feedback easier.",
+    "Use more pressure next time to build their tolerance": "Pressure should follow the client's comfort; increasing it after signs of pain ignores their feedback.",
+    "End the friendship so that the professional relationship stays clear and separate": "The friendship doesn't have to end; checking in and offering a referral protects honest communication."
+   }
+  },
+  {
+   "id": "eth-q066",
+   "author": "claude",
+   "why": {
+    "Always prohibited": "The NCBTMB standard discourages it but allows it with informed consent, so it is not an outright ban.",
+    "Allowed only after the couple files a written report about the relationship with the state board": "The standard asks for informed consent, not a report to the state board.",
+    "No different from treating any other client": "The standard treats it as a dual relationship with a power differential that needs informed consent, so it is not the same as any other client."
+   }
+  },
+  {
+   "id": "eth-q067",
+   "author": "claude",
+   "why": {
+    "\"I'll do it, but only for free so it stays a personal favour between us.\"": "Free work for a friend deepens the dual relationship instead of avoiding it, and goes against the therapist's own decision.",
+    "\"I'll do it after hours at your house.\"": "A home visit outside normal policy mixes the personal and professional roles even more.",
+    "\"I'll massage you if you help with my yard work.\"": "Bartering adds another layer to the dual relationship the therapist decided to avoid."
+   }
   }
  ]
 }

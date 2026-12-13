@@ -158,7 +158,7 @@
    "author": "claude",
    "why": {
     "Use effleurage toward the heart": "Massage could spread infection or dislodge a clot.",
-    "Massage around the red area only": "Fever makes this a general contraindication.",
+    "Massage gently around the red area only": "Fever makes this a general contraindication.",
     "Apply a cold pack and continue": "These signs need referral, not a modified session."
    }
   },
@@ -194,7 +194,7 @@
    "author": "claude",
    "why": {
     "The skin springs back at once": "That is nonpitting.",
-    "The swelling feels hard and leaves no mark": "That describes nonpitting swelling.",
+    "The swelling feels hard and leaves no mark after pressing": "That describes nonpitting swelling.",
     "The area is red and hot": "Those are signs of inflammation."
    }
   },
@@ -211,7 +211,7 @@
    "id": "path-q024",
    "author": "claude",
    "why": {
-    "Apply deep compression on the spinous processes": "Fragile vertebrae can fracture under compression.",
+    "Apply deep, direct compression on the spinous processes": "Fragile vertebrae can fracture under compression.",
     "Suggest an automated massage chair instead": "A machine can't adjust pressure safely for fragile bones.",
     "Give full deep tissue work as requested": "Deep work can fracture fragile bones."
    }
