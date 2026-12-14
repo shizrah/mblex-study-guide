@@ -234,6 +234,7 @@ const renderDates = () => {
   if (keep) datesBox.querySelector(`[data-pd="${keep}"]`)?.focus({ preventScroll: true });
 };
 const setStart = v => {
+  { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); v = m ? ymd(new Date(+m[1], +m[2] - 1, +m[3])) : ''; } // keep only a real date
   if (!startOk(v, examDate())) {
     dErr = !v ? 'Pick a start date.' : v >= examDate() ? `The start date has to be before your exam date (${fmt(examDate(), { month: 'short', day: 'numeric', year: 'numeric' })}).` : 'The start date can be at most two years before your exam.';
     renderDates(); return;
@@ -241,6 +242,7 @@ const setStart = v => {
   dErr = ''; P.start = v; saveP(); renderAll();
 };
 const setExamD = v => {
+  { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); v = m ? ymd(new Date(+m[1], +m[2] - 1, +m[3])) : ''; }
   if (v && v <= P.start) { dErr = `The exam date has to be after your start date (${fmt(P.start, { month: 'short', day: 'numeric', year: 'numeric' })}).`; renderDates(); return; }
   dErr = ''; A.setExam(v); if (!startOk(P.start, examDate())) { P.start = T0() < examDate() ? T0() : P.start; saveP(); } renderAll();
 };

@@ -518,7 +518,10 @@ pick(0); prog(); tview(); plan();
 window.MBLEX_APP = {
   D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, phases,
   setPlanStart: v => { planStart = v; plan(); },
-  setExam: v => { ex.value = v || ''; S.exam = v || undefined; save(); cd(); plan(); },
+  // rebuilt from numbers so only a real yyyy-mm-dd date reaches S (and nothing from the input is stored as typed)
+  setExam: v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''), d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    const val = d && !isNaN(d) ? `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
+    ex.value = val; S.exam = val || undefined; save(); cd(); plan(); },
   refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
   calm,
