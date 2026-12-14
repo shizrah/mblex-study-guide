@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#7d1f2b">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <title>MBLEx study guide</title>
-<meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, study notes, labelled diagrams with label quizzes, flashcards, quizzes, a timed practice test, progress tracking and a study plan.">
+<meta name="description" content="Interactive study guide for the MBLEx massage and bodywork licensing exam: seven weighted content areas, study notes, labelled diagrams with label quizzes, flashcards, quizzes, a timed practice test, progress tracking in every area and a study plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking the first paint; system fonts show until they arrive -->
@@ -28,7 +28,7 @@
     <div class="stat"><b>Pass/fail</b><span>no score shown</span></div>
     <div class="stat"><b>$265</b><span>per attempt</span></div>
   </div>
-  <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label></div>
+  <div class="cd"><strong id="days"></strong><label for="exam">Exam date</label><input type="date" id="exam"><label class="rmt" title="Stops looping diagram animations, transitions and smooth scrolling on this device. Starts from your system setting."><input type="checkbox" id="rm"> Reduce motion</label><a href="#/settings" class="set-l" title="Google Drive sync and reset progress"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Sync &amp; reset</a></div>
 </div></header>
 
 <section class="band find" aria-label="Search the guide"><div class="wrap" id="find"></div></section>
@@ -38,7 +38,6 @@
   <a href="#/study" data-v="study"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>Study</a>
   <a href="#/practice" data-v="practice"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg>Practice</a>
   <a href="#/atlas" data-v="atlas"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9h14M12 9v6M12 15l-3 7M12 15l3 7"/></svg>Atlas</a>
-  <a href="#/progress" data-v="progress"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
   <a href="#/plan" data-v="plan"><svg class="vi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
 </div></nav>
 
@@ -76,29 +75,20 @@
   </div>
 </div></section>
 
-<section class="band alt view" id="progress-band" data-view="progress" hidden><div class="wrap">
-  <h2>Your progress</h2>
-  <p class="mut" id="prog-note">Everything is saved in this browser only.</p>
-  <div class="pg-grid">
-    <div class="pg-col" id="ready"></div>
-    <div class="pg-col">
-      <h3>By content area</h3>
-      <p class="mut">Flashcards you rated Good or Easy the last time you saw them, and your best score on each area's quiz. A card counted here can still come due on Today, because spaced repetition brings learned cards back to keep them fresh.</p>
-      <div class="prog" id="prog"></div>
-      <h3>Anatomy atlas</h3>
-      <div class="prog" id="atlas-prog"></div>
-    </div>
-  </div>
-  <div id="sync"></div>
-  <div id="reset"></div>
-</div></section>
-
 <section class="band view" id="plan-band" data-view="plan" hidden><div class="wrap">
   <h2>Study plan to your exam</h2>
   <p class="mut">About 6 to 8 hours a week. Pick the day you start and your exam date; the phases and the day-by-day calendar below are built to fit between them, and the current phase is highlighted.</p>
   <div id="plan-dates"></div>
   <ol class="plan" id="plan"></ol>
   <div id="dayplan"></div>
+</div></section>
+
+<section class="band alt view" id="settings-band" data-view="settings" hidden><div class="wrap">
+  <h2>Sync and reset</h2>
+  <p class="mut" id="prog-note">Everything is saved in this browser only.</p>
+  <p class="mut">Your progress shows where you use it: each area's numbers at the top of that area in Study, readiness on Today, mock exam history on Practice and atlas progress on Atlas.</p>
+  <div id="sync"></div>
+  <div id="reset"></div>
 </div></section>
 </main>
 

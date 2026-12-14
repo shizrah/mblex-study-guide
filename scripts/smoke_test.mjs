@@ -62,11 +62,20 @@ const pane = p => page.evaluate(p => window.MBLEX_VIEWS.pane(p), p);
 await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, { timeout: 10000 });
 { // views: Today first, each nav link opens its view and hides the rest
   if (!(await page.isVisible('#today'))) problems.push('views: Today is not the first view');
-  for (const v of ['study', 'practice', 'atlas', 'progress', 'plan', 'today']) {
+  for (const v of ['study', 'practice', 'atlas', 'plan', 'today']) {
     await page.click(`#views a[data-v="${v}"]`);
     const shown = await page.$$eval('[data-view]', ss => ss.filter(s => !s.hidden).map(s => s.dataset.view));
     if (shown.join() !== v) problems.push(`views: ${v} link shows ${shown.join() || 'nothing'}`);
   }
+  // the Progress view was folded into the others: no tab for it, and old #/progress links open Study
+  if (await page.$('#views a[data-v="progress"]')) problems.push('views: the retired Progress tab is still in the bar');
+  await page.evaluate(() => { location.hash = '#/progress'; });
+  await page.waitForFunction(() => window.MBLEX_VIEWS.current() === 'study', null, { timeout: 3000 }).catch(() => problems.push('views: #/progress does not open Study'));
+  if (!/#\/study$/.test(page.url())) problems.push(`views: #/progress was not redirected to #/study (${page.url()})`);
+  // the header link opens Sync and reset (Drive sync and Reset progress)
+  await page.click('.top a.set-l');
+  if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'settings' || !(await page.isVisible('#reset [data-r="open"]'))) problems.push('views: header Sync & reset link does not open the reset panel');
+  await view('today');
 }
 await view('study');
 await page.waitForSelector('#nav button', { timeout: 10000 });
@@ -274,7 +283,7 @@ let syncOk = false, resetOk = false;
   });
   const p = await ctx.newPage();
   p.on('pageerror', e => problems.push(`sync page error: ${e.message}`));
-  await p.goto(pathToFileURL(file).href + '#/progress'); // the sync panel is on the Progress view; reloads keep the address
+  await p.goto(pathToFileURL(file).href + '#/settings'); // the sync panel is on Sync and reset; reloads keep the address
   await p.evaluate(() => localStorage.setItem('mblex-guide-v1', JSON.stringify({ best: { asmt: 50 }, kc: { a: 1 }, miss: { q1: 1 } })));
   await p.reload(); await p.waitForSelector('#sync [data-s="sync"]', { timeout: 10000 });
   await p.click('#sync [data-s="sync"]');
@@ -296,7 +305,7 @@ let syncOk = false, resetOk = false;
     if (mt.guide.mt.a !== 30 || mt.guide.best.a !== 80) { problems.push('sync: conflict rules wrong (match time should keep lower, best keep higher)'); syncOk = false; }
     const sr = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { srs: { c: { x: { i: 30, e: 2.6, t: 1 } } } }, { srs: { c: { x: { i: 1, e: 1.9, t: 2 } } } }));
     if (sr.srs.c.x.i !== 1 || sr.srs.c.x.e !== 1.9) { problems.push('sync: a flashcard schedule should come whole from the latest review'); syncOk = false; }
-    // Reset progress (Progress view): clears local progress, keeps the exam date, and replaces the Drive copy instead of merging
+    // Reset progress (Sync and reset page): clears local progress, keeps the exam date, and replaces the Drive copy instead of merging
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mblex-guide-v1')); s.exam = '2027-04-20'; localStorage.setItem('mblex-guide-v1', JSON.stringify(s)); });
     await p.click('#reset [data-r="open"]');
     if (!/Google Drive sync is on/.test(await p.textContent('#reset'))) problems.push('reset: confirm step does not mention Drive sync');
@@ -411,10 +420,21 @@ let todayOk = false;
   await page.click('#panel [data-a="rate"][data-q="4"]');
   const after = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}').c || {}).length);
   if (after !== before + 1) problems.push('flashcards: rating on the area tab did not schedule the card');
-  await view('progress');
-  if (!(await page.$$('#atlas-prog .pr')).length) problems.push('progress: no atlas progress on the Progress view');
-  if (!/Readiness/.test(await page.textContent('#ready'))) problems.push('progress: no readiness estimate on the Progress view');
-  await a11y('progress');
+  // progress lives where it is used: a strip at the top of the area, readiness on Today, mock history on Practice, atlas progress on Atlas
+  await page.click('#panel .tabs button[data-t="notes"]');
+  const ps = await page.textContent('#panel .ps').catch(() => '');
+  if (!/Flashcards/.test(ps) || !/[1-9]\d* of \d+ learned/.test(ps)) problems.push(`progress: area strip missing or did not count the rated card (${ps.replace(/\s+/g, ' ').slice(0, 120)})`);
+  if (!/\d+% learned/.test(await page.textContent('#nav button[aria-current="true"]'))) problems.push('progress: area list has no learned bar');
+  await view('today');
+  if (!/Readiness/.test(await page.textContent('#ready'))) problems.push('progress: no readiness estimate on Today');
+  await page.click('#ready .td-more summary');
+  if ((await page.$$('#ready .td-bars li')).length !== 7) problems.push('progress: readiness by area does not list 7 areas on Today');
+  await a11y('today readiness');
+  await view('atlas'); await pane('structure');
+  await page.waitForSelector('#atlas .at-prog .pr', { timeout: 5000 }).catch(() => {});
+  if (!(await page.$$('#atlas .at-prog .pr')).length || !(await page.isVisible('#atlas .at-prog'))) problems.push('progress: no atlas progress on the Atlas view');
+  await view('settings');
+  await a11y('sync and reset');
   await page.setViewportSize({ width: 390, height: 844 });
   if ((await page.evaluate(() => getComputedStyle(document.getElementById('views')).position)) !== 'fixed') problems.push('views: no bottom bar on a phone');
   await view('study');
@@ -494,7 +514,12 @@ else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can 
   if (!/Partial exam · Ethics/.test(await page.textContent('#test'))) problems.push('partial exam: results do not name the partial exam');
   const mk2 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
   if (mk2) problems.push('partial exam: a partial exam was saved as a full mock exam');
+  // mock exam history sits on Practice, above the full exam's Start button (two saved mocks, newest first, with the change)
+  await page.evaluate(() => { const k = 'mblex-stats-v1', x = JSON.parse(localStorage.getItem(k) || '{}'); x.mocks = { [Date.now() - 864e6]: { s: 60, n: 100, a: {} }, [Date.now() - 864e5]: { s: 72, n: 100, a: {} } }; localStorage.setItem(k, JSON.stringify(x)); });
   await page.click('#test [data-a=reset]');
+  const hist = await page.textContent('#test .mk').catch(() => '');
+  if (!/latest 72%.*up 12/.test(hist) || (await page.$$('#test .mk-hist li')).length !== 2) problems.push(`practice: mock exam history missing or wrong (${hist.replace(/\s+/g, ' ').slice(0, 100)})`);
+  await page.evaluate(() => { const k = 'mblex-stats-v1', x = JSON.parse(localStorage.getItem(k)); x.mocks = {}; localStorage.setItem(k, JSON.stringify(x)); });
   // several areas: split by exam weight (Assessment 17 vs A&P 11 -> 6 and 4 of 10)
   await page.click('#pt [data-a=ptnone]'); await page.check('#pt [data-pt=a][value=asmt]'); await page.check('#pt [data-pt=a][value=ap]');
   const sum = await page.textContent('#pt .pt-sum');
