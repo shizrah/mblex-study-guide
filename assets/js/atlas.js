@@ -217,7 +217,7 @@ const progress = () => SYS.filter(s => s.items.length).map(s => {
 
 const render = () => {
   const items = pool();
-  let side = '', hl = null, opts = { labels, only: items.map(x => x.id) };
+  let side = '', opts = { labels, only: items.map(x => x.id) };
   if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? `a ${noun(sys)}` : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
   if (mode === 'name' || mode === 'find') {
     const x = quiz.items[quiz.i];

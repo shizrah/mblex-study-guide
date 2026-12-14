@@ -15,7 +15,7 @@ let P = {}; try { P = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { 
 P.rate = P.rate || 1; P.think = P.think || 4;
 const saveP = () => { try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
 
-let A = null, token = 0, voice = null, held = null; // A: hands-free run { timer, msg }
+let A = null, token = 0, voice = null, held = null; // A: hands-free run { timer, msg }; held keeps the playing utterance referenced (Chrome drops onend if it is garbage-collected)
 const pickVoice = () => { const v = synth.getVoices(); voice = v.find(x => /^en[-_]US/i.test(x.lang) && x.localService) || v.find(x => /^en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; };
 pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice);
 
