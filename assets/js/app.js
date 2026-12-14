@@ -51,6 +51,8 @@ const REPO = 'https://github.com/shizrah/mblex-study-guide';
 const badge = x => x.st === 'reviewed'
   ? `<span class="rvb ok" title="Passed the content review checklist${x.rb ? ` (checked by ${esc(x.rb)})` : ''}">&#10003; Reviewed</span>`
   : '<span class="rvb" title="Cited, but not yet through the full review checklist">Draft</span>';
+// 3D-render credits (Z-Anatomy, BodyParts3D) are listed under About > Sources > Image credits, not under each picture
+const RENDERED = /^Rendered for this guide/;
 const flag = (x, area) => { const t = `Flag: ${x.id}`, b = `**Item:** \`${x.id}\` (${area})\n**Text:** ${String(x.raw || '').slice(0, 300)}\n\n**What looks wrong?**\n\n\n**Source or reason (optional):**\n`;
   return `<a class="flg" href="${esc(`${REPO}/issues/new?labels=content-flag&title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`)}" target="_blank" rel="noopener" title="Report a possible error in this item (opens GitHub)">Flag this item</a>`; };
 const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
@@ -132,7 +134,7 @@ const fig = (id, mode, hl) => {
   const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a dot to reveal its name`
     : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
   return (mode === 'tap' ? `<div class="tq" data-g="${id}"></div>` : '') + `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
-  <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
+  <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${(mode === 'show' || mode === 'anim') && !RENDERED.test(g.credit || '') ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
     + (mode === 'tap' ? `<div class="tqf" data-g="${id}" aria-live="polite"></div>` : '')
     + (mode === 'drag' ? `<div class="bank" data-g="${id}">${sh([...raw.matchAll(/data-label="([^"]*)"/g)].map(m => m[1])).map(l => `<button class="chip" data-lab="${l}">${l}</button>`).join('')}</div>` : '');
 };

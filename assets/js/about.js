@@ -18,8 +18,8 @@ let drawn = false;
 const draw = S => {
   const g = S.groups.map((grp, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(grp.name)} <span class="mut">(${esc(grp.rows.length)})</span></summary><ul class="src-ul">${grp.rows.map(r =>
     `<li><a href="${esc(url(r.u))}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="mut">${r.p ? ` · ${esc(r.p)}` : ''}${r.n ? ` · cited by ${esc(r.n)} item${r.n === 1 ? '' : 's'}` : ''}${r.w && r.w.length ? ` (${esc(r.w.join(', '))})` : ''}${r.a ? ` · checked ${esc(r.a)}` : ''}</span></li>`).join('')}</ul></details>`).join('');
-  const c = (S.credits || []).length ? `<details><summary>Image credits <span class="mut">(${esc(S.credits.length)})</span></summary><ul class="src-ul">${S.credits.map(x => `<li><strong>${esc(x.t)}</strong>: ${esc(x.c)}</li>`).join('')}</ul></details>` : '';
-  body.innerHTML = `<p>${S.total ? `${esc(S.total)} sources are cited by the notes, flashcards, questions, diagrams and atlas. ` : ''}Licences are named in the image credits and, for open textbooks, in the source title. Drawings without a credit below are original to this guide.</p>${g}${c}`;
+  const c = (S.credits || []).length ? `<details><summary>Image credits <span class="mut">(${esc(S.credits.length)})</span></summary><ul class="src-ul">${S.credits.map(x => `<li><strong>${esc([].concat(x.t).join(', '))}</strong>: ${esc(x.c)}</li>`).join('')}</ul></details>` : '';
+  body.innerHTML = `<p>${S.total ? `${esc(S.total)} sources are cited by the notes, flashcards, questions, diagrams and atlas. ` : ''}Licences are named in the image credits and, for open textbooks, in the source title. Drawings without a credit below are original to this guide. The 3D-rendered diagrams and atlas pictures are credited only here.</p>${g}${c}`;
   drawn = true;
 };
 const fail = () => { body.innerHTML = '<p>The source list could not load. Check your connection and open Sources again.</p>'; };
