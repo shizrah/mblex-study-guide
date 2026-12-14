@@ -393,7 +393,8 @@ const panel = () => {
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
-const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+const pick = i => { cur = Math.max(0, D.findIndex((_, j) => j === Number(i))); // a fresh index, not the select or button value
+  i = cur; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
