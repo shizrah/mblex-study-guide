@@ -332,7 +332,7 @@ const strip = d => { const k = learned(d), n = dueN(d), q = qStats(d), m = missC
   <div class="ps-i"><span class="ps-k">Flashcards</span><span class="track" aria-hidden="true"><i style="width:${pct(k, d.k.length)}%"></i></span><span class="ps-v"><b>${k}</b> of ${d.k.length} learned${n ? ` · <button class="lnk" data-a="psdue">${n} due today</button>` : ''}</span></div>
   <div class="ps-i"><span class="ps-k">Questions</span><span class="track" aria-hidden="true"><i style="width:${q.m ? pct(q.ok, q.m) : 0}%"></i></span><span class="ps-v">${q.m ? `<b>${pct(q.ok, q.m)}%</b> right · ${q.m} of ${d.q.length} answered` : 'None answered yet'}${b !== undefined ? ` · best quiz ${b}%` : ''}${m ? ` · <button class="lnk" data-a="psmiss">${m} to review</button>` : ''}</span></div>
   ${r ? `<div class="ps-i ps-r"><span class="ps-k">Your rating</span><span class="ps-v">${r.v ? `<b>${esc(r.label)}</b> (${r.v} of 5)` : 'Not rated'}${r.flag ? ` · <span class="ps-f">${esc(r.flag)}</span>` : ''} · <a href="#weak" class="lnk">${r.v ? 'Change' : 'Rate it'}</a></span></div>` : ''}</div>`; };
-const upStrip = () => { const el = $('panel').querySelector('.ps'); if (el) el.outerHTML = strip(D[cur]); };
+const upStrip = () => { const w = $('panel').querySelector('.ps-w'); if (w) w.innerHTML = strip(D[cur]); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -389,7 +389,7 @@ const body = () => {
 const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
-  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div>${strip(d)}<div class="pb">${body()}</div>`;
+  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="ps-w">${strip(d)}</div><div class="pb">${body()}</div>`;
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
