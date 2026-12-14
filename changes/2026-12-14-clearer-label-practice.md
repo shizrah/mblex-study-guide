@@ -1,0 +1,2 @@
+### Changed
+- Diagrams tab: label practice is easier to understand. The mode buttons sit under a "Practice mode:" label and **Tap to reveal** is now **Reveal labels**; a line above the art says what to do ("Tap a dot on the diagram to see its name", or how to drag). Dots are bigger in Reveal labels mode, and every dot in Reveal and Drag modes has a larger invisible tap area, much larger on phones.

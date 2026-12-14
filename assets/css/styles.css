@@ -123,6 +123,11 @@ html.rm .mo{display:none}
 @media(prefers-reduced-motion:reduce){.mo{display:none}}
 .stc{margin:8px 4px 0;padding:10px 14px;border-left:4px solid var(--c,#555);background:#f7f5f2;border-radius:0 8px 8px 0;color:#16181d;min-height:2.6em}
 .dgm{margin:0 0 10px}
+.dgm .dgm-l{align-self:center;font-size:.9rem}
+.dgh{margin:0 0 8px;font-weight:600}
+.dg .lbl .hit{fill:transparent;stroke:none;pointer-events:all}
+.dg.quiz .lbl .dot{r:9px}
+@media(max-width:700px){.dgm .dgm-l{flex-basis:100%}.dg.quiz .lbl .dot{r:13px}.dg .lbl .hit{r:40px}}
 /* drag-and-drop labels */
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
 .chip{font:600 15px "Source Sans 3","Source Sans 3 fb",sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:2px dashed var(--c,var(--line));background:var(--bg);color:var(--ink);cursor:grab;touch-action:none;user-select:none}
