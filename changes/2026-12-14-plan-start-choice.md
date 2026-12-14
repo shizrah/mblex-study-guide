@@ -1,0 +1,2 @@
+### Changed
+- The plan start date is no longer filled in with today's date. It stays empty with a "Choose your start date" prompt until you pick one (Start today is still a one-tap shortcut); until then the phases show without dates and the day-by-day plan and calendar download wait. Reset dates and Reset plan now clear the start date, and the progress reset keeps the start you chose. Start dates filled in automatically by earlier versions are cleared once.

@@ -3,7 +3,7 @@
  *
  * Clears: flashcard schedules and "known" marks, question history and misses, quiz and
  * mock exam scores, matching and find-it bests, atlas and body map progress, and the
- * study plan's ticked days (the plan restarts from today).
+ * study plan's ticked days (the start date you chose stays).
  * Keeps: the exam date, study days, reminder time, session length, new cards a day,
  * your weak-area confidence ratings,
  * device settings (motion, read-aloud) and, unless the box is ticked, starred items.
@@ -20,7 +20,6 @@ const read = k => { try { return JSON.parse(localStorage.getItem(K[k])) || {}; }
 const write = (k, v) => { try { localStorage.setItem(K[k], JSON.stringify(v)); } catch (e) {} };
 const n = o => Object.keys(o || {}).length;
 const pl = (c, w) => `${c} ${w}${c === 1 ? '' : 's'}`;
-const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 // what would be cleared, in the person's words; empty when nothing has been started
 const summary = () => {
@@ -55,7 +54,7 @@ const reset = async alsoStars => {
   const g = read('guide'), r = read('srs'), p = read('plan');
   write('guide', g.exam ? { exam: g.exam } : {});
   write('srs', { lim: r.lim || 15, init: 1 }); // init: skip the one-time "Got it" import, there is nothing to import now
-  write('plan', { days: p.days, at: p.at, min: p.min, rem: p.rem, start: ymd(new Date()), done: {} });
+  write('plan', { v: 2, days: p.days, at: p.at, min: p.min, rem: p.rem, ...(p.start ? { start: p.start } : {}), done: {} });
   ['stats', 'atlas', 'bodymap'].forEach(k => { try { localStorage.removeItem(K[k]); } catch (e) {} });
   if (alsoStars) try { localStorage.removeItem(K.stars); } catch (e) {}
   let how = 'off';
