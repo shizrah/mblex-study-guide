@@ -122,7 +122,11 @@ for (let i = 0; i < areas.length && !found; i++) {
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
 }
-if (!found) problems.push('find it: no diagram offers the mode');
+// Find it can be switched off in app.js (FIND_IT / FIND_IT_ON); then no diagram should offer it and the check is skipped
+const findItOff = /const FIND_IT = false, FIND_IT_ON = \[\];/.test(readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8'));
+if (!found && !findItOff) problems.push('find it: no diagram offers the mode');
+if (found && findItOff) problems.push('find it: switched off in app.js but a diagram still offers it');
+if (findItOff) console.log('find it: switched off (FIND_IT in assets/js/app.js), check skipped');
 
 // motion controls: a looping diagram pauses and resumes, step diagrams play and pause, and the
 // header's Reduce motion toggle stops every animation, hides the pause buttons and is saved.
@@ -571,4 +575,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, partial exam ${problems.some(p => /^partial/.test(p)) ? 'broken' : 'works'}, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, ${findItOff ? 'find-it off' : 'find-it quiz works'}, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, partial exam ${problems.some(p => /^partial/.test(p)) ? 'broken' : 'works'}, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
