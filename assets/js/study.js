@@ -382,7 +382,7 @@ document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; r
 render(); renderDates(); renderPlan(); renderWeak();
 window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start, readiness, weakest, focus, weak: goWeak,
   // self-rating for the progress strip in Study: {v: 0 (not rated) to 5, label, flag where scores disagree}
-  rating: id => { const a = areaStats().find(x => x.d.id === id); if (!a) return null; const v = rated(id), mm = mismatch(a);
+  rating: id => { const a = areaStats().find(x => x.d.id === id); if (!a) return null; const v = [1, 2, 3, 4, 5].find(n => n === Number(rated(id))) || 0, mm = mismatch(a); // a plain 0 to 5, whatever was stored
     return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
