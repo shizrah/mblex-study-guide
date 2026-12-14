@@ -400,7 +400,7 @@ details.topic[open]{padding-bottom:18px}
   .td-tiles>[aria-labelledby=td-ready]{order:3}
 }
 /* weak-area practice (Practice view, #weak) and its one-line shortcut on Today */
-#weak{margin-top:20px}#weak:empty{display:none}
+#weak{margin:20px 0}#weak:empty{display:none}
 #practice-band.running #weak{display:none}
 .wk h3{margin:0 0 6px}
 .wk-set{border:0;padding:0;margin:12px 0 0}.wk-set legend{font-weight:700;padding:0;margin-bottom:8px}.wk-set legend .mut{font-weight:400;font-size:15px;margin-left:6px}

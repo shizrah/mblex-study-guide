@@ -1,5 +1,5 @@
 ### Changed
-- Weak-area practice moved from Today to the Practice view. Today keeps a one-line shortcut that names your weakest areas and starts a round on Practice.
+- Weak-area practice moved from Today to the top of the Practice view. Today keeps a one-line shortcut that names your weakest areas and starts a round on Practice.
 - The partial exam's "My 3 weakest" button is now "My weak areas": it picks the areas you rated weak, or the three weakest when you haven't rated any.
 
 ### Added

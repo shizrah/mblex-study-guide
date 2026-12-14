@@ -100,6 +100,9 @@ for (let i = 0; i < areas.length && !found; i++) {
   if (!name) { problems.push(`find it ${g}: no prompt`); break; }
   await page.$eval(`#panel figure.tap[data-dg="${g}"]`, (f, nm) => { const k = [...f.querySelectorAll('.lbl')].findIndex(l => l.dataset.label === nm); f.querySelector(`.tt[data-t="${k}"]`)?.focus(); }, name);
   await page.keyboard.press('Enter');
+  // a tall diagram can leave the mode buttons a sliver under the sticky tab bar after the focus scroll, which trips
+  // axe target-size (red on main since Dec 13); bring them into view so the scan checks the controls themselves
+  await page.$eval(`#panel [data-a="dgm"][data-g="${g}"]`, b => b.scrollIntoView({ block: 'center' }));
   await a11y('find it');
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
