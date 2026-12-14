@@ -74,3 +74,9 @@ html.rm .at-fig.rgn .rg.on path{animation:none}
   .at-views .tabs,.at-modes .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
   .at-views .btn,.at-modes .btn{flex:none}
 }
+/* heading + × (clear selection) on the atlas card and the body-map info panel */
+.at-ch{display:flex;align-items:flex-start;gap:10px}
+.at-ch h3{flex:1;min-width:0}
+.at-x{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.at-x:hover{border-color:var(--ink)}
+.at-x:focus-visible{outline:3px solid var(--c,var(--ink));outline-offset:2px}

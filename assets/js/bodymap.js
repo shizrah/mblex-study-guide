@@ -131,12 +131,12 @@ const figure = view => {
   return `<figure class="dg bm-fig" data-dg="bodymap-${view}"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(p.alt)} Body regions you can select."><image href="${esc(p.image)}" width="${W}" height="${H}"/>${regs}<g class="bm-sites" aria-hidden="true">${sites}</g></svg><figcaption><strong>${view === 'front' ? 'Front' : 'Back'}</strong>${/^Rendered for this guide/.test(p.credit || '') ? '' : ` · <span class="mut">${esc(p.credit)}</span>`}</figcaption></figure>`;
 };
 const info = () => {
-  if (!cur) return `<p class="q">Tap a region of the body</p><p class="mut">Pick any part of the front or back figure, or a region from the list. You'll see the muscles marked there in the atlas, any endangerment sites (red dashed zones), and flashcards that mention it.</p>`;
+  if (!cur) return `<p class="q">Tap a region of the body</p><p class="mut">Pick any part of the front or back figure, or a region from the list. Tap it again, tap an empty spot or press Esc to unselect. You'll see the muscles marked there in the atlas, any endangerment sites (red dashed zones), and flashcards that mention it.</p>`;
   const r = cur, cards = more ? r.cards : r.cards.slice(0, 6);
   const mus = r.mus.length ? `<ul class="bm-mus">${r.mus.map(x => `<li><details><summary>${esc(x.name)}</summary><dl>${[['Action', x.action], ['Origin', x.origin], ['Insertion', x.insertion], ['Innervation', x.innervation]].filter(([, v]) => v).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details></li>`).join('')}</ul>` : '<p class="mut">No atlas muscles are marked in this region on this view.</p>';
   const sites = r.sites.length ? `<ul class="bm-site">${r.sites.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul><p class="mut">See Pathology &gt; Diagrams for the endangerment-site plate, and the flashcards below for how to work near them.</p>` : '<p class="mut">No endangerment sites are marked in this region.</p>';
   const kc = r.cards.length ? `<ul class="bm-cards">${cards.map(({ a, k }) => `<li style="--c:${esc(a.color)}"><details><summary><span class="bm-tag">${esc(a.name)}</span> ${esc(k.front)}</summary><p>${esc(k.back)}</p></details></li>`).join('')}</ul>${r.cards.length > 6 ? `<div class="row"><button class="btn" data-bm="more">${more ? 'Show fewer' : `Show all ${r.cards.length}`}</button></div>` : ''}` : '<p class="mut">No flashcards mention this region yet.</p>';
-  return `<h3>${esc(r.name)}</h3><p class="mut">${r.view === 'front' ? 'Front' : 'Back'} view · ${r.mus.length} muscle${r.mus.length === 1 ? '' : 's'} · ${r.sites.length} endangerment site${r.sites.length === 1 ? '' : 's'} · ${r.cards.length} flashcard${r.cards.length === 1 ? '' : 's'}</p>
+  return `<div class="at-ch"><h3>${esc(r.name)}</h3><button class="at-x" data-bm="clear" aria-label="Clear selected region" title="Clear selection (Esc)"><span aria-hidden="true">&times;</span></button></div><p class="mut">${r.view === 'front' ? 'Front' : 'Back'} view · ${r.mus.length} muscle${r.mus.length === 1 ? '' : 's'} · ${r.sites.length} endangerment site${r.sites.length === 1 ? '' : 's'} · ${r.cards.length} flashcard${r.cards.length === 1 ? '' : 's'}</p>
   <h4>Endangerment sites</h4>${sites}<h4>Muscles</h4>${mus}<h4>Related flashcards</h4>${kc}`;
 };
 const list = () => `<div class="bm-list" role="group" aria-label="Body regions">${['front', 'back'].map(v => `<div class="tabs"><span class="mut bm-lv">${v === 'front' ? 'Front' : 'Back'}</span>${REG.filter(r => r.view === v).map(r => `<button class="btn" data-r="${r.id}" aria-pressed="${cur === r}">${esc(r.name.replace(/ \((front|back)\)$/, ''))}${S.seen[r.id] ? ' <span aria-hidden="true">✓</span>' : ''}</button>`).join('')}</div>`).join('')}</div>`;
@@ -151,11 +151,25 @@ const paint = () => {
   root.querySelector('.bm-prog').textContent = progress();
   root.querySelector('.bm-list').outerHTML = list();
 };
-const choose = id => { const r = REG.find(x => x.id === id); if (!r) return; cur = r; more = false; S.last = r.id; S.seen[r.id] = 1; save(); paint(); };
+// unselect: tap the region again, tap an empty spot on a figure, the × button or Esc; focus returns to the region's outline
+const clear = () => {
+  if (!cur) return; const id = cur.id; cur = null; more = false; delete S.last; save(); paint();
+  root.querySelector(`g.bm-r[data-r="${id}"]`)?.focus({ preventScroll: true });
+};
+const choose = id => { const r = REG.find(x => x.id === id); if (!r) return; if (cur === r) { clear(); return; } cur = r; more = false; S.last = r.id; S.seen[r.id] = 1; save(); paint(); };
 root.addEventListener('click', e => {
-  const b = e.target.closest('[data-bm]'); if (b) { more = !more; paint(); return; }
-  const r = e.target.closest('[data-r]'); if (r) { const k = r.matches('button') ? r : null; choose(r.dataset.r); if (k) root.querySelector(`.bm-list [data-r="${r.dataset.r}"]`)?.focus({ preventScroll: true }); }
+  const b = e.target.closest('[data-bm]'); if (b) { if (b.dataset.bm === 'clear') clear(); else { more = !more; paint(); } return; }
+  const r = e.target.closest('[data-r]');
+  if (!r && cur && e.target.closest('.bm-fig svg')) { clear(); return; } // a tap on a figure that misses every region
+  if (r) { const k = r.matches('button') ? r : null; choose(r.dataset.r); if (k) root.querySelector(`.bm-list [data-r="${r.dataset.r}"]`)?.focus({ preventScroll: true }); }
 });
 root.addEventListener('keydown', e => { const g = e.target.closest?.('g.bm-r'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); choose(g.dataset.r); root.querySelector(`g.bm-r[data-r="${g.dataset.r}"]`)?.focus({ preventScroll: true }); } });
+const paneEl = root.closest('[data-atlas-pane]');
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || !cur) return;
+  if (window.MBLEX_VIEWS?.current?.() !== 'atlas' || paneEl?.hidden || document.querySelector('dialog[open]')) return;
+  if (e.target.closest?.('input, select, textarea')) return;
+  e.preventDefault(); clear();
+});
 paint();
 })();

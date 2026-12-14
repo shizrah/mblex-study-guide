@@ -70,10 +70,15 @@ const inGrp = (x, g) => !g || x.group === g || x.division === g || x.type === g 
 const match = x => {
   if (!inGrp(x, grp)) return false;
   if (!q) return true;
-  const t = (x.name + ' ' + (x.aka || []).join(' ') + ' ' + (x.landmarks || []).join(' ') + ' ' + (sys.G[x.group]?.name || '')).toLowerCase();
+  const coll = (sys.filters || []).filter(f => inGrp(x, f.id)).map(f => f.name).join(' ');
+  const t = (x.name + ' ' + (x.aka || []).join(' ') + ' ' + (x.landmarks || []).join(' ') + ' ' + (sys.G[x.group]?.name || '') + ' ' + coll).toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w => t.includes(w));
 };
 const pool = () => sys.items.filter(x => onPlate(plate, x.id) && match(x));
+// the selected structure: highlighted and described in Explore only, so it never leaks into a quiz as a hint
+const selOn = id => mode === 'explore' && sel === id;
+// drop a selection the current filter or search hides
+const keepSel = () => { if (sel && !(sys.I[sel] && match(sys.I[sel]))) sel = null; };
 
 // field display per system: [key, label]
 const FIELDS = {
@@ -93,7 +98,7 @@ const details = x => {
   const rows = (FIELDS[sys.id] || []).map(([k, l]) => { const v = val(x, k); return v ? `<dt>${l}</dt><dd>${v}</dd>` : ''; }).join('');
   const src = (x.sources || []).map(s => { const r = SRC[s.id]; return r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.publisher ? r.publisher + ': ' : '')}${esc(r.title)}</a>${s.note ? ` <span class="mut">(${esc(s.note)})</span>` : ''}` : esc(s.id); }).join('<br>');
   const other = platesFor(sys).filter(p => p !== plate && onPlate(p, x.id));
-  return `<div class="at-card"><h3>${esc(x.name)}</h3>${x.aka?.length ? `<p class="mut">Also called ${x.aka.map(esc).join(', ')}</p>` : ''}<dl>${rows}</dl>
+  return `<div class="at-card"><div class="at-ch"><h3>${esc(x.name)}</h3><button class="at-x" data-a="clear" aria-label="Clear selection" title="Clear selection (Esc)"><span aria-hidden="true">&times;</span></button></div>${x.aka?.length ? `<p class="mut">Also called ${x.aka.map(esc).join(', ')}</p>` : ''}<dl>${rows}</dl>
   ${x.noPlate ? `<p class="mut">Not shown on a plate: ${esc(x.noPlate)}</p>` : ''}
   ${other.length ? `<div class="row">${other.map(p => `<button class="btn" data-plate="${p.id}">See on ${esc(p.title)}</button>`).join('')}</div>` : ''}
   <div class="row"><button class="btn${S.known[x.id] ? ' pri' : ''}" data-a="known" data-id="${x.id}" aria-pressed="${!!S.known[x.id]}">${S.known[x.id] ? 'Marked as known' : 'Mark as known'}</button></div>
@@ -140,14 +145,14 @@ const fig = (p, opts = {}) => {
   const W = p.width, H = p.height, r = Math.max(W, H) * 0.0085;
   const ids = Object.keys(p.markers).filter(id => p.sys.I[id]);
   const vis = new Set((opts.only || ids));
-  const cls = id => ['mk', vis.has(id) ? '' : 'dim', sel === id || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
+  const cls = id => ['mk', vis.has(id) ? '' : 'dim', selOn(id) || opts.hl === id ? 'on' : '', opts.done?.[id] ? 'done' : '', opts.bad === id ? 'bad' : ''].join(' ');
   const lbl = id => opts.hideNames ? `${noun(p.sys)[0].toUpperCase()}${noun(p.sys).slice(1)} outline` : esc(p.sys.I[id].name);
   if (p.regions) {
     const rids = ids.filter(id => p.regions[id]);
     const hz = rids.map(id => `<g class="${cls(id)} hz" data-id="${id}" aria-hidden="true"><path d="${esc(p.regions[id])}"/></g>`).join('');
     const rg = rids.map(id => `<g class="${cls(id)} rg" data-id="${id}" tabindex="${opts.noTab || !vis.has(id) ? -1 : 0}" role="button" aria-label="${lbl(id)}"><path d="${esc(p.regions[id])}"/>${opts.hideNames ? '' : `<title>${esc(p.sys.I[id].name)}</title>`}</g>`).join('');
     const pr = Math.max(W, H) * 0.0036;
-    const pins = rids.filter(id => vis.has(id)).map(id => p.markers[id].map(([mx, my]) => `<circle class="pin${sel === id || opts.hl === id ? ' on' : ''}" data-id="${id}" cx="${mx / 100 * W}" cy="${my / 100 * H}" r="${pr}"/>`).join('')).join('');
+    const pins = rids.filter(id => vis.has(id)).map(id => p.markers[id].map(([mx, my]) => `<circle class="pin${selOn(id) || opts.hl === id ? ' on' : ''}" data-id="${id}" cx="${mx / 100 * W}" cy="${my / 100 * H}" r="${pr}"/>`).join('')).join('');
     const show = rids.filter(id => (opts.labels && vis.has(id)) || opts.done?.[id]);
     const fs = Math.max(H * 0.019, W * 0.036);
     const g = show.length ? gutter(p, show, fs) : { svg: '', G: 0 };
@@ -172,9 +177,11 @@ const bar = () => {
   const modes = [['explore', 'Explore'], ['name', 'Name it'], ['find', 'Find it'], ['drag', 'Drag labels'], ['cards', 'Flashcards']];
   // each option says how many of its structures this view can show; in quiz modes an option with none here is disabled
   const quizzing = mode !== 'explore';
+  const bones = sys.id === 'bones', n1 = xs => bones ? xs.reduce((n, x) => n + (x.count || 1), 0) : xs.length;
   const opt = ([v, l]) => {
-    const all = sys.items.filter(x => inGrp(x, v)), here = all.filter(x => onPlate(plate, x.id)).length;
-    const n = here === all.length ? `${all.length}` : `${here} of ${all.length} on this view`;
+    const all = sys.items.filter(x => inGrp(x, v)), on = all.filter(x => onPlate(plate, x.id)), here = on.length;
+    const t = n1(all), u = bones ? (t === 1 ? ' bone' : ' bones') : '';
+    const n = here === all.length ? `${t}${u}` : `${n1(on)} of ${t}${u} on this view`;
     return `<option value="${v}"${v === grp ? ' selected' : ''}${quizzing && !here && v !== grp ? ' disabled' : ''}>${esc(l)} (${n})</option>`;
   };
   const og = (label, xs) => xs.length ? `<optgroup label="${esc(label)}">${xs.map(opt).join('')}</optgroup>` : '';
@@ -189,7 +196,7 @@ const bar = () => {
 const heads = xs => { const b = xs.reduce((n, x) => n + (x.count || 1), 0); return b > xs.length ? `${xs.length} ${xs.length === 1 ? 'entry' : 'entries'}, ${b} bones` : `${xs.length}`; };
 const list = items => {
   const by = {}; sys.groups.forEach(g => { by[g.id] = []; }); items.forEach(x => { (by[x.group] = by[x.group] || []).push(x); });
-  return Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `<details open><summary>${esc(sys.G[g]?.name || g)} <span class="mut">(${heads(xs)})</span></summary><ul>${xs.map(x => `<li><button class="at-li${sel === x.id ? ' on' : ''}${S.known[x.id] ? ' kn' : ''}${onPlate(plate, x.id) ? '' : ' off'}" data-pick="${x.id}">${esc(x.name)}${x.count > 1 ? ` <span class="mut">×${x.count}</span>` : ''}</button></li>`).join('')}</ul></details>`).join('');
+  return Object.entries(by).filter(([, xs]) => xs.length).map(([g, xs]) => `<details open><summary>${esc(sys.G[g]?.name || g)} <span class="mut">(${heads(xs)})</span></summary><ul>${xs.map(x => `<li><button class="at-li${sel === x.id ? ' on' : ''}${S.known[x.id] ? ' kn' : ''}${onPlate(plate, x.id) ? '' : ' off'}" aria-pressed="${sel === x.id}" data-pick="${x.id}">${esc(x.name)}${x.count > 1 ? ` <span class="mut">×${x.count}</span>` : ''}</button></li>`).join('')}</ul></details>`).join('');
 };
 
 // quizzes
@@ -241,7 +248,7 @@ const progress = () => SYS.filter(s => s.items.length).map(s => {
 const render = () => {
   const items = pool();
   let side = '', opts = { labels, only: items.map(x => x.id) };
-  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? `a ${noun(sys)}` : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
+  if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? `a ${noun(sys)}` : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it. To unselect, tap it again, tap an empty spot on the picture, use &times; or press Esc.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
   if (mode === 'name' || mode === 'find') {
     const x = quiz.items[quiz.i];
     opts = { only: items.map(y => y.id), hideNames: true, noTab: mode === 'name' };
@@ -265,8 +272,16 @@ const reset = () => {
 };
 const go = () => { reset(); render(); };
 
+// unselect (Explore): tap the part again, tap an empty spot on the picture, the × button or Esc.
+// Focus goes back to the part on the picture (or the list name) so keyboard users keep their place.
+const clear = () => {
+  if (!sel) return; const id = sel; sel = null; render();
+  const back = root.querySelector(`.at-fig g.mk.rg[data-id="${id}"], .at-fig g.mk[data-id="${id}"][tabindex="0"]`) || root.querySelector(`[data-pick="${id}"]`);
+  back?.focus({ preventScroll: true });
+};
+
 const pick = id => {
-  if (mode === 'explore') { sel = sel === id ? null : id; render(); return; }
+  if (mode === 'explore') { if (sel === id) { clear(); return; } sel = id; render(); return; }
   if (mode === 'find' && quiz.ans < 0) {
     const x = quiz.items[quiz.i]; if (!x) return;
     if (id === x.id) { quiz.ans = 1; quiz.ok = !quiz.wrong; if (quiz.ok) quiz.right++; record(x.id, quiz.ok); }
@@ -283,16 +298,20 @@ const place = (chip, id) => {
 };
 
 root.addEventListener('click', e => {
-  const b = e.target.closest('button, g.mk'); if (!b) return;
+  const b = e.target.closest('button, g.mk');
+  // a tap on the picture that misses every part clears the selection (a drag to pan never gets here)
+  if (!b) { if (mode === 'explore' && sel && e.target.closest('.at-fig svg')) clear(); return; }
   const d = b.dataset;
   if (d.sys) { sys = SYS.find(s => s.id === d.sys); plate = platesFor(sys)[0]; sel = null; grp = ''; q = ''; go(); return; }
   if (d.plate) { plate = PL.find(p => p.id === d.plate); go(); return; }
   if (d.mode) { mode = d.mode; go(); return; }
+  if (d.pick && mode === 'explore' && sel === d.pick) { clear(); return; }
   if (d.pick) { const x = sys.I[d.pick]; if (!onPlate(plate, x.id)) plate = platesFor(sys).find(p => onPlate(p, x.id)) || plate; sel = x.id; mode = 'explore'; render(); root.querySelector('.at-stage')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (d.id && b.matches('g.mk')) { pick(d.id); return; }
   if (d.chip) { drag.pick = drag.pick === d.chip ? null : d.chip; render(); return; }
   if (d.o !== undefined && quiz && quiz.ans < 0) { const x = quiz.items[quiz.i]; quiz.ans = +d.o; quiz.ok = quiz.opts[quiz.ans].id === x.id; if (quiz.ok) quiz.right++; record(x.id, quiz.ok); if (quiz.i + 1 >= quiz.items.length) finishQuiz(); render(); return; }
   const a = d.a;
+  if (a === 'clear') { clear(); return; }
   if (a === 'known') { if (S.known[d.id]) delete S.known[d.id]; else S.known[d.id] = 1; save(); render(); }
   if (a === 'labels') { labels = !labels; render(); }
   if (a === 'next') { quiz.i++; quiz.ans = -1; quiz.opts = null; quiz.wrong = null; quiz.ok = undefined; render(); }
@@ -305,9 +324,17 @@ root.addEventListener('keydown', e => { const g = e.target.closest?.('g.mk'); if
 // hover shading for mouse and pen only: on touch the tap selects, and a hover left behind would mark the wrong bone
 root.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const g = e.target.closest?.('g.mk'); root.querySelectorAll('g.mk.hov').forEach(x => x.classList.remove('hov')); if (g) root.querySelectorAll(`g.mk[data-id="${g.dataset.id}"]`).forEach(x => x.classList.add('hov')); });
 root.addEventListener('input', e => {
-  if (e.target.id === 'at-q') { q = e.target.value; const pos = e.target.selectionStart; reset(); render(); const i = document.getElementById('at-q'); i.focus(); i.setSelectionRange(pos, pos); }
+  if (e.target.id === 'at-q') { q = e.target.value; const pos = e.target.selectionStart; keepSel(); reset(); render(); const i = document.getElementById('at-q'); i.focus(); i.setSelectionRange(pos, pos); }
 });
-root.addEventListener('change', e => { if (e.target.id === 'at-g') { grp = e.target.value; go(); } });
+root.addEventListener('change', e => { if (e.target.id === 'at-g') { grp = e.target.value; keepSel(); go(); } });
+// Esc unselects while the By structure pane is showing (not while typing, and not when Esc is closing a dialog)
+const paneEl = root.closest('[data-atlas-pane]');
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || mode !== 'explore' || !sel) return;
+  if (window.MBLEX_VIEWS?.current?.() !== 'atlas' || paneEl?.hidden || document.querySelector('dialog[open]')) return;
+  if (e.target.closest?.('input, select, textarea')) return;
+  e.preventDefault(); clear();
+});
 // drag and drop for label chips
 root.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-chip]'); if (c) { e.dataTransfer.setData('text/plain', c.dataset.chip); drag.pick = c.dataset.chip; } });
 root.addEventListener('dragover', e => { if (e.target.closest?.('g.mk')) e.preventDefault(); });
