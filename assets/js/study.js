@@ -25,7 +25,7 @@ const datesBox = document.getElementById('plan-dates');
 const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1', WK = 'mblex-weak-v1';
 const weakBox = document.getElementById('weak');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const T0 = () => ymd(A.today());
@@ -256,8 +256,12 @@ const setExamD = v => {
   dErr = ''; A.setExam(v); if (P.start && !startOk(P.start, examDate())) { delete P.start; saveP(); dErr = 'Your start date was more than two years before that exam date, so it was cleared. Choose a new one.'; } renderAll();
 };
 const renderAll = () => { renderDates(); renderPlan(); render(); };
-const renderPlan = () => {
-  if (!dayBox) return;
+// the day-by-day calendar is most of the page's elements: draw it only while Plan is open, and
+// catch up when Plan opens (views.js sends mblex:view before anything scrolls to #dayplan)
+let planStale = true;
+const renderPlan = () => { if (!dayBox) return; if (dayBox.closest('[hidden]')) { planStale = true; return; } planStale = false; drawPlan(); };
+document.addEventListener('mblex:view', e => { if (e.detail === 'plan' && planStale) renderPlan(); });
+const drawPlan = () => {
   if (dayBox._url && !P.start) { URL.revokeObjectURL(dayBox._url); dayBox._url = null; }
   const items = gen(), t = T0(), upcoming = items.filter(x => x.date >= t), past = items.filter(x => x.date < t && !x.exam);
   const doneN = past.filter(x => P.done[x.date]).length + (P.done[t] ? 1 : 0);

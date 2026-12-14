@@ -31,7 +31,7 @@ const UP = 'https://www.googleapis.com/upload/drive/v3/files';
 
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 let M = read(MK);
-const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(M)); } catch (e) {} };
+const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(M)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 const local = () => Object.fromEntries(Object.entries(KEYS).map(([n, k]) => [n, read(k)]));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -174,7 +174,7 @@ const sync = async ({ interactive }) => {
     Object.assign(M, { fileId: id, base: merged, at: Date.now(), on: 1 }); saveM();
     lastSent = JSON.stringify(merged);
     if (!same(merged, mine)) {
-      Object.entries(KEYS).forEach(([n, k]) => { try { localStorage.setItem(k, JSON.stringify(merged[n] || {})); } catch (e) {} });
+      Object.entries(KEYS).forEach(([n, k]) => { try { localStorage.setItem(k, JSON.stringify(merged[n] || {})); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } });
       msg = 'Loaded progress from your other devices. Refreshing…'; render();
       setTimeout(() => location.reload(), 600); return;
     }

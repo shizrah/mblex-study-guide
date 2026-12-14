@@ -121,13 +121,15 @@ const view = () => {
   res.innerHTML = html;
 };
 
-box.innerHTML = `<div class="find-bar" role="search">
+// index.html already has the bar (so the page doesn't jump when this runs); build it only if a page left it out
+if (!box.querySelector('#find-q')) box.innerHTML = `<div class="find-bar" role="search">
   <label for="find-q" class="find-l">Search</label>
   <input type="search" id="find-q" placeholder="Notes, flashcards, questions, diagrams, atlas…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="find-hint">
   <button class="btn" data-f="starred" aria-pressed="false">Starred (${ST()?.count() || 0})</button></div>
   <p class="mut find-hint" id="find-hint">Every word you type must match. Press <kbd>/</kbd> to jump here from anywhere.</p>
   <p class="mut find-st" aria-live="polite"></p><div class="find-res"></div>`;
 const input = box.querySelector('#find-q');
+{ const sb = box.querySelector('[data-f=starred]'); if (sb) sb.textContent = `Starred (${ST()?.count() || 0})`; }
 let deb;
 input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => { q = input.value; shown = PAGE; type = 'all'; ensure().then(view); view(); }, 120); });
 input.addEventListener('focus', () => { ensure(); }, { once: true });

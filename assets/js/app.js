@@ -74,7 +74,7 @@ osCalm.addEventListener?.('change', applyMotion);
 $('rm')?.addEventListener('change', e => setMotion(e.target.checked));
 applyMotion();
 const PZ = new Set(); // diagrams whose looping motion is paused (this visit only)
-const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 save();
 
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : /(s|sh|ch|x)$/.test(w) ? 'es' : 's'}`;
@@ -89,7 +89,7 @@ const optsHTML = (q, a) => q.o.map((o, j) => `<button class="opt${a === -1 ? '' 
 // answer history for weak-area targeting and the readiness estimate (assets/js/study.js reads it)
 const SK = 'mblex-stats-v1';
 const stats = () => { let x; try { x = JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { x = {}; } x.q = x.q || {}; x.mocks = x.mocks || {}; return x; };
-const saveStats = x => { try { localStorage.setItem(SK, JSON.stringify(x)); } catch (e) {} };
+const saveStats = x => { try { localStorage.setItem(SK, JSON.stringify(x)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 const logAnswer = (id, ok) => { const x = stats(), r = x.q[id] || { n: 0, r: 0 }; r.n++; if (ok) r.r++; r.ok = ok ? 1 : 0; r.t = Date.now(); x.q[id] = r; saveStats(x); };
 const missCount = d => d ? d.q.filter(q => S.miss[q.id]).length : Object.keys(S.miss).filter(id => byId[id]).length;
 const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); logAnswer(q.id, ok); document.dispatchEvent(new CustomEvent('mblex:answer')); if (!T && !MQ) tview(); };
