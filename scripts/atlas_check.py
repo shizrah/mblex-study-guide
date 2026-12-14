@@ -69,6 +69,32 @@ def check(root, data, source_ids, check_sources, err, warn):
                 got = sum(x.get("count", 0) for x in items if x.get("group") == gid)
                 if got != g.get("count"):
                     err(f"{rel}: group {gid} bones total {got}, group says {g.get('count')}")
+            # the Filter matches an item's own 'division', so it must agree with its group's
+            for x in items:
+                gd = groups.get(x.get("group"), {}).get("division")
+                if x.get("division") != gd:
+                    err(f"{rel} {x.get('id')}: division '{x.get('division')}' but group {x.get('group')} is '{gd}'")
+        # Filter options (assets/js/atlas.js inGrp): an item matches an id by group, division, type or tags.
+        # Every collection must match something, and must not reuse a group id (the two would merge).
+        live_items = [x for x in d.get("items", []) if x.get("status") != "retired"]
+        fids = [f.get("id") for f in d.get("filters", [])]
+        for fid in fids:
+            if fid in groups:
+                err(f"{rel}: filter '{fid}' has the same id as a group")
+            if not any(fid in (x.get("group"), x.get("division"), x.get("type")) or fid in (x.get("tags") or []) for x in live_items):
+                err(f"{rel}: filter '{fid}' matches no item")
+        if sid == "nerves":
+            # the Sensory / Motor / Mixed and CNS / PNS / autonomic filters use tags; keep them in step with 'kind' and 'division'
+            kinds = {"Sensory": "sensory", "Motor": "motor", "Mixed (sensory and motor)": "mixed"}
+            for x in live_items:
+                t = set(x.get("tags") or [])
+                want = kinds.get(x.get("kind"))
+                for k in kinds.values():
+                    if (k == want) != (k in t):
+                        err(f"{rel} {x.get('id')}: kind '{x.get('kind')}' but tags {sorted(t)}")
+                dv = x.get("division") or ""
+                if ("in-cns" in t) != dv.startswith("Central") or ("in-pns" in t) != dv.startswith("Peripheral") or ("autonomic" in t) != ("autonomic" in dv):
+                    err(f"{rel} {x.get('id')}: division '{dv}' but tags {sorted(t)}")
 
     plates = (load(atlas / "plates.json") or {}).get("plates", [])
     placed = set()

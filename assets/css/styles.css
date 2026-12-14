@@ -123,6 +123,11 @@ html.rm .mo{display:none}
 @media(prefers-reduced-motion:reduce){.mo{display:none}}
 .stc{margin:8px 4px 0;padding:10px 14px;border-left:4px solid var(--c,#555);background:#f7f5f2;border-radius:0 8px 8px 0;color:#16181d;min-height:2.6em}
 .dgm{margin:0 0 10px}
+.dgm .dgm-l{align-self:center;font-size:.9rem}
+.dgh{margin:0 0 8px;font-weight:600}
+.dg .lbl .hit{fill:transparent;stroke:none;pointer-events:all}
+.dg.quiz .lbl .dot{r:9px}
+@media(max-width:700px){.dgm .dgm-l{flex-basis:100%}.dg.quiz .lbl .dot{r:13px}.dg .lbl .hit{r:40px}}
 /* drag-and-drop labels */
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
 .chip{font:600 15px "Source Sans 3","Source Sans 3 fb",sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:2px dashed var(--c,var(--line));background:var(--bg);color:var(--ink);cursor:grab;touch-action:none;user-select:none}
@@ -479,3 +484,26 @@ details.topic[open]{padding-bottom:18px}
 .savefail{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-bottom:2px solid var(--bad)}
 .savefail p,.nudge p{margin:0;flex:1 1 280px}
 .nudge{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--hd);border-radius:10px;background:var(--bg)}
+/* About this guide (disclaimer dialog) and the footer note */
+button.set-l{font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.about{max-width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-size:16px}
+.about::backdrop{background:rgba(0,0,0,.55)}
+.about h2{margin:0 0 10px;font-size:22px}
+.about p{margin:0 0 12px}
+.about form{display:flex;justify-content:flex-end;margin:6px 0 0}
+footer .disc{margin:0 0 10px}
+footer .disc strong{font-weight:600}
+footer .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
+footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.about form .src-l{margin-right:auto}
+.about form{gap:10px}
+.srcs{max-width:min(860px,calc(100vw - 32px))}
+.srcs details{border-top:1px solid var(--line);padding:8px 0}
+.srcs summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:6px}
+.src-ul{margin:6px 0 4px;padding-left:20px;font-size:15px}
+.src-ul li{margin:0 0 6px}
+.src-ul .mut,.srcs .mut{color:var(--mut)}
+.srcs{padding-top:0}
+.srcs .src-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -24px 8px;padding:14px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.srcs .src-hd h2{margin:0}
+.about h2:focus{outline:none}

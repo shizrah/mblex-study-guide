@@ -292,7 +292,7 @@
       "group": "neck",
       "origin": "Manubrium of the sternum and medial clavicle",
       "insertion": "Mastoid process of the temporal bone and superior nuchal line",
-      "action": "One side: laterally flexes the neck to the same side and rotates the head to the opposite side. Both sides: flex the neck",
+      "action": "One side: laterally flexes the neck to the same side and rotates the head to the opposite side. Both sides: flex the neck. Both sides also help raise the sternum in forced inhalation (an accessory breathing muscle)",
       "innervation": "Accessory nerve (CN XI)",
       "aka": [
         "SCM"
@@ -300,11 +300,14 @@
       "sources": [
         {
           "id": "statpearls-scm",
-          "note": "nerve supply"
+          "note": "nerve supply; structure and function (role in inspiration)"
         }
       ],
       "status": "draft",
-      "author": "claude"
+      "author": "claude",
+      "tags": [
+        "accessory-breathing"
+      ]
     },
     {
       "id": "mus-scalenes",

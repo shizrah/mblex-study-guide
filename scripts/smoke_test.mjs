@@ -81,6 +81,19 @@ await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, {
   // the header link opens Sync and reset (Drive sync and Reset progress)
   await page.click('.top a.set-l');
   if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'settings' || !(await page.isVisible('#reset [data-r="open"]'))) problems.push('views: header Sync & reset link does not open the reset panel');
+  // the header About button opens the disclaimer dialog; Close shuts it and focus returns to the button
+  await page.click('.top button.ab-l');
+  if (!(await page.isVisible('#about')) || !/not affiliated with/.test(await page.textContent('#about'))) problems.push('about: header About button does not open the disclaimer');
+  await page.click('#about form button.pri');
+  if (await page.isVisible('#about')) problems.push('about: Close does not shut the disclaimer');
+  if (!/not affiliated with FSMTB/.test(await page.textContent('footer'))) problems.push('about: footer disclaimer missing');
+  // the footer Sources link opens the build-time source list, with counts and image credits
+  await page.click('footer button.src-l');
+  await page.waitForSelector('#src-body details', { timeout: 5000 }).catch(() => {});
+  const srcN = await page.$$eval('#src-body .src-ul li', li => li.length);
+  if (!(await page.isVisible('#sources')) || srcN < 50) problems.push(`sources: the Sources dialog lists ${srcN} entries`);
+  if (!/cited by \d+ item/.test(await page.textContent('#src-body'))) problems.push('sources: no citation counts in the Sources dialog');
+  await page.click('#sources form button');
   await view('today');
 }
 await view('study');
@@ -122,7 +135,11 @@ for (let i = 0; i < areas.length && !found; i++) {
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
 }
-if (!found) problems.push('find it: no diagram offers the mode');
+// Find it can be switched off in app.js (FIND_IT / FIND_IT_ON); then no diagram should offer it and the check is skipped
+const findItOff = /const FIND_IT = false, FIND_IT_ON = \[\];/.test(readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8'));
+if (!found && !findItOff) problems.push('find it: no diagram offers the mode');
+if (found && findItOff) problems.push('find it: switched off in app.js but a diagram still offers it');
+if (findItOff) console.log('find it: switched off (FIND_IT in assets/js/app.js), check skipped');
 
 // motion controls: a looping diagram pauses and resumes, step diagrams play and pause, and the
 // header's Reduce motion toggle stops every animation, hides the pause buttons and is saved.
@@ -201,7 +218,7 @@ if (await page.$('#atlas')) {
       const opts = await page.$$eval('#atlas .opt', bs => bs.map(b => b.textContent.trim()));
       if (opts.length < 3 || opts.length > 4 || new Set(opts).size !== opts.length) problems.push(`atlas drill ${f}: expected 3 or 4 distinct options, got ${opts.length}`);
     }
-    await a11y('atlas drill');
+    await page.evaluate(() => window.scrollTo(0, 0)); await a11y('atlas drill'); // at the top so the sticky tab bar covers nothing
     await page.click('#atlas .opt');
     if (!(await page.$('#atlas .why .at-dl'))) problems.push('atlas drill: no answer feedback after choosing an option');
     await page.click('#atlas [data-a="dnext"]');
@@ -211,6 +228,47 @@ if (await page.$('#atlas')) {
     if (await page.$('#atlas [data-mode="drill"]')) problems.push('atlas drill: offered outside muscles');
   }
   await page.click('#atlas [data-mode="explore"]');
+
+  // unselect: × button (focus returns to the part), tapping the selected name again, Esc, and a tap on an empty spot
+  await page.click('#atlas [data-sys="bones"]');
+  const first = () => page.$eval('#atlas .at-li:not(.off)', b => b.dataset.pick);
+  const card = () => page.$('#atlas .at-card');
+  const pickId = await first();
+  await page.click(`#atlas [data-pick="${pickId}"]`);
+  if (!(await card())) problems.push('atlas: picking a name did not select it');
+  else {
+    await page.evaluate(() => window.scrollTo(0, 0)); await a11y('atlas selected'); // scrolled to the top so the sticky tab bar covers nothing
+    await page.click('#atlas .at-x');
+    if (await card()) problems.push('atlas: the × button did not clear the selection');
+    if (!(await page.evaluate(id => document.activeElement?.dataset?.id === id || document.activeElement?.dataset?.pick === id, pickId))) problems.push('atlas: focus did not return after clearing');
+    await page.click(`#atlas [data-pick="${pickId}"]`); await page.click(`#atlas [data-pick="${pickId}"]`);
+    if (await card()) problems.push('atlas: picking the selected name again did not unselect it');
+    await page.click(`#atlas [data-pick="${pickId}"]`); await page.keyboard.press('Escape');
+    if (await card()) problems.push('atlas: Esc did not unselect');
+    await page.click(`#atlas [data-pick="${pickId}"]`);
+    const pt = await page.evaluate(() => { const r = document.querySelector('#atlas .at-fig svg').getBoundingClientRect();
+      for (let fy = 0.02; fy < 1; fy += 0.04) for (let fx = 0.02; fx < 1; fx += 0.04) { const x = r.left + r.width * fx, y = r.top + r.height * fy, el = document.elementFromPoint(x, y);
+        if (el?.closest('.at-fig svg') && !el.closest('g.mk')) return [x, y]; } return null; });
+    if (!pt) problems.push('atlas: found no empty spot on the plate to test');
+    else { await page.mouse.click(pt[0], pt[1]); if (await card()) problems.push('atlas: tapping an empty spot did not unselect'); }
+  }
+
+  // Filter: every option's count matches the names it lists (bones are counted as bones, e.g. True ribs ×14)
+  for (const s of systems) {
+    await page.click(`#atlas [data-sys="${s}"]`);
+    const vals = await page.$$eval('#atlas #at-g option', os => os.map(o => o.value));
+    for (const v of vals) {
+      await page.selectOption('#atlas #at-g', v);
+      const [txt, n] = await page.evaluate(() => {
+        const o = document.querySelector('#atlas #at-g').selectedOptions[0];
+        const n = [...document.querySelectorAll('#atlas .at-li')].reduce((t, b) => t + (+(/×(\d+)/.exec(b.textContent) || [, 1])[1]), 0);
+        return [o.textContent, n];
+      });
+      const m = /\((\d+)(?: of (\d+))?/.exec(txt), want = m ? +(m[2] || m[1]) : NaN;
+      if (want !== n) problems.push(`atlas filter ${s}/${v || 'all'}: option says ${want}, list shows ${n}`);
+    }
+    await page.selectOption('#atlas #at-g', '');
+  }
 }
 
 // body map: two plates with selectable regions; choosing one (keyboard and list button) fills the info panel
@@ -228,6 +286,18 @@ if (await page.$('#bodymap')) {
   await page.click('#bodymap .bm-list [data-r="b-glute"]');
   if (!/Buttock/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: list button did not select its region');
   if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]');
+  if (await page.$('#bodymap .bm-info .at-x')) problems.push('body map: choosing the selected region again did not unselect it');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]'); await page.click('#bodymap .bm-info .at-x');
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: the × button did not clear the region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]'); await page.keyboard.press('Escape');
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: Esc did not clear the region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]');
+  { const bx = await page.evaluate(() => { const r = document.querySelector('#bodymap figure.bm-fig svg').getBoundingClientRect();
+      for (let fy = 0.02; fy < 1; fy += 0.04) for (let fx = 0.02; fx < 1; fx += 0.04) { const x = r.left + r.width * fx, y = r.top + r.height * fy, el = document.elementFromPoint(x, y);
+        if (el?.closest('.bm-fig svg') && !el.closest('[data-r]')) return [x, y]; } return null; });
+    if (bx) await page.mouse.click(bx[0], bx[1]); else problems.push('body map: found no empty spot to test'); }
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: tapping an empty spot did not clear the region');
   await a11y('body map');
 }
 
@@ -589,4 +659,4 @@ if (problems.length) {
   console.error(problems.map(p => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, find-it quiz works, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, partial exam ${problems.some(p => /^partial/.test(p)) ? 'broken' : 'works'}, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);
+console.log(`OK smoke test: ${areas.length} areas, all tabs rendered, ${findItOff ? 'find-it off' : 'find-it quiz works'}, search ${searchHits ? 'finds' : 'fails'}, ${plates} atlas plates, body map ${bmRegions} regions, partial exam ${problems.some(p => /^partial/.test(p)) ? 'broken' : 'works'}, Today ${todayOk ? "works" : "broken"}, due-today deck ${dueOk ? 'works' : 'broken'}, Drive sync ${syncOk ? 'merges' : 'untested'}, reset ${resetOk ? 'clears and replaces the Drive copy' : 'untested'}, ${axeSource ? `${a11yScans} accessibility scans clean` : 'accessibility scan skipped (no axe-core)'}, no errors`);

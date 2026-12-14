@@ -51,6 +51,8 @@ const REPO = 'https://github.com/shizrah/mblex-study-guide';
 const badge = x => x.st === 'reviewed'
   ? `<span class="rvb ok" title="Passed the content review checklist${x.rb ? ` (checked by ${esc(x.rb)})` : ''}">&#10003; Reviewed</span>`
   : '<span class="rvb" title="Cited, but not yet through the full review checklist">Draft</span>';
+// 3D-render credits (Z-Anatomy, BodyParts3D) are listed under About > Sources > Image credits, not under each picture
+const RENDERED = /^Rendered for this guide/;
 const flag = (x, area) => { const t = `Flag: ${x.id}`, b = `**Item:** \`${x.id}\` (${area})\n**Text:** ${String(x.raw || '').slice(0, 300)}\n\n**What looks wrong?**\n\n\n**Source or reason (optional):**\n`;
   return `<a class="flg" href="${esc(`${REPO}/issues/new?labels=content-flag&title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`)}" target="_blank" rel="noopener" title="Report a possible error in this item (opens GitHub)">Flag this item</a>`; };
 const byId = {}; D.forEach(d => d.q.forEach(q => { byId[q.id] = [d, q]; }));
@@ -121,16 +123,18 @@ const fig = (id, mode, hl) => {
   let raw = g.svg.replace(/<\?xml[^>]*>/, '').replace('<svg ', `<svg role="${role}" aria-label="${esc(g.alt)}" `);
   if (an) raw = raw.replace(/class="an ([\w-]+)[^"]*"/, 'class="an $1 st1"');
   const n = (raw.match(/class="lbl"/g) || []).length;
-  if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`); }
+  if (mode === 'quiz' || mode === 'drag') { let i = 0; raw = raw.replace(/<g class="lbl"/g, () => `<g class="lbl" tabindex="0" role="button" aria-label="Marker ${++i} of ${n}"`)
+    // a larger see-through circle under each dot, so the dots are easy to hit with a finger (sized in CSS)
+    .replace(/<circle class="dot" cx="([\d.]+)" cy="([\d.]+)"/g, '<circle class="hit" cx="$1" cy="$2" r="18"/>$&'); }
   const cls = ({ quiz: 'quiz', drag: 'quiz drag', tap: 'tap', hl: 'hlm' }[mode] || '') + (PZ.has(id) ? ' mo-off' : '');
   // looping art (CSS animation ... infinite) gets a Pause motion button; hidden when motion is reduced, since nothing loops then
   const mo = /animation:[^;}]*infinite/.test(g.svg) ? `<button type="button" class="btn mo" data-mo>${PZ.has(id) ? 'Resume motion' : 'Pause motion'}</button>` : '';
   const ctl = an ? `<div class="anc"><button class="btn" data-an="prev" disabled>Back</button><button class="btn pri" data-an="play">Play steps</button><button class="btn" data-an="next">Next</button><span class="mut stp">Step 1 of ${g.steps.length}</span>${mo}</div><p class="stc" aria-live="polite">${esc(g.steps[0])}</p>`
     : mo ? `<div class="anc lp">${mo}</div>` : '';
-  const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a marker to reveal it`
+  const tip = mode === 'quiz' ? ` · <span class="rv">0 of ${n} labels shown</span> · tap a dot to reveal its name`
     : mode === 'drag' ? ` · <span class="rv">0 of ${n} placed</span> · drag each name onto its marker, or tap a name and then a marker` : '';
   return (mode === 'tap' ? `<div class="tq" data-g="${id}"></div>` : '') + `<figure class="dg ${cls}" data-dg="${id}"${hl ? ` data-hl="${esc(hl)}"` : ''}${an ? ' data-step="1"' : ''}>${raw}${ctl}
-  <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${mode === 'show' || mode === 'anim' ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
+  <figcaption>${mode === 'hl' ? '' : `<strong>${esc(g.title)}</strong>`}${tip}${(mode === 'show' || mode === 'anim') && !RENDERED.test(g.credit || '') ? ` · <span class="mut">${esc(g.credit)}</span>` : ''}</figcaption></figure>`
     + (mode === 'tap' ? `<div class="tqf" data-g="${id}" aria-live="polite"></div>` : '')
     + (mode === 'drag' ? `<div class="bank" data-g="${id}">${sh([...raw.matchAll(/data-label="([^"]*)"/g)].map(m => m[1])).map(l => `<button class="chip" data-lab="${l}">${l}</button>`).join('')}</div>` : '');
 };
@@ -138,6 +142,10 @@ const markHL = root => root.querySelectorAll('figure.hlm[data-hl]').forEach(f =>
 const reveal = (f, all) => { const ls = f.querySelectorAll('.lbl'); if (all !== undefined) ls.forEach(l => l.classList.toggle('show', all)); const n = f.querySelectorAll('.lbl.show').length; const r = f.querySelector('.rv'); if (r) r.textContent = `${n} of ${ls.length} labels shown`; };
 
 // find it ('tap' mode): "Tap the axilla" on the diagram itself, with every label hidden.
+// Find it is switched off for now (Dec 14, 2026): the code, the diagrams' `reg` hit outlines and saved bests (S.tap) all stay.
+// To bring it back on every diagram set FIND_IT = true; for only some, list their ids in FIND_IT_ON, e.g. ['asmt-soap'].
+const FIND_IT = false, FIND_IT_ON = [];
+const findItOn = id => FIND_IT || FIND_IT_ON.includes(id);
 // Hit areas follow the structure: an optional outline in the SVG (<path class="reg" data-for="Label">)
 // wins; otherwise the tap goes to the nearest label anchor (the structure end of its leader line, or
 // its dot) within reach. Keyboard: Tab to each spot, Enter to choose. Best score per diagram is saved.
@@ -387,9 +395,9 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
-    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check), <em>Drag labels</em> (drop each name on its marker) or <em>Find it</em> (tap the named structure on the bare diagram).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
-      return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Reveal labels'], ['drag', 'Drag labels']], findItOn(g.id) && (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
+    return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Reveal labels</em> (say each dot's name, then tap the dot to check)${d.g.some(g => findItOn(g.id)) ? ',' : ' or'} <em>Drag labels</em> (drop each name on its dot)${d.g.some(g => findItOn(g.id)) ? ' or <em>Find it</em> (tap the named structure on the bare diagram)' : ''}.</p>${d.g.map(g => { const m = (dgMode[g.id] === 'tap' && !findItOn(g.id) ? 0 : dgMode[g.id]) || (g.steps ? 'anim' : 'quiz');
+      return `<div class="row dgm" role="group" aria-label="Practice mode"><span class="mut dgm-l">Practice mode:</span>${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${m === 'quiz' ? '<p class="dgh">Tap a dot on the diagram to see its name.</p>' : m === 'drag' ? '<p class="dgh">Drag each name below onto its dot, or tap a name and then a dot.</p>' : ''}${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }
   if (tab === 'match') return matchHTML(d);
   if (tab === 'cards') {
