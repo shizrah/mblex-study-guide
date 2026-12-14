@@ -441,8 +441,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-f12",
@@ -458,8 +460,10 @@
           "id": "ncbtmb-standards-of-practice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-f13",
@@ -470,8 +474,10 @@
           "note": "Standard V(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     }
   ],
   "flashcards": [
@@ -3144,8 +3150,10 @@
           "id": "abmp-psychological-factors-2015"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q061",
@@ -3190,8 +3198,10 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q063",
@@ -3209,8 +3219,10 @@
           "id": "abmp-dual-relationships-2018"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q064",
@@ -3229,8 +3241,10 @@
           "note": "Standard V(d)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q065",
@@ -3248,8 +3262,10 @@
           "id": "amta-ethics-in-profession-2021"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q066",
@@ -3268,8 +3284,10 @@
           "note": "Standard VI(a)"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q067",
@@ -3287,8 +3305,10 @@
           "id": "abmp-dual-relationships-pricing-2019"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-14"
     },
     {
       "id": "eth-q068",
