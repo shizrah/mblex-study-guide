@@ -1,5 +1,5 @@
 /*
- * Reset progress: puts every started activity back to zero (Progress view, #reset).
+ * Reset progress: puts every started activity back to zero (Sync and reset page, #/settings, #reset).
  *
  * Clears: flashcard schedules and "known" marks, question history and misses, quiz and
  * mock exam scores, matching and find-it bests, atlas and body map progress, and the
@@ -61,7 +61,7 @@ const reset = async alsoStars => {
   let how = 'off';
   try { how = window.MBLEX_SYNC?.afterReset ? await Promise.race([window.MBLEX_SYNC.afterReset(), new Promise(ok => setTimeout(() => ok('pending'), 8000))]) : 'off'; } catch (e) { how = 'pending'; }
   try { sessionStorage.setItem('mblex-reset-msg', how); } catch (e) {}
-  location.hash = '#/progress';
+  location.hash = '#/settings';
   location.reload(); // every module reloads its state from the cleared storage
 };
 

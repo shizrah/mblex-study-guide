@@ -280,32 +280,32 @@ const act = (it, task) => {
 // what's still missing before readiness shows a number
 const notYet = r => r.N < 30 ? `Answer ${30 - r.N} more questions (or take a mock exam) for an estimate.`
   : `Your answers so far cover ${r.areas} of 7 areas. Answer at least ${MIN_PER} questions in ${MIN_AREAS - r.areas} more ${MIN_AREAS - r.areas === 1 ? 'area' : 'areas'} (or take a mock exam) for an estimate.`;
-const readyFull = r => {
-  const est = r.ok ? `<p class="big">${r.est}%<small> likely range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
+// readiness on Today: the estimate, and the per-area bars behind it in a fold that stays open across redraws
+let byOpen = false;
+const readyTile = () => { const r = readiness();
+  const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track: even the low end of the range clears the 75% target.' : r.est >= TARGET ? 'Close: your estimate clears the 75% target, but the range still dips under it.' : `Not there yet: aim for ${TARGET}% across the weighted areas.`}</p>`
     : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
-  return `<h3>Readiness estimate</h3>${est}
+  return `<section class="td" aria-labelledby="td-ready" id="ready"><h3 id="td-ready">Readiness</h3>${short}
+  <details class="td-more"${byOpen ? ' open' : ''}><summary>By area</summary>
     <ul class="td-bars">${r.as.map(a => `<li style="--c:${a.d.c}"><span>${a.d.s}</span><span class="track"><i style="width:${a.raw === null ? 0 : Math.round(a.raw * 100)}%"></i><b style="left:${TARGET}%"></b></span><em>${a.raw === null ? 'not yet' : `${Math.round(a.raw * 100)}% of ${a.m}`}</em></li>`).join('')}</ul>
-    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee.</p>
-    <h3>Mock exams</h3>${r.mocks.length ? `<ul class="mk-hist">${r.mocks.slice(0, 6).map(m => `<li>${new Date(m.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${m.pct}% of ${m.n}</li>`).join('')}</ul>` : `<p class="mut">No mock exam yet. <a href="#/practice" class="lnk">Take one</a> for a full-length baseline.</p>`}`;
-};
+    <p class="mut">Weighted by the official outline (A&amp;P 11% up to Assessment 17%), using your last answer to each question. The line marks 75%. FSMTB doesn't publish a passing percentage, and these are original practice items, so treat 75% as a safety margin, not a guarantee. Flashcards and quiz scores for each area are at the top of that area in <a href="#/study" class="lnk">Study</a>; mock exam history is on <a href="#/practice" class="lnk">Practice</a>.</p>
+  </details></section>`; };
 const tiles = () => {
-  const r = readiness(), it = todayItem();
-  const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
-    : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
+  const it = todayItem();
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
-  <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
+  ${readyTile()}
   </div>${weakLine()}`;
 };
 // Today's one-line shortcut to weak-area practice on the Practice view
 const weakLine = () => { const p = pool(), r = readiness(), top = p.as.slice(0, 3).map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ');
   return `<section class="td td-weak" aria-labelledby="td-weak"><h3 id="td-weak" class="vh">Weak-area practice</h3><p><span>${p.picked ? 'Your weak areas' : r.N ? 'Weakest right now' : 'Most heavily weighted'}: ${top}${p.as.length > 3 ? ` and ${p.as.length - 3} more` : ''}</span>
     <span class="td-weak-go"><button class="btn pri sm" style="--c:var(--hd)" data-s="sp">Start ${W.n} questions</button><a href="#weak" class="lnk">${Object.keys(W.r).some(rated) ? 'Change ratings' : 'Rate your areas'}</a></span></p></section>`; };
-const readyBox = document.getElementById('ready');
-const renderReady = () => { if (readyBox) readyBox.innerHTML = readyFull(readiness()); };
+const renderReady = () => { const el = box.querySelector('#ready'); if (el) el.outerHTML = readyTile(); };
+box.addEventListener('toggle', e => { if (e.target.matches?.('.td-more')) byOpen = e.target.open; }, true);
 const render = () => {
   box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">Flashcards due today</h3>${cardsHTML()}</section>`;
-  A.markHL(box); renderReady();
+  A.markHL(box);
 };
 // ---------- weak-area practice (Practice view) ----------
 const pickHTML = () => { const p = pool(), n = Math.min(W.n, p.as.reduce((s, a) => s + a.d.q.length, 0));
@@ -381,6 +381,9 @@ document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; r
 
 render(); renderDates(); renderPlan(); renderWeak();
 window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start, readiness, weakest, focus, weak: goWeak,
+  // self-rating for the progress strip in Study: {v: 0 (not rated) to 5, label, flag where scores disagree}
+  rating: id => { const a = areaStats().find(x => x.d.id === id); if (!a) return null; const v = rated(id), mm = mismatch(a);
+    return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
   isDue: id => !!R.c[id] && R.c[id].d <= T0() };
