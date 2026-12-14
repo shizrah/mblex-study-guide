@@ -442,7 +442,7 @@ const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
   return `<div class="test pt" id="pt"><p><strong>Partial exam</strong></p><p class="mut">A shorter test from the areas you pick. With more than one area, questions are split by FSMTB's exam weights. Same report and answer review as the full exam.</p>
   <fieldset class="pt-set"><legend>Length</legend><div class="pt-opts">${PL.map(k => `<label class="chk"><input type="radio" name="pt-n" data-pt="n" value="${k}"${p.n === k ? ' checked' : ''}> ${k}</label>`).join('')}<label class="chk">Other <input type="number" class="pt-num" data-pt="nc" min="1" max="${bank()}" inputmode="numeric" value="${cust ? Number(p.n) : ''}" aria-label="Other number of questions"></label></div></fieldset>
   <fieldset class="pt-set"><legend>Content areas</legend><div class="pt-ar">${D.map(d => `<label class="chk" style="--c:${d.c}"><input type="checkbox" data-pt="a" value="${d.id}"${p.a.includes(d.id) ? ' checked' : ''}${d.q.length ? '' : ' disabled'}> ${d.s} <span class="mut">${d.w}% · ${d.q.length}</span></label>`).join('')}</div>
-  <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My 3 weakest</button></div></fieldset>
+  <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My weak areas</button></div></fieldset>
   <label class="chk"><input type="checkbox" data-pt="tm"${p.tm ? ' checked' : ''}> Timed at exam pace (66 seconds a question)</label>
   <p class="pt-sum" aria-live="polite">${ptSum()}</p>
   <div class="row"><button class="btn pri" data-a="pstart"${p.a.length ? '' : ' disabled'}>Start partial exam</button></div></div>`; };
@@ -484,7 +484,7 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
   }
   if (a === 'start') { begin(weighted(), true); return; }
   if (a === 'pstart') { const p = ptSet(), qs = ptQs(p); if (!qs.length) return; begin(qs, false, { nt: !p.tm, part: ptAlloc(p.a, p.n).map(x => x[0].s).join(', ') }); keepInView(); return; }
-  if (a === 'ptall' || a === 'ptnone' || a === 'ptweak') { const p = ptSet(); p.a = a === 'ptall' ? D.filter(d => d.q.length).map(d => d.id) : a === 'ptnone' || !window.MBLEX_STUDY?.weakest ? [] : window.MBLEX_STUDY.weakest().slice(0, 3).map(x => x.d.id); save(); ptSync(); return; }
+  if (a === 'ptall' || a === 'ptnone' || a === 'ptweak') { const p = ptSet(); p.a = a === 'ptall' ? D.filter(d => d.q.length).map(d => d.id) : a === 'ptnone' || !window.MBLEX_STUDY?.focus ? [] : window.MBLEX_STUDY.focus(); save(); ptSync(); return; }
   if (a === 'review' || a === 'revclose') { T.rev = a === 'review'; tview(); $('test').scrollIntoView({ block: 'start' }); return; }
   if (a === 'startall') { begin(sh(D.flatMap(d => d.q.map(q => mkQ(d, q))))); return; }
   if (a === 'mreview') { T = null; startMisses(); return; }

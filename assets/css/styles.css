@@ -210,7 +210,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .reset .rs-confirm ul{margin:6px 0 10px;padding-left:20px}
 .btn.bad{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#16181d)}
 /* Today: due flashcards (SM-2), readiness, weak-area practice; day-by-day plan (assets/js/study.js) */
-.td-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.td-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .td{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
 .td h3{margin-bottom:10px}
 .td ul{margin:0 0 10px;padding-left:20px}
@@ -391,11 +391,40 @@ details.topic[open]{padding-bottom:18px}
   .nav-pick select{font:600 17px "Source Sans 3",sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--bg);color:var(--ink);width:100%}
   .nav-pick select:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
 }
-/* Today on phones: the work (due cards, weak-area practice) comes before the plan and readiness */
+/* Today on phones: the work (due cards, then the weak-area shortcut) comes before the plan and readiness */
 @media(max-width:700px){
   #today{display:flex;flex-direction:column}
-  #today>.td-work{order:-1;margin-top:16px}
-  .td-tiles>[aria-labelledby=td-weak]{order:1}
+  #today>.td-work{order:-2;margin-top:16px}
+  #today>.td-weak{order:-1}
   .td-tiles>[aria-labelledby=td-plan]{order:2}
   .td-tiles>[aria-labelledby=td-ready]{order:3}
+}
+/* weak-area practice (Practice view, #weak) and its one-line shortcut on Today */
+#weak{margin:20px 0}#weak:empty{display:none}
+#practice-band.running #weak{display:none}
+.wk h3{margin:0 0 6px}
+.wk-set{border:0;padding:0;margin:12px 0 0}.wk-set legend{font-weight:700;padding:0;margin-bottom:8px}.wk-set legend .mut{font-weight:400;font-size:15px;margin-left:6px}
+.wk-list{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.wk-list li{display:grid;grid-template-columns:minmax(9em,1.2fr) auto minmax(8em,1fr);gap:4px 14px;align-items:center;padding:6px 10px;border-radius:12px;border-left:5px solid var(--c)}
+.wk-list li.on{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.wk-list .nm{font-weight:600}.wk-list .nm .mut{font-weight:400;font-size:14px}
+.wk-r{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.wk-r label{position:relative;cursor:pointer}
+.wk-r input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wk-r span{display:grid;place-items:center;width:44px;height:44px;font-weight:600;border-left:1px solid var(--line)}
+.wk-r label:first-child span{border-left:0}
+.wk-r input:checked+span{background:var(--c);color:#fff}
+.wk-r input:focus-visible+span{outline:3px solid #2b59c3;outline-offset:-3px}
+.wk-sc{font-style:normal;color:var(--mut);font-size:14px}.wk-lab{color:var(--ink);font-weight:600}
+.wk-flag{grid-column:1/-1;margin:2px 0 4px;font-size:14px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#c0392b 10%,transparent)}
+.wk-flag.ok{background:color-mix(in srgb,#2e8b57 12%,transparent)}
+.wk-sum{margin:14px 0 0}
+.wk select{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.td-weak{margin-top:16px;padding:12px 20px}
+.td-weak p{margin:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.td-weak-go{display:inline-flex;gap:14px;align-items:center}
+@media(max-width:700px){
+  .wk-list li{grid-template-columns:minmax(0,1fr) auto;padding:8px 8px}
+  .wk-list .wk-r{grid-row:2;grid-column:1/-1;justify-self:start}
+  .wk-r span{width:48px}
 }

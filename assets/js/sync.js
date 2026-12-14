@@ -22,7 +22,7 @@ const box = document.getElementById('sync');
 if (!box || !CFG.clientId) return; // not configured: stay hidden, nothing loads from Google
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1' };
+const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1', weak: 'mblex-weak-v1' };
 const MK = 'mblex-sync-v1'; // this device's sync record: file id, folder name, last synced copy
 const FILE = 'mblex-progress.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
@@ -45,8 +45,8 @@ const merge3 = (base, a, b, path = []) => {
   if (same(a, b)) return a;
   if (same(a, base)) return b;
   if (same(b, base)) return a;
-  // a flashcard's schedule (srs.c.<id>) or a question's answer record (stats.q.<id>) is one unit: the more recent review wins whole
-  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q'))) return (b.t || 0) > (a.t || 0) ? b : a;
+  // a flashcard's schedule (srs.c.<id>), a question's answer record (stats.q.<id>) or an area's self-rating (weak.r.<id>) is one unit: the more recent one wins whole
+  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q') || (path[0] === 'weak' && path[1] === 'r'))) return (b.t || 0) > (a.t || 0) ? b : a;
   if (isObj(a) && isObj(b)) {
     const o = {}, bs = isObj(base) ? base : {};
     new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => {

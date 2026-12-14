@@ -100,6 +100,9 @@ for (let i = 0; i < areas.length && !found; i++) {
   if (!name) { problems.push(`find it ${g}: no prompt`); break; }
   await page.$eval(`#panel figure.tap[data-dg="${g}"]`, (f, nm) => { const k = [...f.querySelectorAll('.lbl')].findIndex(l => l.dataset.label === nm); f.querySelector(`.tt[data-t="${k}"]`)?.focus(); }, name);
   await page.keyboard.press('Enter');
+  // a tall diagram can leave the mode buttons a sliver under the sticky tab bar after the focus scroll, which trips
+  // axe target-size (red on main since Dec 13); bring them into view so the scan checks the controls themselves
+  await page.$eval(`#panel [data-a="dgm"][data-g="${g}"]`, b => b.scrollIntoView({ block: 'center' }));
   await a11y('find it');
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
@@ -310,7 +313,7 @@ let syncOk = false, resetOk = false;
   await ctx.close();
 }
 
-// Today: SM-2 flashcards, smart practice with option rationales, readiness, day-by-day plan and .ics
+// Today: SM-2 flashcards, weak-area practice (on Practice) with option rationales, readiness, day-by-day plan and .ics
 let todayOk = false;
 {
   const sm2 = await page.evaluate(() => { const f = window.MBLEX_STUDY.sm2, a = f(null, 4), b = f(a, 4), c = f(b, 4), d = f(c, 1); return [a.i, b.i, c.i, d.i, d.n, f(null, 1).e]; });
@@ -323,12 +326,30 @@ let todayOk = false;
   if (Object.values(srs.c || {}).filter(r => r.t).length !== 1) problems.push('today: rating a card did not schedule it');
   await a11y('today flashcards');
   await page.click('#today [data-s="close"]');
-  await page.click('#today [data-s="sp"]:not([data-area])');
-  const nq = await page.$$eval('#today .td-work .opt', b => b.length);
-  if (nq < 3) problems.push('today: smart practice shows no question');
-  await page.click('#today .td-work .opt');
-  if (!(await page.$('#today .td-work .why'))) problems.push('today: answering smart practice shows no explanation');
-  await a11y('smart practice');
+  // weak-area practice lives on Practice; Today's one-line shortcut starts a round there
+  await page.click('#today .td-weak [data-s="sp"]');
+  if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'practice') problems.push('today: weak-area shortcut did not open Practice');
+  const nq = await page.$$eval('#weak .opt', b => b.length);
+  if (nq < 3) problems.push('weak areas: practice shows no question');
+  await page.click('#weak .opt');
+  if (!(await page.$('#weak .why'))) problems.push('weak areas: answering shows no explanation');
+  await page.evaluate(() => scrollTo(0, 0)); // buttons left half under the sticky tab bar by the scroll would trip target-size
+  await a11y('weak-area practice');
+  await page.click('#weak [data-s=spnext]'); await page.click('#weak [data-s=spclose]');
+  // rate two areas weak: rounds draw only from them, the rating is saved, and the partial exam's "My weak areas" picks them
+  await page.check('#weak input[data-wk=kin][value="1"]'); await page.check('#weak input[data-wk=eth][value="2"]');
+  const wsum = await page.textContent('#weak .wk-sum');
+  if (!/Kinesiology/.test(wsum) || !/Ethics/.test(wsum) || /Pathology/.test(wsum)) problems.push(`weak areas: summary "${wsum}" is not Kinesiology and Ethics`);
+  const wst = await page.evaluate(() => JSON.parse(localStorage.getItem('mblex-weak-v1') || '{}'));
+  if (wst.r?.kin?.v !== 1 || wst.r?.eth?.v !== 2) problems.push('weak areas: ratings not saved');
+  if (JSON.stringify(await page.evaluate(() => window.MBLEX_STUDY.focus().sort())) !== '["eth","kin"]') problems.push('weak areas: My weak areas does not use the ratings');
+  await page.evaluate(() => scrollTo(0, 0));
+  await a11y('weak-area ratings');
+  await page.click('#weak [data-s=sp]');
+  const wareas = new Set(); for (let i = 0; i < 6; i++) { wareas.add((await page.textContent('#weak .test > div > p.mut')).split('·')[2]?.trim()); await page.click('#weak .opt'); await page.click('#weak [data-s=spnext]'); }
+  if ([...wareas].some(x => !/^(Kinesiology|Ethics)/.test(x || ''))) problems.push(`weak areas: round drew from ${[...wareas].join(', ')}`);
+  await page.click('#weak [data-s=spclose]'); await page.click('#weak [data-s=wkclear]');
+  if (await page.$('#weak input[data-wk]:checked')) problems.push('weak areas: Clear ratings left a rating');
   const st = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').q || {}).length);
   if (st < 1) problems.push('today: answer not logged for readiness');
   // a wrong answer with a rationale shows it: asmt-q001 has one in data/rationales/asmt.json
@@ -341,7 +362,7 @@ let todayOk = false;
   if (plan.ics.split('\r\n').some(l => l.length > 75)) problems.push('plan: .ics has unfolded long lines');
   if (!plan.href.startsWith('blob:')) problems.push('plan: no .ics download link');
   await a11y('day plan');
-  todayOk = !problems.some(p => /^(today|plan|rationales)/.test(p));
+  todayOk = !problems.some(p => /^(today|plan|rationales|weak)/.test(p));
 }
 
 // Today's plan tasks start their activity: a "Go to mock exam" or "Open notes" button switches view
@@ -432,7 +453,8 @@ else problems.push('timed test: no start button');
 // Partial exam: pick length and areas; one area means every question comes from it; untimed hides the clock
 await page.evaluate(() => document.querySelector('#test [data-a=reset]')?.click());
 if (!(await page.$('#pt'))) problems.push('partial exam: no setup panel on Practice');
-else { await a11y('partial exam setup');
+else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can leave the full-exam buttons a sliver under the sticky tab bar
+  await a11y('partial exam setup');
   await page.click('#pt [data-a=ptnone]');
   if (!(await page.$eval('#pt [data-a=pstart]', b => b.disabled))) problems.push('partial exam: Start is enabled with no area picked');
   await page.check('#pt [data-pt=a][value=eth]'); await page.check('#pt [data-pt=n][value="10"]'); await page.uncheck('#pt [data-pt=tm]');
