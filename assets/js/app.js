@@ -96,8 +96,25 @@ const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; 
 
 // diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
 // 'tap' (find it: "Tap the axilla" on the bare art), 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
+// On the live site most diagrams are not in the page: build.py ships each as data/diagrams/<id>.js
+// (g.src) with its size, labels and flags. fig() then draws a same-size placeholder, loads the script
+// once the placeholder nears the screen, and MBLEX_DG swaps every placeholder for the real figure when the art arrives.
+const DGL = {};
+const dgLoad = id => { const g = DG[id]; if (DGL[id]) return; DGL[id] = 1;
+  const s = document.createElement('script'); s.src = g.src; s.async = true;
+  s.onerror = () => { DGL[id] = 0; s.remove(); document.querySelectorAll(`.dgp[data-pend="${id}"]`).forEach(p => { p.classList.add('err'); p.innerHTML = `<button type="button" class="btn" data-dgr="${id}">Couldn't load this diagram. Try again</button>`; }); };
+  document.head.appendChild(s); };
+window.MBLEX_DG = (id, svg) => { const g = DG[id]; if (!g || g.svg) return; g.svg = svg;
+  document.querySelectorAll(`.dgp[data-pend="${id}"]`).forEach(p => { const box = p.parentNode, t = document.createElement('template');
+    t.innerHTML = fig(id, p.dataset.m, p.dataset.h || undefined); p.replaceWith(t.content); markHL(box); tapInit(box); }); };
+// start loading a diagram when its placeholder comes near the screen, so hidden views and long pages don't fetch art nobody sees
+const dgIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { dgIO.unobserve(x.target); dgLoad(x.target.dataset.pend); } }), { rootMargin: '800px 0px' }) : null;
+const dgScan = root => (root.matches?.('.dgp') ? [root] : []).concat([...(root.querySelectorAll?.('.dgp') || [])]).forEach(p => dgIO ? dgIO.observe(p) : dgLoad(p.dataset.pend));
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) dgScan(n); }))).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('click', e => { const b = e.target.closest('[data-dgr]'); if (!b) return; const p = b.closest('.dgp'); p.classList.remove('err'); p.textContent = ''; dgLoad(b.dataset.dgr); });
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
+  if (!g.svg) { if (!g.src) return ''; return `<div class="dgp" data-pend="${id}" data-m="${mode}"${hl ? ` data-h="${esc(hl)}"` : ''} style="aspect-ratio:${g.ar}" role="img" aria-label="${esc(g.alt)} (loading)"></div>`; }
   const an = g.steps && (mode === 'show' || mode === 'anim');
   // quiz, drag and find-it modes put focusable markers inside the svg, which an img role may not contain
   const role = mode === 'quiz' || mode === 'drag' || mode === 'tap' ? 'group' : 'img';
@@ -358,7 +375,7 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg.match(/class="lbl"/g) || []).length > 1 ? [['tap', 'Find it']] : []);
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
     return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check), <em>Drag labels</em> (drop each name on its marker) or <em>Find it</em> (tap the named structure on the bare diagram).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
       return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }

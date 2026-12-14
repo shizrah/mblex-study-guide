@@ -14,6 +14,7 @@ import re
 import shutil
 import sys
 from datetime import datetime, timezone
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +37,25 @@ def inline_images(text, inline=True):
         b64 = base64.b64encode(f.read_bytes()).decode("ascii")
         return f'{m.group(1)}="data:{MIME.get(f.suffix.lower(), "application/octet-stream")};base64,{b64}"'
     return re.sub(r'((?:xlink:)?href)="(data/images/[^"]+)"', sub, text)
+
+
+# Diagrams the live-site page keeps inline: the body map (assets/js/bodymap.js) reads this one's
+# zones when it starts. Every other diagram ships as data/diagrams/<id>.js and is loaded the first
+# time it is shown (assets/js/app.js fig()), which keeps about 1.8 MB out of the page itself.
+EAGER = {"path-endangerment"}
+
+
+def lazy_diagram(d, svg):
+    """Live-site build: what the page needs about a diagram before its art loads, plus the art as a
+    small script (a script, not fetch(), so it also loads when the saved page is opened from disk)."""
+    m = re.search(r'viewBox="([^"]+)"', svg)
+    vb = [float(x) for x in re.split(r"[\s,]+", m.group(1).strip())] if m else []
+    labels = list(dict.fromkeys(unescape(x) for x in re.findall(r'data-label="([^"]*)"', svg)))
+    src = f"data/diagrams/{d['id']}.js"
+    js = "MBLEX_DG(" + json.dumps(d["id"]) + "," + json.dumps(svg, ensure_ascii=False).replace("</", "<\\/") + ");\n"
+    return src, {"src": src, "ar": round(vb[2] / vb[3], 4) if len(vb) == 4 and vb[3] else 1.5,
+                 "labels": labels, "nl": svg.count('class="lbl"'),
+                 "mo": bool(re.search(r"animation:[^;}]*infinite", svg)), "_js": js}
 
 
 def main():
@@ -61,10 +81,16 @@ def build(inline):
     plan = json.loads((DATA / "study-plan.json").read_text(encoding="utf-8"))
     diagrams = []
     reg = DATA / "diagrams.json"
+    lazy = {}  # live-site build: diagram file -> script text, written next to the page
     if reg.exists():
         for d in json.loads(reg.read_text(encoding="utf-8"))["diagrams"]:
             svg = inline_images((DATA / d["file"]).read_text(encoding="utf-8"), inline)
-            diagrams.append({**d, "svg": svg})
+            if inline or d["id"] in EAGER:
+                diagrams.append({**d, "svg": svg})
+            else:
+                src, meta = lazy_diagram(d, svg)
+                lazy[src] = meta.pop("_js")
+                diagrams.append({**d, **meta})
     payload = json.dumps({"areas": areas, "plan": plan, "diagrams": diagrams}, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON
 
@@ -108,13 +134,17 @@ def build(inline):
     out.write_text(html, encoding="utf-8")
     note = ""
     if not inline:
-        imgs = sorted(set(re.findall(r'(data/images/[^"\\]+?\.(?:webp|png|jpe?g|gif|svg))', html)))
+        imgs = sorted(set(re.findall(r'(data/images/[^"\\]+?\.(?:webp|png|jpe?g|gif|svg))', html + "".join(lazy.values()))))
         shutil.rmtree(SITE / "data", ignore_errors=True)
         for rel in imgs:
             (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, SITE / rel)
+        for rel, js in lazy.items():
+            (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
+            (SITE / rel).write_text(js, encoding="utf-8")
+        imgs = sorted(imgs + list(lazy))  # sw.js saves both for offline use
         (SITE / "assets.json").write_text(json.dumps(imgs, indent=0) + "\n", encoding="utf-8")
-        note = f" + {len(imgs)} images, {sum((ROOT / r).stat().st_size for r in imgs) // 1024} KB"
+        note = f" + {len(imgs) - len(lazy)} images, {sum((ROOT / r).stat().st_size for r in imgs if r not in lazy) // 1024} KB + {len(lazy)} diagrams loaded when shown, {sum(len(j.encode()) for j in lazy.values()) // 1024} KB"
     print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB{note})")
 
 
