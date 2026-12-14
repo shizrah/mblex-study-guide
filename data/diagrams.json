@@ -754,8 +754,8 @@
    "area": "ben",
    "title": "Massage modality family tree",
    "file": "diagrams/ben-modality-tree.svg",
-   "alt": "A tree with Swedish base strokes (effleurage, petrissage, friction, tapotement, vibration) at the root, branching into four goal groups: Relaxation, Clinical (deep tissue, myofascial release, trigger point, manual lymphatic drainage), Movement re-education (stretching, PNF, sports massage) and Energy and reflex (reflexology, Reiki), each with its main technique and intended effect.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "A drawn tree. Its roots are the Swedish base strokes (effleurage, petrissage, friction, vibration, tapotement), and its trunk branches into four goal groups, each with a small scene. Relaxation: hands glide up a draped client's back (Swedish and spa massage, calms the stress response). Clinical: a thumb presses into a taut band in muscle under skin and fat (trigger point, myofascial release, manual lymphatic drainage). Movement re-education: a therapist supports a client's raised straight leg for a contract, relax, then stretch sequence (PNF, Trager, muscle energy technique). Energy and reflex: a thumb presses points on the sole of the foot (Reiki, polarity, shiatsu and acupressure, reflexology; limited scientific support).",
+   "credit": "Original illustration for this guide (MIT).",
    "sources": [
     {
      "id": "sherman-2006-massage-taxonomy"
@@ -784,7 +784,8 @@
     {
      "id": "field-2014-massage-review"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "prac-business-structures",
@@ -842,13 +843,14 @@
    "area": "path",
    "title": "Positioning a client with COPD",
    "file": "diagrams/path-copd-positioning.svg",
-   "alt": "Client positions for chronic obstructive pulmonary disease (COPD): semi-reclined at about 45 degrees and seated leaning forward are preferred; lying flat may make breathing harder. A note covers room set-up and lighter pressure.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Three treatment-room scenes for a client with chronic obstructive pulmonary disease (COPD). Semi-reclined (preferred): the client lies on a table with the torso raised on a foam wedge to about 45 degrees, knees over a bolster, wearing an oxygen nasal cannula and breathing easily. Seated, leaning forward (preferred): the client sits on a chair and leans forward with forearms resting on a pillow on a small table. Lying flat (often harder): the client lies flat on the table, marked harder to breathe; a face cradle can feel confining or press on an oxygen tube. A strip below says no scents or airborne irritants, no pressure on the sternum, and gentle pressure if long-term steroids have thinned the bones.",
+   "credit": "Original illustration for this guide (MIT).",
    "sources": [
     {
      "id": "abmp-copd-2019"
     }
-   ]
+   ],
+   "style": "realistic"
   }
  ]
 }
