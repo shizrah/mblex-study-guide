@@ -24,14 +24,14 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 
 ## Features
 
-- **Six views, one at a time**: Today (the daily hub: plan tasks with start buttons, due flashcards, weak-area practice), Study (areas, notes, diagrams, flashcards, quizzes), Practice (full mock exam), Atlas (by structure, or by body region), Progress (readiness, per-area and atlas progress, Drive sync) and Plan. A tab bar on laptops, a fixed bottom bar on phones; the address (`#/today`, `#/study`, ...) can be bookmarked.
+- **Six views, one at a time**: Today (the daily hub: plan tasks with start buttons, due flashcards, a shortcut to weak-area practice), Study (areas, notes, diagrams, flashcards, quizzes), Practice (full mock exam, partial exam, weak-area practice with your own 1 to 5 confidence ratings per area), Atlas (by structure, or by body region), Progress (readiness, per-area and atlas progress, Drive sync) and Plan. A tab bar on laptops, a fixed bottom bar on phones; the address (`#/today`, `#/study`, ...) can be bookmarked.
 - **Seven weighted content areas**, each with an original SVG illustration, ordered by exam weight.
 - **Key facts** per area: the high-yield points prep courses drill.
 - **Study notes** as a short list of collapsible topics, one open at a time (or Open all).
 - **Flashcards** with flip, Again / Hard / Good / Easy ratings that feed the same spaced-repetition schedule as Today, shuffle, and arrow-key navigation (1 to 4 rate a flipped card).
 - **Quizzes** per area with instant feedback and explanations; best score saved.
 - **Full mock exam** (Practice view): 100 questions in 110 minutes drawn by FSMTB's area weights, at the real pace of 66 seconds a question, no going back, plus an "every question" run. Results show a Good / Borderline / Poor rating per area, mirroring FSMTB's fail report, and an answer review that explains every option.
-- **Progress view** and **exam countdown** (set your own date): readiness estimate (once you have 30 answers across at least 4 areas), per-area flashcard and quiz progress, atlas progress, and a **Reset progress** button that sets everything back to zero after a confirm step (exam date, plan settings and stars stay). Saved in your browser's localStorage; nothing leaves your device unless you turn on Drive sync.
+- **Progress where you use it** and **exam countdown** (set your own date): each Study area opens with a progress strip (flashcards learned and due, question accuracy, best quiz, misses to review, your weak-area rating) and the area list shows a learned bar per area; Today shows the readiness estimate (once you have 30 answers across at least 4 areas) with a by-area breakdown; Practice shows mock exam history; Atlas shows atlas progress. **Sync & reset** in the header holds Drive sync and a **Reset progress** button that sets everything back to zero after a confirm step (exam date, plan settings and stars stay). Saved in your browser's localStorage; nothing leaves your device unless you turn on Drive sync.
 - **Optional Google Drive sync**: connect your Google account and the guide keeps your progress in one file in a Drive folder you choose, so it follows you across devices. Off until configured; setup in [docs/drive-sync.md](docs/drive-sync.md).
 - **Search and Starred**: one box searches study notes, key facts, flashcards, questions, diagram labels and the anatomy atlas (press `/` to jump to it). Star any card, question or result to keep it under Starred; starred questions can be quizzed together. Stars travel with Drive sync.
 - **Read aloud**: on the Flashcards tab, *Read card* speaks the side showing and *Listen to the deck* plays front, pause, back, next card, hands-free, using the device's own voices (Web Speech API).
@@ -39,7 +39,7 @@ Content is kept in plain JSON so it can grow over time, and the project is set u
 - **Study plan**: five phases that stretch or shrink to fit your exam date (current phase highlighted), plus a day-by-day calendar you can export as an .ics file.
 - **Single-file build** that opens offline from disk or can be shared or published as one HTML file.
 
-Current content (Dec 12, 2026; `python3 scripts/validate.py` prints the live counts): 63 study-note topics, 34 diagrams, 70 key facts, 490 flashcards and 342 quiz questions across 7 areas, plus an atlas of 63 bone entries (all 206 bones), 105 muscles and 73 nervous-system structures on 24 plates. Targets (300 questions, 450 flashcards, 36 diagrams) are in [docs/expansion-plan.md](docs/expansion-plan.md).
+Current content (Dec 14, 2026; `python3 scripts/validate.py` prints the live counts): 63 study-note topics, 41 diagrams, 74 key facts, 569 flashcards and 403 quiz questions across 7 areas, plus an atlas of 63 bone entries (all 206 bones), 105 muscles and 73 nervous-system structures on 39 plates. The original targets (300 questions, 450 flashcards, 36 diagrams) are all met; see [docs/expansion-plan.md](docs/expansion-plan.md).
 
 ## Quick start
 

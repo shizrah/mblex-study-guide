@@ -21,6 +21,7 @@ async function load() {
     const reg = await get('data/diagrams.json'), d = reg.diagrams.find(x => x.id === 'path-endangerment');
     main = { areas, diagrams: d ? [{ ...d, svg: await get('data/' + d.file, true) }] : [] };
   }
+  if (window.MBLEX_ATLAS_LOAD) atlas = await window.MBLEX_ATLAS_LOAD(); // atlas.js: loads the plates once for both
   if (!atlas) {
     const idx = await get('data/atlas/index.json');
     const systems = await Promise.all(idx.systems.map(async s => ({ ...s, ...(await get('data/atlas/' + s.file)) })));
@@ -28,6 +29,14 @@ async function load() {
   }
   return { main, atlas };
 }
+// wait until the "By body region" pane is first shown: its two plates are pictures most visits never need
+const pane = root.closest('[data-atlas-pane]');
+const shown = () => window.MBLEX_VIEWS?.current?.() === 'atlas' && !(pane && pane.hidden);
+await new Promise(res => {
+  if (shown()) return res();
+  const h = () => { if (!shown()) return; ['mblex:view', 'mblex:pane'].forEach(t => document.removeEventListener(t, h)); res(); };
+  ['mblex:view', 'mblex:pane'].forEach(t => document.addEventListener(t, h));
+});
 let M;
 try { M = await load(); } catch (e) { root.innerHTML = `<p class="mut">The body map couldn't load (${esc(e.message)}). Run a local server or open the built file.</p>`; return; }
 
@@ -111,7 +120,7 @@ REG.forEach(r => {
 const K = 'mblex-bodymap-v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
 S.seen = S.seen || {};
-const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 let cur = REG.find(r => r.id === S.last) || null, more = false;
 
 const pts = (p, ps) => ps.map(([x, y]) => `${(x / 100 * p.width).toFixed(1)},${(y / 100 * p.height).toFixed(1)}`).join(' ');

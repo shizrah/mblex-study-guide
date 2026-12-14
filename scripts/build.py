@@ -9,11 +9,13 @@ Usage:
     python3 scripts/build.py
 """
 import base64
+import hashlib
 import json
 import re
 import shutil
 import sys
 from datetime import datetime, timezone
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +38,25 @@ def inline_images(text, inline=True):
         b64 = base64.b64encode(f.read_bytes()).decode("ascii")
         return f'{m.group(1)}="data:{MIME.get(f.suffix.lower(), "application/octet-stream")};base64,{b64}"'
     return re.sub(r'((?:xlink:)?href)="(data/images/[^"]+)"', sub, text)
+
+
+# Diagrams the live-site page keeps inline: the body map (assets/js/bodymap.js) reads this one's
+# zones when it starts. Every other diagram ships as data/diagrams/<id>.js and is loaded the first
+# time it is shown (assets/js/app.js fig()), which keeps about 1.8 MB out of the page itself.
+EAGER = {"path-endangerment"}
+
+
+def lazy_diagram(d, svg):
+    """Live-site build: what the page needs about a diagram before its art loads, plus the art as a
+    small script (a script, not fetch(), so it also loads when the saved page is opened from disk)."""
+    m = re.search(r'viewBox="([^"]+)"', svg)
+    vb = [float(x) for x in re.split(r"[\s,]+", m.group(1).strip())] if m else []
+    labels = list(dict.fromkeys(unescape(x) for x in re.findall(r'data-label="([^"]*)"', svg)))
+    src = f"data/diagrams/{d['id']}.js"
+    js = "MBLEX_DG(" + json.dumps(d["id"]) + "," + json.dumps(svg, ensure_ascii=False).replace("</", "<\\/") + ");\n"
+    return src, {"src": src, "ar": round(vb[2] / vb[3], 4) if len(vb) == 4 and vb[3] else 1.5,
+                 "labels": labels, "nl": svg.count('class="lbl"'),
+                 "mo": bool(re.search(r"animation:[^;}]*infinite", svg)), "_js": js}
 
 
 def main():
@@ -61,15 +82,21 @@ def build(inline):
     plan = json.loads((DATA / "study-plan.json").read_text(encoding="utf-8"))
     diagrams = []
     reg = DATA / "diagrams.json"
+    lazy = {}  # live-site build: diagram file -> script text, written next to the page
     if reg.exists():
         for d in json.loads(reg.read_text(encoding="utf-8"))["diagrams"]:
             svg = inline_images((DATA / d["file"]).read_text(encoding="utf-8"), inline)
-            diagrams.append({**d, "svg": svg})
+            if inline or d["id"] in EAGER:
+                diagrams.append({**d, "svg": svg})
+            else:
+                src, meta = lazy_diagram(d, svg)
+                lazy[src] = meta.pop("_js")
+                diagrams.append({**d, **meta})
     payload = json.dumps({"areas": areas, "plan": plan, "diagrams": diagrams}, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")  # keep </script> out of the inline JSON
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    html = inline_atlas(html, inline)
+    html = inline_atlas(html, inline, lazy)
     css = (ROOT / "assets/css/styles.css").read_text(encoding="utf-8")
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
@@ -77,7 +104,7 @@ def build(inline):
     study = (ROOT / "assets/js/study.js").read_text(encoding="utf-8")
     sync_cfg = (ROOT / "assets/js/sync-config.js").read_text(encoding="utf-8")
     sync_js = (ROOT / "assets/js/sync.js").read_text(encoding="utf-8")
-    addons = {n: (ROOT / f"assets/js/{n}.js").read_text(encoding="utf-8") for n in ("stars", "reset", "speech", "search", "views", "pwa")}
+    addons = {n: (ROOT / f"assets/js/{n}.js").read_text(encoding="utf-8") for n in ("backup", "stars", "reset", "speech", "search", "views", "pwa")}
 
     replacements = {
         '<link rel="stylesheet" href="assets/css/styles.css">': f"<style>\n{css}</style>",
@@ -108,13 +135,17 @@ def build(inline):
     out.write_text(html, encoding="utf-8")
     note = ""
     if not inline:
-        imgs = sorted(set(re.findall(r'(data/images/[^"\\]+?\.(?:webp|png|jpe?g|gif|svg))', html)))
+        imgs = sorted(set(re.findall(r'(data/images/[^"\\]+?\.(?:webp|png|jpe?g|gif|svg))', html + "".join(lazy.values()))))
         shutil.rmtree(SITE / "data", ignore_errors=True)
         for rel in imgs:
             (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, SITE / rel)
+        for rel, js in lazy.items():
+            (SITE / rel).parent.mkdir(parents=True, exist_ok=True)
+            (SITE / rel).write_text(js, encoding="utf-8")
+        imgs = sorted(imgs + list(lazy))  # sw.js saves both for offline use
         (SITE / "assets.json").write_text(json.dumps(imgs, indent=0) + "\n", encoding="utf-8")
-        note = f" + {len(imgs)} images, {sum((ROOT / r).stat().st_size for r in imgs) // 1024} KB"
+        note = f" + {len(imgs) - len(lazy)} images, {sum((ROOT / r).stat().st_size for r in imgs if r not in lazy) // 1024} KB + {len(lazy)} diagrams loaded when shown, {sum(len(j.encode()) for j in lazy.values()) // 1024} KB"
     print(f"Wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB{note})")
 
 
@@ -143,8 +174,12 @@ def build_commit():
     return os.environ.get("GITHUB_SHA", "unknown")
 
 
-def inline_atlas(html, inline=True):
-    """Inline the anatomy atlas (data/atlas, assets/js/atlas.js, assets/css/atlas.css) if index.html uses it."""
+def inline_atlas(html, inline=True, lazy=None):
+    """Inline the anatomy atlas (data/atlas, assets/js/atlas.js, assets/css/atlas.css) if index.html uses it.
+    Live-site build (inline=False): the plates (pictures, markers and region outlines, most of the atlas
+    data) go to their own script, data/diagrams/atlas-plates-<hash>.js, added to `lazy`; atlas.js loads it
+    when the Atlas view first opens. The hash in the name keeps a cached copy from pairing with newer
+    structure data after a deploy (sw.js keeps data/diagrams/ files in its long-lived cache)."""
     marker = "<!-- build:atlas-data -->"
     if marker not in html:
         return html
@@ -159,7 +194,13 @@ def inline_atlas(html, inline=True):
     cited = {s["id"] for sy in systems for x in sy.get("items", []) for s in x.get("sources", [])}
     cited |= {s["id"] for p in plates for s in p.get("sources", [])}
     sources = [s for s in json.loads((DATA / "sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] in cited]
-    payload = json.dumps({"systems": systems, "plates": plates, "sources": sources}, ensure_ascii=False, separators=(",", ":"))
+    data = {"systems": systems, "plates": plates, "sources": sources}
+    if not inline and lazy is not None:
+        js = "MBLEX_ATLAS_PLATES(" + json.dumps(plates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ");\n"
+        src = f"data/diagrams/atlas-plates-{hashlib.sha1(js.encode()).hexdigest()[:10]}.js"
+        lazy[src] = js
+        data = {"systems": systems, "platesSrc": src, "sources": sources}
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")
     css = (ROOT / "assets/css/atlas.css").read_text(encoding="utf-8")
     js = (ROOT / "assets/js/atlas.js").read_text(encoding="utf-8")

@@ -60,13 +60,28 @@ await page.goto(pathToFileURL(file).href);
 const view = v => page.evaluate(v => window.MBLEX_VIEWS.show(v), v);
 const pane = p => page.evaluate(p => window.MBLEX_VIEWS.pane(p), p);
 await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, { timeout: 10000 });
+{ // first load: Atlas and body map wait for their view; backup tools and the save-failed hook are there
+  await page.waitForTimeout(300);
+  if (await page.$('#atlas .at-fig, #bodymap .bm-fig')) problems.push('atlas: drawn before the Atlas view was opened');
+  if (!(await page.$('#backup [data-b=out]')) || !(await page.$('#backup input[type=file][data-b=in]'))) problems.push('backup: no download or load button on Sync and reset');
+  if (!(await page.evaluate(() => typeof window.MBLEX_SAVEFAIL === 'function'))) problems.push('backup: MBLEX_SAVEFAIL missing');
+}
 { // views: Today first, each nav link opens its view and hides the rest
   if (!(await page.isVisible('#today'))) problems.push('views: Today is not the first view');
-  for (const v of ['study', 'practice', 'atlas', 'progress', 'plan', 'today']) {
+  for (const v of ['study', 'practice', 'atlas', 'plan', 'today']) {
     await page.click(`#views a[data-v="${v}"]`);
     const shown = await page.$$eval('[data-view]', ss => ss.filter(s => !s.hidden).map(s => s.dataset.view));
     if (shown.join() !== v) problems.push(`views: ${v} link shows ${shown.join() || 'nothing'}`);
   }
+  // the Progress view was folded into the others: no tab for it, and old #/progress links open Study
+  if (await page.$('#views a[data-v="progress"]')) problems.push('views: the retired Progress tab is still in the bar');
+  await page.evaluate(() => { location.hash = '#/progress'; });
+  await page.waitForFunction(() => window.MBLEX_VIEWS.current() === 'study', null, { timeout: 3000 }).catch(() => problems.push('views: #/progress does not open Study'));
+  if (!/#\/study$/.test(page.url())) problems.push(`views: #/progress was not redirected to #/study (${page.url()})`);
+  // the header link opens Sync and reset (Drive sync and Reset progress)
+  await page.click('.top a.set-l');
+  if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'settings' || !(await page.isVisible('#reset [data-r="open"]'))) problems.push('views: header Sync & reset link does not open the reset panel');
+  await view('today');
 }
 await view('study');
 await page.waitForSelector('#nav button', { timeout: 10000 });
@@ -100,6 +115,9 @@ for (let i = 0; i < areas.length && !found; i++) {
   if (!name) { problems.push(`find it ${g}: no prompt`); break; }
   await page.$eval(`#panel figure.tap[data-dg="${g}"]`, (f, nm) => { const k = [...f.querySelectorAll('.lbl')].findIndex(l => l.dataset.label === nm); f.querySelector(`.tt[data-t="${k}"]`)?.focus(); }, name);
   await page.keyboard.press('Enter');
+  // a tall diagram can leave the mode buttons a sliver under the sticky tab bar after the focus scroll, which trips
+  // axe target-size (red on main since Dec 13); bring them into view so the scan checks the controls themselves
+  await page.$eval(`#panel [data-a="dgm"][data-g="${g}"]`, b => b.scrollIntoView({ block: 'center' }));
   await a11y('find it');
   const fb = await page.textContent(`#panel .tqf[data-g="${g}"]`);
   if (!/Correct/.test(fb || '')) problems.push(`find it ${g}: choosing "${name}" was not marked correct`);
@@ -289,7 +307,7 @@ let syncOk = false, resetOk = false;
   });
   const p = await ctx.newPage();
   p.on('pageerror', e => problems.push(`sync page error: ${e.message}`));
-  await p.goto(pathToFileURL(file).href + '#/progress'); // the sync panel is on the Progress view; reloads keep the address
+  await p.goto(pathToFileURL(file).href + '#/settings'); // the sync panel is on Sync and reset; reloads keep the address
   await p.evaluate(() => localStorage.setItem('mblex-guide-v1', JSON.stringify({ best: { asmt: 50 }, kc: { a: 1 }, miss: { q1: 1 } })));
   await p.reload(); await p.waitForSelector('#sync [data-s="sync"]', { timeout: 10000 });
   await p.click('#sync [data-s="sync"]');
@@ -311,7 +329,7 @@ let syncOk = false, resetOk = false;
     if (mt.guide.mt.a !== 30 || mt.guide.best.a !== 80) { problems.push('sync: conflict rules wrong (match time should keep lower, best keep higher)'); syncOk = false; }
     const sr = await p.evaluate(() => window.MBLEX_SYNC.merge3(undefined, { srs: { c: { x: { i: 30, e: 2.6, t: 1 } } } }, { srs: { c: { x: { i: 1, e: 1.9, t: 2 } } } }));
     if (sr.srs.c.x.i !== 1 || sr.srs.c.x.e !== 1.9) { problems.push('sync: a flashcard schedule should come whole from the latest review'); syncOk = false; }
-    // Reset progress (Progress view): clears local progress, keeps the exam date, and replaces the Drive copy instead of merging
+    // Reset progress (Sync and reset page): clears local progress, keeps the exam date, and replaces the Drive copy instead of merging
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mblex-guide-v1')); s.exam = '2027-04-20'; localStorage.setItem('mblex-guide-v1', JSON.stringify(s)); });
     await p.click('#reset [data-r="open"]');
     if (!/Google Drive sync is on/.test(await p.textContent('#reset'))) problems.push('reset: confirm step does not mention Drive sync');
@@ -328,12 +346,21 @@ let syncOk = false, resetOk = false;
   await ctx.close();
 }
 
-// Today: SM-2 flashcards, smart practice with option rationales, readiness, day-by-day plan and .ics
+// Today: SM-2 flashcards, weak-area practice (on Practice) with option rationales, readiness, day-by-day plan and .ics
 let todayOk = false;
 {
   const sm2 = await page.evaluate(() => { const f = window.MBLEX_STUDY.sm2, a = f(null, 4), b = f(a, 4), c = f(b, 4), d = f(c, 1); return [a.i, b.i, c.i, d.i, d.n, f(null, 1).e]; });
   if (JSON.stringify(sm2) !== '[1,6,15,1,0,1.96]') problems.push(`today: SM-2 intervals wrong ${JSON.stringify(sm2)}`);
   await view('today');
+  // no start date until the person picks one: Today and Plan ask for it instead of showing a calendar
+  {
+    const pre = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), n: window.MBLEX_STUDY.gen().length, td: document.querySelector('#today [aria-labelledby=td-plan]')?.textContent || '',
+      inp: document.querySelector('#plan-dates [data-pd=start]')?.value, msg: document.getElementById('pd-msg')?.textContent || '', ics: !!document.querySelector('#dayplan a[download]') }));
+    if (pre.s || pre.n || pre.inp) problems.push(`plan: a start date (${pre.s || pre.inp}) is set before the person chose one`);
+    if (!/Choose your start date/.test(pre.td) || !/Choose your start date/.test(pre.msg)) problems.push('plan: no "Choose your start date" prompt');
+    if (pre.ics) problems.push('plan: calendar download offered with no start date');
+    await page.evaluate(() => { const d = window.MBLEX_APP.today(); window.MBLEX_STUDY.setStart(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); });
+  }
   await page.click('#today [data-s="cards"]');
   await page.click('#today .flip');
   await page.click('#today [data-r="4"]');
@@ -341,25 +368,91 @@ let todayOk = false;
   if (Object.values(srs.c || {}).filter(r => r.t).length !== 1) problems.push('today: rating a card did not schedule it');
   await a11y('today flashcards');
   await page.click('#today [data-s="close"]');
-  await page.click('#today [data-s="sp"]:not([data-area])');
-  const nq = await page.$$eval('#today .td-work .opt', b => b.length);
-  if (nq < 3) problems.push('today: smart practice shows no question');
-  await page.click('#today .td-work .opt');
-  if (!(await page.$('#today .td-work .why'))) problems.push('today: answering smart practice shows no explanation');
-  await a11y('smart practice');
+  // weak-area practice lives on Practice; Today's one-line shortcut starts a round there
+  await page.click('#today .td-weak [data-s="sp"]');
+  if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'practice') problems.push('today: weak-area shortcut did not open Practice');
+  const nq = await page.$$eval('#weak .opt', b => b.length);
+  if (nq < 3) problems.push('weak areas: practice shows no question');
+  await page.click('#weak .opt');
+  if (!(await page.$('#weak .why'))) problems.push('weak areas: answering shows no explanation');
+  await page.evaluate(() => scrollTo(0, 0)); // buttons left half under the sticky tab bar by the scroll would trip target-size
+  await a11y('weak-area practice');
+  await page.click('#weak [data-s=spnext]'); await page.click('#weak [data-s=spclose]');
+  // rate two areas weak: rounds draw only from them, the rating is saved, and the partial exam's "My weak areas" picks them
+  await page.check('#weak input[data-wk=kin][value="1"]'); await page.check('#weak input[data-wk=eth][value="2"]');
+  const wsum = await page.textContent('#weak .wk-sum');
+  if (!/Kinesiology/.test(wsum) || !/Ethics/.test(wsum) || /Pathology/.test(wsum)) problems.push(`weak areas: summary "${wsum}" is not Kinesiology and Ethics`);
+  const wst = await page.evaluate(() => JSON.parse(localStorage.getItem('mblex-weak-v1') || '{}'));
+  if (wst.r?.kin?.v !== 1 || wst.r?.eth?.v !== 2) problems.push('weak areas: ratings not saved');
+  if (JSON.stringify(await page.evaluate(() => window.MBLEX_STUDY.focus().sort())) !== '["eth","kin"]') problems.push('weak areas: My weak areas does not use the ratings');
+  await page.evaluate(() => scrollTo(0, 0));
+  await a11y('weak-area ratings');
+  await page.click('#weak [data-s=sp]');
+  const wareas = new Set(); for (let i = 0; i < 6; i++) { wareas.add((await page.textContent('#weak .test > div > p.mut')).split('·')[2]?.trim()); await page.click('#weak .opt'); await page.click('#weak [data-s=spnext]'); }
+  if ([...wareas].some(x => !/^(Kinesiology|Ethics)/.test(x || ''))) problems.push(`weak areas: round drew from ${[...wareas].join(', ')}`);
+  await page.click('#weak [data-s=spclose]'); await page.click('#weak [data-s=wkclear]');
+  if (await page.$('#weak input[data-wk]:checked')) problems.push('weak areas: Clear ratings left a rating');
   const st = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').q || {}).length);
   if (st < 1) problems.push('today: answer not logged for readiness');
   // a wrong answer with a rationale shows it: asmt-q001 has one in data/rationales/asmt.json
   const why = await page.evaluate(() => { const A = window.MBLEX_APP, d = A.D.find(x => x.id === 'asmt'), q = d && d.q.find(x => x.id === 'asmt-q001'); if (!q) return 'skip';
     const m = A.mkQ(d, q), j = m.o.findIndex(o => !o.ok && o.n); return j < 0 ? '' : A.optsHTML(m, j); });
   if (why !== 'skip' && !/Why this is wrong/.test(why)) problems.push('rationales: wrong option shows no reason');
+  // the day-by-day calendar is drawn only while Plan is open (study.js renderPlan)
+  if (await page.$('#dayplan .dp > li')) problems.push('plan: calendar drawn while Plan is hidden');
+  await view('plan');
   const plan = await page.evaluate(() => ({ n: document.querySelectorAll('#dayplan .dp > li').length, ics: window.MBLEX_STUDY.ics(), href: document.querySelector('#dayplan a[download]')?.getAttribute('href') || '' }));
   if (plan.n < 10) problems.push(`plan: only ${plan.n} days listed`);
   if (!/^BEGIN:VCALENDAR\r\n/.test(plan.ics) || !/SUMMARY:MBLEx exam day/.test(plan.ics) || (plan.ics.match(/BEGIN:VEVENT/g) || []).length < 10) problems.push('plan: .ics file malformed');
   if (plan.ics.split('\r\n').some(l => l.length > 75)) problems.push('plan: .ics has unfolded long lines');
   if (!plan.href.startsWith('blob:')) problems.push('plan: no .ics download link');
   await a11y('day plan');
-  todayOk = !problems.some(p => /^(today|plan|rationales)/.test(p));
+  // plan dates: a picked start date rebuilds the day plan and the phases; a start on or after the exam is refused
+  {
+    await view('plan');
+    const ex = await page.evaluate(() => { const A = window.MBLEX_APP; return A.S.exam || A.defaultExam; });
+    const was = await page.evaluate(() => window.MBLEX_STUDY.planStart());
+    const pick = await page.evaluate(ex => { const d = new Date(ex + 'T12:00'); d.setDate(d.getDate() - 60); return d.toISOString().slice(0, 10); }, ex);
+    await page.fill('#plan-dates [data-pd=start]', pick); // fill fires change
+    const got = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), first: window.MBLEX_STUDY.gen()[0]?.date, saved: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}').start,
+      ph: window.MBLEX_APP.phases().map(p => p.s.getTime()), msg: document.getElementById('pd-msg')?.textContent || '' }));
+    if (got.s !== pick || got.saved !== pick) problems.push(`plan dates: start ${pick} not saved (got ${got.s}/${got.saved})`);
+    if (!got.first || got.first < pick) problems.push(`plan dates: day plan starts ${got.first}, before ${pick}`);
+    if (!got.ph.length || new Date(got.ph[0]).toDateString() !== new Date(pick + 'T00:00').toDateString()) problems.push('plan dates: phases do not start on the picked date');
+    if (!/study day/.test(got.msg)) problems.push(`plan dates: summary "${got.msg}"`);
+    await page.fill('#plan-dates [data-pd=start]', ex); // fill fires change
+    const bad = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), msg: document.getElementById('pd-msg')?.textContent || '' }));
+    if (bad.s !== pick || !/before your exam/.test(bad.msg)) problems.push('plan dates: a start on the exam date was not refused');
+    await a11y('plan dates');
+    // header countdown follows the exam date picked here, and never shows a fixed default date
+    const was2 = await page.evaluate(() => window.MBLEX_APP.S.exam || '');
+    if (!was2 && !/^Set your exam date/.test(await page.textContent('#days'))) problems.push('countdown: no prompt when no exam date is set');
+    await page.fill('#plan-dates [data-pd=exam]', '2030-06-03');
+    const cdt = await page.textContent('#days');
+    if (!/^\d+ days to your exam \(Jun 3, 2030\)$/.test(cdt)) problems.push(`countdown: "${cdt}" does not follow the picked exam date`);
+    await page.evaluate(v => window.MBLEX_APP.setExam(v), was2);
+    // Reset dates: start and exam cleared, ticks kept; Reset plan (under More, after a confirm) also clears ticks and settings
+    {
+      await page.evaluate(() => { const A = window.MBLEX_APP; A.setExam('2030-06-03'); window.MBLEX_STUDY.setStart('2030-01-07'); });
+      await page.check('#dayplan input[data-p=done]');
+      await page.click('#plan-dates [data-pd=reset]');
+      const r1 = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), ex: window.MBLEX_APP.S.exam || '', p: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}'), cd: document.getElementById('days').textContent }));
+      if (r1.s || r1.ex || r1.p.start) problems.push(`plan reset: Reset dates left start ${r1.s}, exam ${r1.ex}`);
+      if (!Object.keys(r1.p.done || {}).length) problems.push('plan reset: Reset dates cleared the done ticks');
+      if (!/^Set your exam date/.test(r1.cd)) problems.push('plan reset: countdown did not ask for an exam date');
+      await page.click('#plan-dates .pd-more summary'); await page.click('#plan-dates [data-pd=popen]');
+      await a11y('plan reset confirm');
+      await page.click('#plan-dates [data-pd=pno]');
+      if (!(await page.$('#plan-dates [data-pd=popen]'))) problems.push('plan reset: Cancel did not close the confirm');
+      const srs0 = await page.evaluate(() => localStorage.getItem('mblex-srs-v1')), st0 = await page.evaluate(() => localStorage.getItem('mblex-stats-v1'));
+      await page.click('#plan-dates [data-pd=popen]'); await page.click('#plan-dates [data-pd=pyes]');
+      const r2 = await page.evaluate(() => ({ p: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}'), srs: localStorage.getItem('mblex-srs-v1'), st: localStorage.getItem('mblex-stats-v1') }));
+      if (Object.keys(r2.p.done || {}).length || r2.p.start || r2.p.at !== '19:00' || r2.p.days.join('') !== '0111111') problems.push('plan reset: Reset plan left old settings');
+      if (r2.srs !== srs0 || r2.st !== st0) problems.push('plan reset: Reset plan touched flashcards or answers');
+    }
+    await page.evaluate(s => window.MBLEX_STUDY.setStart(s), was);
+  }
+  todayOk = !problems.some(p => /^(today|plan|rationales|weak)/.test(p));
 }
 
 // Today's plan tasks start their activity: a "Go to mock exam" or "Open notes" button switches view
@@ -382,10 +475,21 @@ let todayOk = false;
   await page.click('#panel [data-a="rate"][data-q="4"]');
   const after = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}').c || {}).length);
   if (after !== before + 1) problems.push('flashcards: rating on the area tab did not schedule the card');
-  await view('progress');
-  if (!(await page.$$('#atlas-prog .pr')).length) problems.push('progress: no atlas progress on the Progress view');
-  if (!/Readiness/.test(await page.textContent('#ready'))) problems.push('progress: no readiness estimate on the Progress view');
-  await a11y('progress');
+  // progress lives where it is used: a strip at the top of the area, readiness on Today, mock history on Practice, atlas progress on Atlas
+  await page.click('#panel .tabs button[data-t="notes"]');
+  const ps = await page.textContent('#panel .ps').catch(() => '');
+  if (!/Flashcards/.test(ps) || !/[1-9]\d* of \d+ learned/.test(ps)) problems.push(`progress: area strip missing or did not count the rated card (${ps.replace(/\s+/g, ' ').slice(0, 120)})`);
+  if (!/\d+% learned/.test(await page.textContent('#nav button[aria-current="true"]'))) problems.push('progress: area list has no learned bar');
+  await view('today');
+  if (!/Readiness/.test(await page.textContent('#ready'))) problems.push('progress: no readiness estimate on Today');
+  await page.click('#ready .td-more summary');
+  if ((await page.$$('#ready .td-bars li')).length !== 7) problems.push('progress: readiness by area does not list 7 areas on Today');
+  await a11y('today readiness');
+  await view('atlas'); await pane('structure');
+  await page.waitForSelector('#atlas .at-prog .pr', { timeout: 5000 }).catch(() => {});
+  if (!(await page.$$('#atlas .at-prog .pr')).length || !(await page.isVisible('#atlas .at-prog'))) problems.push('progress: no atlas progress on the Atlas view');
+  await view('settings');
+  await a11y('sync and reset');
   await page.setViewportSize({ width: 390, height: 844 });
   if ((await page.evaluate(() => getComputedStyle(document.getElementById('views')).position)) !== 'fixed') problems.push('views: no bottom bar on a phone');
   await view('study');
@@ -450,7 +554,8 @@ else problems.push('timed test: no start button');
 // Partial exam: pick length and areas; one area means every question comes from it; untimed hides the clock
 await page.evaluate(() => document.querySelector('#test [data-a=reset]')?.click());
 if (!(await page.$('#pt'))) problems.push('partial exam: no setup panel on Practice');
-else { await a11y('partial exam setup');
+else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can leave the full-exam buttons a sliver under the sticky tab bar
+  await a11y('partial exam setup');
   await page.click('#pt [data-a=ptnone]');
   if (!(await page.$eval('#pt [data-a=pstart]', b => b.disabled))) problems.push('partial exam: Start is enabled with no area picked');
   await page.check('#pt [data-pt=a][value=eth]'); await page.check('#pt [data-pt=n][value="10"]'); await page.uncheck('#pt [data-pt=tm]');
@@ -464,7 +569,12 @@ else { await a11y('partial exam setup');
   if (!/Partial exam · Ethics/.test(await page.textContent('#test'))) problems.push('partial exam: results do not name the partial exam');
   const mk2 = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
   if (mk2) problems.push('partial exam: a partial exam was saved as a full mock exam');
+  // mock exam history sits on Practice, above the full exam's Start button (two saved mocks, newest first, with the change)
+  await page.evaluate(() => { const k = 'mblex-stats-v1', x = JSON.parse(localStorage.getItem(k) || '{}'); x.mocks = { [Date.now() - 864e6]: { s: 60, n: 100, a: {} }, [Date.now() - 864e5]: { s: 72, n: 100, a: {} } }; localStorage.setItem(k, JSON.stringify(x)); });
   await page.click('#test [data-a=reset]');
+  const hist = await page.textContent('#test .mk').catch(() => '');
+  if (!/latest 72%.*up 12/.test(hist) || (await page.$$('#test .mk-hist li')).length !== 2) problems.push(`practice: mock exam history missing or wrong (${hist.replace(/\s+/g, ' ').slice(0, 100)})`);
+  await page.evaluate(() => { const k = 'mblex-stats-v1', x = JSON.parse(localStorage.getItem(k)); x.mocks = {}; localStorage.setItem(k, JSON.stringify(x)); });
   // several areas: split by exam weight (Assessment 17 vs A&P 11 -> 6 and 4 of 10)
   await page.click('#pt [data-a=ptnone]'); await page.check('#pt [data-pt=a][value=asmt]'); await page.check('#pt [data-pt=a][value=ap]');
   const sum = await page.textContent('#pt .pt-sum');

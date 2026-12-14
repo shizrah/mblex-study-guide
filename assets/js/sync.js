@@ -22,7 +22,7 @@ const box = document.getElementById('sync');
 if (!box || !CFG.clientId) return; // not configured: stay hidden, nothing loads from Google
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1' };
+const KEYS = { guide: 'mblex-guide-v1', atlas: 'mblex-atlas-v1', bodymap: 'mblex-bodymap-v1', stars: 'mblex-stars-v1', srs: 'mblex-srs-v1', stats: 'mblex-stats-v1', plan: 'mblex-plan-v1', weak: 'mblex-weak-v1' };
 const MK = 'mblex-sync-v1'; // this device's sync record: file id, folder name, last synced copy
 const FILE = 'mblex-progress.json';
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
@@ -31,7 +31,7 @@ const UP = 'https://www.googleapis.com/upload/drive/v3/files';
 
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 let M = read(MK);
-const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(M)); } catch (e) {} };
+const saveM = () => { try { localStorage.setItem(MK, JSON.stringify(M)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 const local = () => Object.fromEntries(Object.entries(KEYS).map(([n, k]) => [n, read(k)]));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -45,8 +45,8 @@ const merge3 = (base, a, b, path = []) => {
   if (same(a, b)) return a;
   if (same(a, base)) return b;
   if (same(b, base)) return a;
-  // a flashcard's schedule (srs.c.<id>) or a question's answer record (stats.q.<id>) is one unit: the more recent review wins whole
-  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q'))) return (b.t || 0) > (a.t || 0) ? b : a;
+  // a flashcard's schedule (srs.c.<id>), a question's answer record (stats.q.<id>) or an area's self-rating (weak.r.<id>) is one unit: the more recent one wins whole
+  if (isObj(a) && isObj(b) && path.length === 3 && ((path[0] === 'srs' && path[1] === 'c') || (path[0] === 'stats' && path[1] === 'q') || (path[0] === 'weak' && path[1] === 'r'))) return (b.t || 0) > (a.t || 0) ? b : a;
   if (isObj(a) && isObj(b)) {
     const o = {}, bs = isObj(base) ? base : {};
     new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => {
@@ -66,8 +66,8 @@ const loadScript = src => new Promise((ok, no) => {
   s.onload = () => ok(); s.onerror = () => no(new Error(`could not load ${src}`));
   document.head.appendChild(s);
 });
-// Google's sign-in script is ~100 KB: fetch it after the page has loaded (at once if sync is already on),
-// still before anyone can press Sync, so the sign-in popup opens from the click and isn't blocked.
+// Google's sign-in script is ~100 KB: fetch it at once if sync is already on, otherwise as soon as the sync
+// panel comes into view, still before anyone can press Sync, so the sign-in popup opens from the click and isn't blocked.
 let gisP = null;
 const gis = () => { if (!gisP) { gisP = loadScript('https://accounts.google.com/gsi/client'); gisP.catch(() => {}); } return gisP; }; // errors are reported when the button is pressed
 
@@ -174,7 +174,7 @@ const sync = async ({ interactive }) => {
     Object.assign(M, { fileId: id, base: merged, at: Date.now(), on: 1 }); saveM();
     lastSent = JSON.stringify(merged);
     if (!same(merged, mine)) {
-      Object.entries(KEYS).forEach(([n, k]) => { try { localStorage.setItem(k, JSON.stringify(merged[n] || {})); } catch (e) {} });
+      Object.entries(KEYS).forEach(([n, k]) => { try { localStorage.setItem(k, JSON.stringify(merged[n] || {})); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } });
       msg = 'Loaded progress from your other devices. Refreshing…'; render();
       setTimeout(() => location.reload(), 600); return;
     }
@@ -218,7 +218,7 @@ box.addEventListener('click', e => {
 });
 render();
 if (M.on) gis();
-else if (document.readyState === 'complete') setTimeout(gis, 1500);
+else if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); gis(); } }).observe(box);
 else addEventListener('load', () => setTimeout(gis, 1500), { once: true });
 if (live()) { lastSent = JSON.stringify(M.base || {}); auto(); }
 // after a progress reset (assets/js/reset.js): the next sync overwrites the Drive file with this device's

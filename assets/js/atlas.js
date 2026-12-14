@@ -10,8 +10,28 @@ if (!root) return;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+// Nothing here runs until the Atlas view first opens: the plates' pictures and outlines are a big
+// share of the page, and most visits start on Today. The live-site build ships the plates as a
+// separate script (MBLEX_ATLAS_DATA.platesSrc, loaded here); the single file has them inline.
+// Until then MBLEX_ATLAS.show (search results) opens the view and remembers what to show.
+let pending = null;
+window.MBLEX_ATLAS = { show: id => { pending = id; window.MBLEX_VIEWS?.reveal(root); return true; } };
+const opened = new Promise(res => {
+  if (window.MBLEX_VIEWS?.current?.() === 'atlas') return res();
+  const h = e => { if (e.detail === 'atlas') { document.removeEventListener('mblex:view', h); res(); } };
+  document.addEventListener('mblex:view', h);
+});
+
+let loading = null;
 async function load() {
-  if (window.MBLEX_ATLAS_DATA) return window.MBLEX_ATLAS_DATA;
+  const A = window.MBLEX_ATLAS_DATA;
+  if (A && A.plates) return A;
+  if (A && A.platesSrc) return new Promise((res, rej) => {
+    window.MBLEX_ATLAS_PLATES = plates => { A.plates = plates; delete window.MBLEX_ATLAS_PLATES; res(A); };
+    const s = document.createElement('script'); s.src = A.platesSrc;
+    s.onerror = () => { loading = null; s.remove(); rej(new Error("the atlas plates didn't download; check your connection and open Atlas again")); };
+    document.head.append(s);
+  });
   const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
   const idx = await get('data/atlas/index.json');
   const systems = await Promise.all(idx.systems.map(async s => ({ ...s, ...(await get('data/atlas/' + s.file)) })));
@@ -19,8 +39,11 @@ async function load() {
   const src = (await get('data/sources.json')).sources;
   return { systems, plates, sources: src };
 }
+// shared with bodymap.js, so the plates load once
+window.MBLEX_ATLAS_LOAD = () => (loading ||= load());
+await opened;
 let A;
-try { A = await load(); } catch (e) { root.innerHTML = `<p class="mut">The atlas couldn't load (${esc(e.message)}). Run a local server or open the built file.</p>`; return; }
+try { A = await window.MBLEX_ATLAS_LOAD(); } catch (e) { root.innerHTML = `<p class="mut">The atlas couldn't load (${esc(e.message)}). Run a local server or open the built file.</p>`; return; }
 
 const SRC = {}; (A.sources || []).forEach(s => { SRC[s.id] = s; });
 const SYS = A.systems.map(s => {
@@ -35,7 +58,7 @@ const PL = A.plates.map(p => ({ ...p, sys: SYS.find(s => s.id === p.system) })).
 const K = 'mblex-atlas-v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
 S.known = S.known || {}; S.best = S.best || {}; S.miss = S.miss || {}; S.dr = S.dr || {};
-const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 
 // view state
 let sys = SYS[0], plate = PL.find(p => p.sys === sys), mode = 'explore', q = '', grp = '', sel = null, labels = false;
@@ -265,7 +288,7 @@ const progress = () => SYS.filter(s => s.items.length).map(s => {
 
 const render = () => {
   const items = pool();
-  let side = '', hl = null, opts = { labels, only: items.map(x => x.id) };
+  let side = '', opts = { labels, only: items.map(x => x.id) };
   if (mode === 'explore') side = (sel && sys.I[sel] ? details(sys.I[sel]) : `<p class="mut">Hover or tap ${plate.regions ? `a ${noun(sys)}` : 'a marker'} to see its name, or pick from the list. Names in grey aren't marked on this view; picking one switches to a view that shows it.</p>`) + `<div class="row"><button class="btn" data-a="labels" aria-pressed="${labels}">${labels ? 'Hide' : 'Show'} all labels</button></div><div class="at-list">${list(sys.items.filter(match))}</div>`;
   if (mode === 'name' || mode === 'find') {
     const x = quiz.items[quiz.i];
@@ -350,4 +373,5 @@ window.MBLEX_ATLAS = { systems: SYS.map(s => ({ id: s.id, label: s.label, count:
     sys = s; grp = ''; q = ''; mode = 'explore'; plate = platesFor(sys).find(p => onPlate(p, id)) || platesFor(sys)[0]; go(); sel = id; render();
     const el = root.querySelector('.at-stage') || root; window.MBLEX_VIEWS?.reveal(el); el.scrollIntoView({ block: 'start' }); return true; } };
 go();
+if (pending) { window.MBLEX_ATLAS.show(pending); pending = null; }
 })();

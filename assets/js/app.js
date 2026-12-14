@@ -74,7 +74,7 @@ osCalm.addEventListener?.('change', applyMotion);
 $('rm')?.addEventListener('change', e => setMotion(e.target.checked));
 applyMotion();
 const PZ = new Set(); // diagrams whose looping motion is paused (this visit only)
-const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 save();
 
 const pl = (n, w) => `${n} ${w}${n === 1 ? '' : /(s|sh|ch|x)$/.test(w) ? 'es' : 's'}`;
@@ -89,15 +89,32 @@ const optsHTML = (q, a) => q.o.map((o, j) => `<button class="opt${a === -1 ? '' 
 // answer history for weak-area targeting and the readiness estimate (assets/js/study.js reads it)
 const SK = 'mblex-stats-v1';
 const stats = () => { let x; try { x = JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { x = {}; } x.q = x.q || {}; x.mocks = x.mocks || {}; return x; };
-const saveStats = x => { try { localStorage.setItem(SK, JSON.stringify(x)); } catch (e) {} };
+const saveStats = x => { try { localStorage.setItem(SK, JSON.stringify(x)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 const logAnswer = (id, ok) => { const x = stats(), r = x.q[id] || { n: 0, r: 0 }; r.n++; if (ok) r.r++; r.ok = ok ? 1 : 0; r.t = Date.now(); x.q[id] = r; saveStats(x); };
 const missCount = d => d ? d.q.filter(q => S.miss[q.id]).length : Object.keys(S.miss).filter(id => byId[id]).length;
 const record = (q, ok) => { if (ok) delete S.miss[q.id]; else S.miss[q.id] = 1; save(); logAnswer(q.id, ok); document.dispatchEvent(new CustomEvent('mblex:answer')); if (!T && !MQ) tview(); };
 
 // diagrams: mode 'show' (labels visible), 'quiz' (tap to reveal), 'drag' (drag names onto markers),
 // 'tap' (find it: "Tap the axilla" on the bare art), 'hl' (one label marked, all text hidden). Diagrams with `steps` animate in 'show'/'anim' mode.
+// On the live site most diagrams are not in the page: build.py ships each as data/diagrams/<id>.js
+// (g.src) with its size, labels and flags. fig() then draws a same-size placeholder, loads the script
+// once the placeholder nears the screen, and MBLEX_DG swaps every placeholder for the real figure when the art arrives.
+const DGL = {};
+const dgLoad = id => { const g = DG[id]; if (DGL[id]) return; DGL[id] = 1;
+  const s = document.createElement('script'); s.src = g.src; s.async = true;
+  s.onerror = () => { DGL[id] = 0; s.remove(); document.querySelectorAll(`.dgp[data-pend="${id}"]`).forEach(p => { p.classList.add('err'); p.innerHTML = `<button type="button" class="btn" data-dgr="${id}">Couldn't load this diagram. Try again</button>`; }); };
+  document.head.appendChild(s); };
+window.MBLEX_DG = (id, svg) => { const g = DG[id]; if (!g || g.svg) return; g.svg = svg;
+  document.querySelectorAll(`.dgp[data-pend="${id}"]`).forEach(p => { const box = p.parentNode, t = document.createElement('template');
+    t.innerHTML = fig(id, p.dataset.m, p.dataset.h || undefined); p.replaceWith(t.content); markHL(box); tapInit(box); }); };
+// start loading a diagram when its placeholder comes near the screen, so hidden views and long pages don't fetch art nobody sees
+const dgIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { dgIO.unobserve(x.target); dgLoad(x.target.dataset.pend); } }), { rootMargin: '800px 0px' }) : null;
+const dgScan = root => (root.matches?.('.dgp') ? [root] : []).concat([...(root.querySelectorAll?.('.dgp') || [])]).forEach(p => dgIO ? dgIO.observe(p) : dgLoad(p.dataset.pend));
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) dgScan(n); }))).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('click', e => { const b = e.target.closest('[data-dgr]'); if (!b) return; const p = b.closest('.dgp'); p.classList.remove('err'); p.textContent = ''; dgLoad(b.dataset.dgr); });
 const fig = (id, mode, hl) => {
   const g = DG[id]; if (!g) return '';
+  if (!g.svg) { if (!g.src) return ''; return `<div class="dgp" data-pend="${id}" data-m="${mode}"${hl ? ` data-h="${esc(hl)}"` : ''} style="aspect-ratio:${g.ar}" role="img" aria-label="${esc(g.alt)} (loading)"></div>`; }
   const an = g.steps && (mode === 'show' || mode === 'anim');
   // quiz, drag and find-it modes put focusable markers inside the svg, which an img role may not contain
   const role = mode === 'quiz' || mode === 'drag' || mode === 'tap' ? 'group' : 'img';
@@ -294,7 +311,10 @@ document.addEventListener('keydown', e => { const f = e.target.closest?.(ZSEL); 
 // countdown
 const ex = $('exam'); ex.value = S.exam || '';
 const defaultExam = DATA.plan.examTargetDefault || '2027-04-15';
-const cd = () => { const dt = S.exam ? pd(S.exam) : pd(defaultExam); const n = Math.round((dt - today()) / 864e5); $('days').textContent = S.exam ? (n >= 0 ? `${n} days to your exam` : 'Exam date has passed') : `About ${n} days to mid-April 2027`; };
+// countdown from the exam date the person set; with none set, ask for one instead of guessing
+const cd = () => { const el = $('days'); if (!S.exam) { el.textContent = 'Set your exam date to start the countdown'; return; }
+  const n = Math.round((pd(S.exam) - today()) / 864e5), on = pd(S.exam).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  el.textContent = n > 1 ? `${n} days to your exam (${on})` : n === 1 ? `1 day to your exam (${on})` : n === 0 ? `Your exam is today (${on})` : `Your exam date (${on}) has passed`; };
 ex.addEventListener('change', () => { S.exam = ex.value || undefined; save(); cd(); plan(); }); cd();
 
 // shared quiz component (area quiz and misses review)
@@ -317,8 +337,20 @@ const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
 // phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
-const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%)${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
-const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+// progress per area: flashcards rated Good or Easy last time, and the last answer to each question (same rule as readiness)
+const learned = d => d.k.filter(c => S.kc[c.id]).length, pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const qStats = d => { const st = stats().q; let m = 0, ok = 0; d.q.forEach(q => { const r = st[q.id]; if (r) { m++; if (r.ok) ok++; } }); return { m, ok }; };
+const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%) · ${pct(learned(d), d.k.length)}% learned${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
+const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d), kp = pct(learned(d), d.k.length), q = qStats(d);
+  return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s} <span class="wt">${d.w}%</span>${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><span class="track"><i style="width:${kp}%"></i></span><em>${kp}% learned${q.m ? ` · ${pct(q.ok, q.m)}% right` : ''}</em></span></button>`; }).join(''); };
+// the progress strip at the top of each area: cards learned and due, question accuracy and misses, best quiz, self-rating
+const strip = d => { const N = x => esc(Math.round(Number(x)) || 0); // every number escaped: it is drawn as HTML
+  const k = learned(d), n = dueN(d), q = qStats(d), m = missCount(d), b = S.best[d.id], r = window.MBLEX_STUDY?.rating?.(d.id);
+  return `<div class="ps" role="group" aria-label="Your progress in ${d.n}">
+  <div class="ps-i"><span class="ps-k">Flashcards</span><span class="track" aria-hidden="true"><i style="width:${N(pct(k, d.k.length))}%"></i></span><span class="ps-v"><b>${N(k)}</b> of ${N(d.k.length)} learned${n ? ` · <button class="lnk" data-a="psdue">${N(n)} due today</button>` : ''}</span></div>
+  <div class="ps-i"><span class="ps-k">Questions</span><span class="track" aria-hidden="true"><i style="width:${q.m ? N(pct(q.ok, q.m)) : 0}%"></i></span><span class="ps-v">${q.m ? `<b>${N(pct(q.ok, q.m))}%</b> right · ${N(q.m)} of ${N(d.q.length)} answered` : 'None answered yet'}${b !== undefined ? ` · best quiz ${N(b)}%` : ''}${m ? ` · <button class="lnk" data-a="psmiss">${N(m)} to review</button>` : ''}</span></div>
+  ${r ? `<div class="ps-i ps-r"><span class="ps-k">Your rating</span><span class="ps-v">${r.v ? `<b>${esc(r.label)}</b> (${N(r.v)} of 5)` : 'Not rated'}${r.flag ? ` · <span class="ps-f">${esc(r.flag)}</span>` : ''} · <a href="#weak" class="lnk">${r.v ? 'Change' : 'Rate it'}</a></span></div>` : ''}</div>`; };
+const upStrip = () => { const w = $('panel').querySelector('.ps-w'); if (w) w.innerHTML = strip(D[cur]); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -355,7 +387,7 @@ const body = () => {
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
-    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg.match(/class="lbl"/g) || []).length > 1 ? [['tap', 'Find it']] : []);
+    const modes = g => (g.steps ? [['anim', 'Watch']] : []).concat([['quiz', 'Tap to reveal'], ['drag', 'Drag labels']], (g.svg ? (g.svg.match(/class="lbl"/g) || []).length : g.nl) > 1 ? [['tap', 'Find it']] : []);
     return `<p class="mut">Animated diagrams play step by step. For label practice, pick <em>Tap to reveal</em> (name each marker, then tap to check), <em>Drag labels</em> (drop each name on its marker) or <em>Find it</em> (tap the named structure on the bare diagram).</p>${d.g.map(g => { const m = dgMode[g.id] || (g.steps ? 'anim' : 'quiz');
       return `<div class="row dgm">${modes(g).map(([k, l]) => `<button class="btn" data-a="dgm" data-g="${g.id}" data-m="${k}" aria-pressed="${m === k}">${l}</button>`).join('')}</div>${fig(g.id, m)}${m === 'quiz' ? `<div class="row"><button class="btn" data-a="showall" data-g="${g.id}">Show all labels</button><button class="btn" data-a="hideall" data-g="${g.id}">Hide all labels</button></div>` : ''}`; }).join('<hr>')}`;
   }
@@ -375,11 +407,12 @@ const body = () => {
 const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
-  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
+  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="ps-w">${strip(d)}</div><div class="pb">${body()}</div>`;
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
-const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+const pick = i => { cur = Math.max(0, D.findIndex((_, j) => j === Number(i))); // a fresh index, not the select or button value
+  i = cur; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
@@ -401,6 +434,8 @@ $('panel').addEventListener('click', e => {
   if (b.id === 'flip') { fl = !fl; panel(); $('flip').focus(); return; }
   if (b.dataset.o !== undefined && qz.ans < 0) { qz.ans = +b.dataset.o; const q = qz.qs[qz.i], ok = q.o[qz.ans].ok; if (ok) qz.right++; record(q, ok); panel(); return; }
   const a = b.dataset.a;
+  if (a === 'psdue') { tab = 'cards'; cf = 'due'; startDeck(); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
+  if (a === 'psmiss') { tab = 'quiz'; startQuiz(true); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
   if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
   if (a === 'topen' || a === 'tclose') { d.t.forEach(t => a === 'topen' ? openT.add(t.id) : openT.delete(t.id)); if (a === 'topen') openT.add(`${d.id}:facts`); else openT.delete(`${d.id}:facts`); }
   if (a === 'mnew') startMatch();
@@ -418,9 +453,8 @@ $('panel').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (fl && '1234'.includes(e.key) && e.key) { rateCard([1, 3, 4, 5][+e.key - 1]); panel(); return; } if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
-// progress
-const prog = () => { $('prog').innerHTML = D.map(d => { const k = d.k.filter(c => S.kc[c.id]).length, kp = d.k.length ? Math.round(k / d.k.length * 100) : 0, b = S.best[d.id], m = missCount(d);
-  return `<div class="pr" style="--c:${d.c}"><span class="nm">${d.s} <span class="mut">${d.w}%</span></span><div><div class="bar"><span class="track" style="flex:1"><i style="width:${kp}%"></i></span><em>${k}/${d.k.length} cards</em></div><div class="bar"><span class="track" style="flex:1"><i style="width:${b || 0}%"></i></span><em>${b === undefined ? 'no area quiz yet' : `best area quiz ${b}%`}${m ? ` · ${m} to review` : ''}</em></div></div></div>`; }).join(''); };
+// progress: shown in the area list and the strip at the top of the open area (there is no separate Progress view)
+const prog = () => { nav(); upStrip(); };
 
 // timed test: full exam (100, weighted like the MBLEx) or every question; plus untimed misses review
 let T = null, tick = null, MQ = null;
@@ -442,20 +476,26 @@ const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
   return `<div class="test pt" id="pt"><p><strong>Partial exam</strong></p><p class="mut">A shorter test from the areas you pick. With more than one area, questions are split by FSMTB's exam weights. Same report and answer review as the full exam.</p>
   <fieldset class="pt-set"><legend>Length</legend><div class="pt-opts">${PL.map(k => `<label class="chk"><input type="radio" name="pt-n" data-pt="n" value="${k}"${p.n === k ? ' checked' : ''}> ${k}</label>`).join('')}<label class="chk">Other <input type="number" class="pt-num" data-pt="nc" min="1" max="${bank()}" inputmode="numeric" value="${cust ? Number(p.n) : ''}" aria-label="Other number of questions"></label></div></fieldset>
   <fieldset class="pt-set"><legend>Content areas</legend><div class="pt-ar">${D.map(d => `<label class="chk" style="--c:${d.c}"><input type="checkbox" data-pt="a" value="${d.id}"${p.a.includes(d.id) ? ' checked' : ''}${d.q.length ? '' : ' disabled'}> ${d.s} <span class="mut">${d.w}% · ${d.q.length}</span></label>`).join('')}</div>
-  <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My 3 weakest</button></div></fieldset>
+  <div class="row"><button class="btn" data-a="ptall">All areas</button><button class="btn" data-a="ptnone">Clear</button><button class="btn" data-a="ptweak">My weak areas</button></div></fieldset>
   <label class="chk"><input type="checkbox" data-pt="tm"${p.tm ? ' checked' : ''}> Timed at exam pace (66 seconds a question)</label>
   <p class="pt-sum" aria-live="polite">${ptSum()}</p>
   <div class="row"><button class="btn pri" data-a="pstart"${p.a.length ? '' : ' disabled'}>Start partial exam</button></div></div>`; };
 const ptSync = () => { const el = $('pt'); if (!el) return; const p = ptSet(); el.querySelector('.pt-sum').innerHTML = ptSum(); el.querySelector('[data-a=pstart]').disabled = !p.a.length;
   el.querySelectorAll('[data-pt=a]').forEach(c => { c.checked = p.a.includes(c.value); }); };
+// mock exam history (full exams finished, not ended early), newest first
+const mockHist = () => { const ms = Object.entries(stats().mocks).sort((a, b) => b[0] - a[0]), dm = t => new Date(+t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (!ms.length) return `<p class="mut">${S.last ? `Last attempt: ${S.last}. ` : ''}Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt. Each full exam you finish is added to your history here.</p>`;
+  const p = m => Math.round(m.s / m.n * 100), [t0, m0] = ms[0], prev = ms[1]?.[1], dlt = prev ? p(m0) - p(prev) : null;
+  return `<div class="mk"><p class="mut"><strong class="mk-h">Mock exam history</strong> · latest ${p(m0)}% on ${dm(t0)}${dlt === null ? '' : dlt ? ` (${dlt > 0 ? 'up' : 'down'} ${Math.abs(dlt)} from the one before)` : ' (same as the one before)'}</p>
+  <ul class="mk-hist">${ms.slice(0, 8).map(([t, m]) => `<li><span>${dm(t)}</span><span class="track" aria-hidden="true"><i style="width:${p(m)}%"></i></span><em>${p(m)}% of ${m.n}${m.out ? ' · time ran out' : ''}</em></li>`).join('')}</ul>${ms.length > 8 ? `<p class="mut">And ${ms.length - 8} earlier.</p>` : ''}</div>`; };
 const tview = () => {
   const el = $('test'); $('practice-band')?.classList.toggle('running', !!(T && !T.done));
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
-    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
+    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p>${mockHist()}<div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
   if (T.done) { if (T.rev) { el.innerHTML = `<div class="test"><p class="q">Answer review</p><p class="mut">Every question from this test, with why each option is right or wrong.</p><ol class="rev">${T.qs.map((q, i) => `<li style="--c:${q.d.c}"><p class="mut">${q.d.s}${T.a[i] === undefined ? ' · not answered' : q.o[T.a[i]].ok ? ' · correct' : ' · missed'}</p>${q.dg ? fig(q.dg, 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, T.a[i] ?? -2)}</div><div class="why">${q.why}</div><div class="row">${star(q.id)}${flag(q, q.d.id)}</div></li>`).join('')}</ol><div class="row"><button class="btn pri" data-a="revclose">Back to results</button></div></div>`; return; }
     const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
-    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate (Today and Progress)${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
+    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate on Today and your numbers in each Study area${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
   const q = T.qs[T.i], s = T.nt ? 0 : Math.max(0, T.end - Date.now()) / 1000 | 0;
   el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span>${T.nt ? '<span class="mut">Untimed</span>' : `<span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span>`}</div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
@@ -484,7 +524,7 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
   }
   if (a === 'start') { begin(weighted(), true); return; }
   if (a === 'pstart') { const p = ptSet(), qs = ptQs(p); if (!qs.length) return; begin(qs, false, { nt: !p.tm, part: ptAlloc(p.a, p.n).map(x => x[0].s).join(', ') }); keepInView(); return; }
-  if (a === 'ptall' || a === 'ptnone' || a === 'ptweak') { const p = ptSet(); p.a = a === 'ptall' ? D.filter(d => d.q.length).map(d => d.id) : a === 'ptnone' || !window.MBLEX_STUDY?.weakest ? [] : window.MBLEX_STUDY.weakest().slice(0, 3).map(x => x.d.id); save(); ptSync(); return; }
+  if (a === 'ptall' || a === 'ptnone' || a === 'ptweak') { const p = ptSet(); p.a = a === 'ptall' ? D.filter(d => d.q.length).map(d => d.id) : a === 'ptnone' || !window.MBLEX_STUDY?.focus ? [] : window.MBLEX_STUDY.focus(); save(); ptSync(); return; }
   if (a === 'review' || a === 'revclose') { T.rev = a === 'review'; tview(); $('test').scrollIntoView({ block: 'start' }); return; }
   if (a === 'startall') { begin(sh(D.flatMap(d => d.q.map(q => mkQ(d, q))))); return; }
   if (a === 'mreview') { T = null; startMisses(); return; }
@@ -496,23 +536,34 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 });
 
 // plan
-// phases are written for the default exam date; stretch or squeeze them to fit the date the person set
+// phases are written for the default exam date; stretch or squeeze them to run from the plan start
+// (set on the Plan view, study.js) to the exam date the person set
+let planStart = null;
 const phases = () => {
-  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam);
-  const span0 = (E0 - S0) / 864e5, span = (E - S0) / 864e5;
-  if (span < 28) return P.map(p => ({ ...p, s: pd(p.start), e: pd(p.end) })); // too close to rescale: show the plan as written
-  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(S0.getFullYear(), S0.getMonth(), S0.getDate() + Math.round(f * span)); };
-  return P.map((p, i) => { const s = at(pd(p.start)), last = i === P.length - 1, e = last ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
-    return { ...p, s, e, label: `${s.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} to ${last ? 'exam' : e.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` }; });
+  if (!planStart) return DATA.plan.phases.map((p, i) => ({ ...p, s: null, e: null, label: `Phase ${i + 1}` })); // no dates until a start is chosen
+  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam), U = planStart ? pd(planStart) : S0;
+  const span0 = (E0 - S0) / 864e5, span = Math.round((E - U) / 864e5), dm = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (span < 1) return [];
+  const last = P[P.length - 1];
+  if (span < 14) return [{ ...last, s: U, e: E, label: `${dm(U)} to exam` }]; // too short for phases: straight to timed review
+  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(U.getFullYear(), U.getMonth(), U.getDate() + Math.round(f * span)); };
+  return P.map((p, i) => { const s = at(pd(p.start)), end = i === P.length - 1, e = end ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
+    return { ...p, s, e, label: `${dm(s)} to ${end ? 'exam' : dm(e)}` }; }).filter(p => p.s <= p.e);
 };
-const plan = () => { const t = today(); $('plan').innerHTML = phases().map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
+const plan = () => { const t = today(), ph = phases(); $('plan').innerHTML = ph.length ? ph.map(p => { const now = p.s && t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join('') : ''; };
 
 pick(0); prog(); tview(); plan();
 
 // small API for the add-on scripts: search.js (open a result, quiz starred questions) and speech.js (read flashcards aloud)
 // also: Today, spaced repetition, smart practice and the day-by-day plan (study.js)
 window.MBLEX_APP = {
-  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
+  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, phases,
+  setPlanStart: v => { planStart = v; plan(); },
+  // rebuilt from numbers so only a real yyyy-mm-dd date reaches S (and nothing from the input is stored as typed)
+  setExam: v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''), d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    const val = d && !isNaN(d) ? `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
+    ex.value = val; S.exam = val || undefined; save(); cd(); plan(); },
+  refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
   calm,
   go: ({ area, tab: t, card, topic }) => {
@@ -535,6 +586,8 @@ window.MBLEX_APP = {
   next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
   quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); window.MBLEX_VIEWS?.reveal($('test')); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
 };
-document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); });
+document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); else upStrip(); });
+// ratings change on Practice and answers on Today: bring the area list and strip up to date when Study opens
+document.addEventListener('mblex:view', e => { if (e.detail === 'study') prog(); });
 document.dispatchEvent(new Event('mblex:ready'));
 })();
