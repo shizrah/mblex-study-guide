@@ -453,7 +453,8 @@ else problems.push('timed test: no start button');
 // Partial exam: pick length and areas; one area means every question comes from it; untimed hides the clock
 await page.evaluate(() => document.querySelector('#test [data-a=reset]')?.click());
 if (!(await page.$('#pt'))) problems.push('partial exam: no setup panel on Practice');
-else { await a11y('partial exam setup');
+else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can leave the full-exam buttons a sliver under the sticky tab bar
+  await a11y('partial exam setup');
   await page.click('#pt [data-a=ptnone]');
   if (!(await page.$eval('#pt [data-a=pstart]', b => b.disabled))) problems.push('partial exam: Start is enabled with no area picked');
   await page.check('#pt [data-pt=a][value=eth]'); await page.check('#pt [data-pt=n][value="10"]'); await page.uncheck('#pt [data-pt=tm]');
