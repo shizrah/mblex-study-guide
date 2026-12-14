@@ -43,6 +43,7 @@ const show = (v, opts = {}) => {
 const pane = p => {
   panes.forEach(x => { x.hidden = x.dataset.atlasPane !== p; });
   paneBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pane === p)));
+  document.dispatchEvent(new CustomEvent('mblex:pane', { detail: p })); // bodymap.js waits for its pane
 };
 paneBtns.forEach(b => b.addEventListener('click', () => pane(b.dataset.pane)));
 

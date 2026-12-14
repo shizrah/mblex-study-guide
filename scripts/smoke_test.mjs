@@ -60,6 +60,12 @@ await page.goto(pathToFileURL(file).href);
 const view = v => page.evaluate(v => window.MBLEX_VIEWS.show(v), v);
 const pane = p => page.evaluate(p => window.MBLEX_VIEWS.pane(p), p);
 await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, { timeout: 10000 });
+{ // first load: Atlas and body map wait for their view; backup tools and the save-failed hook are there
+  await page.waitForTimeout(300);
+  if (await page.$('#atlas .at-fig, #bodymap .bm-fig')) problems.push('atlas: drawn before the Atlas view was opened');
+  if (!(await page.$('#backup [data-b=out]')) || !(await page.$('#backup input[type=file][data-b=in]'))) problems.push('backup: no download or load button on Sync and reset');
+  if (!(await page.evaluate(() => typeof window.MBLEX_SAVEFAIL === 'function'))) problems.push('backup: MBLEX_SAVEFAIL missing');
+}
 { // views: Today first, each nav link opens its view and hides the rest
   if (!(await page.isVisible('#today'))) problems.push('views: Today is not the first view');
   for (const v of ['study', 'practice', 'atlas', 'plan', 'today']) {
@@ -374,6 +380,9 @@ let todayOk = false;
   const why = await page.evaluate(() => { const A = window.MBLEX_APP, d = A.D.find(x => x.id === 'asmt'), q = d && d.q.find(x => x.id === 'asmt-q001'); if (!q) return 'skip';
     const m = A.mkQ(d, q), j = m.o.findIndex(o => !o.ok && o.n); return j < 0 ? '' : A.optsHTML(m, j); });
   if (why !== 'skip' && !/Why this is wrong/.test(why)) problems.push('rationales: wrong option shows no reason');
+  // the day-by-day calendar is drawn only while Plan is open (study.js renderPlan)
+  if (await page.$('#dayplan .dp > li')) problems.push('plan: calendar drawn while Plan is hidden');
+  await view('plan');
   const plan = await page.evaluate(() => ({ n: document.querySelectorAll('#dayplan .dp > li').length, ics: window.MBLEX_STUDY.ics(), href: document.querySelector('#dayplan a[download]')?.getAttribute('href') || '' }));
   if (plan.n < 10) problems.push(`plan: only ${plan.n} days listed`);
   if (!/^BEGIN:VCALENDAR\r\n/.test(plan.ics) || !/SUMMARY:MBLEx exam day/.test(plan.ics) || (plan.ics.match(/BEGIN:VEVENT/g) || []).length < 10) problems.push('plan: .ics file malformed');
