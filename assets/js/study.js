@@ -153,8 +153,10 @@ const spHTML = () => {
 // ---------- day-by-day plan ----------
 let P = read(PK); P.days = Array.isArray(P.days) && P.days.length === 7 ? P.days : [0, 1, 1, 1, 1, 1, 1]; // Sun..Sat, Sunday off by default
 P.at = P.at || '19:00'; P.min = P.min || 60; P.done = P.done || {}; if (P.rem === undefined) P.rem = 1;
-if (!/^\d{4}-\d{2}-\d{2}$/.test(P.start || '')) P.start = T0();
-const saveP = () => { write(PK, P); A.setPlanStart?.(P.start); };
+// the start date is the person's choice: no default. v2 drops the start that earlier versions filled in with the day of the first visit
+if (P.v !== 2) { delete P.start; P.v = 2; }
+if (P.start && !/^\d{4}-\d{2}-\d{2}$/.test(P.start)) delete P.start;
+const saveP = () => { write(PK, P); A.setPlanStart?.(P.start || null); };
 saveP();
 const ORDER = ['ap', 'kin', 'path', 'ben', 'asmt', 'eth', 'prac']; // same order as the phase plan: sciences first, the 48% block last
 const examDate = () => S.exam || A.defaultExam;
@@ -166,7 +168,8 @@ const MILESTONES = [ // from data/study-plan.json; days before the exam
 ];
 let GEN = null, GENKEY = '';
 const gen = () => {
-  const key = JSON.stringify([examDate(), P.start, P.days]); if (GEN && key === GENKEY) return GEN;
+  const key = JSON.stringify([examDate(), P.start || '', P.days]); if (GEN && key === GENKEY) return GEN;
+  if (!P.start) { GENKEY = key; GEN = []; return GEN; } // nothing to build until a start date is chosen
   const exam = A.pd(examDate()), first = A.pd(P.start), items = [];
   const study = []; for (let d = first; d < exam; d = add(d, 1)) if (P.days[d.getDay()]) study.push(d);
   const N = study.length;
@@ -221,17 +224,17 @@ let dErr = '', dMsg = '', moreOpen = false, rOpen = false;
 const startOk = (st, ex) => !!st && st < ex && st >= ymd(add(A.pd(ex), -MAXBACK));
 const renderDates = () => {
   if (!datesBox) return;
-  const ex = examDate(), set = !!S.exam, bad = P.start >= ex, n = gen().filter(x => !x.exam).length;
+  const ex = examDate(), set = !!S.exam, has = !!P.start, bad = has && P.start >= ex, n = gen().filter(x => !x.exam).length;
   const keep = document.activeElement?.closest?.('#plan-dates') ? document.activeElement.dataset.pd : null;
   datesBox.innerHTML = `<fieldset class="dp-set dp-dates"><legend>Your plan dates</legend>
-    <div class="row"><label class="mut">Start date <input type="date" data-pd="start" value="${esc(P.start)}" max="${esc(ymd(add(A.pd(ex), -1)))}" min="${esc(ymd(add(A.pd(ex), -MAXBACK)))}" aria-describedby="pd-msg"></label>
+    <div class="row"><label class="mut">Start date <input type="date" data-pd="start" value="${esc(P.start || '')}" max="${esc(ymd(add(A.pd(ex), -1)))}" min="${esc(ymd(add(A.pd(ex), -MAXBACK)))}" aria-describedby="pd-msg"></label>
     <label class="mut">Exam date <input type="date" data-pd="exam" value="${esc(S.exam || '')}" aria-describedby="pd-msg"></label>
     <button class="btn" data-pd="today"${P.start === T0() ? ' disabled' : ''}>Start today</button>
-    <button class="btn" data-pd="reset"${P.start === T0() && !S.exam ? ' disabled' : ''}>Reset dates</button></div>
-    <p class="mut" id="pd-msg" role="status">${dMsg ? `<strong>${esc(dMsg)}</strong> ` : ''}${dErr ? `<strong class="pd-err">${esc(dErr)}</strong> ` : ''}${bad ? `<strong class="pd-err">Your start date is on or after your exam date, so there is nothing to plan. Pick an earlier start or a later exam.</strong>`
+    <button class="btn" data-pd="reset"${!has && !S.exam ? ' disabled' : ''}>Reset dates</button></div>
+    <p class="mut" id="pd-msg" role="status">${dMsg ? `<strong>${esc(dMsg)}</strong> ` : ''}${dErr ? `<strong class="pd-err">${esc(dErr)}</strong> ` : ''}${!has ? `<strong>Choose your start date</strong> to build your plan: the first day you'll study. Start today fills in today's date.${set ? '' : ' Then set your exam date.'}` : bad ? `<strong class="pd-err">Your start date is on or after your exam date, so there is nothing to plan. Pick an earlier start or a later exam.</strong>`
       : `${pl(n, 'study day')} from ${fmt(P.start, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} to ${set ? 'your exam on' : 'a placeholder exam date of'} ${fmt(ex, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}.${set ? '' : ' Set your real exam date once you book it.'} Changing either date rebuilds the plan. Days you ticked as done stay ticked.`}</p>
     <details class="pd-more"${moreOpen ? ' open' : ''}><summary>More</summary>
-      <p class="mut">Reset dates puts the start back to today and clears your exam date. Your done ticks, study days and reminder settings stay.</p>
+      <p class="mut">Reset dates clears your start and exam dates so you can choose them again. Your done ticks, study days and reminder settings stay.</p>
       ${rOpen ? `<div class="rs-confirm" role="group" aria-labelledby="pr-h"><p id="pr-h"><strong>Reset the whole plan?</strong> This clears your start and exam dates, every day ticked as done, your study days, reminder time, alert and session length. Your flashcards, quiz and mock exam history are not touched. This can't be undone.</p>
         <div class="row"><button class="btn bad" data-pd="pyes">Yes, reset plan</button><button class="btn" data-pd="pno">Cancel</button></div></div>`
       : `<div class="row"><button class="btn" data-pd="popen">Reset plan…</button></div>`}
@@ -249,24 +252,25 @@ const setStart = v => {
 };
 const setExamD = v => {
   { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); v = m ? ymd(new Date(+m[1], +m[2] - 1, +m[3])) : ''; }
-  if (v && v <= P.start) { dErr = `The exam date has to be after your start date (${fmt(P.start, { month: 'short', day: 'numeric', year: 'numeric' })}).`; renderDates(); return; }
-  dErr = ''; A.setExam(v); if (!startOk(P.start, examDate())) { P.start = T0() < examDate() ? T0() : P.start; saveP(); } renderAll();
+  if (v && P.start && v <= P.start) { dErr = `The exam date has to be after your start date (${fmt(P.start, { month: 'short', day: 'numeric', year: 'numeric' })}).`; renderDates(); return; }
+  dErr = ''; A.setExam(v); if (P.start && !startOk(P.start, examDate())) { delete P.start; saveP(); dErr = 'Your start date was more than two years before that exam date, so it was cleared. Choose a new one.'; } renderAll();
 };
 const renderAll = () => { renderDates(); renderPlan(); render(); };
 const renderPlan = () => {
   if (!dayBox) return;
+  if (dayBox._url && !P.start) { URL.revokeObjectURL(dayBox._url); dayBox._url = null; }
   const items = gen(), t = T0(), upcoming = items.filter(x => x.date >= t), past = items.filter(x => x.date < t && !x.exam);
   const doneN = past.filter(x => P.done[x.date]).length + (P.done[t] ? 1 : 0);
   const weeks = []; upcoming.forEach(x => { const d = A.pd(x.date), mon = ymd(add(d, -((d.getDay() + 6) % 7))); let w = weeks[weeks.length - 1]; if (!w || w.mon !== mon) weeks.push(w = { mon, items: [] }); w.items.push(x); });
-  const blob = URL.createObjectURL(new Blob([ics()], { type: 'text/calendar' }));
-  if (dayBox._url) URL.revokeObjectURL(dayBox._url); dayBox._url = blob;
+  const blob = P.start ? URL.createObjectURL(new Blob([ics()], { type: 'text/calendar' })) : '';
+  if (blob) { if (dayBox._url) URL.revokeObjectURL(dayBox._url); dayBox._url = blob; }
   dayBox.innerHTML = `<h3 class="dp-h">Day by day</h3>
-  <p class="mut">${upcoming.length ? `${pl(items.filter(x => !x.exam).length, 'study day')} from ${fmt(P.start, { month: 'short', day: 'numeric' })} to your exam on ${fmt(examDate(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}. ${doneN} ticked off so far.` : 'Your exam date has passed. Set a new one at the top of the page.'}</p>
+  <p class="mut">${!P.start ? 'Choose your start date above and your day-by-day plan appears here.' : upcoming.length ? `${pl(items.filter(x => !x.exam).length, 'study day')} from ${fmt(P.start, { month: 'short', day: 'numeric' })} to your exam on ${fmt(examDate(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}. ${doneN} ticked off so far.` : 'Your exam date has passed. Set a new one at the top of the page.'}</p>
   <fieldset class="dp-set"><legend>Plan settings</legend>
     <div class="row"><span class="mut">Study on</span>${[1, 2, 3, 4, 5, 6, 0].map(i => `<label class="chk"><input type="checkbox" data-p="day" value="${i}"${P.days[i] ? ' checked' : ''}> ${DAYN[i]}</label>`).join('')}</div>
     <div class="row"><label class="mut">Reminder time <input type="time" data-p="at" value="${esc(P.at)}"></label><label class="mut">Session length <select data-p="min">${[30, 45, 60, 90, 120].map(n => `<option value="${n}"${n === P.min ? ' selected' : ''}>${n} min</option>`).join('')}</select></label><label class="chk"><input type="checkbox" data-p="rem"${P.rem ? ' checked' : ''}> Alert 10 min before</label></div>
-    <div class="row"><a class="btn pri" href="${blob}" download="mblex-study-plan.ics">Download calendar (.ics)</a></div>
-    <p class="mut">The file adds one event per study day at your reminder time, plus your exam day. Google Calendar: on a computer, open Settings, then Import &amp; export, and import the file into a calendar of its own (it may use that calendar's default notifications instead of the alert in the file). Apple Calendar and Outlook open the file directly. Re-download after changing the plan; events keep the same ids, so importing again updates them in most apps.</p>
+    ${blob ? `<div class="row"><a class="btn pri" href="${blob}" download="mblex-study-plan.ics">Download calendar (.ics)</a></div>
+    <p class="mut">The file adds one event per study day at your reminder time, plus your exam day. Google Calendar: on a computer, open Settings, then Import &amp; export, and import the file into a calendar of its own (it may use that calendar's default notifications instead of the alert in the file). Apple Calendar and Outlook open the file directly. Re-download after changing the plan; events keep the same ids, so importing again updates them in most apps.</p>` : ''}
   </fieldset>
   ${weeks.map((w, i) => `<details class="dp-wk"${i === 0 ? ' open' : ''}><summary>Week of ${fmt(w.mon, { month: 'short', day: 'numeric' })} · ${w.items.map(x => x.exam ? 'Exam' : x.title).filter((v, j, a) => a.indexOf(v) === j).join(', ')}</summary><ol class="dp">${w.items.map(x => `<li class="${x.date === t ? 'now' : ''}${x.exam ? ' ex' : ''}"><span class="d">${fmt(x.date)}</span><div><strong>${x.title}</strong><ul>${x.tasks.map(s => `<li>${s}</li>`).join('')}</ul></div>${x.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${x.date}"${P.done[x.date] ? ' checked' : ''}> Done</label>`}</li>`).join('')}</ol></details>`).join('')}`;
 };
@@ -299,7 +303,7 @@ const readyTile = () => { const r = readiness();
 const tiles = () => {
   const it = todayItem();
   return `<div class="td-tiles">
-  <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
+  <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${!P.start ? 'Choose your start date on the <a href="#/plan" class="lnk">Plan</a> view to build your day-by-day plan.' : gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   ${readyTile()}
   </div>${weakLine()}`;
 };
@@ -387,19 +391,19 @@ datesBox?.addEventListener('click', e => { const k = e.target.closest?.('[data-p
   if (k !== 'popen' && k !== 'pno') dMsg = '';
   if (k === 'today') { setStart(T0()); fo('[data-pd=start]'); }
   // keeps done ticks, study days and reminder settings
-  if (k === 'reset') { dErr = ''; P.start = T0(); saveP(); A.setExam(''); dMsg = 'Dates reset: the plan starts today. Set your exam date to finish it.'; renderAll(); fo('[data-pd=exam]'); }
+  if (k === 'reset') { dErr = ''; delete P.start; saveP(); A.setExam(''); dMsg = 'Dates cleared.'; renderAll(); fo('[data-pd=start]'); }
   if (k === 'popen') { rOpen = true; renderDates(); fo('[data-pd=pno]'); }
   if (k === 'pno') { rOpen = false; renderDates(); fo('[data-pd=popen]'); }
   // the whole plan back to first-visit defaults; flashcards (mblex-srs-v1) and answers (mblex-stats-v1) are separate keys and stay
   if (k === 'pyes') { dErr = ''; rOpen = false; moreOpen = false;
-    P = { days: [0, 1, 1, 1, 1, 1, 1], at: '19:00', min: 60, rem: 1, start: T0(), done: {} }; saveP(); A.setExam('');
-    dMsg = 'Plan reset: dates, ticks, study days and reminders are back to their defaults.'; renderAll(); fo('[data-pd=exam]'); }
+    P = { v: 2, days: [0, 1, 1, 1, 1, 1, 1], at: '19:00', min: 60, rem: 1, done: {} }; saveP(); A.setExam('');
+    dMsg = 'Plan reset: dates, ticks, study days and reminders are back to their defaults.'; renderAll(); fo('[data-pd=start]'); }
 });
 document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; renderAll(); });
 ['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { render(); if (!SP) renderWeak(); }));
 
 render(); renderDates(); renderPlan(); renderWeak();
-window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start, readiness, weakest, focus, weak: goWeak,
+window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start || '', readiness, weakest, focus, weak: goWeak,
   // self-rating for the progress strip in Study: {v: 0 (not rated) to 5, label, flag where scores disagree}
   rating: id => { const a = areaStats().find(x => x.d.id === id); if (!a) return null; const v = [1, 2, 3, 4, 5].find(n => n === Number(rated(id))) || 0, mm = mismatch(a); // a plain 0 to 5, whatever was stored
     return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },

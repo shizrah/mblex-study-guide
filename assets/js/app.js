@@ -540,6 +540,7 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 // (set on the Plan view, study.js) to the exam date the person set
 let planStart = null;
 const phases = () => {
+  if (!planStart) return DATA.plan.phases.map((p, i) => ({ ...p, s: null, e: null, label: `Phase ${i + 1}` })); // no dates until a start is chosen
   const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam), U = planStart ? pd(planStart) : S0;
   const span0 = (E0 - S0) / 864e5, span = Math.round((E - U) / 864e5), dm = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   if (span < 1) return [];
@@ -549,7 +550,7 @@ const phases = () => {
   return P.map((p, i) => { const s = at(pd(p.start)), end = i === P.length - 1, e = end ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
     return { ...p, s, e, label: `${dm(s)} to ${end ? 'exam' : dm(e)}` }; }).filter(p => p.s <= p.e);
 };
-const plan = () => { const t = today(), ph = phases(); $('plan').innerHTML = ph.length ? ph.map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join('') : ''; };
+const plan = () => { const t = today(), ph = phases(); $('plan').innerHTML = ph.length ? ph.map(p => { const now = p.s && t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join('') : ''; };
 
 pick(0); prog(); tview(); plan();
 
