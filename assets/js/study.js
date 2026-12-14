@@ -4,20 +4,24 @@
  * - Flashcards are scheduled with SM-2 (the SuperMemo 2 algorithm): each rating sets the
  *   card's next due date, so each day shows a short "due today" stack plus a few new cards.
  *   Saved in localStorage 'mblex-srs-v1'.
- * - Smart practice draws questions in proportion to each area's exam weight times how weak
- *   you are in it, so practice time goes where it moves the score most.
+ * - Weak-area practice (Practice view, #weak) lets you rate your confidence in each area
+ *   from 1 to 5 (saved in 'mblex-weak-v1'). Smart practice draws from the areas you rate
+ *   1 or 2, plus any your scores say are weak, in proportion to exam weight times weakness.
+ *   Your rating stands in for answers until you have some, then your scores take over.
+ *   With nothing rated, it draws from every area. Today keeps a one-line shortcut.
  * - The readiness estimate weights your accuracy per area by the official outline weights.
  *   Answer history comes from app.js ('mblex-stats-v1').
  * - The day-by-day plan runs from the day you started it to your exam date and exports to
  *   a calendar file (.ics). Settings and ticked days are in 'mblex-plan-v1'.
- * All three keys are included in the optional Google Drive sync (assets/js/sync.js).
+ * All four keys are included in the optional Google Drive sync (assets/js/sync.js).
  */
 (() => {
 const start = () => {
 const A = window.MBLEX_APP, box = document.getElementById('today'), dayBox = document.getElementById('dayplan');
 if (!A || !box) return;
 const { D, S, esc } = A;
-const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1';
+const RK = 'mblex-srs-v1', PK = 'mblex-plan-v1', WK = 'mblex-weak-v1';
+const weakBox = document.getElementById('weak');
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -103,8 +107,23 @@ const readiness = () => {
   const areas = as.filter(a => a.m >= MIN_PER).length, ok = N >= 30 && areas >= MIN_AREAS;
   return { as, N, areas, ok, est: Math.round(est), lo: Math.max(0, Math.round(est - half)), hi: Math.min(100, Math.round(est + half)), mocks };
 };
-const need = a => a.d.w * (1 - a.acc + 0.1) * (1 + 0.5 * (1 - Math.min(1, a.m / Math.max(1, a.total))));
+// self-ratings (1 very weak .. 5 strong): each rating is {v, t} so Drive sync keeps the latest one
+let W = read(WK); W.r = W.r || {}; if (![10, 20, 30].includes(W.n)) W.n = 20;
+const saveW = () => write(WK, W);
+const rated = id => W.r[id]?.v || 0;
+const RLAB = ['', 'Very weak', 'Weak', 'OK', 'Good', 'Strong'];
+const SELF = [0, 0.45, 0.55, 0.65, 0.75, 0.85], SW = 6, MIN_SHOW = 10; // a rating counts like 6 answers at that accuracy
+const focusAcc = a => { const r = rated(a.d.id); return r ? (a.ok + SELF[r] * SW) / (a.m + SW) : a.acc; };
+// where your rating and your score disagree, once there are enough answers to say so
+const mismatch = a => { const r = rated(a.d.id); if (!r || a.m < MIN_SHOW) return '';
+  if (r >= 4 && a.raw < 0.65) return 'low'; if (r <= 2 && a.raw >= 0.8) return 'high'; return ''; };
+const need = a => a.d.w * (1 - focusAcc(a) + 0.1) * (1 + 0.5 * (1 - Math.min(1, a.m / Math.max(1, a.total))));
 const weakest = () => areaStats().sort((a, b) => need(b) - need(a));
+// the areas weak-area practice draws from: rated 1 or 2, plus any your scores flag; none picked means every area
+const pool = () => { const as = weakest().filter(a => a.d.q.length), p = as.filter(a => (rated(a.d.id) && rated(a.d.id) <= 2) || mismatch(a) === 'low');
+  return { as: p.length ? p : as, picked: p.length > 0 }; };
+// for the partial exam's "My weak areas": your picks, or the 3 weakest when nothing is picked
+const focus = () => { const p = pool(); return (p.picked ? p.as : p.as.slice(0, 3)).map(a => a.d.id); };
 
 // ---------- smart practice ----------
 let SP = null;
@@ -115,7 +134,7 @@ const pickQs = (d, n) => { const st = A.stats().q, missed = [], unseen = [], see
 const startSP = areaId => {
   let qs;
   if (areaId) { const d = D.find(x => x.id === areaId); qs = pickQs(d, 10); }
-  else { const as = areaStats(), w = as.map(need), tot = w.reduce((s, x) => s + x, 0), n = 20;
+  else { const as = pool().as, w = as.map(need), tot = w.reduce((s, x) => s + x, 0), n = W.n;
     const raw = w.map(x => x / tot * n), alloc = raw.map(Math.floor); let left = n - alloc.reduce((s, x) => s + x, 0);
     raw.map((x, i) => [x - alloc[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => alloc[i]++);
     qs = A.sh(as.flatMap((a, i) => pickQs(a.d, alloc[i]))); }
@@ -126,8 +145,8 @@ const spHTML = () => {
   if (SP.i >= SP.qs.length) { const p = Math.round(SP.right / SP.qs.length * 100);
     return `<p class="q">${SP.right} of ${SP.qs.length} right (${p}%).</p><p class="mut">Your weak-area ranking and readiness estimate have been updated.</p><div class="row"><button class="btn pri" data-s="sp" data-area="${SP.area || ''}">Another round</button><button class="btn" data-s="spclose">Done</button></div>`; }
   const q = SP.qs[SP.i], a = SP.ans;
-  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Smart practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s} ${A.badge ? A.badge(q) : ''}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
-  ${a < 0 ? '' : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${A.star ? A.star(q.id) : ''}${A.flag ? A.flag(q, q.d.id) : ''}<span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
+  return `<div style="--c:${q.d.c}"><p class="mut">${SP.area ? `${q.d.s} practice` : 'Weak-area practice'} · question ${SP.i + 1} of ${SP.qs.length} · ${q.d.s} ${A.badge ? A.badge(q) : ''}</p>${q.dg ? A.fig(q.dg, q.hl && a < 0 ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${A.optsHTML(q, a)}</div>
+  ${a < 0 ? `<div class="row"><span class="sp"></span><button class="btn sm" data-s="spclose">Stop this round</button></div>` : `<div class="why"><strong>${q.o[a].ok ? 'Correct.' : 'Not quite.'}</strong> ${q.why}</div><div class="row">${A.star ? A.star(q.id) : ''}${A.flag ? A.flag(q, q.d.id) : ''}<span class="sp"></span><button class="btn pri" data-s="spnext">${SP.i + 1 < SP.qs.length ? 'Next question' : 'See score'}</button></div>`}</div>`;
 };
 
 // ---------- day-by-day plan ----------
@@ -236,24 +255,51 @@ const readyFull = r => {
     <h3>Mock exams</h3>${r.mocks.length ? `<ul class="mk-hist">${r.mocks.slice(0, 6).map(m => `<li>${new Date(m.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${m.pct}% of ${m.n}</li>`).join('')}</ul>` : `<p class="mut">No mock exam yet. <a href="#/practice" class="lnk">Take one</a> for a full-length baseline.</p>`}`;
 };
 const tiles = () => {
-  const r = readiness(), it = todayItem(), weak = weakest().slice(0, 3);
+  const r = readiness(), it = todayItem();
   const short = r.ok ? `<p class="big">${r.est}%<small> range ${r.lo} to ${r.hi}%</small></p><p class="mut">${r.lo >= TARGET ? 'On track for the 75% target.' : r.est >= TARGET ? 'Close to the 75% target.' : `Aim for ${TARGET}% across the weighted areas.`}</p>`
     : `<p class="big na">No estimate yet</p><p class="mut">${notYet(r)}</p>`;
   return `<div class="td-tiles">
   <section class="td" aria-labelledby="td-plan"><h3 id="td-plan">Today's plan</h3>${it ? `<p class="q">${it.title}</p><ul class="td-tasks">${it.tasks.map(s => `<li><span>${s}</span>${it.exam ? '' : act(it, s)}</li>`).join('')}</ul>${it.exam ? '' : `<label class="chk"><input type="checkbox" data-p="done" value="${it.date}"${P.done[it.date] ? ' checked' : ''}> Mark today done</label>`}` : `<p class="mut">${gen().length && T0() < examDate() ? 'Rest day. Clear any due flashcards if you feel like it.' : 'Set your exam date at the top of the page to build a plan.'}</p>`}<p><a href="#/plan" class="lnk">See the whole plan</a></p></section>
   <section class="td" aria-labelledby="td-ready"><h3 id="td-ready">Readiness</h3>${short}<p><a href="#/progress" class="lnk">Progress by area</a></p></section>
-  <section class="td" aria-labelledby="td-weak"><h3 id="td-weak">Weak-area practice</h3><p class="mut">20 questions split by exam weight times weakness: missed questions first, then ones you haven't seen.</p>
-    <p>${r.N ? 'Focus on' : 'Starting with the most heavily weighted areas'}: ${weak.map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ')}</p>
-    <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Start smart practice</button></div>
-    <div class="row">${weak.map(a => `<button class="btn" style="--c:${a.d.c}" data-s="sp" data-area="${a.d.id}">10 ${a.d.s}</button>`).join('')}</div></section>
-  </div>`;
+  </div>${weakLine()}`;
 };
+// Today's one-line shortcut to weak-area practice on the Practice view
+const weakLine = () => { const p = pool(), r = readiness(), top = p.as.slice(0, 3).map(a => `<strong style="color:color-mix(in srgb,${a.d.c} 70%,var(--ink))">${a.d.s}</strong>`).join(', ');
+  return `<section class="td td-weak" aria-labelledby="td-weak"><h3 id="td-weak" class="vh">Weak-area practice</h3><p><span>${p.picked ? 'Your weak areas' : r.N ? 'Weakest right now' : 'Most heavily weighted'}: ${top}${p.as.length > 3 ? ` and ${p.as.length - 3} more` : ''}</span>
+    <span class="td-weak-go"><button class="btn pri sm" style="--c:var(--hd)" data-s="sp">Start ${W.n} questions</button><a href="#weak" class="lnk">${Object.keys(W.r).some(rated) ? 'Change ratings' : 'Rate your areas'}</a></span></p></section>`; };
 const readyBox = document.getElementById('ready');
 const renderReady = () => { if (readyBox) readyBox.innerHTML = readyFull(readiness()); };
 const render = () => {
-  const work = SP ? spHTML() : cardsHTML();
-  box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">${SP ? 'Smart practice' : 'Flashcards due today'}</h3>${work}</section>`;
+  box.innerHTML = `${tiles()}<section class="td td-work" aria-labelledby="td-work"><h3 id="td-work">Flashcards due today</h3>${cardsHTML()}</section>`;
   A.markHL(box); renderReady();
+};
+// ---------- weak-area practice (Practice view) ----------
+const pickHTML = () => { const p = pool(), n = Math.min(W.n, p.as.reduce((s, a) => s + a.d.q.length, 0));
+  return p.picked ? `Next round: ${n} questions from ${p.as.map(a => a.d.s).join(', ')}${p.as.length > 1 ? `, most from ${p.as[0].d.s}` : ''}.`
+    : `Nothing rated 1 or 2 yet, so a round draws from every area, most from ${p.as.slice(0, 2).map(a => a.d.s).join(' and ')} (${readiness().N ? 'your weakest scores' : 'the most heavily weighted'}).`; };
+const weakHTML = () => {
+  if (SP) return `<div class="test wk" style="--c:var(--hd)"><h3 id="wk-h">Weak-area practice</h3>${spHTML()}</div>`;
+  const as = areaStats();
+  return `<div class="test wk"><h3 id="wk-h">Weak-area practice</h3>
+  <p class="mut">Rate how confident you feel in each area. A round draws from the areas you rate 1 or 2, weighted toward the weakest and by exam weight: missed questions first, then ones you haven't seen. Your rating counts until you've answered some questions, then your scores take over. Once an area has ${MIN_SHOW} answers, your score shows beside it.</p>
+  <fieldset class="wk-set"><legend>How confident are you? <span class="mut">1 very weak, 5 strong</span></legend><ul class="wk-list">${as.map(a => { const r = rated(a.d.id), mm = mismatch(a), sc = a.m >= MIN_SHOW ? `${Math.round(a.raw * 100)}% of ${a.m}` : a.m ? `${a.m} answered` : 'no answers yet';
+    return `<li style="--c:${a.d.c}"${r && r <= 2 ? ' class="on"' : ''}><span class="nm" id="wk-${a.d.id}">${a.d.s} <span class="mut">${a.d.w}%</span></span>
+    <span class="wk-r" role="radiogroup" aria-labelledby="wk-${a.d.id}">${[1, 2, 3, 4, 5].map(v => `<label title="${RLAB[v]}"><input type="radio" name="wk-${a.d.id}" data-wk="${a.d.id}" value="${v}"${r === v ? ' checked' : ''} aria-label="${v}, ${RLAB[v]}"><span aria-hidden="true">${v}</span></label>`).join('')}</span>
+    <em class="wk-sc">${r ? `<span class="wk-lab">${RLAB[r]}</span> · ` : ''}${sc}</em>
+    ${mm === 'low' ? `<p class="wk-flag">You rated ${a.d.s} ${RLAB[r].toLowerCase()}, but you're at ${Math.round(a.raw * 100)}%. It's included in your rounds until your score comes up.</p>` : mm === 'high' ? `<p class="wk-flag ok">You rated ${a.d.s} ${RLAB[r].toLowerCase()}, but you're at ${Math.round(a.raw * 100)}%. You may be stronger here than you think.</p>` : ''}</li>`; }).join('')}</ul></fieldset>
+  <p class="wk-sum" aria-live="polite">${pickHTML()}</p>
+  <div class="row"><button class="btn pri" style="--c:var(--hd)" data-s="sp">Practice my weak areas</button><label class="mut">Questions <select data-wk="n">${[10, 20, 30].map(n => `<option${n === W.n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>${Object.keys(W.r).some(rated) ? '<button class="btn" data-s="wkclear">Clear ratings</button>' : ''}</div></div>`;
+};
+const renderWeak = () => { if (!weakBox) return; weakBox.innerHTML = weakHTML(); if (SP) A.markHL(weakBox); };
+const practiceBusy = () => document.getElementById('practice-band')?.classList.contains('running');
+// start a round (or just open the panel) on the Practice view; a running timed test is shown instead
+const goWeak = start => {
+  if (!weakBox) return;
+  if (practiceBusy()) { A.practice(); return; }
+  if (start) startSP(null);
+  renderWeak(); window.MBLEX_VIEWS?.reveal(weakBox);
+  weakBox.scrollIntoView({ block: 'start', behavior: A.calm && A.calm() ? 'auto' : 'smooth' });
+  weakBox.querySelector(start ? '.opt' : '[data-wk]')?.focus({ preventScroll: true });
 };
 const refocus = sel => box.querySelector(sel)?.focus({ preventScroll: true });
 box.addEventListener('click', e => {
@@ -266,14 +312,23 @@ box.addEventListener('click', e => {
   if (s === 'misses') { if (!A.misses()) A.practice(); return; } // a timed test is running: show it rather than do nothing
   if (s === 'flip') { FS.fl = !FS.fl; render(); refocus(FS.fl ? '[data-r="4"]' : '[data-s=flip]'); return; }
   if (s === 'close') { FS = null; render(); return; }
-  if (s === 'sp') { startSP(b.dataset.area || null); render(); box.querySelector('.td-work').scrollIntoView({ block: 'nearest' }); refocus('.td-work .opt'); return; }
-  if (s === 'spclose') { SP = null; render(); return; }
-  if (s === 'spnext') { SP.i++; SP.ans = -1; render(); refocus('.td-work .opt, .td-work [data-s=sp]'); return; }
-  if (b.dataset.o !== undefined && SP && SP.ans < 0) { SP.ans = +b.dataset.o; const q = SP.qs[SP.i], ok = q.o[SP.ans].ok; if (ok) SP.right++; A.record(q, ok); render(); refocus('[data-s=spnext]'); }
+  if (s === 'sp') { goWeak(true); return; }
 });
+weakBox?.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.closest('figure')) return;
+  const s = b.dataset.s, f = sel => weakBox.querySelector(sel)?.focus({ preventScroll: true });
+  if (s === 'sp') { startSP(b.dataset.area || null); renderWeak(); weakBox.scrollIntoView({ block: 'nearest' }); f('.opt'); return; }
+  if (s === 'spclose') { SP = null; renderWeak(); render(); f('[data-s=sp]'); return; }
+  if (s === 'spnext') { SP.i++; SP.ans = -1; renderWeak(); f('.opt, [data-s=sp]'); return; }
+  if (s === 'wkclear') { Object.keys(W.r).forEach(id => { W.r[id] = { v: 0, t: Date.now() }; }); saveW(); renderWeak(); render(); f('[data-s=sp]'); return; }
+  if (b.dataset.o !== undefined && SP && SP.ans < 0) { SP.ans = +b.dataset.o; const q = SP.qs[SP.i], ok = q.o[SP.ans].ok; if (ok) SP.right++; A.record(q, ok); renderWeak(); f('[data-s=spnext]'); }
+});
+weakBox?.addEventListener('change', e => { const t = e.target, k = t.dataset.wk; if (!k) return;
+  if (k === 'n') W.n = +t.value; else W.r[k] = { v: +t.value, t: Date.now() };
+  saveW(); renderWeak(); render(); weakBox.querySelector(k === 'n' ? '[data-wk=n]' : `[data-wk="${k}"]:checked`)?.focus({ preventScroll: true }); });
 box.addEventListener('change', e => { if (e.target.dataset.s === 'lim') { R.lim = +e.target.value; saveR(); render(); } });
 box.addEventListener('keydown', e => {
-  if (!FS || FS.i >= FS.q.length || SP || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select, input')) return;
+  if (!FS || FS.i >= FS.q.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select, input')) return;
   if (e.key === ' ' && e.target.dataset?.s !== 'flip') { e.preventDefault(); FS.fl = !FS.fl; render(); refocus(FS.fl ? '[data-r="4"]' : '[data-s=flip]'); }
   else if (FS.fl && '1234'.includes(e.key) && e.key) { rate([1, 3, 4, 5][+e.key - 1]); render(); refocus('[data-s=flip]'); }
 });
@@ -287,11 +342,11 @@ const onPlan = e => { const el = e.target, p = el.dataset.p; if (!p) return;
 document.addEventListener('change', e => { if (e.target.closest?.('#dayplan, #today') && e.target.dataset.p) onPlan(e); });
 dayBox?.addEventListener('click', e => { if (e.target.dataset?.p === 'restart') { P.start = T0(); saveP(); renderPlan(); render(); } });
 document.getElementById('exam')?.addEventListener('change', () => { renderPlan(); render(); });
-['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { if (!SP) render(); else { const w = box.querySelector('.td-tiles'); if (w) w.outerHTML = tiles(); renderReady(); } }));
+['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { render(); if (!SP) renderWeak(); }));
 
-render(); renderPlan();
-window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest,
-  rateCard: (id, q) => { rateId(id, q); A.prog(); if (!SP && !FS) render(); else renderReady(); },
+render(); renderPlan(); renderWeak();
+window.MBLEX_STUDY = { sm2, gen, ics, readiness, weakest, focus, weak: goWeak,
+  rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
   isDue: id => !!R.c[id] && R.c[id].d <= T0() };
 document.dispatchEvent(new Event('mblex:srs')); // app.js redraws the area list with due counts

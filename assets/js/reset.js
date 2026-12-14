@@ -5,6 +5,7 @@
  * mock exam scores, matching and find-it bests, atlas and body map progress, and the
  * study plan's ticked days (the plan restarts from today).
  * Keeps: the exam date, study days, reminder time, session length, new cards a day,
+ * your weak-area confidence ratings,
  * device settings (motion, read-aloud) and, unless the box is ticked, starred items.
  *
  * Two steps (Reset progress, then Yes, reset) and no undo. With Google Drive sync on,
