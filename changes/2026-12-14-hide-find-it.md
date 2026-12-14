@@ -1,0 +1,2 @@
+### Changed
+- Diagrams tab: the **Find it** mode is hidden on every diagram for now. Nothing was deleted: the code, each diagram's `reg` hit outlines and your saved Find it best scores all stay. To bring it back, set `FIND_IT = true` in `assets/js/app.js` (all diagrams) or list diagram ids in `FIND_IT_ON` (only those). The atlas's own Find it mode is unchanged. The smoke test skips its Find it check while the mode is off and fails if a diagram still offers it.
