@@ -215,7 +215,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .sync .row{margin-top:8px}
 .sync .btn:disabled{opacity:.6;cursor:default}
 .sync-msg:empty{display:none}
-.reset .rs-confirm{margin-top:10px;padding:12px 14px;border:2px solid var(--bad);border-radius:10px}
+.reset .rs-confirm,.pd-more .rs-confirm{margin-top:10px;padding:12px 14px;border:2px solid var(--bad);border-radius:10px}
 .reset .rs-confirm ul{margin:6px 0 10px;padding-left:20px}
 .btn.bad{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#16181d)}
 /* Today: due flashcards (SM-2), readiness, weak-area practice; day-by-day plan (assets/js/study.js) */
@@ -248,6 +248,9 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .dp-dates .row{align-items:flex-end}
 .dp-dates input[type=date]{min-height:40px;min-width:10.5em}
 .pd-err{color:var(--bad)}
+.pd-more{margin:0 0 10px}
+.pd-more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;width:max-content}
+.pd-more>.row{margin-top:4px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dp-wk{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
 .dp-wk summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}

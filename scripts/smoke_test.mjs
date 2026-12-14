@@ -395,6 +395,26 @@ let todayOk = false;
     const cdt = await page.textContent('#days');
     if (!/^\d+ days to your exam \(Jun 3, 2030\)$/.test(cdt)) problems.push(`countdown: "${cdt}" does not follow the picked exam date`);
     await page.evaluate(v => window.MBLEX_APP.setExam(v), was2);
+    // Reset dates: start back to today, exam cleared, ticks kept; Reset plan (under More, after a confirm) also clears ticks and settings
+    {
+      const t0 = await page.evaluate(() => { const d = window.MBLEX_APP.today(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+      await page.evaluate(() => { const A = window.MBLEX_APP; A.setExam('2030-06-03'); window.MBLEX_STUDY.setStart('2030-01-07'); });
+      await page.check('#dayplan input[data-p=done]');
+      await page.click('#plan-dates [data-pd=reset]');
+      const r1 = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), ex: window.MBLEX_APP.S.exam || '', p: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}'), cd: document.getElementById('days').textContent }));
+      if (r1.s !== t0 || r1.ex) problems.push(`plan reset: Reset dates left start ${r1.s}, exam ${r1.ex}`);
+      if (!Object.keys(r1.p.done || {}).length) problems.push('plan reset: Reset dates cleared the done ticks');
+      if (!/^Set your exam date/.test(r1.cd)) problems.push('plan reset: countdown did not ask for an exam date');
+      await page.click('#plan-dates .pd-more summary'); await page.click('#plan-dates [data-pd=popen]');
+      await a11y('plan reset confirm');
+      await page.click('#plan-dates [data-pd=pno]');
+      if (!(await page.$('#plan-dates [data-pd=popen]'))) problems.push('plan reset: Cancel did not close the confirm');
+      const srs0 = await page.evaluate(() => localStorage.getItem('mblex-srs-v1')), st0 = await page.evaluate(() => localStorage.getItem('mblex-stats-v1'));
+      await page.click('#plan-dates [data-pd=popen]'); await page.click('#plan-dates [data-pd=pyes]');
+      const r2 = await page.evaluate(() => ({ p: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}'), srs: localStorage.getItem('mblex-srs-v1'), st: localStorage.getItem('mblex-stats-v1') }));
+      if (Object.keys(r2.p.done || {}).length || r2.p.start !== t0 || r2.p.at !== '19:00' || r2.p.days.join('') !== '0111111') problems.push('plan reset: Reset plan left old settings');
+      if (r2.srs !== srs0 || r2.st !== st0) problems.push('plan reset: Reset plan touched flashcards or answers');
+    }
     await page.evaluate(s => window.MBLEX_STUDY.setStart(s), was);
   }
   todayOk = !problems.some(p => /^(today|plan|rationales|weak)/.test(p));

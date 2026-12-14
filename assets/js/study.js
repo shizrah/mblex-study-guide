@@ -217,7 +217,7 @@ const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 // start and exam dates at the top of the Plan view; the start must come before the exam, and no
 // more than two years before it (the plan is built one day at a time)
 const MAXBACK = 730;
-let dErr = '';
+let dErr = '', dMsg = '', moreOpen = false, rOpen = false;
 const startOk = (st, ex) => !!st && st < ex && st >= ymd(add(A.pd(ex), -MAXBACK));
 const renderDates = () => {
   if (!datesBox) return;
@@ -226,9 +226,16 @@ const renderDates = () => {
   datesBox.innerHTML = `<fieldset class="dp-set dp-dates"><legend>Your plan dates</legend>
     <div class="row"><label class="mut">Start date <input type="date" data-pd="start" value="${esc(P.start)}" max="${esc(ymd(add(A.pd(ex), -1)))}" min="${esc(ymd(add(A.pd(ex), -MAXBACK)))}" aria-describedby="pd-msg"></label>
     <label class="mut">Exam date <input type="date" data-pd="exam" value="${esc(S.exam || '')}" aria-describedby="pd-msg"></label>
-    <button class="btn" data-pd="today"${P.start === T0() ? ' disabled' : ''}>Start today</button></div>
-    <p class="mut" id="pd-msg" role="status">${dErr ? `<strong class="pd-err">${esc(dErr)}</strong> ` : ''}${bad ? `<strong class="pd-err">Your start date is on or after your exam date, so there is nothing to plan. Pick an earlier start or a later exam.</strong>`
+    <button class="btn" data-pd="today"${P.start === T0() ? ' disabled' : ''}>Start today</button>
+    <button class="btn" data-pd="reset"${P.start === T0() && !S.exam ? ' disabled' : ''}>Reset dates</button></div>
+    <p class="mut" id="pd-msg" role="status">${dMsg ? `<strong>${esc(dMsg)}</strong> ` : ''}${dErr ? `<strong class="pd-err">${esc(dErr)}</strong> ` : ''}${bad ? `<strong class="pd-err">Your start date is on or after your exam date, so there is nothing to plan. Pick an earlier start or a later exam.</strong>`
       : `${pl(n, 'study day')} from ${fmt(P.start, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })} to ${set ? 'your exam on' : 'a placeholder exam date of'} ${fmt(ex, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}.${set ? '' : ' Set your real exam date once you book it.'} Changing either date rebuilds the plan. Days you ticked as done stay ticked.`}</p>
+    <details class="pd-more"${moreOpen ? ' open' : ''}><summary>More</summary>
+      <p class="mut">Reset dates puts the start back to today and clears your exam date. Your done ticks, study days and reminder settings stay.</p>
+      ${rOpen ? `<div class="rs-confirm" role="group" aria-labelledby="pr-h"><p id="pr-h"><strong>Reset the whole plan?</strong> This clears your start and exam dates, every day ticked as done, your study days, reminder time, alert and session length. Your flashcards, quiz and mock exam history are not touched. This can't be undone.</p>
+        <div class="row"><button class="btn bad" data-pd="pyes">Yes, reset plan</button><button class="btn" data-pd="pno">Cancel</button></div></div>`
+      : `<div class="row"><button class="btn" data-pd="popen">Reset plan…</button></div>`}
+    </details>
   </fieldset>`;
   if (keep) datesBox.querySelector(`[data-pd="${keep}"]`)?.focus({ preventScroll: true });
 };
@@ -374,7 +381,20 @@ const onPlan = e => { const el = e.target, p = el.dataset.p; if (!p) return;
   saveP(); renderDates(); renderPlan(); render(); };
 document.addEventListener('change', e => { if (e.target.closest?.('#dayplan, #today') && e.target.dataset.p) onPlan(e); });
 datesBox?.addEventListener('change', e => { const k = e.target.dataset?.pd; if (k === 'start') setStart(e.target.value); else if (k === 'exam') setExamD(e.target.value); });
-datesBox?.addEventListener('click', e => { if (e.target.dataset?.pd === 'today') { setStart(T0()); datesBox.querySelector('[data-pd=start]')?.focus({ preventScroll: true }); } });
+datesBox?.addEventListener('toggle', e => { if (e.target.classList?.contains('pd-more')) { moreOpen = e.target.open; if (!moreOpen) rOpen = false; } }, true);
+datesBox?.addEventListener('click', e => { const k = e.target.closest?.('[data-pd]')?.dataset.pd; if (!k) return;
+  const fo = sel => datesBox.querySelector(sel)?.focus({ preventScroll: true });
+  if (k !== 'popen' && k !== 'pno') dMsg = '';
+  if (k === 'today') { setStart(T0()); fo('[data-pd=start]'); }
+  // keeps done ticks, study days and reminder settings
+  if (k === 'reset') { dErr = ''; P.start = T0(); saveP(); A.setExam(''); dMsg = 'Dates reset: the plan starts today. Set your exam date to finish it.'; renderAll(); fo('[data-pd=exam]'); }
+  if (k === 'popen') { rOpen = true; renderDates(); fo('[data-pd=pno]'); }
+  if (k === 'pno') { rOpen = false; renderDates(); fo('[data-pd=popen]'); }
+  // the whole plan back to first-visit defaults; flashcards (mblex-srs-v1) and answers (mblex-stats-v1) are separate keys and stay
+  if (k === 'pyes') { dErr = ''; rOpen = false; moreOpen = false;
+    P = { days: [0, 1, 1, 1, 1, 1, 1], at: '19:00', min: 60, rem: 1, start: T0(), done: {} }; saveP(); A.setExam('');
+    dMsg = 'Plan reset: dates, ticks, study days and reminders are back to their defaults.'; renderAll(); fo('[data-pd=exam]'); }
+});
 document.getElementById('exam')?.addEventListener('change', () => { dErr = ''; renderAll(); });
 ['mblex:answer', 'mblex:progress'].forEach(ev => document.addEventListener(ev, () => { render(); if (!SP) renderWeak(); }));
 
