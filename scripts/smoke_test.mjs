@@ -84,9 +84,16 @@ await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, {
   // the header About button opens the disclaimer dialog; Close shuts it and focus returns to the button
   await page.click('.top button.ab-l');
   if (!(await page.isVisible('#about')) || !/not affiliated with/.test(await page.textContent('#about'))) problems.push('about: header About button does not open the disclaimer');
-  await page.click('#about form button');
+  await page.click('#about form button.pri');
   if (await page.isVisible('#about')) problems.push('about: Close does not shut the disclaimer');
   if (!/not affiliated with FSMTB/.test(await page.textContent('footer'))) problems.push('about: footer disclaimer missing');
+  // the footer Sources link opens the build-time source list, with counts and image credits
+  await page.click('footer button.src-l');
+  await page.waitForSelector('#src-body details', { timeout: 5000 }).catch(() => {});
+  const srcN = await page.$$eval('#src-body .src-ul li', li => li.length);
+  if (!(await page.isVisible('#sources')) || srcN < 50) problems.push(`sources: the Sources dialog lists ${srcN} entries`);
+  if (!/cited by \d+ item/.test(await page.textContent('#src-body'))) problems.push('sources: no citation counts in the Sources dialog');
+  await page.click('#sources form button');
   await view('today');
 }
 await view('study');

@@ -68,6 +68,54 @@ def main():
     (OUT.parent / "CHANGELOG.md").write_text(changelog.combined_text(), encoding="utf-8")
 
 
+TIERS = {"official": "Official, regulatory and government sources", "textbook": "Open textbooks and reference texts",
+         "professional": "Professional associations, research and health agencies", "image": "Image sources",
+         "third-party": "Other sources"}
+
+
+def sources_list(areas, diagrams):
+    """The About > Sources dialog: every source an item, diagram or atlas structure cites (data/sources.json),
+    with how many items cite it and in which areas, plus the image credits. Built here so it never drifts."""
+    reg = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))["sources"]
+    n, where = {}, {}
+    def cite(x, place):
+        if x.get("status") == "retired":
+            return
+        for s in x.get("sources", []):
+            n[s["id"]] = n.get(s["id"], 0) + 1
+            where.setdefault(s["id"], set()).add(place)
+    for a in areas:
+        for k in ("topics", "facts", "flashcards", "questions"):
+            for x in a.get(k, []):
+                cite(x, a["name"])
+    for d in diagrams:
+        cite(d, "Diagrams")
+    atlas = DATA / "atlas"
+    plates = []
+    if (atlas / "index.json").exists():
+        for sy in json.loads((atlas / "index.json").read_text(encoding="utf-8"))["systems"]:
+            for x in json.loads((atlas / sy["file"]).read_text(encoding="utf-8")).get("items", []):
+                cite(x, "Atlas")
+        plates = json.loads((atlas / "plates.json").read_text(encoding="utf-8"))["plates"]
+        for p in plates:
+            cite(p, "Atlas")
+    groups = []
+    for tier, name in TIERS.items():
+        rows = sorted(({"t": r["title"], "p": r.get("publisher", ""), "u": r["url"], "a": r.get("accessed", ""),
+                        "n": n[r["id"]], "w": sorted(where[r["id"]])} for r in reg if r.get("tier") == tier and r["id"] in n),
+                      key=lambda r: (r["p"].lower(), r["t"].lower()))
+        if rows:
+            groups.append({"name": name, "rows": rows})
+    credits, seen = [], set()
+    for x in [*diagrams, *plates]:
+        c = (x.get("credit") or "").strip()
+        if c and "original" not in c.lower()[:40] and (x["title"], c) not in seen:
+            seen.add((x["title"], c))
+            credits.append({"t": x["title"], "c": c})
+    return {"groups": groups, "credits": sorted(credits, key=lambda c: c["t"].lower()),
+            "total": sum(len(g["rows"]) for g in groups), "listed": len(reg)}
+
+
 def build(inline):
     """inline=True: the single-file guide (OUT), works anywhere, incl. as a Claude artifact.
     inline=False: the live-site page (SITE), same page with images as separate files, so phones
@@ -97,6 +145,13 @@ def build(inline):
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     html = inline_atlas(html, inline, lazy)
+    srcs = json.dumps(sources_list(areas, diagrams), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    if inline:
+        srcs_tag = f"<script>window.MBLEX_SOURCES={srcs};</script>"
+    else:  # live site: a small script loaded when the Sources dialog first opens; the hash keeps caches honest
+        rel = f"data/diagrams/sources-{hashlib.sha1(srcs.encode()).hexdigest()[:10]}.js"
+        lazy[rel] = f"window.MBLEX_SOURCES={srcs};\n"
+        srcs_tag = f"<script>window.MBLEX_SOURCES_SRC={json.dumps(rel)};</script>"
     css = (ROOT / "assets/css/styles.css").read_text(encoding="utf-8")
     art = (ROOT / "assets/js/art.js").read_text(encoding="utf-8")
     app = (ROOT / "assets/js/app.js").read_text(encoding="utf-8")
@@ -108,6 +163,7 @@ def build(inline):
 
     replacements = {
         '<link rel="stylesheet" href="assets/css/styles.css">': f"<style>\n{css}</style>",
+        "<!-- build:sources -->": srcs_tag,
         "<!-- build:inline-data -->": f"<script>window.MBLEX_DATA={payload};</script>",
         '<script src="assets/js/art.js"></script>': f"<script>\n{art}</script>",
         '<script src="assets/js/app.js"></script>': f"<script>\n{app}</script>",
