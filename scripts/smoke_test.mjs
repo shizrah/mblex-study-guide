@@ -174,6 +174,24 @@ if (await page.$('#atlas')) {
       const opt = await page.$('#atlas .opt'); if (opt) await opt.click(); else problems.push(`atlas ${s}/${id}: name-it quiz has no options`);
     }
   }
+  // muscle drill: origin, insertion and action asked separately, with 3 or 4 distinct options
+  if (await page.$('#atlas [data-sys="muscles"]:not([disabled])')) {
+    await page.click('#atlas [data-sys="muscles"]');
+    await page.click('#atlas [data-mode="drill"]');
+    for (const f of ['origin', 'insertion', 'action']) {
+      await page.click(`#atlas [data-df="${f}"]`);
+      const opts = await page.$$eval('#atlas .opt', bs => bs.map(b => b.textContent.trim()));
+      if (opts.length < 3 || opts.length > 4 || new Set(opts).size !== opts.length) problems.push(`atlas drill ${f}: expected 3 or 4 distinct options, got ${opts.length}`);
+    }
+    await a11y('atlas drill');
+    await page.click('#atlas .opt');
+    if (!(await page.$('#atlas .why .at-dl'))) problems.push('atlas drill: no answer feedback after choosing an option');
+    await page.click('#atlas [data-a="dnext"]');
+    if (await page.$('#atlas .why')) problems.push('atlas drill: Next did not move on');
+    if (!(await page.$eval('#atlas', r => Object.keys(JSON.parse(localStorage.getItem('mblex-atlas-v1') || '{}').dr || {}).length))) problems.push('atlas drill: answer not saved');
+    await page.click('#atlas [data-sys="bones"]');
+    if (await page.$('#atlas [data-mode="drill"]')) problems.push('atlas drill: offered outside muscles');
+  }
   await page.click('#atlas [data-mode="explore"]');
 }
 

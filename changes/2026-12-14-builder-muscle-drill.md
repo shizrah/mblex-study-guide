@@ -1,0 +1,2 @@
+### Added
+- Atlas, Muscles: a "Muscle drill" activity that asks origin, insertion and action as separate questions (all three, or one at a time), 12 per round. The asked muscle is highlighted on a plate that marks it; misses come back first. Distractors come from the same field of other muscles, and near-identical wordings are left out so only one option is right. Progress shows how many of the 315 facts were right last time.
