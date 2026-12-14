@@ -484,3 +484,14 @@ details.topic[open]{padding-bottom:18px}
 .savefail{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-bottom:2px solid var(--bad)}
 .savefail p,.nudge p{margin:0;flex:1 1 280px}
 .nudge{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--hd);border-radius:10px;background:var(--bg)}
+/* About this guide (disclaimer dialog) and the footer note */
+button.set-l{font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer}
+.about{max-width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-size:16px}
+.about::backdrop{background:rgba(0,0,0,.55)}
+.about h2{margin:0 0 10px;font-size:22px}
+.about p{margin:0 0 12px}
+.about form{display:flex;justify-content:flex-end;margin:6px 0 0}
+footer .disc{margin:0 0 10px}
+footer .disc strong{font-weight:600}
+footer .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
+footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}

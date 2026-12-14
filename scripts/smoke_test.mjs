@@ -81,6 +81,12 @@ await page.waitForFunction(() => window.MBLEX_VIEWS && window.MBLEX_APP, null, {
   // the header link opens Sync and reset (Drive sync and Reset progress)
   await page.click('.top a.set-l');
   if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'settings' || !(await page.isVisible('#reset [data-r="open"]'))) problems.push('views: header Sync & reset link does not open the reset panel');
+  // the header About button opens the disclaimer dialog; Close shuts it and focus returns to the button
+  await page.click('.top button.ab-l');
+  if (!(await page.isVisible('#about')) || !/not affiliated with/.test(await page.textContent('#about'))) problems.push('about: header About button does not open the disclaimer');
+  await page.click('#about form button');
+  if (await page.isVisible('#about')) problems.push('about: Close does not shut the disclaimer');
+  if (!/not affiliated with FSMTB/.test(await page.textContent('footer'))) problems.push('about: footer disclaimer missing');
   await view('today');
 }
 await view('study');
