@@ -66,8 +66,8 @@ const loadScript = src => new Promise((ok, no) => {
   s.onload = () => ok(); s.onerror = () => no(new Error(`could not load ${src}`));
   document.head.appendChild(s);
 });
-// Google's sign-in script is ~100 KB: fetch it after the page has loaded (at once if sync is already on),
-// still before anyone can press Sync, so the sign-in popup opens from the click and isn't blocked.
+// Google's sign-in script is ~100 KB: fetch it at once if sync is already on, otherwise as soon as the sync
+// panel comes into view, still before anyone can press Sync, so the sign-in popup opens from the click and isn't blocked.
 let gisP = null;
 const gis = () => { if (!gisP) { gisP = loadScript('https://accounts.google.com/gsi/client'); gisP.catch(() => {}); } return gisP; }; // errors are reported when the button is pressed
 
@@ -218,7 +218,7 @@ box.addEventListener('click', e => {
 });
 render();
 if (M.on) gis();
-else if (document.readyState === 'complete') setTimeout(gis, 1500);
+else if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); gis(); } }).observe(box);
 else addEventListener('load', () => setTimeout(gis, 1500), { once: true });
 if (live()) { lastSent = JSON.stringify(M.base || {}); auto(); }
 // after a progress reset (assets/js/reset.js): the next sync overwrites the Drive file with this device's

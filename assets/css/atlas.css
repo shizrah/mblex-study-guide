@@ -16,7 +16,7 @@
 .at-fig .mk.on .dot{fill:#facc15;stroke:#111;stroke-width:2.5;opacity:1}
 .at-fig .mk.done .dot{fill:var(--ok)}
 .at-fig .mk.bad .dot{fill:var(--bad)}
-.at-fig .mk text{fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:"Source Sans 3",sans-serif;font-weight:600;pointer-events:none}
+.at-fig .mk text{fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px;font-family:"Source Sans 3","Source Sans 3 fb",sans-serif;font-weight:600;pointer-events:none}
 .at-side{min-width:0}
 .at-card{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--bg)}
 .at-card h3{margin:0 0 6px}
@@ -57,7 +57,7 @@
 .at-fig.rgn .lbs{pointer-events:none}
 .at-fig.rgn .lb polyline{fill:none;stroke:#3f4450;stroke-width:1px;vector-effect:non-scaling-stroke}
 .at-fig.rgn .lb circle{fill:#3f4450}
-.at-fig.rgn .lb text{fill:#16181d;font-family:"Source Sans 3",sans-serif;font-weight:600}
+.at-fig.rgn .lb text{fill:#16181d;font-family:"Source Sans 3","Source Sans 3 fb",sans-serif;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.at-fig.rgn .rg.on path{animation:atglow 1.6s ease-in-out infinite}@keyframes atglow{50%{fill:rgba(250,204,21,.38)}}}
 html.rm .at-fig.rgn .rg.on path{animation:none}
 @media(forced-colors:active){.at-fig.rgn .rg.on path,.at-fig.rgn .rg.hov path,.at-fig.rgn .rg:focus-visible path{stroke:Highlight;stroke-width:3px}}

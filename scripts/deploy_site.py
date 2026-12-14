@@ -10,8 +10,8 @@ Writes, inside the site checkout:
     mblex-study-guide/index.html          the guide (dist/site/index.html), with a noindex robots meta added
     mblex-study-guide/agents/index.html   the agent dashboard
     mblex-study-guide/agents/history.json the dashboard's history (if dist/history.json exists)
-    mblex-study-guide/data/images/, assets.json
-                                          the pictures, as separate files (dist/site/, from build.py), and their list for sw.js
+    mblex-study-guide/data/images/, data/diagrams/, assets.json
+                                          the pictures and diagrams, as separate files (dist/site/, from build.py), and their list for sw.js
     mblex-study-guide/sw.js, manifest.webmanifest, icons/
                                           offline and install support (from dist/, see sw.js)
     mblex-study-guide/deploy.json         the deploy record the dashboard and the guide's update check read:
@@ -45,7 +45,7 @@ def main():
     site = Path(a.site) / "mblex-study-guide"
     guide_out, dash_out, record = site / "index.html", site / "agents" / "index.html", site / "deploy.json"
     pwa = [Path("sw.js"), Path("manifest.webmanifest")] + sorted(p.relative_to(ROOT / "dist") for p in (ROOT / "dist" / "icons").glob("*.png"))
-    imgs = lambda: sorted((site / "data" / "images").rglob("*")) if (site / "data" / "images").exists() else []
+    imgs = lambda: sorted(p for sub in ("images", "diagrams") if (site / "data" / sub).exists() for p in (site / "data" / sub).rglob("*"))
     sums = lambda: (digest(guide_out) + digest(dash_out) + "".join(digest(site / f) for f in pwa)
                     + "".join(str(p.relative_to(site)) + digest(p) for p in imgs() if p.is_file()))
     before = sums()
@@ -62,8 +62,10 @@ def main():
     hist = ROOT / "dist" / "history.json"
     if hist.exists():  # from scripts/build_history.py; the dashboard's History replay reads it
         (dash_out.parent / "history.json").write_text(hist.read_text(encoding="utf-8"), encoding="utf-8")
-    shutil.rmtree(site / "data" / "images", ignore_errors=True)  # mirror, so renamed or dropped pictures go
-    shutil.copytree(built / "data" / "images", site / "data" / "images")
+    for sub in ("images", "diagrams"):  # mirror, so renamed or dropped pictures and diagrams go
+        shutil.rmtree(site / "data" / sub, ignore_errors=True)
+        if (built / "data" / sub).is_dir():
+            shutil.copytree(built / "data" / sub, site / "data" / sub)
     (site / "assets.json").write_bytes((built / "assets.json").read_bytes())
     for f in pwa:  # written by scripts/build.py
         (site / f).parent.mkdir(parents=True, exist_ok=True)

@@ -37,7 +37,6 @@ const fmt = (s, o) => A.pd(s).toLocaleDateString(undefined, o || { weekday: 'sho
 let R = read(RK); R.c = R.c || {}; R.nd = R.nd || {}; R.lim = R.lim || 15;
 const saveR = () => write(RK, R);
 const CARDS = D.flatMap(d => d.k.map(k => ({ d, k })));
-const CARD = Object.fromEntries(CARDS.map(x => [x.k.id, x]));
 if (!R.init) { // first run: cards already marked "Got it" start as young reviews spread over the next week
   let j = 0; CARDS.forEach(({ k }) => { if (S.kc[k.id] && !R.c[k.id]) R.c[k.id] = { e: 2.5, n: 1, i: 1, d: ymd(add(A.today(), 1 + (j++ % 7))), t: 0 }; });
   R.init = 1; saveR();
@@ -170,7 +169,7 @@ const gen = () => {
   const key = JSON.stringify([examDate(), P.start, P.days]); if (GEN && key === GENKEY) return GEN;
   const exam = A.pd(examDate()), first = A.pd(P.start), items = [];
   const study = []; for (let d = first; d < exam; d = add(d, 1)) if (P.days[d.getDay()]) study.push(d);
-  const N = study.length, st = A.stats();
+  const N = study.length;
   const areas = ORDER.map(id => D.find(d => d.id === id)).filter(Boolean);
   const rev = N < 14 ? N : Math.max(6, Math.min(24, Math.round(N * 0.18)));
   const base = N >= 14 ? 1 : 0, mid = N - rev - base;
