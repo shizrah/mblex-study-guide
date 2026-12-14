@@ -1,6 +1,6 @@
 # Expansion plan: diagrams, flashcards, study notes and quiz bank
 
-Status: targets agreed 2026-12-10 (300 questions, 450 flashcards). Batch 1 merged; Assessment (batch 2a) and Ethics (batch 2b) done. Targets are scaled by the FSMTB 2023 outline weights (see `data/areas.json`).
+Status: **complete** (Dec 12, 2026). Targets agreed 2026-12-10 (300 questions, 450 flashcards, 36 diagrams) were all met in the Dec 10 to 12 sprints; the tables below are the original plan, kept for the reasoning behind the per-area numbers. `python3 scripts/validate.py` prints current counts. Targets are scaled by the FSMTB 2023 outline weights (see `data/areas.json`).
 
 ## Targets per area
 
