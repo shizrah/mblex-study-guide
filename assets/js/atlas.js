@@ -152,7 +152,7 @@ const fig = (p, opts = {}) => {
     const fs = Math.max(H * 0.019, W * 0.036);
     const g = show.length ? gutter(p, show, fs) : { svg: '', G: 0 };
     const vb = g.G ? `${-g.G} 0 ${W + 2 * g.G} ${H}` : `0 0 ${W} ${H}`;
-    return `<figure class="at-fig rgn${opts.pins === false ? ' nopin' : ''}"><svg viewBox="${vb}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/><g class="hzs">${hz}</g><g class="rgs">${rg}</g><g class="pins" aria-hidden="true">${pins}</g><g class="lbs" aria-hidden="true">${g.svg}</g></svg><figcaption>${esc(p.credit)}</figcaption></figure>`;
+    return `<figure class="at-fig rgn${opts.pins === false ? ' nopin' : ''}"><svg viewBox="${vb}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/><g class="hzs">${hz}</g><g class="rgs">${rg}</g><g class="pins" aria-hidden="true">${pins}</g><g class="lbs" aria-hidden="true">${g.svg}</g></svg>${/^Rendered for this guide/.test(p.credit || '') ? '' : `<figcaption>${esc(p.credit)}</figcaption>`}</figure>`;
   }
   const marks = ids.map(id => {
     const x = p.sys.I[id];
@@ -163,7 +163,7 @@ const fig = (p, opts = {}) => {
       return `<g class="${cls(id)}" data-id="${id}" tabindex="${k === 0 && !opts.noTab ? 0 : -1}" role="button" aria-label="${opts.hideNames ? 'Marker' : esc(x.name)}"><circle class="hit" cx="${cx}" cy="${cy}" r="${r * 2.2}"/><circle class="dot" cx="${cx}" cy="${cy}" r="${r}"/>${showLbl ? `<text x="${lx}" y="${cy + r * 0.6}" font-size="${r * 2}" text-anchor="${mx < 50 ? 'end' : 'start'}">${esc(x.name)}</text>` : ''}${opts.hideNames ? '' : `<title>${esc(x.name)}</title>`}</g>`;
     }).join('');
   }).join('');
-  return `<figure class="at-fig"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/>${marks}</svg><figcaption>${esc(p.credit)}</figcaption></figure>`;
+  return `<figure class="at-fig"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(p.alt)}"><image href="${p.image}" width="${W}" height="${H}"/>${marks}</svg>${/^Rendered for this guide/.test(p.credit || '') ? '' : `<figcaption>${esc(p.credit)}</figcaption>`}</figure>`;
 };
 
 const bar = () => {

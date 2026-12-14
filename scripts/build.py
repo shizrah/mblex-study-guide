@@ -106,13 +106,12 @@ def sources_list(areas, diagrams):
                       key=lambda r: (r["p"].lower(), r["t"].lower()))
         if rows:
             groups.append({"name": name, "rows": rows})
-    credits, seen = [], set()
+    credits = {}  # credit text -> image titles; renders' credits are not shown under the pictures, so this list is their attribution
     for x in [*diagrams, *plates]:
         c = (x.get("credit") or "").strip()
-        if c and "original" not in c.lower()[:40] and (x["title"], c) not in seen:
-            seen.add((x["title"], c))
-            credits.append({"t": x["title"], "c": c})
-    return {"groups": groups, "credits": sorted(credits, key=lambda c: c["t"].lower()),
+        if c and "original" not in c.lower()[:40]:
+            credits.setdefault(c, []).append(x["title"])
+    return {"groups": groups, "credits": sorted(({"t": sorted(set(t), key=str.lower), "c": c} for c, t in credits.items()), key=lambda c: c["t"][0].lower()),
             "total": sum(len(g["rows"]) for g in groups), "listed": len(reg)}
 
 
