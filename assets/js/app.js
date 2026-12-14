@@ -294,7 +294,10 @@ document.addEventListener('keydown', e => { const f = e.target.closest?.(ZSEL); 
 // countdown
 const ex = $('exam'); ex.value = S.exam || '';
 const defaultExam = DATA.plan.examTargetDefault || '2027-04-15';
-const cd = () => { const dt = S.exam ? pd(S.exam) : pd(defaultExam); const n = Math.round((dt - today()) / 864e5); $('days').textContent = S.exam ? (n >= 0 ? `${n} days to your exam` : 'Exam date has passed') : `About ${n} days to mid-April 2027`; };
+// countdown from the exam date the person set; with none set, ask for one instead of guessing
+const cd = () => { const el = $('days'); if (!S.exam) { el.textContent = 'Set your exam date to start the countdown'; return; }
+  const n = Math.round((pd(S.exam) - today()) / 864e5), on = pd(S.exam).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  el.textContent = n > 1 ? `${n} days to your exam (${on})` : n === 1 ? `1 day to your exam (${on})` : n === 0 ? `Your exam is today (${on})` : `Your exam date (${on}) has passed`; };
 ex.addEventListener('change', () => { S.exam = ex.value || undefined; save(); cd(); plan(); }); cd();
 
 // shared quiz component (area quiz and misses review)

@@ -388,6 +388,13 @@ let todayOk = false;
     const bad = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), msg: document.getElementById('pd-msg')?.textContent || '' }));
     if (bad.s !== pick || !/before your exam/.test(bad.msg)) problems.push('plan dates: a start on the exam date was not refused');
     await a11y('plan dates');
+    // header countdown follows the exam date picked here, and never shows a fixed default date
+    const was2 = await page.evaluate(() => window.MBLEX_APP.S.exam || '');
+    if (!was2 && !/^Set your exam date/.test(await page.textContent('#days'))) problems.push('countdown: no prompt when no exam date is set');
+    await page.fill('#plan-dates [data-pd=exam]', '2030-06-03');
+    const cdt = await page.textContent('#days');
+    if (!/^\d+ days to your exam \(Jun 3, 2030\)$/.test(cdt)) problems.push(`countdown: "${cdt}" does not follow the picked exam date`);
+    await page.evaluate(v => window.MBLEX_APP.setExam(v), was2);
     await page.evaluate(s => window.MBLEX_STUDY.setStart(s), was);
   }
   todayOk = !problems.some(p => /^(today|plan|rationales|weak)/.test(p));
