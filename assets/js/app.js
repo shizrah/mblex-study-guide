@@ -496,23 +496,33 @@ $('test').addEventListener('click', e => { const b = e.target.closest('button');
 });
 
 // plan
-// phases are written for the default exam date; stretch or squeeze them to fit the date the person set
+// phases are written for the default exam date; stretch or squeeze them to run from the plan start
+// (set on the Plan view, study.js) to the exam date the person set
+let planStart = null;
 const phases = () => {
-  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam);
-  const span0 = (E0 - S0) / 864e5, span = (E - S0) / 864e5;
-  if (span < 28) return P.map(p => ({ ...p, s: pd(p.start), e: pd(p.end) })); // too close to rescale: show the plan as written
-  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(S0.getFullYear(), S0.getMonth(), S0.getDate() + Math.round(f * span)); };
-  return P.map((p, i) => { const s = at(pd(p.start)), last = i === P.length - 1, e = last ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
-    return { ...p, s, e, label: `${s.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} to ${last ? 'exam' : e.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` }; });
+  const P = DATA.plan.phases, S0 = pd(P[0].start), E0 = pd(defaultExam), E = pd(S.exam || defaultExam), U = planStart ? pd(planStart) : S0;
+  const span0 = (E0 - S0) / 864e5, span = Math.round((E - U) / 864e5), dm = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (span < 1) return [];
+  const last = P[P.length - 1];
+  if (span < 14) return [{ ...last, s: U, e: E, label: `${dm(U)} to exam` }]; // too short for phases: straight to timed review
+  const at = d => { const f = Math.min(1, (d - S0) / 864e5 / span0); return new Date(U.getFullYear(), U.getMonth(), U.getDate() + Math.round(f * span)); };
+  return P.map((p, i) => { const s = at(pd(p.start)), end = i === P.length - 1, e = end ? E : new Date(at(new Date(pd(p.end).getTime() + 864e5)) - 864e5);
+    return { ...p, s, e, label: `${dm(s)} to ${end ? 'exam' : dm(e)}` }; }).filter(p => p.s <= p.e);
 };
-const plan = () => { const t = today(); $('plan').innerHTML = phases().map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join(''); };
+const plan = () => { const t = today(), ph = phases(); $('plan').innerHTML = ph.length ? ph.map(p => { const now = t >= p.s && t <= p.e; return `<li class="${now ? 'now' : ''}"><span class="d">${esc(p.label)}</span><div><strong>${esc(p.focus)}</strong><p>${esc(p.tasks)}</p></div></li>`; }).join('') : ''; };
 
 pick(0); prog(); tview(); plan();
 
 // small API for the add-on scripts: search.js (open a result, quiz starred questions) and speech.js (read flashcards aloud)
 // also: Today, spaced repetition, smart practice and the day-by-day plan (study.js)
 window.MBLEX_APP = {
-  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
+  D, S, save, badge, flag, star, prog, esc, sh, mkQ, optsHTML, record, fig, markHL, today, pd, stats, saveStats, defaultExam, phases,
+  setPlanStart: v => { planStart = v; plan(); },
+  // rebuilt from numbers so only a real yyyy-mm-dd date reaches S (and nothing from the input is stored as typed)
+  setExam: v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''), d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    const val = d && !isNaN(d) ? `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '';
+    ex.value = val; S.exam = val || undefined; save(); cd(); plan(); },
+  refresh: () => { prog(); nav(); if (tab === 'cards') panel(); },
   onRender: f => { onRender.push(f); f(); },
   calm,
   go: ({ area, tab: t, card, topic }) => {

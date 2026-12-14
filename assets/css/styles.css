@@ -225,7 +225,7 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .td-bars em{font-style:normal;color:var(--mut);white-space:nowrap}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;min-height:32px;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--hd)}
-.td select,.dp-set select,.dp-set input[type=time]{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.td select,.dp-set select,.dp-set input[type=time],.dp-set input[type=date]{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .td .btn small{font-weight:400;color:inherit;opacity:.85}
 .opt .on{display:block;margin-top:6px;font-size:15px;color:var(--ink)}
 .opt .on b{font-weight:700}
@@ -234,6 +234,11 @@ figure>svg:focus-visible{outline:2px solid var(--c,#1d4ed8);outline-offset:2px}
 .dp-h{margin-bottom:6px}
 .dp-set{border:1px solid var(--line);border-radius:14px;padding:12px 16px 4px;margin:14px 0}
 .dp-set legend{font-weight:700;padding:0 6px}
+.dp-dates{background:var(--tile)}
+.dp-dates label{display:inline-flex;flex-direction:column;gap:4px}
+.dp-dates .row{align-items:flex-end}
+.dp-dates input[type=date]{min-height:40px;min-width:10.5em}
+.pd-err{color:var(--bad)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dp-wk{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
 .dp-wk summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}

@@ -362,6 +362,25 @@ let todayOk = false;
   if (plan.ics.split('\r\n').some(l => l.length > 75)) problems.push('plan: .ics has unfolded long lines');
   if (!plan.href.startsWith('blob:')) problems.push('plan: no .ics download link');
   await a11y('day plan');
+  // plan dates: a picked start date rebuilds the day plan and the phases; a start on or after the exam is refused
+  {
+    await view('plan');
+    const ex = await page.evaluate(() => { const A = window.MBLEX_APP; return A.S.exam || A.defaultExam; });
+    const was = await page.evaluate(() => window.MBLEX_STUDY.planStart());
+    const pick = await page.evaluate(ex => { const d = new Date(ex + 'T12:00'); d.setDate(d.getDate() - 60); return d.toISOString().slice(0, 10); }, ex);
+    await page.fill('#plan-dates [data-pd=start]', pick); // fill fires change
+    const got = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), first: window.MBLEX_STUDY.gen()[0]?.date, saved: JSON.parse(localStorage.getItem('mblex-plan-v1') || '{}').start,
+      ph: window.MBLEX_APP.phases().map(p => p.s.getTime()), msg: document.getElementById('pd-msg')?.textContent || '' }));
+    if (got.s !== pick || got.saved !== pick) problems.push(`plan dates: start ${pick} not saved (got ${got.s}/${got.saved})`);
+    if (!got.first || got.first < pick) problems.push(`plan dates: day plan starts ${got.first}, before ${pick}`);
+    if (!got.ph.length || new Date(got.ph[0]).toDateString() !== new Date(pick + 'T00:00').toDateString()) problems.push('plan dates: phases do not start on the picked date');
+    if (!/study day/.test(got.msg)) problems.push(`plan dates: summary "${got.msg}"`);
+    await page.fill('#plan-dates [data-pd=start]', ex); // fill fires change
+    const bad = await page.evaluate(() => ({ s: window.MBLEX_STUDY.planStart(), msg: document.getElementById('pd-msg')?.textContent || '' }));
+    if (bad.s !== pick || !/before your exam/.test(bad.msg)) problems.push('plan dates: a start on the exam date was not refused');
+    await a11y('plan dates');
+    await page.evaluate(s => window.MBLEX_STUDY.setStart(s), was);
+  }
   todayOk = !problems.some(p => /^(today|plan|rationales|weak)/.test(p));
 }
 
