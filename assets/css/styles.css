@@ -495,3 +495,15 @@ footer .disc{margin:0 0 10px}
 footer .disc strong{font-weight:600}
 footer .lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
 footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.about form .src-l{margin-right:auto}
+.about form{gap:10px}
+.srcs{max-width:min(860px,calc(100vw - 32px))}
+.srcs details{border-top:1px solid var(--line);padding:8px 0}
+.srcs summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:6px}
+.src-ul{margin:6px 0 4px;padding-left:20px;font-size:15px}
+.src-ul li{margin:0 0 6px}
+.src-ul .mut,.srcs .mut{color:var(--mut)}
+.srcs{padding-top:0}
+.srcs .src-hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -24px 8px;padding:14px 24px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.srcs .src-hd h2{margin:0}
+.about h2:focus{outline:none}
