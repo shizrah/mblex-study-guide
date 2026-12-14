@@ -320,8 +320,20 @@ const dgMode = {};
 // cards due today come from the SM-2 schedule in study.js (null until it has loaded)
 const isDue = id => !!window.MBLEX_STUDY?.isDue?.(id), dueN = d => d.k.filter(k => isDue(k.id)).length;
 // phones get a one-line area picker (select) in place of the wrapped area buttons; both stay in the DOM and CSS shows one
-const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%)${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
-const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d); return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s}${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><i style="width:${d.w * 5}%"></i><em>${d.w}%</em></span></button>`; }).join(''); };
+// progress per area: flashcards rated Good or Easy last time, and the last answer to each question (same rule as readiness)
+const learned = d => d.k.filter(c => S.kc[c.id]).length, pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const qStats = d => { const st = stats().q; let m = 0, ok = 0; d.q.forEach(q => { const r = st[q.id]; if (r) { m++; if (r.ok) ok++; } }); return { m, ok }; };
+const navPick = () => `<label class="nav-pick" style="--c:${D[cur].c}"><span class="mut">Content area</span><select id="nav-sel">${D.map((d, i) => { const n = dueN(d); return `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(d.s)} (${d.w}%) · ${pct(learned(d), d.k.length)}% learned${n ? ` · ${n} due` : ''}</option>`; }).join('')}</select></label>`;
+const nav = () => { $('nav').innerHTML = navPick() + D.map((d, i) => { const n = dueN(d), kp = pct(learned(d), d.k.length), q = qStats(d);
+  return `<button style="--c:${d.c}" data-i="${i}" aria-current="${i === cur}">${svg(d)}<span class="nm">${d.s} <span class="wt">${d.w}%</span>${n ? ` <span class="due">${n} due</span>` : ''}</span><span class="bar"><span class="track"><i style="width:${kp}%"></i></span><em>${kp}% learned${q.m ? ` · ${pct(q.ok, q.m)}% right` : ''}</em></span></button>`; }).join(''); };
+// the progress strip at the top of each area: cards learned and due, question accuracy and misses, best quiz, self-rating
+const strip = d => { const N = x => esc(Math.round(Number(x)) || 0); // every number escaped: it is drawn as HTML
+  const k = learned(d), n = dueN(d), q = qStats(d), m = missCount(d), b = S.best[d.id], r = window.MBLEX_STUDY?.rating?.(d.id);
+  return `<div class="ps" role="group" aria-label="Your progress in ${d.n}">
+  <div class="ps-i"><span class="ps-k">Flashcards</span><span class="track" aria-hidden="true"><i style="width:${N(pct(k, d.k.length))}%"></i></span><span class="ps-v"><b>${N(k)}</b> of ${N(d.k.length)} learned${n ? ` · <button class="lnk" data-a="psdue">${N(n)} due today</button>` : ''}</span></div>
+  <div class="ps-i"><span class="ps-k">Questions</span><span class="track" aria-hidden="true"><i style="width:${q.m ? N(pct(q.ok, q.m)) : 0}%"></i></span><span class="ps-v">${q.m ? `<b>${N(pct(q.ok, q.m))}%</b> right · ${N(q.m)} of ${N(d.q.length)} answered` : 'None answered yet'}${b !== undefined ? ` · best quiz ${N(b)}%` : ''}${m ? ` · <button class="lnk" data-a="psmiss">${N(m)} to review</button>` : ''}</span></div>
+  ${r ? `<div class="ps-i ps-r"><span class="ps-k">Your rating</span><span class="ps-v">${r.v ? `<b>${esc(r.label)}</b> (${N(r.v)} of 5)` : 'Not rated'}${r.flag ? ` · <span class="ps-f">${esc(r.flag)}</span>` : ''} · <a href="#weak" class="lnk">${r.v ? 'Change' : 'Rate it'}</a></span></div>` : ''}</div>`; };
+const upStrip = () => { const w = $('panel').querySelector('.ps-w'); if (w) w.innerHTML = strip(D[cur]); };
 const startDeck = () => { const d = D[cur]; deck = sh(d.k.map((_, i) => i).filter(i => cf === 'learning' ? !S.kc[d.k[i].id] : cf === 'due' ? isDue(d.k[i].id) : true)); ci = 0; fl = false; };
 const startQuiz = misses => { const d = D[cur]; qz = newQuiz(sh(d.q.filter(q => !misses || S.miss[q.id])).map(q => mkQ(d, q)), misses); };
 const TABS = [['notes', 'Study notes'], ['diagrams', 'Diagrams'], ['cards', 'Flashcards'], ['match', 'Match'], ['quiz', 'Quiz']];
@@ -378,11 +390,12 @@ const body = () => {
 const panel = () => {
   const d = D[cur], p = $('panel'); p.style.setProperty('--c', d.c);
   p.innerHTML = `<div class="ph">${svg(d)}<div class="pt"><h2>${d.n}</h2><div class="meta">${d.w}% of the exam, about ${d.w} of 100 questions · ${pl(d.t.length, 'topic')} · ${pl(d.g.length, 'diagram')} · ${pl(d.k.length, 'flashcard')} · ${pl(d.q.length, 'quiz question')}</div>
-  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="pb">${body()}</div>`;
+  <div class="tabs">${TABS.map(([t, l]) => `<button class="btn" data-t="${t}" aria-pressed="${tab === t}">${l}</button>`).join('')}</div></div></div><div class="ps-w">${strip(d)}</div><div class="pb">${body()}</div>`;
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
-const pick = i => { cur = i; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
+const pick = i => { cur = Math.max(0, D.findIndex((_, j) => j === Number(i))); // a fresh index, not the select or button value
+  i = cur; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pick(+b.dataset.i); if (innerWidth <= 860) $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('panel').addEventListener('toggle', e => { const t = e.target; if (!t.matches?.('details.topic')) return; if (t.open) openT.add(t.dataset.t); else openT.delete(t.dataset.t);
@@ -404,6 +417,8 @@ $('panel').addEventListener('click', e => {
   if (b.id === 'flip') { fl = !fl; panel(); $('flip').focus(); return; }
   if (b.dataset.o !== undefined && qz.ans < 0) { qz.ans = +b.dataset.o; const q = qz.qs[qz.i], ok = q.o[qz.ans].ok; if (ok) qz.right++; record(q, ok); panel(); return; }
   const a = b.dataset.a;
+  if (a === 'psdue') { tab = 'cards'; cf = 'due'; startDeck(); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
+  if (a === 'psmiss') { tab = 'quiz'; startQuiz(true); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
   if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
   if (a === 'topen' || a === 'tclose') { d.t.forEach(t => a === 'topen' ? openT.add(t.id) : openT.delete(t.id)); if (a === 'topen') openT.add(`${d.id}:facts`); else openT.delete(`${d.id}:facts`); }
   if (a === 'mnew') startMatch();
@@ -421,9 +436,8 @@ $('panel').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (fl && '1234'.includes(e.key) && e.key) { rateCard([1, 3, 4, 5][+e.key - 1]); panel(); return; } if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
-// progress
-const prog = () => { $('prog').innerHTML = D.map(d => { const k = d.k.filter(c => S.kc[c.id]).length, kp = d.k.length ? Math.round(k / d.k.length * 100) : 0, b = S.best[d.id], m = missCount(d);
-  return `<div class="pr" style="--c:${d.c}"><span class="nm">${d.s} <span class="mut">${d.w}%</span></span><div><div class="bar"><span class="track" style="flex:1"><i style="width:${kp}%"></i></span><em>${k}/${d.k.length} cards</em></div><div class="bar"><span class="track" style="flex:1"><i style="width:${b || 0}%"></i></span><em>${b === undefined ? 'no area quiz yet' : `best area quiz ${b}%`}${m ? ` · ${m} to review` : ''}</em></div></div></div>`; }).join(''); };
+// progress: shown in the area list and the strip at the top of the open area (there is no separate Progress view)
+const prog = () => { nav(); upStrip(); };
 
 // timed test: full exam (100, weighted like the MBLEx) or every question; plus untimed misses review
 let T = null, tick = null, MQ = null;
@@ -451,14 +465,20 @@ const ptHTML = () => { const p = ptSet(), cust = !PL.includes(p.n);
   <div class="row"><button class="btn pri" data-a="pstart"${p.a.length ? '' : ' disabled'}>Start partial exam</button></div></div>`; };
 const ptSync = () => { const el = $('pt'); if (!el) return; const p = ptSet(); el.querySelector('.pt-sum').innerHTML = ptSum(); el.querySelector('[data-a=pstart]').disabled = !p.a.length;
   el.querySelectorAll('[data-pt=a]').forEach(c => { c.checked = p.a.includes(c.value); }); };
+// mock exam history (full exams finished, not ended early), newest first
+const mockHist = () => { const ms = Object.entries(stats().mocks).sort((a, b) => b[0] - a[0]), dm = t => new Date(+t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  if (!ms.length) return `<p class="mut">${S.last ? `Last attempt: ${S.last}. ` : ''}Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt. Each full exam you finish is added to your history here.</p>`;
+  const p = m => Math.round(m.s / m.n * 100), [t0, m0] = ms[0], prev = ms[1]?.[1], dlt = prev ? p(m0) - p(prev) : null;
+  return `<div class="mk"><p class="mut"><strong class="mk-h">Mock exam history</strong> · latest ${p(m0)}% on ${dm(t0)}${dlt === null ? '' : dlt ? ` (${dlt > 0 ? 'up' : 'down'} ${Math.abs(dlt)} from the one before)` : ' (same as the one before)'}</p>
+  <ul class="mk-hist">${ms.slice(0, 8).map(([t, m]) => `<li><span>${dm(t)}</span><span class="track" aria-hidden="true"><i style="width:${p(m)}%"></i></span><em>${p(m)}% of ${m.n}${m.out ? ' · time ran out' : ''}</em></li>`).join('')}</ul>${ms.length > 8 ? `<p class="mut">And ${ms.length - 8} earlier.</p>` : ''}</div>`; };
 const tview = () => {
   const el = $('test'); $('practice-band')?.classList.toggle('running', !!(T && !T.done));
   if (MQ) { el.innerHTML = `<div class="test" style="--c:${MQ.qs[Math.min(MQ.i, MQ.qs.length - 1)]?.d.c || 'var(--ink)'}">${quizHTML(MQ, null)}${MQ.i >= MQ.qs.length || !MQ.qs.length ? '<div class="row"><button class="btn" data-a="mdone">Done</button></div>' : ''}</div>`; markHL(el); return; }
   if (!T) { const n = bank(), w = D.reduce((s, d) => s + Math.min(d.w, d.q.length), 0), m = missCount();
-    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p><p class="mut">${S.last ? `Last attempt: ${S.last}` : 'Results show a rating per area, like the diagnostic report FSMTB sends after a failed attempt.'}</p><div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
+    el.innerHTML = `<div class="test"><p><strong>Full exam: ${w} questions · ${Math.round(w * PER / 60)} minutes</strong></p><p class="mut">${w < 100 ? `Drawn by exam weight (up to 17 Assessment, 16 Ethics … 11 A&amp;P). The bank has ${n} questions so far, so this test is shorter than 100 until it grows.` : 'Drawn by exam weight: 17 Assessment, 16 Ethics, 15 Benefits, 15 Practice, 14 Pathology, 12 Kinesiology, 11 A&amp;P.'}</p>${mockHist()}<div class="row"><button class="btn pri" data-a="start">Start full exam</button><button class="btn" data-a="startall">Every question (${n})</button>${m ? `<button class="btn" data-a="mreview">Review misses (${m})</button>` : ''}</div></div>${ptHTML()}`; return; }
   if (T.done) { if (T.rev) { el.innerHTML = `<div class="test"><p class="q">Answer review</p><p class="mut">Every question from this test, with why each option is right or wrong.</p><ol class="rev">${T.qs.map((q, i) => `<li style="--c:${q.d.c}"><p class="mut">${q.d.s}${T.a[i] === undefined ? ' · not answered' : q.o[T.a[i]].ok ? ' · correct' : ' · missed'}</p>${q.dg ? fig(q.dg, 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${optsHTML(q, T.a[i] ?? -2)}</div><div class="why">${q.why}</div><div class="row">${star(q.id)}${flag(q, q.d.id)}</div></li>`).join('')}</ol><div class="row"><button class="btn pri" data-a="revclose">Back to results</button></div></div>`; return; }
     const per = D.map(d => { const qs = T.qs.filter(q => q.d === d); if (!qs.length) return ''; const r = T.qs.reduce((s, q, i) => s + (q.d === d && T.a[i] !== undefined && q.o[T.a[i]].ok ? 1 : 0), 0), p = Math.round(r / qs.length * 100); return `<li>${d.s}: ${r}/${qs.length}, ${p >= 75 ? 'Good' : p >= 60 ? 'Borderline' : 'Poor'}</li>`; }).join('');
-    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate (Today and Progress)${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
+    el.innerHTML = `<div class="test">${T.part ? `<p class="mut">Partial exam · ${T.part}</p>` : ''}<p class="q">${T.score} of ${T.qs.length} correct (${Math.round(T.score / T.qs.length * 100)}%)${T.out ? ' · time ran out' : T.early ? ` · ended early with ${T.a.filter(x => x !== undefined).length} answered` : ''}</p><ul>${per}</ul><p class="mut">Good is 75% or more and Borderline 60 to 74% here; FSMTB doesn't publish its cut-offs. Unanswered questions count as wrong in this score. Every question you answered updates your readiness estimate on Today and your numbers in each Study area${T.full && !T.early ? ', and this exam is added to your mock exam history' : T.full ? '. A full exam ended early is not added to your mock exam history' : ''}.</p><div class="row"><button class="btn pri" data-a="reset">Done</button><button class="btn" data-a="review">Review answers</button>${missCount() ? `<button class="btn" data-a="mreview">Review misses (${missCount()})</button>` : ''}</div></div>`; return; }
   const q = T.qs[T.i], s = T.nt ? 0 : Math.max(0, T.end - Date.now()) / 1000 | 0;
   el.innerHTML = `<div class="test" style="--c:${q.d.c}"><div class="row" style="margin:0 0 12px"><span class="mut">Question ${T.i + 1} of ${T.qs.length} · ${q.d.s}</span><span class="sp"></span>${T.nt ? '<span class="mut">Untimed</span>' : `<span class="timer" id="tm">${s / 60 | 0}:${String(s % 60).padStart(2, '0')}</span>`}</div>${q.dg ? fig(q.dg, q.hl ? 'hl' : 'show', q.hl) : ''}<p class="q">${q.text}</p><div class="opts">${q.o.map((o, j) => `<button class="opt${T.a[T.i] === j ? ' sel' : ''}" data-o="${j}">${o.t}</button>`).join('')}</div><div class="row">${T.quit ? '<span class="mut">End now? Unanswered questions count as wrong.</span><button class="btn" data-a="tquit">End and score</button><button class="btn" data-a="tkeep">Keep going</button>' : '<button class="btn" data-a="tend">End test</button>'}<span class="sp"></span><button class="btn pri" data-a="tnext"${T.a[T.i] === undefined ? ' disabled' : ''}>${T.i + 1 < T.qs.length ? 'Next' : 'Finish'}</button></div></div>`;
   markHL(el);
@@ -548,6 +568,8 @@ window.MBLEX_APP = {
   next: () => { if (tab !== 'cards' || !deck.length) return false; ci = (ci + 1) % deck.length; fl = false; panel(); return ci !== 0; },
   quiz: (ids, label) => { if (T && !T.done) return false; T = null; clearInterval(tick); startList(ids, label); window.MBLEX_VIEWS?.reveal($('test')); $('test').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return true; },
 };
-document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); });
+document.addEventListener('mblex:srs', () => { nav(); if (tab === 'cards') panel(); else upStrip(); });
+// ratings change on Practice and answers on Today: bring the area list and strip up to date when Study opens
+document.addEventListener('mblex:view', e => { if (e.detail === 'study') prog(); });
 document.dispatchEvent(new Event('mblex:ready'));
 })();
