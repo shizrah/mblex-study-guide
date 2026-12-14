@@ -210,6 +210,47 @@ if (await page.$('#atlas')) {
     }
   }
   await page.click('#atlas [data-mode="explore"]');
+
+  // unselect: × button (focus returns to the part), tapping the selected name again, Esc, and a tap on an empty spot
+  await page.click('#atlas [data-sys="bones"]');
+  const first = () => page.$eval('#atlas .at-li:not(.off)', b => b.dataset.pick);
+  const card = () => page.$('#atlas .at-card');
+  const pickId = await first();
+  await page.click(`#atlas [data-pick="${pickId}"]`);
+  if (!(await card())) problems.push('atlas: picking a name did not select it');
+  else {
+    await page.evaluate(() => window.scrollTo(0, 0)); await a11y('atlas selected'); // scrolled to the top so the sticky tab bar covers nothing
+    await page.click('#atlas .at-x');
+    if (await card()) problems.push('atlas: the × button did not clear the selection');
+    if (!(await page.evaluate(id => document.activeElement?.dataset?.id === id || document.activeElement?.dataset?.pick === id, pickId))) problems.push('atlas: focus did not return after clearing');
+    await page.click(`#atlas [data-pick="${pickId}"]`); await page.click(`#atlas [data-pick="${pickId}"]`);
+    if (await card()) problems.push('atlas: picking the selected name again did not unselect it');
+    await page.click(`#atlas [data-pick="${pickId}"]`); await page.keyboard.press('Escape');
+    if (await card()) problems.push('atlas: Esc did not unselect');
+    await page.click(`#atlas [data-pick="${pickId}"]`);
+    const pt = await page.evaluate(() => { const r = document.querySelector('#atlas .at-fig svg').getBoundingClientRect();
+      for (let fy = 0.02; fy < 1; fy += 0.04) for (let fx = 0.02; fx < 1; fx += 0.04) { const x = r.left + r.width * fx, y = r.top + r.height * fy, el = document.elementFromPoint(x, y);
+        if (el?.closest('.at-fig svg') && !el.closest('g.mk')) return [x, y]; } return null; });
+    if (!pt) problems.push('atlas: found no empty spot on the plate to test');
+    else { await page.mouse.click(pt[0], pt[1]); if (await card()) problems.push('atlas: tapping an empty spot did not unselect'); }
+  }
+
+  // Filter: every option's count matches the names it lists (bones are counted as bones, e.g. True ribs ×14)
+  for (const s of systems) {
+    await page.click(`#atlas [data-sys="${s}"]`);
+    const vals = await page.$$eval('#atlas #at-g option', os => os.map(o => o.value));
+    for (const v of vals) {
+      await page.selectOption('#atlas #at-g', v);
+      const [txt, n] = await page.evaluate(() => {
+        const o = document.querySelector('#atlas #at-g').selectedOptions[0];
+        const n = [...document.querySelectorAll('#atlas .at-li')].reduce((t, b) => t + (+(/×(\d+)/.exec(b.textContent) || [, 1])[1]), 0);
+        return [o.textContent, n];
+      });
+      const m = /\((\d+)(?: of (\d+))?/.exec(txt), want = m ? +(m[2] || m[1]) : NaN;
+      if (want !== n) problems.push(`atlas filter ${s}/${v || 'all'}: option says ${want}, list shows ${n}`);
+    }
+    await page.selectOption('#atlas #at-g', '');
+  }
 }
 
 // body map: two plates with selectable regions; choosing one (keyboard and list button) fills the info panel
@@ -227,6 +268,18 @@ if (await page.$('#bodymap')) {
   await page.click('#bodymap .bm-list [data-r="b-glute"]');
   if (!/Buttock/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: list button did not select its region');
   if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]');
+  if (await page.$('#bodymap .bm-info .at-x')) problems.push('body map: choosing the selected region again did not unselect it');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]'); await page.click('#bodymap .bm-info .at-x');
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: the × button did not clear the region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]'); await page.keyboard.press('Escape');
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: Esc did not clear the region');
+  await page.click('#bodymap .bm-list [data-r="b-glute"]');
+  { const bx = await page.evaluate(() => { const r = document.querySelector('#bodymap figure.bm-fig svg').getBoundingClientRect();
+      for (let fy = 0.02; fy < 1; fy += 0.04) for (let fx = 0.02; fx < 1; fx += 0.04) { const x = r.left + r.width * fx, y = r.top + r.height * fy, el = document.elementFromPoint(x, y);
+        if (el?.closest('.bm-fig svg') && !el.closest('[data-r]')) return [x, y]; } return null; });
+    if (bx) await page.mouse.click(bx[0], bx[1]); else problems.push('body map: found no empty spot to test'); }
+  if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: tapping an empty spot did not clear the region');
   await a11y('body map');
 }
 
