@@ -61,7 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font
 .pulse{animation:pulse 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pulsep{animation:pulsep 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulsep{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.05,1.45)}}
 @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
-@media(prefers-reduced-motion:reduce){.pipe li.on,.pulse,.pulsep,.dot,#feed .new{animation:none}}
+html.still .pipe li.on,html.still .pulse,html.still .pulsep,html.still .dot,html.still #feed .new{animation:none}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 pre,.scroll{overflow-x:auto}
 .tbar{display:grid;gap:8px;margin-top:20px}.tbtns{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.tbtns .lab{font:600 15px Outfit,Inter,sans-serif;margin-right:4px}
@@ -104,7 +104,7 @@ select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 12px;border-radi
 <header class="band top"><div class="wrap">
   <div class="topline">
     <div><h1 id="headline">Checking GitHub for agent activity</h1><p class="sub" id="sub">The MBLEx study guide's agents show up here when they open pull requests, run checks, merge and deploy.</p></div>
-    <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">Connecting</span><span id="replay"></span><button id="now" type="button">Check now</button></div>
+    <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">Connecting</span><span id="replay"></span><button id="now" type="button">Check now</button><button id="rep" type="button">Replay</button><button id="motion" type="button" aria-pressed="true">Animations on</button></div>
   </div>
   <div class="tbar" id="tbar">
     <div class="tbtns"><span class="lab">Time travel</span><button type="button" id="tlive" aria-pressed="true">Live</button><button type="button" id="tback" aria-label="Back one hour">&minus;1 h</button><button type="button" id="tfwd" aria-label="Forward one hour">+1 h</button>
@@ -313,7 +313,14 @@ function nodes(list){
 }
 
 /* ---------- network picture ---------- */
-let NODES=[],PATHS={},HUBPOS=null;const svg=$('net');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let NODES=[],PATHS={},HUBPOS=null;const svg=$('net');
+/* Motion: follows the device's "reduce motion" setting unless the viewer picks on/off here (saved per browser). */
+const MQ=matchMedia('(prefers-reduced-motion: reduce)');let MOT=null,reduce=false;try{MOT=localStorage.getItem('agdash-motion')}catch(e){}
+function setMotion(){reduce=MOT==='off'||(MOT!=='on'&&MQ.matches);document.documentElement.classList.toggle('still',reduce);const b=$('motion');
+  b.textContent=reduce?'Animations off':'Animations on';b.setAttribute('aria-pressed',String(!reduce));
+  b.title=(MOT?'Set on this page. ':MQ.matches?'Off because this device asks apps to reduce motion. ':'Following this device\'s motion setting. ')+'Press to turn '+(reduce?'on':'off')+'.'}
+$('motion').addEventListener('click',()=>{MOT=reduce?'on':'off';if((MOT==='off')===MQ.matches)MOT=null;try{MOT?localStorage.setItem('agdash-motion',MOT):localStorage.removeItem('agdash-motion')}catch(e){}setMotion();if(reduce)stopReplay();else replayRecent()});
+MQ.addEventListener?MQ.addEventListener('change',setMotion):MQ.addListener&&MQ.addListener(setMotion);setMotion();
 function drawNet(){
   const W=svg.clientWidth;if(!W)return;
   const V=HT.on&&HT.view?HT.view:null,NN=V?V.nodes:NODES;
@@ -857,7 +864,7 @@ new ResizeObserver(()=>{if(firstDone)drawUsage()}).observe($('usechart'));
 /* ---------- render everything ---------- */
 function render(fresh){
   if(!REG)return;
-  nameBranches();const list=items();NODES=nodes(list);CS=controls();
+  nameBranches();const list=items();LIST=list;NODES=nodes(list);CS=controls();
   const working=NODES.filter(n=>n.working),open=S.pulls.filter(p=>p.state==='open');
   const today=new Date();today.setHours(0,0,0,0);const merged=S.pulls.filter(p=>T(p.merged_at)>=today.getTime()).length;
   const ciToday=S.runs.filter(r=>T(r.created_at)>=today.getTime()&&r.status==='completed'),fail=ciToday.filter(r=>r.conclusion!=='success').length;
@@ -874,7 +881,7 @@ function render(fresh){
   for(const b of $('ranges').children)b.setAttribute('aria-pressed',+b.dataset.h===range);
   if(fresh){const nw=list.filter(i=>!seen.has(i.k));list.forEach(i=>seen.add(i.k));
     if(HT.on){}else if(firstDone)nw.reverse().forEach((it,j)=>setTimeout(()=>animate(it),j*700));
-    else{const rp=list.filter(i=>Date.now()-i.t<3600e3).reverse().slice(-12);if(rp.length){$('replay').innerHTML='<span class="replay">Replaying the last hour</span>';rp.forEach((it,j)=>setTimeout(()=>animate(it),400+j*650));setTimeout(()=>$('replay').innerHTML='',600+rp.length*650+1200)}}
+    else replayRecent();
     firstDone=true}
   liveText();
 }
@@ -930,6 +937,17 @@ function schedule(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.mode==='live'){if(Date.now()>=S.next)cycle(false);else schedule()}else clearTimeout(S.timer)});
 $('now').addEventListener('click',()=>{if(S.mode==='live')cycle(true)});
+/* Replay the latest events on the board: on first load (so every device opens with the same show, not only
+   when something happened in the last hour), from the Replay button, and when animations are switched on. */
+let LIST=[],repT=[];
+function stopReplay(){repT.forEach(clearTimeout);repT=[];$('replay').innerHTML=''}
+function replayRecent(){
+  if(HT.on||reduce)return;stopReplay();
+  const rp=LIST.filter(i=>i.ag&&NOW()-i.t<7*864e5).slice(0,8).reverse();if(!rp.length)return;
+  $('replay').innerHTML='<span class="replay">Replaying recent activity</span>';
+  rp.forEach((it,j)=>repT.push(setTimeout(()=>animate(it),400+j*650)));repT.push(setTimeout(()=>$('replay').innerHTML='',600+rp.length*650+1200));
+}
+$('rep').addEventListener('click',()=>{if(reduce){MOT='on';if(!MQ.matches)MOT=null;try{MOT?localStorage.setItem('agdash-motion',MOT):localStorage.removeItem('agdash-motion')}catch(e){}setMotion()}replayRecent()});
 function liveText(){
   const d=$('dot'),t=$('livetxt');
   if(S.mode==='snap'){d.className='dot snap';t.innerHTML='Snapshot from '+esc(clock(SNAP.taken))+'. This copy can\'t reach GitHub. <a href="'+esc(REG.liveUrl||'https://shizrah.github.io/shizrah_dev/mblex-study-guide/agents/')+'">Open the live dashboard</a>';$('now').hidden=true;return}

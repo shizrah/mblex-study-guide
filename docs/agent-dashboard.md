@@ -68,6 +68,12 @@ The page shows the `validate` workflow in more detail:
 
 Step details come from `GET /repos/{repo}/actions/runs/{id}/jobs` and annotations from `GET /repos/{repo}/check-runs/{job id}/annotations`. Finished runs never change, so the page keeps them in the browser (`localStorage`) and only fetches new ones, a few per check, fewer when the hourly allowance runs low.
 
+## Animations on different devices
+
+The sparks, pulses and replays follow each device's "reduce motion" setting (Windows: Settings > Accessibility > Visual effects > Animation effects; macOS: System Settings > Accessibility > Display > Reduce motion; iPhone/iPad: Settings > Accessibility > Motion > Reduce Motion; Android: Remove animations, under Settings > Accessibility, location varies by phone). A device with it on used to show a still board with no way to change it. The **Animations on/off** button in the top bar now shows the current state and overrides the device setting for that browser (saved as `agdash-motion`; pressing it back to the device default clears the override). **Replay** replays the eight latest events on the board at any time.
+
+On first load every device now replays the latest events from the past week, not only events from the last hour, so two devices opened at different times start with the same show. After that, sparks fire only for events that arrive while the page is open. Devices on the same network share GitHub's 60-calls-an-hour anonymous limit, so a second device can briefly show "Paused" and miss live sparks until the limit resets.
+
 ## Rate limit
 
 Anonymous browsers get 60 GitHub API calls an hour per IP address. The page makes two to six calls per check, plus one or two for control issues and the run log every third check and one for deploy runs every fifth (more on the first visit while it fills the CI history), spaces its checks to stay inside what's left (never more often than every 75 seconds), pauses while the tab is hidden, and shows a "paused until" time if the limit is hit. Content counts use `raw.githubusercontent.com`, which doesn't count against the limit.
