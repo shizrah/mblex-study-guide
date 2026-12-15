@@ -733,6 +733,114 @@
    }
   },
   {
+   "id": "asmt-q077",
+   "why": {
+    "Hip abductors (gluteus medius)": "Weak hip abductors let the pelvis drop on the swing side (Trendelenburg gait); they don't make the toes slap down.",
+    "Ankle plantar flexors (gastrocnemius)": "Weak plantar flexors affect push-off late in stance. Toes slapping down and a high knee lift point to the muscles that lift the foot instead.",
+    "Hip extensors (gluteus maximus)": "Weak hip extensors change how the trunk and hip move in stance; they don't cause foot drop or a high-stepping knee."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q078",
+   "why": {
+    "Work deeply on the calves to lengthen the client's steps": "Deep calf work does not lengthen a shuffling step, which comes from Parkinson disease itself, and it does nothing for the fall risk.",
+    "Advise the client to skip their medication before sessions": "Advising on medication is outside a massage therapist's scope.",
+    "Decline massage because Parkinson disease is a contraindication": "Parkinson disease is not a contraindication; the safe response is to adapt the session, mainly by helping with transfers."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q079",
+   "why": {
+    "Massage the tibialis anterior to strengthen it": "Massage does not strengthen a muscle, and treating a new, worsening deficit delays the medical evaluation it needs.",
+    "Note the change and reassess at next month's session": "A new or progressing foot drop is a red flag. Waiting a month delays a prompt referral.",
+    "Tell the client it is probably sciatica": "Naming a cause is diagnosing, which is outside scope. The therapist refers instead."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q080",
+   "why": {
+    "An ankle sprain": "An ankle sprain causes a painful limp with a short stance on that side (antalgic gait), not a stiff leg swung in an arc.",
+    "A hamstring strain": "A hamstring strain may cause a painful limp, but not a stiff, straight leg circumducted with each step.",
+    "Plantar fasciitis": "Plantar fasciitis causes heel pain and a limp, not a stiff leg swung outward in an arc."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q081",
+   "why": {
+    "Ankle dorsiflexors": "Weak dorsiflexors cause foot drop with a high-stepping gait, not a wide, unsteady base.",
+    "Hip abductors on one side": "One-sided hip abductor weakness drops the pelvis on the swing side (Trendelenburg gait); it doesn't widen the base or upset balance.",
+    "Plantar fascia": "Plantar fascia problems cause heel pain, not a broad-based, unsteady gait with trouble walking heel to toe."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q082",
+   "why": {
+    "Ankle dorsiflexors on one side": "One-sided dorsiflexor weakness causes foot drop and steppage gait on that side, not a side-to-side waddle.",
+    "Neck flexors": "Neck flexors don't hold the pelvis level, so their weakness doesn't change the gait this way.",
+    "Muscles of the forearm": "Forearm muscles play no part in holding the pelvis level while walking."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q083",
+   "why": {
+    "Reduced circulation": "Reduced circulation makes tissue cooler, not warmer.",
+    "Dehydrated tissue": "Dehydrated tissue feels stuck and hard, not warm.",
+    "Normal resting muscle tone": "Normal resting tissue is about the same temperature as the area around it; a distinctly warmer spot is not normal."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q084",
+   "why": {
+    "Acute inflammation in the feet": "Inflammation makes tissue warmer, not cooler.",
+    "A trigger point in the calf": "A calf trigger point is a local tender spot in the muscle; it doesn't make the whole foot cool.",
+    "Overhydrated tissue": "Tissue hydration changes how tissue feels under pressure, not its temperature."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q085",
+   "why": {
+    "Press deeper until bone is felt": "Pressing deeper does not make a muscle's borders clearer and can make the client uncomfortable. A contraction makes the muscle stand out.",
+    "Have the client relax completely while the therapist stretches the arm": "A relaxed, stretched muscle is soft and blends into the tissue around it, so its borders are harder to feel.",
+    "Apply tapotement until the muscle twitches": "Tapotement is a massage stroke, not a way to locate a muscle. Asking for the muscle's action is the reliable method."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q086",
+   "why": {
+    "Use lymphatic drainage strokes to reduce the swelling": "Lymphatic drainage strokes on undiagnosed, persistent swelling come before knowing its cause; refer first.",
+    "Apply deep friction to break up the fluid": "Deep friction is not a treatment for swelling, and working a swollen area of unknown cause is unsafe before referral.",
+    "Apply heat to the ankles before massage": "Heat on swelling of unknown cause comes before the referral the client needs."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q087",
+   "why": {
+    "Nonpitting edema, recorded with the client's pain rating": "Nonpitting edema does not leave a dent, and a pain rating is subjective, not how this finding is measured.",
+    "Hypertonicity, recorded as a subjective finding": "Hypertonicity is increased muscle tone, not fluid in the tissue, and a finding the therapist presses and sees is objective, not subjective.",
+    "A trigger point, recorded with its referral pattern": "A trigger point is a tender spot in muscle that can refer pain; a dent that slowly fills back in is fluid, not a trigger point."
+   },
+   "author": "claude"
+  },
+  {
+   "id": "asmt-q088",
+   "why": {
+    "Inflamed": "Inflamed tissue tends to feel warm and swollen, not stuck and hard.",
+    "Overly lax": "Overly lax tissue would feel loose and yielding, the opposite of tissue that won't give under pressure.",
+    "Normal for the area": "Healthy tissue feels full and plump and yields to pressure, so stuck, hard tissue is not normal."
+   },
+   "author": "claude"
+  },
+  {
    "id": "asmt-q089",
    "why": {
     "Record \"less pain\" as the treatment goal": "Less pain is a symptom, not a goal, and it gives no activity or measure to track progress against.",
