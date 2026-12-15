@@ -57,12 +57,12 @@ const PL = A.plates.map(p => ({ ...p, sys: SYS.find(s => s.id === p.system) })).
 // saved state
 const K = 'mblex-atlas-v1';
 let S = {}; try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { S = {}; }
-S.known = S.known || {}; S.best = S.best || {}; S.miss = S.miss || {};
+S.known = S.known || {}; S.best = S.best || {}; S.miss = S.miss || {}; S.dr = S.dr || {};
 const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { window.MBLEX_SAVEFAIL?.(e); } };
 
 // view state
 let sys = SYS[0], plate = PL.find(p => p.sys === sys), mode = 'explore', q = '', grp = '', sel = null, labels = false;
-let quiz = null, drag = null, card = null;
+let quiz = null, drag = null, card = null, dq = null, dfield = 'mixed';
 
 const platesFor = s => PL.filter(p => p.sys === s);
 const onPlate = (p, id) => !!(p.markers && p.markers[id]);
@@ -174,9 +174,10 @@ const fig = (p, opts = {}) => {
 const bar = () => {
   const sysBtns = SYS.map(s => `<button class="btn" data-sys="${s.id}" aria-pressed="${s === sys}"${s.items.length ? '' : ' disabled'}>${esc(s.label)}${s.items.length ? '' : ' (coming soon)'}</button>`).join('');
   const pBtns = platesFor(sys).map(p => `<button class="btn" data-plate="${p.id}" aria-pressed="${p === plate}">${esc(p.title)}</button>`).join('');
-  const modes = [['explore', 'Explore'], ['name', 'Name it'], ['find', 'Find it'], ['drag', 'Drag labels'], ['cards', 'Flashcards']];
+  const modes = [['explore', 'Explore'], ['name', 'Name it'], ['find', 'Find it'], ['drag', 'Drag labels'], ['cards', 'Flashcards'], ...(sys.id === 'muscles' ? [['drill', 'Muscle drill']] : [])];
   // each option says how many of its structures this view can show; in quiz modes an option with none here is disabled
-  const quizzing = mode !== 'explore';
+  // (the muscle drill asks about every muscle, marked on a plate or not, so it filters like Explore)
+  const quizzing = mode !== 'explore' && mode !== 'drill';
   const bones = sys.id === 'bones', n1 = xs => bones ? xs.reduce((n, x) => n + (x.count || 1), 0) : xs.length;
   const opt = ([v, l]) => {
     const all = sys.items.filter(x => inGrp(x, v)), on = all.filter(x => onPlate(plate, x.id)), here = on.length;
@@ -240,9 +241,56 @@ const cardView = () => {
   <div class="row"><span class="mut">Card ${card.i + 1} of ${card.items.length}</span><span class="sp"></span><button class="btn" data-a="cnext" data-k="0">Still learning</button><button class="btn pri" data-a="cnext" data-k="1">Got it</button></div>`;
 };
 
+// muscle drill: origin, insertion and action asked one at a time, 12 per round. S.dr['<id>:<field>'] keeps the
+// last answer (1 right, 0 wrong) so misses come back first, then facts never tried, then ones already right.
+const DF = [['origin', 'Origin'], ['insertion', 'Insertion'], ['action', 'Action']];
+const ASK = { origin: n => `Where does the ${n} originate?`, insertion: n => `Where does the ${n} insert?`, action: n => `What is the main action of the ${n}?` };
+const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const dkey = (id, f) => `${id}:${f}`;
+const newDrill = () => {
+  const fs = dfield === 'mixed' ? DF.map(([f]) => f) : [dfield];
+  const pairs = sh(sys.items.filter(match).flatMap(x => fs.filter(f => x[f]).map(f => ({ x, f }))));
+  const rank = p => { const v = S.dr[dkey(p.x.id, p.f)]; return v === 0 ? 0 : v === undefined ? 1 : 2; };
+  pairs.sort((a, b) => rank(a) - rank(b)); // stable, so each rank stays shuffled
+  return { items: pairs.slice(0, 12), i: 0, right: 0, ans: -1, opts: null };
+};
+// distractors: the same field from other muscles, up to two from the same group (the plausible ones), never a
+// duplicate of the answer or a wording that contains it (two muscles can share an origin or an action)
+// "near" also catches rewordings: content words shared by half the union, or three quarters of the shorter text
+const STOP = new Set('a an and of the to with from its it on in at by or via'.split(' '));
+const toks = t => new Set(norm(t).split(' ').filter(w => w && !STOP.has(w)));
+const near = (a, b) => { let n = 0; a.forEach(w => { if (b.has(w)) n++; }); return n / (a.size + b.size - n) >= 0.5 || n / Math.min(a.size, b.size) >= 0.75; };
+const drillOpts = ({ x, f }) => {
+  const seen = [toks(x[f])], d = [];
+  const fresh = y => { const t = toks(y[f]); if (!t.size || seen.some(s => near(s, t))) return false; seen.push(t); return true; };
+  const same = sh(sys.items.filter(y => y.id !== x.id && y.group === x.group)), rest = sh(sys.items.filter(y => y.group !== x.group));
+  for (const y of same) { if (d.length >= 2) break; if (fresh(y)) d.push(y[f]); }
+  for (const y of rest) { if (d.length >= 3) break; if (fresh(y)) d.push(y[f]); }
+  return sh([{ t: x[f], ok: true }, ...d.map(t => ({ t, ok: false }))]);
+};
+const drillTally = s => { const all = s.items.flatMap(x => DF.filter(([f]) => x[f]).map(([f]) => dkey(x.id, f))); return { right: all.filter(k => S.dr[k] === 1).length, all: all.length }; };
+// keep the asked muscle in view: switch to a plate that marks it when the current one doesn't
+const frame = () => { const x = dq?.items[dq.i]?.x; if (x && !onPlate(plate, x.id)) plate = platesFor(sys).find(p => onPlate(p, x.id)) || plate; };
+const drillView = () => {
+  const fb = [['mixed', 'All three'], ...DF].map(([f, l]) => `<button class="btn" data-df="${f}" aria-pressed="${dfield === f}">${l}</button>`).join('');
+  const tally = DF.map(([f, l]) => { const ms = sys.items.filter(x => x[f]); return `${l} ${ms.filter(x => S.dr[dkey(x.id, f)] === 1).length}/${ms.length}`; }).join(' · ');
+  const top = `<div class="tabs at-df" role="group" aria-label="Drill on">${fb}</div><p class="mut">Right last time: ${tally}. Misses come back first.</p>`;
+  if (!dq.items.length) return top + `<p class="mut">Nothing matches. Clear the search or filter.</p>`;
+  if (dq.i >= dq.items.length) return top + `<p class="q">You got ${dq.right} of ${dq.items.length} (${Math.round(dq.right / dq.items.length * 100)}%).</p><div class="row"><button class="btn pri" data-a="again">New round</button></div>`;
+  const it = dq.items[dq.i], { x, f } = it, L = DF.find(d => d[0] === f)[1];
+  dq.opts = dq.opts || drillOpts(it);
+  const done = dq.ans >= 0;
+  const opts = dq.opts.map((o, j) => `<button class="opt${done ? (o.ok ? ' right' : j === dq.ans ? ' wrong' : '') : ''}" data-do="${j}"${done ? ' disabled' : ''}>${esc(o.t)}</button>`).join('');
+  const why = done ? `<div class="why" role="status"><strong>${dq.opts[dq.ans].ok ? 'Correct.' : 'Not quite.'}</strong> ${esc(x.name)}<dl class="at-dl">${DF.map(([k, l]) => x[k] ? `<dt${k === f ? ' class="on"' : ''}>${l}</dt><dd>${val(x, k)}</dd>` : '').join('')}</dl>${x.noPlate && !onPlate(plate, x.id) ? `<p class="mut">Not marked on a plate: ${esc(x.noPlate)}</p>` : ''}</div><div class="row"><span class="sp"></span><button class="btn pri" data-a="dnext">${dq.i + 1 < dq.items.length ? 'Next' : 'See score'}</button></div>` : '';
+  return top + `<p class="mut">${L} · ${dq.i + 1} of ${dq.items.length} · ${dq.right} right</p><p class="q">${esc(ASK[f](x.name))}</p><div class="opts">${opts}</div>${why}`;
+};
+
 const progress = () => SYS.filter(s => s.items.length).map(s => {
   const k = s.items.filter(x => S.known[x.id]).length, best = ['name', 'find'].map(m => S.best[`${s.id}:${m}`]).filter(v => v !== undefined);
-  return `<div class="pr" style="--c:${s.color}"><span class="nm">${esc(s.label)}</span><div class="bar"><span class="track" style="flex:1"><i style="width:${Math.round(k / s.items.length * 100)}%"></i></span><em>${k}/${s.items.length} known${best.length ? ` · best quiz ${Math.max(...best)}%` : ''}</em></div></div>`;
+  const row = `<div class="pr" style="--c:${s.color}"><span class="nm">${esc(s.label)}</span><div class="bar"><span class="track" style="flex:1"><i style="width:${Math.round(k / s.items.length * 100)}%"></i></span><em>${k}/${s.items.length} known${best.length ? ` · best quiz ${Math.max(...best)}%` : ''}</em></div></div>`;
+  if (s.id !== 'muscles') return row;
+  const t = drillTally(s); if (!t.all) return row;
+  return row + `<div class="pr" style="--c:${s.color}"><span class="nm">Muscle drill</span><div class="bar"><span class="track" style="flex:1"><i style="width:${Math.round(t.right / t.all * 100)}%"></i></span><em>${t.right}/${t.all} origins, insertions and actions right</em></div></div>`;
 }).join('');
 
 const render = () => {
@@ -259,8 +307,9 @@ const render = () => {
   }
   if (mode === 'drag') { opts = { only: drag.items.map(x => x.id), hideNames: true, done: drag.done, bad: drag.bad }; side = dragView(); }
   if (mode === 'cards') { const x = card.items[card.i]; opts = { only: x ? [x.id] : [], hl: x?.id, hideNames: !card.flip }; side = cardView(); }
+  if (mode === 'drill') { const x = dq.items[dq.i]?.x; opts = { only: x ? [x.id] : [], hl: x?.id, noTab: true }; side = drillView(); }
   const missed = Object.keys(S.miss).filter(id => sys.I[id]).length;
-  root.innerHTML = `${bar()}<div class="at-main" style="--c:${sys.color}"><div class="at-stage">${fig(plate, opts)}</div><div class="at-side">${side}</div></div>
+  root.innerHTML = `${bar()}<div class="at-main${mode === 'drill' ? ' drill' : ''}" style="--c:${sys.color}"><div class="at-stage">${fig(plate, opts)}</div><div class="at-side">${side}</div></div>
   <div class="at-prog"><h3>Atlas progress</h3><p class="mut">Saved in this browser only.${missed ? ` ${missed} ${sys.label.toLowerCase()} missed in quizzes; they come up first next time.` : ''}</p><div class="prog">${progress()}</div></div>`;
 };
 
@@ -269,6 +318,7 @@ const reset = () => {
   if (mode === 'name' || mode === 'find') { quiz = newQuiz(mode); quiz.items = missFirst(quiz.items); }
   if (mode === 'drag') drag = newDrag();
   if (mode === 'cards') { card = newCards(); card.items = missFirst(card.items); }
+  if (mode === 'drill') { dq = newDrill(); frame(); }
 };
 const go = () => { reset(); render(); };
 
@@ -302,12 +352,14 @@ root.addEventListener('click', e => {
   // a tap on the picture that misses every part clears the selection (a drag to pan never gets here)
   if (!b) { if (mode === 'explore' && sel && e.target.closest('.at-fig svg')) clear(); return; }
   const d = b.dataset;
-  if (d.sys) { sys = SYS.find(s => s.id === d.sys); plate = platesFor(sys)[0]; sel = null; grp = ''; q = ''; go(); return; }
+  if (d.sys) { sys = SYS.find(s => s.id === d.sys); plate = platesFor(sys)[0]; sel = null; grp = ''; q = ''; if (mode === 'drill' && sys.id !== 'muscles') mode = 'explore'; go(); return; }
   if (d.plate) { plate = PL.find(p => p.id === d.plate); go(); return; }
   if (d.mode) { mode = d.mode; go(); return; }
   if (d.pick && mode === 'explore' && sel === d.pick) { clear(); return; }
   if (d.pick) { const x = sys.I[d.pick]; if (!onPlate(plate, x.id)) plate = platesFor(sys).find(p => onPlate(p, x.id)) || plate; sel = x.id; mode = 'explore'; render(); root.querySelector('.at-stage')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (d.id && b.matches('g.mk')) { pick(d.id); return; }
+  if (d.df) { dfield = d.df; go(); return; }
+  if (d.do !== undefined && dq && dq.ans < 0) { const it = dq.items[dq.i]; dq.ans = +d.do; const ok = dq.opts[dq.ans].ok; if (ok) dq.right++; S.dr[dkey(it.x.id, it.f)] = ok ? 1 : 0; save(); render(); root.querySelector('[data-a="dnext"]')?.focus({ preventScroll: true }); return; }
   if (d.chip) { drag.pick = drag.pick === d.chip ? null : d.chip; render(); return; }
   if (d.o !== undefined && quiz && quiz.ans < 0) { const x = quiz.items[quiz.i]; quiz.ans = +d.o; quiz.ok = quiz.opts[quiz.ans].id === x.id; if (quiz.ok) quiz.right++; record(x.id, quiz.ok); if (quiz.i + 1 >= quiz.items.length) finishQuiz(); render(); return; }
   const a = d.a;
@@ -317,6 +369,7 @@ root.addEventListener('click', e => {
   if (a === 'next') { quiz.i++; quiz.ans = -1; quiz.opts = null; quiz.wrong = null; quiz.ok = undefined; render(); }
   if (a === 'again') go();
   if (a === 'reveal') { const x = quiz.items[quiz.i]; quiz.ans = 0; quiz.ok = false; record(x.id, false); if (quiz.i + 1 >= quiz.items.length) finishQuiz(); render(); }
+  if (a === 'dnext') { dq.i++; dq.ans = -1; dq.opts = null; frame(); render(); root.querySelector('.opt, [data-a="again"]')?.focus({ preventScroll: true }); }
   if (a === 'flip') { card.flip = !card.flip; render(); }
   if (a === 'cnext') { const x = card.items[card.i]; if (d.k === '1') { S.known[x.id] = 1; delete S.miss[x.id]; } else { delete S.known[x.id]; S.miss[x.id] = 1; } save(); card.i = (card.i + 1) % card.items.length; card.flip = false; render(); }
 });

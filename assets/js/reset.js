@@ -29,7 +29,7 @@ const summary = () => {
   if (n(s.q)) out.push(pl(n(s.q), 'answered question'));
   if (n(s.mocks)) out.push(pl(n(s.mocks), 'mock exam result'));
   if (n(g.best) || n(g.mt) || n(g.tap)) out.push('quiz, matching and find-it best scores');
-  if (n(a.known) || n(a.best) || n(a.miss)) out.push('anatomy atlas progress');
+  if (n(a.known) || n(a.best) || n(a.miss) || n(a.dr)) out.push('anatomy atlas progress');
   if (n(b.seen)) out.push(`${n(b.seen)} body ${n(b.seen) === 1 ? 'region' : 'regions'} visited`);
   if (n(p.done)) out.push(pl(n(p.done), 'ticked study day'));
   return out;
