@@ -341,7 +341,6 @@ def front_stance(cx, floor, s=1.0):
     """Front view, horse stance: feet wide, knees soft, hands on the table."""
     hip_y = floor - 178 * s
     out = []
-    H = (cx, hip_y)
     for sg in (-1, 1):
         hj = (cx + sg * 16 * s, hip_y)
         k = (cx + sg * 48 * s, hip_y + 88 * s); an = (cx + sg * 58 * s, floor - 14 * s)

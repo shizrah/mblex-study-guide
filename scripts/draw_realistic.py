@@ -240,7 +240,6 @@ def kin_movements():
              ("Medial / lateral rotation", "turns on its long axis"), ("Circumduction", "limb draws a cone"),
              ("Dorsiflexion / plantar flexion", "toes up / toes down"), ("Inversion / eversion", "sole in / sole out"),
              ("Pronation / supination", "palm down / palm up"), ("Lateral flexion", "bends to the side")]
-    arts = []
     # 1 flexion / extension at the elbow (side view)
     def p1(x, y):
         sh = (x + 64, y + 64)

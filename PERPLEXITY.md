@@ -43,5 +43,5 @@ The full shared rules are in AGENTS.md; follow them. Key points:
 ## Handing results back
 
 1. Save the answer as `research/<area-id>/<yyyy-mm-dd>-<topic>.md` using `research/_template.md`.
-2. Ask Claude: "Turn `research/path/2026-12-12-medications.md` into content and open a PR."
+2. Ask Claude: "Turn `research/path/2026-12-12-pharmacology-basics.md` into content and open a PR."
 3. Claude checks the items against `docs/content-review-checklist.md`, adds sources to `data/sources.json`, validates, and opens a PR for you to review.

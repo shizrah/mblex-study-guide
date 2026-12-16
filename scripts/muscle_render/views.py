@@ -84,7 +84,6 @@ fg=list(dict.fromkeys(fg))
 V.append(dict(id='bone-pelvis-back',fg=fg,bg=[],focus=PEL,width=600,pad=0.03,**BACK,kcol={'bone':0xe9e1d0},ids={n:bid(n) for n in fg}))
 oss=['Malleus.r','Incus.r','Stapes.r']
 OC={'Malleus.r':0xeadfc8,'Incus.r':0xd9c7a6,'Stapes.r':0xf1ead9}
-import os
 for nm,d in (('',[0,1,0]),):
     V.append(dict(id='bone-ossicles'+nm,fg=oss,bg=[],focus=oss,width=600,pad=0.08,dir=d,up=[0,0,1],ids={n:bid(n) for n in oss},aoFg=1,col=OC))
 json.dump(V,open('views.json','w'))

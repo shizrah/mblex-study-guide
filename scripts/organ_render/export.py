@@ -11,7 +11,7 @@ for cn,kind in KIND.items():
         seen.add(o.name)
         try:
             ev=o.evaluated_get(dg); me=ev.to_mesh()
-        except Exception as e: continue
+        except Exception: continue
         me.calc_loop_triangles(); n=len(me.loop_triangles)
         if n<8: ev.to_mesh_clear(); continue
         co=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',co); co=co.reshape(-1,3)
