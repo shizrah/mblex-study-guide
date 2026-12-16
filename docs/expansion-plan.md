@@ -81,7 +81,7 @@ All schematic diagrams are original SVGs drawn for this project. Where an accura
 4. **Weighted 100-question practice test** drawn by exam weight, plus the existing all-questions mode once the bank is large.
 5. **Review my misses** mode and per-card "still learning" queue.
 
-Data shape: a new optional `topics` array in each area file (`id`, `title`, `body`, `diagram`, `sources`, `status`) and an optional `diagram` field on flashcards and questions. Diagrams live in `assets/js/diagrams.js` (original SVG) or `assets/img/` (licensed images, inlined as data URIs by the build).
+Data shape: a new optional `topics` array in each area file (`id`, `title`, `body`, `diagram`, `sources`, `status`) and an optional `diagram` field on flashcards and questions. Diagrams live in `data/diagrams/` (original SVG, registered in `data/diagrams.json`) and licensed images in `data/images/`; the build inlines them.
 
 ## Batches
 

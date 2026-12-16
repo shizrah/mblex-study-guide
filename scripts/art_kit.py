@@ -306,7 +306,6 @@ def foot_side(D, ankle, ang=0, s=1.0, tone=SKIN, flip=False):
     loc = [(-10, -8), (-16, 6), (-17, 18), (-10, 26), (4, 26), (24, 22), (48, 24), (64, 26), (74, 24), (76, 18), (68, 12), (48, 6), (24, -2), (10, -10)]
     P = xf(loc, ankle, -ang, s, flip)
     d = smooth(P)
-    a = xf([(-17, 0)], ankle, -ang, s, flip)[0]; b = xf([(76, 0)], ankle, -ang, s, flip)[0]
     top = xf([(30, -6)], ankle, -ang, s, flip)[0]; bot = xf([(30, 28)], ankle, -ang, s, flip)[0]
     g = D.lin([(0, tone[3], None), (.45, tone[2], None), (.85, tone[1], None), (1, tone[0], None)], *top, *bot)
     arch = smooth(xf([(-6, 24), (14, 18), (34, 18), (50, 22)], ankle, -ang, s, flip), False)

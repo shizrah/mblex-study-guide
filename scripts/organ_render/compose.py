@@ -108,8 +108,6 @@ class Diagram:
                 if l['sub']: g.append(f'<text class="sub" x="{x:.0f}" y="{y+42:.0f}" text-anchor="middle" font-size="12">{html.escape(l["sub"])}</text>')
                 o.append(''.join(g)+'</g>'); continue
             tw=max(est_w(l['text']),est_w(l['sub'] or '',12,False))
-            dx=x+(-6 if L else 6)
-            rx0=(x-6-10-tw-6) if L else (x+6)
             rh=25+(17 if l['sub'] else 0)
             g=[f'<g class="lbl" data-label="{html.escape(l["text"])}">',f'<path d="M{ax:.0f},{ay:.0f} L{x:.0f},{y:.0f}" stroke="#444" stroke-width="1.2" fill="none"/>',
                f'<rect x="{(x-16-tw) if L else (x+6):.0f}" y="{y-15:.0f}" width="{tw+10:.0f}" height="{rh}" rx="6" fill="#fff" opacity=".9" stroke="#d8d1c7"/>',
