@@ -608,6 +608,21 @@ let dueOk = false;
     if (await p2.$('#nav .due')) problems.push('due: the area badge stayed after the card was rated');
     dueOk = !problems.some(x => x.startsWith('due:'));
   }
+  // filter the Flashcards tab to starred cards
+  {
+    await p2.evaluate(() => { window.MBLEX_APP.go({ area: 'asmt', tab: 'cards' }); });
+    const sb = await p2.$('#panel [data-a="starf"]');
+    if (!sb || !/Starred \(0\)/.test(await sb.textContent())) problems.push('card filter: no "Starred (0)" button on the Flashcards tab');
+    else {
+      await sb.click();
+      if (!/No starred cards in this area/.test(await p2.textContent('#panel'))) problems.push('card filter: Starred shows cards before any are starred');
+      await p2.click('#panel [data-a="all"]');
+      await p2.click('#panel [data-star]');
+      await p2.click('#panel [data-a="starf"]');
+      if (!/Card 1 of 1/.test(await p2.textContent('#panel'))) problems.push('card filter: the Starred deck does not hold just the starred card');
+      await p2.click('#panel [data-a="all"]');
+    }
+  }
   await ctx.close();
 }
 
