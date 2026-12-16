@@ -54,7 +54,7 @@ jobs:
             --md "$RUNNER_TEMP/audit.md" --json "$RUNNER_TEMP/audit.json"
           cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY"
           echo "fix=$(jq -r .summary.fix "$RUNNER_TEMP/audit.json")" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: site-audit
