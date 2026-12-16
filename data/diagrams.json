@@ -792,8 +792,8 @@
    "area": "prac",
    "title": "Business structures and worker status",
    "file": "diagrams/prac-business-structures.svg",
-   "alt": "Four cards compare sole proprietorship, partnership, LLC and corporation by owners, personal liability and tax. Below, three cards show the IRS evidence for employee versus independent contractor: behavioral control, financial control and type of relationship, and a tax-forms note: employees get a W-2, contractors a 1099-NEC and pay their own self-employment tax.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Four cards compare sole proprietorship, partnership, LLC and corporation by owners, personal liability and tax. Below, three cards show the IRS evidence for employee versus independent contractor: behavioral control, financial control and type of relationship, and a tax-forms note: employees get a W-2, contractors a 1099-NEC and pay their own self-employment tax. Above the cards, three scenes show an owner's desk with a laptop and a Schedule C sheet, an LLC filing beside a liability shield, and a therapist beside a massage table with a W-2 and a 1099-NEC form.",
+   "credit": "Original drawing for this project (MIT); scenes drawn with the project's art kit",
    "sources": [
     {
      "id": "sba-business-structure"
@@ -807,7 +807,8 @@
     {
      "id": "irs-1099-nec-faq"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "eth-mandatory-reporting",
@@ -830,13 +831,14 @@
    "area": "prac",
    "title": "A client has a seizure: first aid",
    "file": "diagrams/prac-seizure-first-aid.svg",
-   "alt": "Cards for seizure first aid: stay and time it; make the space safe (ease them to the ground, clear the space, cushion the head); turn onto the side with the mouth toward the ground; never hold them down, put anything in their mouth or offer food or water until fully alert; afterward help them sit somewhere safe and explain once alert; call 911 if it lasts over 5 minutes, another follows, breathing or waking is hard, they are injured or in water, it is their first seizure, or they are pregnant or have diabetes.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Cards for seizure first aid: stay and time it; make the space safe (ease them to the ground, clear the space, cushion the head); turn onto the side with the mouth toward the ground; never hold them down, put anything in their mouth or offer food or water until fully alert; afterward help them sit somewhere safe and explain once alert; call 911 if it lasts over 5 minutes, another follows, breathing or waking is hard, they are injured or in water, it is their first seizure, or they are pregnant or have diabetes. Above the cards, a scene shows a client lying on their side on a floor mat with a folded towel under the head, a therapist kneeling at their back, a chair pushed clear and a wall clock with the first five minutes shaded.",
+   "credit": "Original drawing for this project (MIT); scenes drawn with the project's art kit",
    "sources": [
     {
      "id": "cdc-seizure-first-aid"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "path-copd-positioning",
