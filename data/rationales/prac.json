@@ -5,9 +5,10 @@
    "id": "prac-q001",
    "author": "claude",
    "why": {
-    "Horse stance": "Horse stance faces the table for work directly in front of you, not long strokes along it.",
+    "Horse stance": "Horse stance suits work directly in front of you; long strokes along the table use a bow stance.",
     "Upright with locked knees": "Locked knees block weight transfer and strain the back."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q002",
@@ -15,16 +16,18 @@
    "why": {
     "An open jar with clean hands": "Dipping hands into a jar contaminates the supply, even when they look clean.",
     "A shared bowl": "A shared open bowl is easily contaminated."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q003",
    "author": "claude",
    "why": {
-    "The back": "The back is routinely undraped to work it.",
-    "The feet": "The feet are routinely undraped.",
-    "The forearms": "The forearms are routinely undraped."
-   }
+    "The back": "The back is undraped only while it is being worked, then re-covered.",
+    "The feet": "The feet are undraped only while being worked, then re-covered.",
+    "The forearms": "The arms are undraped only while being worked, then re-covered."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q004",
@@ -32,16 +35,18 @@
    "why": {
     "An employee": "Employees usually have hours, methods and supplies set by the employer.",
     "A partner": "A partner co-owns the business; being paid per massage doesn't make you one."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q005",
    "author": "claude",
    "why": {
-    "Hydrotherapy": "Hydrotherapy is spelled out or abbreviated differently, not Hx.",
+    "Hydrotherapy": "Hx stands for history, not hydrotherapy.",
     "Hypertension": "Hypertension is commonly abbreviated HTN.",
-    "Hematoma": "Hematoma isn't abbreviated Hx."
-   }
+    "Hematoma": "Hx isn't used for hematoma; it stands for history."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q006",
@@ -49,16 +54,18 @@
    "why": {
     "Kills all microbial life including spores": "That is sterilization.",
     "Only removes visible dirt": "That is cleaning."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q007",
    "author": "claude",
    "why": {
     "Bow (lunge) stance": "In bow stance one foot is ahead of the other, for strokes along the table.",
-    "Single-leg stance": "Massage stances keep both feet down for stability.",
+    "Single-leg stance": "Standing on one leg isn't a stable base for applying pressure.",
     "Seated stance": "The marked therapist is standing."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q008",
@@ -76,7 +83,8 @@
     "Apply more lubricant": "Lubricant would carry contamination from the feet to the face.",
     "Turn the client supine": "Positioning doesn't address hand hygiene.",
     "Ask the client to rate the pressure": "Useful, but hands must be cleaned before touching the face."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q010",
@@ -85,7 +93,8 @@
     "A damp towel": "A towel doesn't kill germs.",
     "Massage oil wiped off with a towel": "Oil doesn't sanitize.",
     "A non-alcohol sanitizer": "The CDC recommends at least 60% alcohol."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q011",
@@ -94,16 +103,18 @@
     "Keep working over it with light pressure": "Contact with blood without gloves breaks standard precautions.",
     "Wipe it with oil and continue": "Oil doesn't protect against blood; avoid the area.",
     "End the session and refund the client": "Covering and avoiding the area is enough; the session can continue."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q012",
    "author": "claude",
    "why": {
     "The ceiling fan": "Not touched by clients; clean on a routine schedule.",
-    "The window blinds": "Blinds are a weekly cleaning job.",
+    "The window blinds": "Blinds are not touched by clients; clean them on a routine schedule, not between clients.",
     "The waiting-room magazines": "Not a client-contact surface of the table."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q013",
@@ -112,7 +123,8 @@
     "Wear a mask and see clients as usual": "A mask lowers but doesn't remove the risk; reschedule while contagious.",
     "Shorten each session": "Shorter sessions still expose clients.",
     "Only see clients who don't mind": "Clients can't consent away infection risk to themselves and others."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q014",
@@ -121,7 +133,8 @@
     "Acrylic nails kept clean": "Artificial nails trap microbes and can scratch.",
     "A wedding ring worn during sessions": "Jewelry traps microbes and can scratch clients.",
     "Long nails filed smooth": "Long nails can scratch and harbor microbes."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q015",
@@ -130,7 +143,8 @@
     "You must undress fully for the massage to work": "The client decides; massage can be given partly or fully clothed.",
     "Keep everything on; we never use drapes": "Draping protects privacy; clients may undress to their comfort level.",
     "Whatever I decide is best for the technique": "The client, not the therapist, decides how much to undress."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q016",
@@ -139,7 +153,8 @@
     "Slide the hands under the drape": "Never work under the drape.",
     "Ask the client to remove the drape": "The drape stays; only the working area is exposed.",
     "Work quickly over the upper inner thigh": "The upper inner thigh stays covered."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q017",
@@ -148,7 +163,8 @@
     "Nothing; it's part of a back massage": "Gluteal work needs explicit permission.",
     "Tell the client after the session": "Permission comes before, not after.",
     "Ask the front desk to note it": "The client must give permission directly."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q018",
@@ -156,8 +172,9 @@
    "why": {
     "Only under the ankles": "Support is needed at the head, chest and knees too.",
     "Under the low back only": "Side-lying support goes under the head, in front of the chest and between the legs.",
-    "No support is needed side-lying": "Without support, joints and the abdomen are strained."
-   }
+    "No support is needed side-lying": "Without support, the top leg, arm and abdomen are left unsupported and uncomfortable."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q019",
@@ -166,16 +183,18 @@
     "Press harder so sessions end sooner": "More force adds strain to the thumb joint.",
     "Hyperextend the thumb for more leverage": "Hyperextension strains the saddle joint.",
     "Work with the wrist bent back": "An extended wrist adds strain."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q020",
    "author": "claude",
    "why": {
-    "Neutral wrist using a soft fist": "A neutral wrist protects the carpal tunnel.",
-    "Forearm contact on the back": "Using the forearm spares the wrist.",
-    "Stacked joints behind the stroke": "Stacked joints reduce strain."
-   }
+    "Neutral wrist using a soft fist": "A neutral wrist is the lower-risk posture.",
+    "Forearm contact on the back": "Forearm contact keeps load off the wrist.",
+    "Stacked joints behind the stroke": "Stacked joints reduce strain on the wrist and hand."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q021",
@@ -184,7 +203,8 @@
     "Lean across the client": "Reaching across strains your back and crowds the client.",
     "Stand on tiptoe": "This makes you unstable.",
     "Pull the client toward them": "Moving the client isn't needed; move your feet."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q022",
@@ -193,7 +213,8 @@
     "Fetch a glass of water": "Leaving a faint client in the chair risks a fall.",
     "Switch to lighter pressure": "The massage should stop.",
     "Tell them to breathe deeply and continue": "Continuing risks fainting in the chair."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q023",
@@ -202,16 +223,18 @@
     "Splash water on the client's face": "This delays emergency care.",
     "Give the client juice": "Never give anything by mouth to an unconscious person.",
     "Wait 10 more minutes": "Unconsciousness that doesn't resolve quickly needs 911 now."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q024",
    "author": "claude",
    "why": {
-    "In a microwave": "Microwaves heat unevenly and can make stones crack or burn.",
-    "In a slow cooker": "A slow cooker isn't designed or controlled for stone heating.",
-    "On a hot plate": "Dry heat on a hot plate can overheat stones."
-   }
+    "In a microwave": "AMTA says microwaves are never appropriate for heating massage stones.",
+    "In a slow cooker": "AMTA says slow cookers are never appropriate for heating massage stones.",
+    "On a hot plate": "AMTA says hot plates are never appropriate; stones are heated in water."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q025",
@@ -220,7 +243,8 @@
     "Limited liability company": "An LLC is a separate entity that limits personal liability.",
     "C corporation": "A corporation is separate from its owners.",
     "S corporation": "An S corporation is still a corporation, separate from its owners."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q026",
@@ -229,7 +253,8 @@
     "No federal tax under $20,000": "Self-employment tax is due on net earnings of $400 or more.",
     "Only state sales tax": "Sales tax doesn't replace federal self-employment tax.",
     "Unemployment tax paid by clients": "Clients don't pay unemployment tax for the therapist."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q027",
@@ -238,7 +263,8 @@
     "Professional liability": "Professional liability covers claims about the massage itself.",
     "Products liability": "Products liability covers products such as lotions.",
     "Disability insurance": "Disability insurance replaces the therapist's income if they can't work."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q028",
@@ -247,7 +273,8 @@
     "\"Massage cures arthritis\"": "An unsupported cure claim is deceptive.",
     "A competitor's review posted as your own": "Fake reviews are deceptive.",
     "\"Guaranteed weight loss\"": "A guarantee you can't back up is deceptive."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q029",
@@ -256,7 +283,8 @@
     "Strengths": "Strengths are internal advantages of the business.",
     "Weaknesses": "Weaknesses are internal; a new spa is external.",
     "Opportunities": "Opportunities are external factors that could help, not hurt."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q030",
@@ -265,7 +293,8 @@
     "Get more clients": "Not specific or time-bound.",
     "Become the best therapist in town": "Not measurable.",
     "Improve marketing someday": "No measure and no deadline."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q031",
@@ -274,7 +303,8 @@
     "Executive summary": "The executive summary is a short overview of the whole plan.",
     "Funding request": "This states how much money is needed and why.",
     "Organization and management": "This covers the business structure and who runs it."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q032",
@@ -283,7 +313,8 @@
     "How old are you?": "Age questions should be avoided.",
     "Do you plan to have children?": "Family plans should be avoided.",
     "What church do you attend?": "Religion should be avoided."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q033",
@@ -292,7 +323,8 @@
     "They can discard them now": "The usual minimum is 3 years from filing.",
     "5 more years": "Longer than the usual 3-year minimum.",
     "Forever": "Not required in most cases."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q034",
@@ -310,7 +342,8 @@
     "HIPAA applies to every massage therapist": "HIPAA applies only to providers that send health information electronically for standard transactions.",
     "Records can be shared freely": "Confidentiality is still an ethical duty.",
     "Paper records don't need to be stored securely": "All records must be kept confidential and secure."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q036",
@@ -319,7 +352,8 @@
     "Give the full hour and make the next client wait": "This penalizes the next client and ignores the written policy.",
     "Refuse to see the client": "The policy shortens the session; it doesn't cancel it.",
     "Charge double": "Not in the policy and unfair."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q037",
@@ -328,7 +362,8 @@
     "After the first missed appointment": "Policies must be known before a problem happens.",
     "Only if the client asks": "The therapist must tell every client.",
     "At the end of the first session": "Too late; tell clients when booking."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q038",
@@ -337,7 +372,8 @@
     "Continue and check after the session": "A collapse during the session could injure the client.",
     "Use lighter strokes": "Lighter pressure doesn't fix a faulty table.",
     "Add a second bolster": "A bolster doesn't make the table stable."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q039",
@@ -346,7 +382,8 @@
     "Adding scented candles in the hallway": "Candles are a fire risk and don't fix hazards.",
     "Placing the table near the door": "Table placement doesn't address trip hazards.",
     "Dimming the stairway lights": "Dark stairs increase fall risk."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q040",
@@ -355,7 +392,8 @@
     "On an open shelf in the treatment room": "Open storage exposes clean linens to contamination.",
     "In the laundry basket": "That mixes clean and soiled linens.",
     "Under the massage table": "Linens there pick up dust and contamination."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q041",
@@ -364,7 +402,8 @@
     "A shared bar of soap": "ABMP advises avoiding bar soap.",
     "A bowl of soap flakes": "Open, shared soap is easily contaminated.",
     "Dish soap in an open dish": "Open dishes are easily contaminated."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q042",
@@ -373,7 +412,8 @@
     "To mid-buttock": "Exposing the buttock needs explicit permission, one side at a time.",
     "Below the gluteal fold": "This exposes the buttocks; the base of the sacrum is the limit.",
     "It may be removed if the client agrees": "The genitals always stay draped."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q043",
@@ -382,7 +422,8 @@
     "Low blood pressure": "That is hypotension; hypo- means below.",
     "Inflammation of a vein": "That is phlebitis.",
     "Slow heart rate": "That is bradycardia."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q044",
@@ -391,7 +432,8 @@
     "The appendix was inflamed": "Inflammation is -itis (appendicitis).",
     "The appendix was studied": "Study is -ology.",
     "The appendix is painful": "Pain is -algia or -dynia."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q045",

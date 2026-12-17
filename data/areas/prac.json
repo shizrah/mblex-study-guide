@@ -194,8 +194,10 @@
           "note": "what does my liability insurance cover"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedOn": "2026-12-17",
+      "reviewedBy": "perplexity"
     },
     {
       "id": "prac-t07",
@@ -308,10 +310,10 @@
           "note": "wash hands before touching a client"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-17"
     },
     {
       "id": "prac-f03",
@@ -354,10 +356,10 @@
           "note": "Definition of Terms"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-17"
     },
     {
       "id": "prac-f06",
@@ -372,10 +374,10 @@
           "note": "Nudity and Draping"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-17"
     },
     {
       "id": "prac-f07",
@@ -389,10 +391,10 @@
           "note": "common law rules"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-17"
     },
     {
       "id": "prac-f08",
@@ -403,10 +405,10 @@
           "note": "1.3 Common Prefixes; 1.5 Common Suffixes"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-17"
     }
   ],
   "flashcards": [
