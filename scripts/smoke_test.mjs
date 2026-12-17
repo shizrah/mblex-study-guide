@@ -623,6 +623,23 @@ let dueOk = false;
       await p2.click('#panel [data-a="all"]');
     }
   }
+  // filter the Quiz tab to starred questions
+  {
+    await p2.evaluate(() => { window.MBLEX_APP.go({ area: 'asmt', tab: 'quiz' }); });
+    const qb = await p2.$('#panel [data-a="qstar"]');
+    if (!qb || !/Starred \(0\)/.test(await qb.textContent())) problems.push('quiz filter: no "Starred (0)" button on the Quiz tab');
+    else {
+      await qb.click();
+      if (!/No starred questions in this area/.test(await p2.textContent('#panel'))) problems.push('quiz filter: Starred shows questions before any are starred');
+      await p2.click('#panel [data-a="qall"]');
+      await p2.click('#panel .opt');
+      await p2.click('#panel [data-star]');
+      await p2.evaluate(() => { window.MBLEX_APP.go({ area: 'asmt', tab: 'quiz' }); });
+      await p2.click('#panel [data-a="qstar"]');
+      if (!/Question 1 of 1/.test(await p2.textContent('#panel'))) problems.push('quiz filter: the Starred quiz does not hold just the starred question');
+      await p2.click('#panel [data-a="qall"]');
+    }
+  }
   await ctx.close();
 }
 

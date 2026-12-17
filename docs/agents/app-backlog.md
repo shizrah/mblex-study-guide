@@ -12,7 +12,8 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [x] Muscle drill: for kinesiology cards tagged as muscles, quiz origin, insertion and action separately. (Built 2026-12-14 as the atlas Muscles "Muscle drill" activity: kinesiology flashcards carry no tags, so it drills the 105 atlas muscle records, which hold origin, insertion and action fields.)
 - [x] Search box across study notes, flashcards and questions, with results grouped by area. (Already built: assets/js/search.js, filtered by type rather than grouped by area.)
 - [x] Filter flashcards and questions by tag. (Built 2026-12-16 for flashcards only: a Starred filter, plus a chip per `tags` value once any card carries one; no item in `data/areas` has tags yet.)
-- [ ] Tag follow-ups: have the writer/reviewer add `tags` to cards and questions (topic names), then add the same Starred and tag filters to the area Quiz tab.
+- [x] Quiz tab Starred and tag filters (2026-12-17; filtered quizzes don't change the area's best score).
+- [ ] Tag content: the writer/reviewer add `tags` (topic names) to cards and questions in `data/areas`; the filter chips on both tabs appear by themselves once tags exist.
 - [ ] Progress dashboard: a per-area chart of mastery over time and weakest areas first, plus a "today's plan" from `data/study-plan.json`.
 - [ ] Scenario mode: a sequence of linked questions about one client (intake, assessment, treatment, documentation).
 - [ ] Print view: study notes and flashcards per area in a clean printable layout.
