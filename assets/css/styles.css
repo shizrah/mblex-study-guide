@@ -512,3 +512,11 @@ footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .panel{border-radius:4px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line)}
 .stat{border-radius:3px}
 .views a{font-family:"Source Serif 4","Source Serif 4 fb",Georgia,serif}
+/* Index-card flashcards: ruled lines and a margin rule in the area's own colour (existing colours only) */
+.flip{position:relative;border-radius:3px;border-width:1px;box-shadow:0 1px 0 var(--line),0 6px 14px rgba(0,0,0,.08);padding:28px 28px 28px 64px;text-align:left;font-family:"Source Serif 4","Source Serif 4 fb",Georgia,serif;
+ background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px}
+.flip:before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid var(--c)}
+.flip.back{background-color:var(--tile);font-weight:400}
+.flip small{font-family:"Source Sans 3","Source Sans 3 fb",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.flip{animation:cardturn .35s ease-out}@keyframes cardturn{from{opacity:.4;transform:rotateX(-70deg)}}}
+@media(max-width:700px){.flip{padding-left:52px}.flip:before{left:34px}}
