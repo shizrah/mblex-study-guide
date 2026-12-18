@@ -815,8 +815,8 @@
    "area": "eth",
    "title": "Suspected abuse or neglect: the reporting path",
    "file": "diagrams/eth-mandatory-reporting.svg",
-   "alt": "A three-step path: reasonable suspicion of abuse or neglect, check your state law on who must report, then report to the agency it names. Side notes: good-faith reports are generally protected, and failing to report when the law requires it can bring penalties.",
-   "credit": "Original drawing for this project (MIT)",
+   "alt": "Three scenes above the three-step path: a therapist beside a massage table with a question mark overhead, a desk with a laptop showing state law, and a desk phone beside a report form and a shield with a check mark. Steps: reasonable suspicion of abuse or neglect, check your state law on who must report, then report to the agency it names. Side notes: good-faith reports are generally protected, and failing to report when the law requires it can bring penalties.",
+   "credit": "Original shaded drawing for this project (MIT)",
    "sources": [
     {
      "id": "abmp-mandatory-reporting-2026"
@@ -824,7 +824,8 @@
     {
      "id": "abmp-violate-confidentiality-2025"
     }
-   ]
+   ],
+   "style": "realistic"
   },
   {
    "id": "prac-seizure-first-aid",
