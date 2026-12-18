@@ -2393,8 +2393,10 @@
           "note": "symptoms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-18"
     },
     {
       "id": "path-q019",
@@ -2483,8 +2485,10 @@
           "note": "pitting definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-18"
     },
     {
       "id": "path-q023",
@@ -2537,8 +2541,10 @@
           "note": "osteoporosis example"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-18"
     },
     {
       "id": "path-q025",
