@@ -61,3 +61,10 @@ A structure that can't be drawn (a functional division such as the PNS, or somet
 The repository's MIT licence covers code and our own text only. Each plate image keeps its own licence and attribution (see the plate's `credit` and its source entry): the skeleton plates (`data/images/bodyparts3d/`, rendered from BodyParts3D, © The Database Center for Life Science) are CC BY-SA 2.1 Japan, and the nerve plates (`data/images/zanatomy/`, rendered from Z-Anatomy by Gauthier Kervyn and Marcin Zielinski, which builds on BodyParts3D) are CC BY-SA 4.0; our renders are shared under the same licences. The muscle plates are public domain.
 
 Plates use only public-domain or CC BY / CC BY-SA art (Wikimedia Commons, BodyParts3D for the skeleton and Z-Anatomy for the nerves). Do not use OpenStax figures: OpenStax A&P 2e is now CC BY-NC-SA 4.0 and its terms forbid feeding the content into AI tools without permission. Existing OpenStax citations in `bones.json` stay as references; verify new atlas facts against StatPearls or other sources.
+
+## View menu, drills, focus and the 360 turntable
+
+- The **View** menu (`#at-sys`) picks Skeleton, Muscles or Nerves. **Picture** buttons pick the plate, **Activity** the mode.
+- Each system has its own drill (`DRILLS` in `atlas.js`): three facts per structure, asked one at a time with distractors from the same field.
+- **Focus on group**: when a filter, a search or a selected structure narrows the plate, everything outside the group is veiled (an SVG mask built from the outlines) and the view zooms to it through `MBLEX_ZOOM.fit` in `app.js`. **Zoom to bone / group** repeats the zoom after the person has panned.
+- **360 turn**: plates with `"spin": {"set": "bones", "deg": N}` are the turntable frames; they are not listed as Picture buttons. `scripts/skeleton_render/` draws them with a fixed camera so frames line up (see its README).

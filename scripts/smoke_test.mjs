@@ -193,9 +193,10 @@ let plates = 0;
 if (await page.$('#atlas')) {
   await view('atlas'); await pane('structure');
   await page.waitForSelector('#atlas .at-fig', { timeout: 10000 });
-  const systems = await page.$$eval('#atlas [data-sys]:not([disabled])', bs => bs.map(b => b.dataset.sys));
+  const sysPick = v => page.selectOption('#atlas #at-sys', v);
+  const systems = await page.$$eval('#atlas #at-sys option:not([disabled])', os => os.map(o => o.value));
   for (const s of systems) {
-    await page.click(`#atlas [data-sys="${s}"]`);
+    await sysPick(s);
     const ids = await page.$$eval('#atlas [data-plate]', bs => bs.map(b => b.dataset.plate));
     for (const id of ids) {
       await page.click(`#atlas .at-bar [data-plate="${id}"]`); plates++;
@@ -209,28 +210,59 @@ if (await page.$('#atlas')) {
       const opt = await page.$('#atlas .opt'); if (opt) await opt.click(); else problems.push(`atlas ${s}/${id}: name-it quiz has no options`);
     }
   }
-  // muscle drill: origin, insertion and action asked separately, with 3 or 4 distinct options
-  if (await page.$('#atlas [data-sys="muscles"]:not([disabled])')) {
-    await page.click('#atlas [data-sys="muscles"]');
+  // drills (skeleton, muscle, nerve): three kinds of fact asked separately, with 3 or 4 distinct options
+  const DRILL = { bones: ['location', 'type', 'landmarks'], muscles: ['origin', 'insertion', 'action'], nerves: ['supplies', 'function', 'roots'] };
+  for (const s of systems) {
+    await sysPick(s);
+    if (!(await page.$('#atlas [data-mode="drill"]'))) { problems.push(`atlas drill: no drill button for ${s}`); continue; }
     await page.click('#atlas [data-mode="drill"]');
-    for (const f of ['origin', 'insertion', 'action']) {
+    for (const f of DRILL[s]) {
       await page.click(`#atlas [data-df="${f}"]`);
       const opts = await page.$$eval('#atlas .opt', bs => bs.map(b => b.textContent.trim()));
-      if (opts.length < 3 || opts.length > 4 || new Set(opts).size !== opts.length) problems.push(`atlas drill ${f}: expected 3 or 4 distinct options, got ${opts.length}`);
+      if (opts.length < 3 || opts.length > 4 || new Set(opts).size !== opts.length) problems.push(`atlas drill ${s}/${f}: expected 3 or 4 distinct options, got ${opts.length}`);
     }
-    await page.evaluate(() => window.scrollTo(0, 0)); await a11y('atlas drill'); // at the top so the sticky tab bar covers nothing
+    if (s === 'muscles') await page.evaluate(() => window.scrollTo(0, 0)), await a11y('atlas drill'); // at the top so the sticky tab bar covers nothing
     await page.click('#atlas .opt');
-    if (!(await page.$('#atlas .why .at-dl'))) problems.push('atlas drill: no answer feedback after choosing an option');
+    if (!(await page.$('#atlas .why .at-dl'))) problems.push(`atlas drill ${s}: no answer feedback after choosing an option`);
     await page.click('#atlas [data-a="dnext"]');
-    if (await page.$('#atlas .why')) problems.push('atlas drill: Next did not move on');
-    if (!(await page.$eval('#atlas', r => Object.keys(JSON.parse(localStorage.getItem('mblex-atlas-v1') || '{}').dr || {}).length))) problems.push('atlas drill: answer not saved');
-    await page.click('#atlas [data-sys="bones"]');
-    if (await page.$('#atlas [data-mode="drill"]')) problems.push('atlas drill: offered outside muscles');
+    if (await page.$('#atlas .why')) problems.push(`atlas drill ${s}: Next did not move on`);
   }
+  if (!(await page.$eval('#atlas', r => Object.keys(JSON.parse(localStorage.getItem('mblex-atlas-v1') || '{}').dr || {}).length))) problems.push('atlas drill: answer not saved');
   await page.click('#atlas [data-mode="explore"]');
+  await sysPick('bones');
+
+  // group focus, zoom to selection and the 360 turntable (skeleton)
+  { const st = () => page.evaluate(() => { const f = document.querySelector('#atlas .at-fig'); return { veil: !!f.querySelector('.veil'), vb: f.querySelector('svg').getAttribute('viewBox'), zl: f.querySelector('.zl')?.textContent }; });
+    await page.click('#atlas .at-bar [data-plate="skel-front"]');
+    await page.selectOption('#atlas #at-g', 'lower-limb');
+    if (!(await st()).veil) problems.push('atlas focus: choosing a group did not fade the rest of the plate');
+    await page.click('#atlas [data-a="focus"]');
+    if ((await st()).veil) problems.push('atlas focus: Focus on group off still fades the plate');
+    await page.click('#atlas [data-a="focus"]'); await page.selectOption('#atlas #at-g', '');
+    if ((await st()).veil) problems.push('atlas focus: clearing the filter left the plate faded');
+    await page.click('#atlas [data-pick="bone-femur"]');
+    if (!(await st()).veil) problems.push('atlas focus: selecting a bone did not show its group');
+    await page.click('#atlas [data-a="zfit"]'); await page.waitForTimeout(400);
+    if ((await st()).zl === '100%') problems.push('atlas: Zoom to bone did not zoom');
+    await page.click('#atlas [data-a="spin"]');
+    const frames = await page.$$eval('#atlas #at-spin', i => +i[0].max + 1);
+    if (frames !== 12) problems.push(`atlas 360: expected 12 turns, got ${frames}`);
+    const hot = async () => (await page.$$('#atlas .at-fig g.mk.rg')).length;
+    const h0 = await hot();
+    await page.fill('#atlas #at-spin', '3'); await page.dispatchEvent('#atlas #at-spin', 'input');
+    if (!(await hot()) || !(await page.$eval('#atlas #at-deg', o => /Right side/.test(o.textContent)))) problems.push('atlas 360: turning to 90 degrees drew no bones or no label');
+    await page.click('#atlas [data-a="spin-r"]'); await page.click('#atlas [data-a="spin-l"]');
+    if (!h0) problems.push('atlas 360: no bones on the first turn');
+    await page.click('#atlas [data-a="spin"]');
+    if (await page.$('#atlas #at-spin')) problems.push('atlas 360: Flat views did not leave the turntable');
+    await page.click('#atlas [data-a="clear"]').catch(() => {});
+    // marker plates: dots are as small as the outline plates' pins
+    await sysPick('muscles'); await page.click('#atlas .at-bar [data-plate="mus-front"]');
+    const r = await page.$eval('#atlas .at-fig g.mk .dot', c => +c.getAttribute('r') / Math.max(...document.querySelector('#atlas .at-fig svg').getAttribute('viewBox').split(' ').slice(2).map(Number)));
+    if (r > 0.005) problems.push(`atlas: muscle dots still large (${r.toFixed(4)} of the plate)`);
+    await sysPick('bones'); }
 
   // unselect: × button (focus returns to the part), tapping the selected name again, Esc, and a tap on an empty spot
-  await page.click('#atlas [data-sys="bones"]');
   const first = () => page.$eval('#atlas .at-li:not(.off)', b => b.dataset.pick);
   const card = () => page.$('#atlas .at-card');
   const pickId = await first();
@@ -255,7 +287,7 @@ if (await page.$('#atlas')) {
 
   // Filter: every option's count matches the names it lists (bones are counted as bones, e.g. True ribs ×14)
   for (const s of systems) {
-    await page.click(`#atlas [data-sys="${s}"]`);
+    await sysPick(s);
     const vals = await page.$$eval('#atlas #at-g option', os => os.map(o => o.value));
     for (const v of vals) {
       await page.selectOption('#atlas #at-g', v);

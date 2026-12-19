@@ -269,15 +269,16 @@ const zApply = f => { const z = f._z, sv = zSvg(f), b = z.vb, w = b[2] / z.s, h 
   f.querySelector('.zl').textContent = `${Math.round(z.s * 100)}%`;
   f.querySelector('[data-zm=out]').disabled = z.s <= 1.001; f.querySelector('[data-zm=in]').disabled = z.s >= ZMAX - .001; f.querySelector('[data-zm=reset]').disabled = z.s <= 1.001;
   ZM.set(zKey(f), { s: z.s, x: z.x, y: z.y }); };
+// go to scale s with the view's top-left at (x, y), animated unless motion is reduced
+const zGo = (f, s, x, y, animate) => { const z = f._z; s = Math.min(ZMAX, Math.max(1, s)); cancelAnimationFrame(f._za);
+  if (!animate || calm()) { z.s = s; z.x = x; z.y = y; zApply(f); return; }
+  const a = { s: z.s, x: z.x, y: z.y }, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+  const step = now => { const t = Math.min(1, (now - t0) / 220), e = ease(t); z.s = a.s + (s - a.s) * e; z.x = a.x + (x - a.x) * e; z.y = a.y + (y - a.y) * e; zApply(f); if (t < 1) f._za = requestAnimationFrame(step); };
+  f._za = requestAnimationFrame(step); };
 // zoom to scale s, keeping svg point (px, py) fixed on screen (defaults to the view centre)
 const zTo = (f, s, px, py, animate) => { const z = f._z, b = z.vb; s = Math.min(ZMAX, Math.max(1, s));
   const w0 = b[2] / z.s, h0 = b[3] / z.s; if (px === undefined) { px = z.x + w0 / 2; py = z.y + h0 / 2; }
-  const k = z.s / s, tx = px - (px - z.x) * k, ty = py - (py - z.y) * k;
-  cancelAnimationFrame(f._za);
-  if (!animate || calm()) { z.s = s; z.x = tx; z.y = ty; zApply(f); return; }
-  const a = { s: z.s, x: z.x, y: z.y }, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
-  const step = now => { const t = Math.min(1, (now - t0) / 220), e = ease(t); z.s = a.s + (s - a.s) * e; z.x = a.x + (tx - a.x) * e; z.y = a.y + (ty - a.y) * e; zApply(f); if (t < 1) f._za = requestAnimationFrame(step); };
-  f._za = requestAnimationFrame(step); };
+  const k = z.s / s; zGo(f, s, px - (px - z.x) * k, py - (py - z.y) * k, animate); };
 const zPt = (sv, x, y) => { const m = sv.getScreenCTM(); return m ? new DOMPoint(x, y).matrixTransform(m.inverse()) : null; };
 const zPan = (f, dx, dy) => { const m = zSvg(f).getScreenCTM(); if (!m) return; f._z.x -= dx / m.a; f._z.y -= dy / m.d; zApply(f); };
 const zInit = f => { const sv = zSvg(f); if (!sv || f._z) return; const vb = (sv.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number); if (vb.length !== 4 || vb.some(isNaN)) return;
@@ -287,6 +288,11 @@ const zInit = f => { const sv = zSvg(f); if (!sv || f._z) return; const vb = (sv
   const was = ZM.get(zKey(f)); if (was) Object.assign(f._z, was); zApply(f); };
 const zScan = root => (root.matches?.(ZSEL) ? [root] : []).concat([...(root.querySelectorAll?.(ZSEL) || [])]).forEach(zInit);
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) zScan(n); }))).observe(document.body, { childList: true, subtree: true });
+// atlas: fit the view to a rectangle [x, y, w, h] in svg units, or back to 100% when r is null
+window.MBLEX_ZOOM = { fit: (f, r, animate) => { if (!f) return false; zInit(f); if (!f._z) return false; const b = f._z.vb;
+  const s = r ? Math.min(b[2] / r[2], b[3] / r[3]) : 1;
+  if (!r || s < 1.15) { zGo(f, 1, b[0], b[1], animate); return true; }
+  const k = Math.min(ZMAX, s), w = b[2] / k, h = b[3] / k; zGo(f, k, r[0] + r[2] / 2 - w / 2, r[1] + r[3] / 2 - h / 2, animate); return true; } };
 document.addEventListener('click', e => { const b = e.target.closest('[data-zm]'); if (!b) return; e.stopPropagation(); const f = b.closest(ZSEL);
   const a = b.dataset.zm; zTo(f, a === 'reset' ? 1 : f._z.s * (a === 'in' ? 1.6 : 1 / 1.6), undefined, undefined, true); }, true);
 document.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; const sv = e.target.closest?.('figure > svg'), f = sv?.parentElement; if (!f?._z) return;
