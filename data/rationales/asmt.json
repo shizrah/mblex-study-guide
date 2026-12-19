@@ -85,7 +85,8 @@
     "Start with light effleurage to help the client relax": "Hands-on work before the health history is reviewed could miss a contraindication.",
     "Palpate the area of complaint": "Palpation is part of the assessment, which the health history and interview guide; it doesn't come first.",
     "Choose a technique from the client's job": "Technique choice comes after intake shows what is safe and what the client wants."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q010",
@@ -124,7 +125,8 @@
     "Decide what the condition is and treat it": "Massage therapists don't diagnose.",
     "Massage with deep pressure to test the area": "Testing an uncertain condition with pressure risks harm.",
     "Proceed and watch for a reaction": "Watching for a reaction tests an uncertain condition on the client; the safer step is to wait for medical guidance first."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q014",
@@ -482,8 +484,9 @@
    "why": {
     "Informed consent": "Consent comes before treatment.",
     "Intake interview": "Intake is at the start of the session.",
-    "Booking the next client": "Reassessment comes straight after treatment, before the client leaves or the next client is booked."
-   }
+    "Booking the next client": "Booking comes after the session; the step that directly follows treatment is checking its effect with reassessment."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q050",
@@ -532,7 +535,8 @@
     "Use it briefly and ask afterward whether the client liked it": "Consent comes before a change in the plan, not after.",
     "Nothing new is needed; consent was given at the first visit": "Consent covers the plan the client agreed to; a new technique changes it.",
     "Have the client sign a waiver releasing the therapist from liability": "A waiver isn't informed consent and doesn't explain the technique."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q055",
@@ -541,7 +545,8 @@
     "A one-time signature that stays valid for a year": "Consent is ongoing and must be updated when the plan changes.",
     "An agreement given only after the first session is complete": "Consent comes before treatment.",
     "A form that, once signed, the client cannot change": "The client can modify or withdraw consent at any time."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q056",
@@ -550,7 +555,8 @@
     "Continue, since consent was already given": "The client may withdraw consent at any point; tensing is a sign to check in.",
     "Use deeper pressure to help the muscles relax": "Deeper pressure on a guarding client ignores their signals.",
     "Finish quickly to limit the client's discomfort": "Rushing on doesn't respect the client's right to stop or change the session."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q057",
@@ -558,8 +564,9 @@
    "why": {
     "The client alone, since they are an adult": "Being an adult isn't enough; the client must be competent to consent.",
     "The therapist, based on professional judgment": "The therapist can't consent on the client's behalf.",
-    "Any family member who is present": "Only the legal guardian can consent, in writing."
-   }
+    "Any family member who is present": "A family member isn't automatically authorized to consent; the legal guardian is the person who consents, in writing."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q058",
@@ -568,7 +575,8 @@
     "Have the client complete a full new intake form, as at every visit": "A full new form is needed only every 6 to 12 months; a short verbal update covers each visit.",
     "Repeat last week's plan, since the chart shows no changes": "The chart can't show changes since last week; the therapist must ask.",
     "Read last week's notes and begin without asking questions": "Notes don't capture new health changes or medications."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q059",
@@ -577,7 +585,8 @@
     "Massage gently and avoid the lumbar area": "Red flags call for prompt medical referral, not modified massage.",
     "Proceed with the session and reassess next week": "Waiting delays care for a possible serious nerve problem.",
     "Apply heat to the low back and refer if it does not help": "Red flags need referral now, not a trial of treatment."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q060",
@@ -586,7 +595,8 @@
     "Massage everything except the left leg": "With a possible deep vein thrombosis, even avoiding the area is risky; defer the whole session.",
     "Use only light strokes on the calf": "Any massage on a possible clot is unsafe.",
     "Elevate the leg and continue with the full session": "These signs need medical attention now, not a session."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q061",
@@ -595,7 +605,8 @@
     "It lets the therapist adjust the prescription if needed": "Adjusting medication is outside scope.",
     "It is needed to calculate the session fee": "Medication details have no bearing on fees.",
     "It allows the therapist to confirm the client's diagnosis": "Therapists don't diagnose or confirm diagnoses."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q062",
@@ -604,7 +615,8 @@
     "Nothing more; the signed form completes the intake": "A form is a starting point; the interview adds follow-up questions.",
     "Ask the client to fill out the same form again on paper": "Repeating the form adds nothing; talking it through does.",
     "Skip the interview to save session time": "Skipping the interview can miss contraindications."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q063",
@@ -613,7 +625,8 @@
     "Give a lighter massage focused on the neck": "Fever and night sweats are red flags that need medical evaluation first.",
     "Massage as planned and recommend fluids": "Proceeding ignores possible infection or serious disease.",
     "Ask the client to rate the pain and proceed if it is mild": "Mild pain doesn't cancel out the red flags."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q064",
@@ -622,7 +635,8 @@
     "The client's employer and job title": "Not on AMTA's minimum intake list.",
     "The client's insurance policy number": "A billing detail, not part of the minimum health intake.",
     "Which other massage therapists the client has seen": "Not part of AMTA's minimum intake."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q065",
@@ -631,7 +645,8 @@
     "Flat-back": "Flat-back flattens the low back curve with a near-neutral pelvis; it doesn't push the pelvis forward or lengthen the thoracic curve.",
     "Lordotic": "Lordotic posture exaggerates the lumbar curve with more anterior pelvic tilt, while this client's lumbar curve looks shorter.",
     "Kyphotic": "Kyphotic posture is an increased thoracic curve alone; it doesn't describe the pelvis shifting forward of the plumb line."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q066",
@@ -640,16 +655,18 @@
     "Sway-back": "Sway-back shifts the pelvis forward of the plumb line and lengthens the thoracic curve, rather than a flat low back with a neutral pelvis.",
     "Lordotic": "Lordotic means an exaggerated lumbar curve, the opposite of a flattened one.",
     "Upper crossed": "Upper crossed syndrome is a neck and shoulder muscle imbalance pattern, not a description of the low back curve."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q067",
    "author": "claude",
    "why": {
     "Posterior pelvic tilt": "A posterior tilt flattens the lumbar curve; an exaggerated lumbar curve goes with the pelvis tilting forward.",
-    "Flattened thoracic curve": "A flattened thoracic curve is not the usual partner of lordotic posture; the key pairing is with the pelvis.",
+    "Flattened thoracic curve": "A flattened thoracic curve is not part of the lordotic pattern; the defining pairing is with the pelvis tilting forward.",
     "Knees held in flexion": "In lordotic posture the knees tend to hyperextend, not stay bent."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q068",
@@ -658,7 +675,8 @@
     "A rigid structural deformity": "Structural deformities correct poorly with active movement; this curve flattened when the client extended.",
     "Scoliosis": "Scoliosis is a side-to-side (frontal plane) curve, while this finding is a rounded upper back that corrects with extension.",
     "A fracture": "A curve that corrects with active movement points to a flexible posture habit, and naming a fracture would be diagnosing."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q069",
@@ -667,16 +685,18 @@
     "Tell the client they have scoliosis": "A rib hump is a screening sign only, and telling a client what condition they have is diagnosing, which is outside massage scope.",
     "Apply deep pressure to level the ribs": "Pressure can't level a spinal curve and skips the referral a possible scoliosis needs.",
     "Ignore it because teens grow out of it": "A rib hump on forward bending is a screening sign that should be recorded and referred, not dismissed."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q070",
    "author": "claude",
    "why": {
     "Congenital vertebral malformation": "A malformed vertebra is a structural cause present from birth; it doesn't resolve as pain settles.",
-    "Idiopathic structural scoliosis": "Structural scoliosis is a fixed curve, not a lean that comes with acute pain.",
+    "Idiopathic structural scoliosis": "Structural scoliosis is a structural curve that doesn't come and go with acute pain.",
     "Scheuermann kyphosis": "Scheuermann kyphosis is a structural thoracic curve; it doesn't cause a sudden sideways lean that resolves."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q071",
@@ -685,7 +705,8 @@
     "A complete tendon rupture": "A complete rupture would make the muscle weak, not strong, on resisted testing.",
     "A ligament sprain only": "Ligaments are inert tissue; pain on a resisted test with the joint still points to the contractile unit.",
     "A normal finding": "A normal muscle tests strong and painless; pain on resistance is a positive finding."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q072",
@@ -694,7 +715,8 @@
     "Massage deeply to restore strength": "Weak and painless after a fall can mean a rupture or nerve involvement, which needs medical evaluation before hands-on work.",
     "Stretch the shoulder to full range": "Stretching an area that may have a rupture or nerve injury could worsen it; refer first.",
     "Repeat the test with more force": "More force adds risk without changing what to do: the weak, painless finding already calls for a referral."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q073",
@@ -703,7 +725,8 @@
     "The client does all the work": "That describes active range of motion. In passive range the therapist moves the joint while the client relaxes.",
     "It loads the muscle maximally": "Loading the muscle is what resisted testing does; passive testing keeps the muscle relaxed.",
     "It tests muscle strength": "Strength is checked with resisted testing, not passive range of motion."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q074",
@@ -712,7 +735,8 @@
     "Pain sharply increases": "Pain increases when a strained muscle is stretched or contracts; bending the knee shortens the hamstrings and takes tension off.",
     "The leg feels weak": "Weakness is judged on resisted testing, not during a passive movement the therapist performs.",
     "A springy block is felt": "A springy block is an abnormal end feel from a joint problem such as a loose body, not the response of a strained muscle."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q075",
@@ -721,7 +745,8 @@
     "Soft tissue approximation": "Soft tissue approximation is a normal soft stop where tissues meet, such as at full knee flexion, not a rebound at full extension.",
     "Bone to bone": "Bone to bone is a normal hard, clean stop, not a rebound.",
     "Capsular": "A capsular end feel is a firm, leathery stop from the joint capsule, not a springy rebound."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q076",
@@ -730,7 +755,8 @@
     "Capsular": "A capsular end feel is a firm, leathery stop at the joint capsule, not a sudden stop caused by muscle guarding.",
     "Soft tissue approximation": "Soft tissue approximation is a normal soft stop where tissues meet, not muscle guarding.",
     "Bone to bone": "Bone to bone is a normal hard stop at the end of range, while this stop comes early from guarding muscles."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q077",
@@ -739,16 +765,18 @@
     "Ankle plantar flexors (gastrocnemius)": "Weak plantar flexors affect push-off late in stance. Toes slapping down and a high knee lift point to the muscles that lift the foot instead.",
     "Hip extensors (gluteus maximus)": "Weak hip extensors change how the trunk and hip move in stance; they don't cause foot drop or a high-stepping knee."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q078",
    "why": {
-    "Work deeply on the calves to lengthen the client's steps": "Deep calf work does not lengthen a shuffling step, which comes from Parkinson disease itself, and it does nothing for the fall risk.",
+    "Work deeply on the calves to lengthen the client's steps": "Calf work is not a way to correct a shuffling step, which comes from Parkinson disease itself, and it does not lengthen a shuffling step, which comes from Parkinson disease itself, and it does nothing for the fall risk.",
     "Advise the client to skip their medication before sessions": "Advising on medication is outside a massage therapist's scope.",
-    "Decline massage because Parkinson disease is a contraindication": "Parkinson disease is not a contraindication; the safe response is to adapt the session, mainly by helping with transfers."
+    "Decline massage because Parkinson disease is a contraindication": "Parkinson disease alone is not a reason to decline massage; adapt the session for balance and fall risk, such as helping with transfers."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q079",
@@ -757,7 +785,8 @@
     "Note the change and reassess at next month's session": "A new or progressing foot drop is a red flag. Waiting a month delays a prompt referral.",
     "Tell the client it is probably sciatica": "Naming a cause is diagnosing, which is outside scope. The therapist refers instead."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q080",
@@ -766,7 +795,8 @@
     "A hamstring strain": "A hamstring strain may cause a painful limp, but not a stiff, straight leg circumducted with each step.",
     "Plantar fasciitis": "Plantar fasciitis causes heel pain and a limp, not a stiff leg swung outward in an arc."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q081",
@@ -775,7 +805,8 @@
     "Hip abductors on one side": "One-sided hip abductor weakness drops the pelvis on the swing side (Trendelenburg gait); it doesn't widen the base or upset balance.",
     "Plantar fascia": "Plantar fascia problems cause heel pain, not a broad-based, unsteady gait with trouble walking heel to toe."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q082",
@@ -784,7 +815,8 @@
     "Neck flexors": "Neck flexors don't hold the pelvis level, so their weakness doesn't change the gait this way.",
     "Muscles of the forearm": "Forearm muscles play no part in holding the pelvis level while walking."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q083",
@@ -793,7 +825,8 @@
     "Dehydrated tissue": "Dehydrated tissue feels stuck and hard, not warm.",
     "Normal resting muscle tone": "Normal resting tissue is about the same temperature as the area around it; a distinctly warmer spot is not normal."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q084",
@@ -802,7 +835,8 @@
     "A trigger point in the calf": "A calf trigger point is a local tender spot in the muscle; it doesn't make the whole foot cool.",
     "Overhydrated tissue": "Tissue hydration changes how tissue feels under pressure, not its temperature."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q085",
@@ -811,7 +845,8 @@
     "Have the client relax completely while the therapist stretches the arm": "A relaxed, stretched muscle is soft and blends into the tissue around it, so its borders are harder to feel.",
     "Apply tapotement until the muscle twitches": "Tapotement is a massage stroke, not a way to locate a muscle. Asking for the muscle's action is the reliable method."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q086",
@@ -820,7 +855,8 @@
     "Apply deep friction to break up the fluid": "Deep friction is not a treatment for swelling, and working a swollen area of unknown cause is unsafe before referral.",
     "Apply heat to the ankles before massage": "Heat on swelling of unknown cause comes before the referral the client needs."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q087",
@@ -829,7 +865,8 @@
     "Hypertonicity, recorded as a subjective finding": "Hypertonicity is increased muscle tone, not fluid in the tissue, and a finding the therapist presses and sees is objective, not subjective.",
     "A trigger point, recorded with its referral pattern": "A trigger point is a tender spot in muscle that can refer pain; a dent that slowly fills back in is fluid, not a trigger point."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q088",
@@ -838,7 +875,8 @@
     "Overly lax": "Overly lax tissue would feel loose and yielding, the opposite of tissue that won't give under pressure.",
     "Normal for the area": "Healthy tissue feels full and plump and yields to pressure, so stuck, hard tissue is not normal."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q089",
@@ -847,16 +885,18 @@
     "Choose a goal for the client based on palpation findings": "Goals are set with the client from what they want to do; palpation informs the plan but doesn't replace the client's input.",
     "Skip goal setting, since pain clients only want relief": "Every treatment plan needs measurable goals so progress can be tracked and the plan changed if needed."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q090",
    "why": {
     "Only if the client complains": "Waiting for a complaint misses sessions that aren't helping; progress is checked on a schedule.",
-    "After about six months of sessions": "Six months is far too long; ABMP suggests 3 to 4 session intervals, with goals reached within about two months.",
+    "After about six months of sessions": "Six months is far too long; ABMP suggests reviewing goals in 3 to 4 session intervals.",
     "Never; goals stay fixed once written": "Goals are reviewed and modified when they aren't being met or have been reached."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q091",
@@ -865,7 +905,8 @@
     "One 90-minute session a month": "A long, infrequent session doesn't match the short, frequent care an acute injury needs.",
     "Daily deep friction across the strain": "Deep work on a fresh strain risks further damage; the acute phase focuses on managing pain and inflammation."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q092",
@@ -874,7 +915,8 @@
     "End with long, slow strokes and leave the client to get up alone": "Slow, sedating strokes and no help getting up raise the risk of dizziness and a fall.",
     "Tell the client to skip the next dose so they are less dizzy": "Advising on medication is outside massage scope."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q093",
@@ -883,7 +925,8 @@
     "Work normally, since aspirin is sold over the counter": "Over-the-counter aspirin still thins the blood and raises bruising risk.",
     "Apply heat to the bruises before deep work": "Heat doesn't make deep work safe over bruised tissue in a client who bruises easily."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q094",
@@ -892,7 +935,8 @@
     "Cancel all future sessions while they take the medication": "Pain medication calls for adjustments, not refusal of all care.",
     "Tell the client to stop the medication before the next visit": "Telling a client to change their medication is outside massage scope."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q095",
@@ -901,7 +945,8 @@
     "Under the lumbar spine": "A roll under the low back increases the lumbar curve rather than easing it.",
     "Under the head only": "A head pillow helps the neck but does nothing for the low back."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "asmt-q096",
@@ -910,7 +955,8 @@
     "A bolster under the ankles and nothing under the head": "That is a prone setup; side-lying needs head support to keep the neck in line.",
     "One pillow under the lower hip": "Support goes under the head, in front of the chest and between the legs, not under the hip the client lies on."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   }
  ]
 }
