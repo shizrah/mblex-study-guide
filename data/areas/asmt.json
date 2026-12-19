@@ -2459,8 +2459,10 @@
           "note": "sample consent form: therapist may ask for a physician's note when unsure"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-19"
     },
     {
       "id": "asmt-q014",
