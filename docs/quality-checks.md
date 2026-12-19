@@ -14,6 +14,7 @@ Everything here runs on GitHub Actions with no AI, so none of it counts against 
 | Site audit (speed, a11y, content cues) | `.github/workflows/site-audit.yml`, `scripts/site_audit.py` | every 12 h, 03:47 and 15:47 UTC, or Run workflow | rewrites one rolling issue labelled `site-audit` (title says how many things to fix); the Claude auditor agent works it ([`agents/auditor.md`](agents/auditor.md)) and the agent dashboard shows it |
 | Code scanning | `.github/workflows/codeql.yml` | PRs and pushes touching code, Wednesdays | alerts under Security > Code scanning |
 | Dependency updates | `.github/dependabot.yml` | Mondays | one grouped PR bumping GitHub Actions versions |
+| Branch prune | `.github/workflows/prune-branches.yml` | Sundays 06:41 UTC, or Run workflow (dry run by default) | deletes branches whose PRs are closed (nothing pushed since, last commit over 3 days old) or that are already in main; never one with an open PR. The run summary lists every branch and why |
 
 Run any of them locally:
 
