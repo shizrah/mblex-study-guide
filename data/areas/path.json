@@ -1995,7 +1995,7 @@
         "No change"
       ],
       "answer": 0,
-      "explanation": "Warfarin is an anticoagulant.",
+      "explanation": "Warfarin is an anticoagulant, so the client bruises and bleeds more easily. Use lighter pressure and avoid techniques likely to bruise.",
       "sources": [
         {
           "id": "amta-massage-and-medication",
@@ -2666,7 +2666,7 @@
         "The spinal cord in the neck"
       ],
       "answer": 0,
-      "explanation": "Median nerve compression at the wrist is carpal tunnel syndrome.",
+      "explanation": "Thoracic outlet syndrome is compression of the nerves (brachial plexus) and/or blood vessels as they pass between the neck and armpit. Median nerve compression at the wrist is carpal tunnel syndrome.",
       "sources": [
         {
           "id": "statpearls-thoracic-outlet",
