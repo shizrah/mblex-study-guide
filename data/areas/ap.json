@@ -1550,7 +1550,7 @@
         "Somatic motor"
       ],
       "answer": 0,
-      "explanation": "Rest and digest.",
+      "explanation": "Slow, relaxing touch raises parasympathetic (\"rest and digest\") activity, which lowers heart rate and muscle tension. The sympathetic branch drives \"fight or flight\".",
       "sources": [
         {
           "id": "diego-field-moderate-pressure",
@@ -1623,7 +1623,7 @@
         "Hypodermis"
       ],
       "answer": 0,
-      "explanation": "The epidermis is avascular.",
+      "explanation": "The epidermis is avascular: it has no blood vessels and gets nutrients by diffusion from the dermis below. The dermis and hypodermis are vascular.",
       "sources": [
         {
           "id": "statpearls-integument-physiology"
