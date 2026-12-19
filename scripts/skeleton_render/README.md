@@ -22,3 +22,7 @@ REPO=/path/to/mblex-study-guide python3 plates.py   # writes the bone plates int
 ```
 
 `views.json` sets each view: camera direction and up vector in BodyParts3D coordinates (x: body's left, y: posterior, z: up, millimetres), the meshes shown and framed, image width, and `jaw` (degrees to close the open mandible of the source model). `proc.py` sets which bones are selectable on each plate (a minimum visible area, plus bones left out because they are hidden or too small at that scale).
+
+## 360 turntable frames
+
+`drive2.mjs` (with `page.html`'s `fixed` camera option and `window.bounds`) renders 12 frames, 30 degrees apart, at 640 px wide with one fixed frame so they line up; `proc2.py` writes `skel-rNNN.webp` and the outlines. The frames are added to `plates.json` with a `spin` key.
