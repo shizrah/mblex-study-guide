@@ -324,6 +324,9 @@ if (await page.$('#bodymap')) {
   if (!/Neck/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: Enter on a region did not select it');
   if (!(await page.$$('#bodymap .bm-mus li')).length) problems.push('body map: neck shows no muscles');
   if (!(await page.$$('#bodymap .bm-site li')).length) problems.push('body map: neck shows no endangerment sites');
+  if (!(await page.$$('#bodymap .bm-cond li')).length) problems.push('body map: neck shows no conditions');
+  if (!(await page.$$('#bodymap [data-at]')).length) problems.push('body map: neck links nothing in By structure');
+  if (!(await page.$('#bodymap [data-bm="practice"]'))) problems.push('body map: neck offers no practice questions');
   await page.click('#bodymap .bm-list [data-r="b-glute"]');
   if (!/Buttock/.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '')) problems.push('body map: list button did not select its region');
   if (!(await page.$$('#bodymap .bm-cards li')).length) problems.push('body map: no related flashcards for the buttock region');
@@ -339,6 +342,25 @@ if (await page.$('#bodymap')) {
         if (el?.closest('.bm-fig svg') && !el.closest('[data-r]')) return [x, y]; } return null; });
     if (bx) await page.mouse.click(bx[0], bx[1]); else problems.push('body map: found no empty spot to test'); }
   if (await page.$('#bodymap g.bm-r.on')) problems.push('body map: tapping an empty spot did not clear the region');
+  // idle panel lists the ten sites; picking one selects its region with the site highlighted
+  await page.click('#bodymap .bm-list [data-r="b-glute"]'); await page.click('#bodymap [data-bm="clear"]');
+  if ((await page.$$('#bodymap .bm-sb')).length !== 10) problems.push('body map: expected ten endangerment site buttons');
+  await page.click('#bodymap .bm-sb >> text=Popliteal');
+  if (!/knee/i.test((await page.textContent('#bodymap .bm-info h3').catch(() => '')) || '') || !(await page.$('#bodymap .bm-sc.pick'))) problems.push('body map: a site button did not open its region');
+  // drill: ten questions with feedback, then a score
+  await page.click('#bodymap [data-bm="clear"]'); await page.click('#bodymap [data-bm="drill"][data-k="sites"]');
+  for (let i = 0; i < 10; i++) {
+    if (!(await page.$('#bodymap .bm-s.on'))) problems.push(`body map: site drill question ${i + 1} highlights nothing`);
+    await page.click('#bodymap .bm-o >> nth=0');
+    if (!(await page.$('#bodymap .bm-fb'))) problems.push('body map: drill gave no feedback');
+    await page.click('#bodymap [data-bm="next"]');
+  }
+  if (!/of 10 correct/.test((await page.textContent('#bodymap .bm-info').catch(() => '')) || '')) problems.push('body map: drill showed no score');
+  await page.click('#bodymap [data-bm="exit"] >> text=Back'); await page.click('#bodymap [data-bm="drill"][data-k="regions"]');
+  for (let i = 0; i < 10; i++) { await page.click('#bodymap .bm-o >> nth=0'); await page.click('#bodymap [data-bm="next"]'); }
+  if (!/of 10 correct/.test((await page.textContent('#bodymap .bm-info').catch(() => '')) || '')) problems.push('body map: region drill showed no score');
+  await page.keyboard.press('Escape');
+  if (await page.$('#bodymap .bm.bm-drill')) problems.push('body map: Esc did not leave the drill');
   await a11y('body map');
 }
 
