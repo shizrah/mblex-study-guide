@@ -226,7 +226,7 @@ const spinBar = () => {
   const jump = [0, 90, 180, 270].map(d => { const i = fr.findIndex(f => f.spin.deg === d); return `<button class="btn" data-spin="${i}" aria-pressed="${i === spin}">${SPINNAME[d]}</button>`; }).join('');
   return `<div class="at-row at-spin"><span class="at-lab" id="at-lab-spin">360&deg;</span><div class="at-turn" role="group" aria-labelledby="at-lab-spin">
     <button class="btn" data-a="spin-l" aria-label="Turn left 30 degrees">&#9664;</button>
-    <input type="range" id="at-spin" min="0" max="${fr.length - 1}" step="1" value="${spin}" aria-label="Turn the skeleton" aria-valuetext="${esc(spinName(p))}, ${p.spin.deg} degrees">
+    <input type="range" id="at-spin" min="0" max="${fr.length - 1}" step="1" value="${spin}" aria-label="Turn the figure" aria-valuetext="${esc(spinName(p))}, ${p.spin.deg} degrees">
     <button class="btn" data-a="spin-r" aria-label="Turn right 30 degrees">&#9654;</button>
     <span class="at-pl">${rm ? '' : `<button class="btn" data-a="spin-play" aria-pressed="${!!playT}">${playT ? 'Pause' : 'Play'}</button>`}<output id="at-deg" class="mut" aria-live="off">${esc(spinName(p))}</output></span></div>
     <div class="tabs at-jump" role="group" aria-label="Jump to a side">${jump}<button class="btn" data-a="spin">Flat views</button></div></div>`;

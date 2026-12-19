@@ -256,6 +256,15 @@ if (await page.$('#atlas')) {
     await page.click('#atlas [data-a="spin"]');
     if (await page.$('#atlas #at-spin')) problems.push('atlas 360: Flat views did not leave the turntable');
     await page.click('#atlas [data-a="clear"]').catch(() => {});
+    // the turntable exists for muscles and nerves too, and every turn has tappable outlines
+    for (const sy of ['muscles', 'nerves']) {
+      await sysPick(sy);
+      await page.click('#atlas [data-a="spin"]');
+      if ((await page.$$eval('#atlas #at-spin', i => +i[0].max + 1)) !== 12) problems.push(`atlas 360 ${sy}: expected 12 turns`);
+      for (const i of [0, 4, 8]) { await page.fill('#atlas #at-spin', String(i)); await page.dispatchEvent('#atlas #at-spin', 'input'); if (!(await hot())) problems.push(`atlas 360 ${sy}: turn ${i} drew no outlines`); }
+      await page.click('#atlas [data-a="spin"]');
+    }
+    await sysPick('bones');
     // marker plates: dots are as small as the outline plates' pins
     await sysPick('muscles'); await page.click('#atlas .at-bar [data-plate="mus-front"]');
     const r = await page.$eval('#atlas .at-fig g.mk .dot', c => +c.getAttribute('r') / Math.max(...document.querySelector('#atlas .at-fig svg').getAttribute('viewBox').split(' ').slice(2).map(Number)));

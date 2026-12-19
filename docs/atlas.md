@@ -68,3 +68,5 @@ Plates use only public-domain or CC BY / CC BY-SA art (Wikimedia Commons, BodyPa
 - Each system has its own drill (`DRILLS` in `atlas.js`): three facts per structure, asked one at a time with distractors from the same field.
 - **Focus on group**: when a filter, a search or a selected structure narrows the plate, everything outside the group is veiled (an SVG mask built from the outlines) and the view zooms to it through `MBLEX_ZOOM.fit` in `app.js`. **Zoom to bone / group** repeats the zoom after the person has panned.
 - **360 turn**: plates with `"spin": {"set": "bones", "deg": N}` are the turntable frames; they are not listed as Picture buttons. `scripts/skeleton_render/` draws them with a fixed camera so frames line up (see its README).
+
+The muscle and nerve turntables (`mus-turnNNN`, `nrv-turnNNN`) come from `scripts/muscle_render/` and `scripts/nerve_render/`: `gen360.py kind` (run with `PYTHONPATH=.`) writes `views360.json`, which `drive.mjs` renders and `proc360.py` traces (set `VIEWS=views360.json`). The muscle frames leave out fascia so the muscles show.
