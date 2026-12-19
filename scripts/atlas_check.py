@@ -134,4 +134,32 @@ def check(root, data, source_ids, check_sources, err, warn):
     unplaced = [i for i, x in ids.items() if i not in placed and x.get("status") != "retired" and not x.get("noPlate")]
     if unplaced:
         warn(f"atlas: {len(unplaced)} structures have no marker on any plate (they still appear in lists; place them or give a 'noPlate' reason): {', '.join(unplaced[:8])}{'…' if len(unplaced) > 8 else ''}")
+    reg = load(atlas / "regions.json") if (atlas / "regions.json").exists() else None
+    if reg:
+        site_ids, region_ids = set(), set()
+        for x in reg.get("sites", []):
+            where = f"atlas/regions.json site {x.get('id')}"
+            for k in ("id", "name", "region", "atRisk", "why", "how"):
+                if not x.get(k):
+                    err(f"{where}: missing '{k}'")
+            if x.get("id") in site_ids:
+                err(f"{where}: duplicate id")
+            site_ids.add(x.get("id"))
+            check_sources(where, x, source_ids)
+        for r in reg.get("regions", []):
+            where = f"atlas/regions.json region {r.get('id')}"
+            if r.get("id") in region_ids:
+                err(f"{where}: duplicate id")
+            region_ids.add(r.get("id"))
+            for k in ("nerves", "bones"):
+                for sid in r.get(k, []):
+                    if sid not in ids or ids[sid].get("status") == "retired":
+                        err(f"{where}: {k} entry '{sid}' is not a live atlas structure")
+            for c in r.get("conditions", []):
+                if c.get("kind") not in ("stop", "local", "refer", "caution", "know") or not c.get("name") or not c.get("note"):
+                    err(f"{where}: condition needs name, note and kind (stop, local, refer, caution or know): {c.get('name')}")
+                check_sources(f"{where} {c.get('name')}", c, source_ids)
+        for x in reg.get("sites", []):
+            if x.get("region") not in region_ids:
+                err(f"atlas/regions.json site {x.get('id')}: unknown region '{x.get('region')}'")
     return "atlas: " + ", ".join(f"{n} {k}" for k, n in counts.items()) + f", {len(plates)} plates"

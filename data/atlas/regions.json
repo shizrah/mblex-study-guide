@@ -1,0 +1,1153 @@
+{
+ "_comment": "Body-region cards for the Atlas By body region pane (assets/js/bodymap.js). sites: the ten endangerment sites (names match the path-endangerment diagram's data-for zones) with the region each belongs to. regions: nerves and bones are atlas ids (details open from By structure); conditions reuse the wording of the Pathology notes with their sources.",
+ "sites": [
+  {
+   "id": "anterior-neck",
+   "name": "Anterior triangle of the neck",
+   "region": "f-neck",
+   "atRisk": "Carotid artery, jugular vein, trachea, thyroid",
+   "why": "Deep or sustained pressure here can press on blood vessels and the airway.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "posterior-neck",
+   "name": "Posterior triangle of the neck",
+   "region": "f-neck",
+   "atRisk": "Roots of the brachial plexus, external jugular vein",
+   "why": "The nerve roots that serve the arm run close to the surface; pressing them can cause tingling or numbness down the arm.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "axilla",
+   "name": "Axilla",
+   "region": "f-chest",
+   "atRisk": "Brachial plexus, axillary artery and vein, lymph nodes",
+   "why": "Major nerves, vessels and lymph nodes are packed into a small space with little protection.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "antecubital",
+   "name": "Antecubital fossa (inner elbow)",
+   "region": "f-arm",
+   "atRisk": "Median nerve and the vessels of the inner elbow",
+   "why": "Nerve and vessels cross the front of the elbow just under the skin.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "xiphoid",
+   "name": "Xiphoid process",
+   "region": "f-chest",
+   "atRisk": "The xiphoid itself (it can break) and the liver beneath it",
+   "why": "The tip of the sternum is a small piece of bone; pressing it can break it and injure the organ below.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "femoral-triangle",
+   "name": "Femoral triangle",
+   "region": "f-hip",
+   "atRisk": "Femoral nerve, artery and vein",
+   "why": "The main nerve and vessels to the leg pass through the front of the upper thigh.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "occipital",
+   "name": "Occipital nerves (below the skull)",
+   "region": "b-neck",
+   "atRisk": "Occipital nerves at the base of the skull",
+   "why": "Nerves run just under the skin where the neck meets the skull.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "cubital-tunnel",
+   "name": "Cubital tunnel (ulnar nerve, elbow)",
+   "region": "b-arm",
+   "atRisk": "Ulnar nerve, between the olecranon and the medial epicondyle",
+   "why": "The ulnar nerve sits shallow in a groove at the back of the elbow with little padding.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "kidney",
+   "name": "Kidney area (below the 12th rib)",
+   "region": "b-low",
+   "atRisk": "Kidneys",
+   "why": "The lower ribs only partly protect the kidneys, so heavy pressure or percussion here reaches them.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  },
+  {
+   "id": "popliteal",
+   "name": "Popliteal fossa (back of the knee)",
+   "region": "b-calf",
+   "atRisk": "Popliteal artery and vein, tibial nerve",
+   "why": "Nerve and vessels run through a soft hollow with no muscle cover.",
+   "how": "Not a no-touch zone: use broad, flat, light pressure and avoid sharp, sustained or intrusive pressure.",
+   "sources": [
+    {
+     "id": "abmp-endangerment-sites-2020",
+     "note": "sites by location"
+    }
+   ],
+   "status": "draft",
+   "author": "claude"
+  }
+ ],
+ "regions": [
+  {
+   "id": "f-head",
+   "nerves": [
+    "nrv-cn-trigeminal",
+    "nrv-cn-facial"
+   ],
+   "bones": [
+    "bone-frontal",
+    "bone-temporal",
+    "bone-zygomatic",
+    "bone-maxilla",
+    "bone-mandible",
+    "bone-nasal"
+   ],
+   "conditions": [
+    {
+     "name": "Bell palsy",
+     "kind": "know",
+     "note": "Sudden paralysis of one side of the face from the facial nerve (cranial nerve VII).",
+     "sources": [
+      {
+       "id": "statpearls-bell-palsy"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Cold sores (herpes simplex)",
+     "kind": "local",
+     "note": "A communicable skin condition: avoid contact with the sore.",
+     "sources": [
+      {
+       "id": "statpearls-hsv1"
+      },
+      {
+       "id": "amta-skin-conditions-2022"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-neck",
+   "nerves": [
+    "nrv-cn-vagus",
+    "nrv-cn-accessory",
+    "nrv-phrenic",
+    "nrv-cervical-plexus"
+   ],
+   "bones": [
+    "bone-hyoid",
+    "bone-c3-c6",
+    "bone-clavicle"
+   ],
+   "conditions": [
+    {
+     "name": "Thoracic outlet syndrome",
+     "kind": "know",
+     "note": "Compression of the nerves and blood vessels passing through the thoracic outlet toward the arm.",
+     "sources": [
+      {
+       "id": "statpearls-thoracic-outlet"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Stroke warning signs",
+     "kind": "refer",
+     "note": "Sudden weakness, numbness or trouble speaking needs prompt emergency medical care.",
+     "sources": [
+      {
+       "id": "statpearls-ischemic-stroke"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-shoulder",
+   "nerves": [
+    "nrv-brachial-plexus",
+    "nrv-axillary",
+    "nrv-suprascapular"
+   ],
+   "bones": [
+    "bone-clavicle",
+    "bone-scapula",
+    "bone-humerus"
+   ],
+   "conditions": [
+    {
+     "name": "Bursitis",
+     "kind": "know",
+     "note": "Inflammation of a bursa, a fluid-filled sac near bony prominences. Acute inflammation is a local contraindication.",
+     "sources": [
+      {
+       "id": "statpearls-bursitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Sprain or strain",
+     "kind": "local",
+     "note": "Sprain is a ligament; strain is a muscle or tendon. Acute injuries are a local contraindication.",
+     "sources": [
+      {
+       "id": "medlineplus-sprains-strains"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-chest",
+   "nerves": [
+    "nrv-brachial-plexus",
+    "nrv-pectoral",
+    "nrv-long-thoracic",
+    "nrv-intercostal"
+   ],
+   "bones": [
+    "bone-sternum",
+    "bone-true-ribs",
+    "bone-clavicle"
+   ],
+   "conditions": [
+    {
+     "name": "Lymphedema risk after node removal or radiation",
+     "kind": "caution",
+     "note": "A client who has had nodes removed or radiated has a lifelong risk of lymphedema, so that area (often the axilla and arm) gets only the lightest touch.",
+     "sources": [
+      {
+       "id": "statpearls-lymphedema"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Chemotherapy port",
+     "kind": "caution",
+     "note": "Leave about a 4-inch radius around a chemotherapy port.",
+     "sources": [
+      {
+       "id": "amta-massage-clients-with-cancer"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Asthma and COPD",
+     "kind": "caution",
+     "note": "With COPD, offer a semi-reclined position (about 45 degrees) and avoid sternum pressure. If asthma flares mid-session, stop and let the client use their rescue inhaler.",
+     "sources": [
+      {
+       "id": "statpearls-asthma"
+      },
+      {
+       "id": "statpearls-copd"
+      },
+      {
+       "id": "abmp-copd-2019"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Shingles (herpes zoster)",
+     "kind": "local",
+     "note": "Reactivated chickenpox virus: a painful one-sided rash along a dermatome. Avoid contact with the rash.",
+     "sources": [
+      {
+       "id": "statpearls-herpes-zoster"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the vertebrae, hip, ribs and wrists. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-arm",
+   "nerves": [
+    "nrv-musculocutaneous",
+    "nrv-median",
+    "nrv-radial"
+   ],
+   "bones": [
+    "bone-humerus"
+   ],
+   "conditions": [
+    {
+     "name": "Lateral epicondylitis (tennis elbow)",
+     "kind": "know",
+     "note": "Overuse of the common wrist-extensor tendon at the lateral elbow, from repeated gripping and wrist extension.",
+     "sources": [
+      {
+       "id": "statpearls-lateral-epicondylitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Sprain or strain",
+     "kind": "local",
+     "note": "Sprain is a ligament; strain is a muscle or tendon. Acute injuries are a local contraindication.",
+     "sources": [
+      {
+       "id": "medlineplus-sprains-strains"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-hand",
+   "nerves": [
+    "nrv-median",
+    "nrv-ulnar",
+    "nrv-radial"
+   ],
+   "bones": [
+    "bone-radius",
+    "bone-ulna",
+    "bone-scaphoid",
+    "bone-metacarpals"
+   ],
+   "conditions": [
+    {
+     "name": "Carpal tunnel syndrome",
+     "kind": "know",
+     "note": "Pressure on the median nerve at the wrist, causing numbness, tingling and weakness in the hand.",
+     "sources": [
+      {
+       "id": "niams-carpal-tunnel"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoarthritis and rheumatoid arthritis",
+     "kind": "caution",
+     "note": "Osteoarthritis is cartilage breakdown; rheumatoid arthritis is autoimmune and flares.",
+     "sources": [
+      {
+       "id": "niams-healthy-joints"
+      },
+      {
+       "id": "niams-rheumatoid-arthritis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-abdomen",
+   "nerves": [
+    "nrv-thoracoabdominal",
+    "nrv-subcostal",
+    "nrv-iliohypogastric",
+    "nrv-ilioinguinal"
+   ],
+   "bones": [
+    "bone-false-ribs",
+    "bone-floating-ribs"
+   ],
+   "conditions": [
+    {
+     "name": "Recent insulin injection site",
+     "kind": "local",
+     "note": "Ask about insulin and avoid the most recent injection site (often the abdomen or thigh).",
+     "sources": [
+      {
+       "id": "abmp-elderly-diabetes-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-hip",
+   "nerves": [
+    "nrv-femoral",
+    "nrv-ilioinguinal",
+    "nrv-genitofemoral",
+    "nrv-lateral-femoral-cutaneous"
+   ],
+   "bones": [
+    "bone-hip-bone",
+    "bone-femur"
+   ],
+   "conditions": [
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the hip and pelvis. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Anticoagulant medication",
+     "kind": "caution",
+     "note": "Anticoagulants mean bruising risk: use lighter pressure.",
+     "sources": [
+      {
+       "id": "amta-massage-and-medication"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-thigh",
+   "nerves": [
+    "nrv-femoral",
+    "nrv-obturator",
+    "nrv-lateral-femoral-cutaneous"
+   ],
+   "bones": [
+    "bone-femur"
+   ],
+   "conditions": [
+    {
+     "name": "Deep vein thrombosis (DVT)",
+     "kind": "stop",
+     "note": "A clot in a deep vein, usually of the leg: pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
+     "sources": [
+      {
+       "id": "medlineplus-dvt"
+      },
+      {
+       "id": "nhlbi-dvt"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Sprain or strain",
+     "kind": "local",
+     "note": "Sprain is a ligament; strain is a muscle or tendon. Acute injuries are a local contraindication.",
+     "sources": [
+      {
+       "id": "medlineplus-sprains-strains"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Recent insulin injection site",
+     "kind": "local",
+     "note": "Ask about insulin and avoid the most recent injection site (often the abdomen or thigh).",
+     "sources": [
+      {
+       "id": "abmp-elderly-diabetes-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-leg",
+   "nerves": [
+    "nrv-common-fibular",
+    "nrv-superficial-fibular",
+    "nrv-deep-fibular",
+    "nrv-saphenous"
+   ],
+   "bones": [
+    "bone-patella",
+    "bone-tibia",
+    "bone-fibula"
+   ],
+   "conditions": [
+    {
+     "name": "Deep vein thrombosis (DVT)",
+     "kind": "stop",
+     "note": "A clot in a deep vein, usually of the leg: pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
+     "sources": [
+      {
+       "id": "medlineplus-dvt"
+      },
+      {
+       "id": "nhlbi-dvt"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Varicose veins",
+     "kind": "local",
+     "note": "Dilated, twisted superficial veins, usually in the legs. Avoid direct pressure over them.",
+     "sources": [
+      {
+       "id": "statpearls-varicose-veins"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Unexplained or new swelling",
+     "kind": "refer",
+     "note": "New or unexplained swelling, especially in both legs with shortness of breath, needs a medical referral first.",
+     "sources": [
+      {
+       "id": "statpearls-edema"
+      },
+      {
+       "id": "smj-2023-lower-limb-oedema"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "f-foot",
+   "nerves": [
+    "nrv-deep-fibular",
+    "nrv-superficial-fibular",
+    "nrv-tibial"
+   ],
+   "bones": [
+    "bone-talus",
+    "bone-calcaneus",
+    "bone-navicular",
+    "bone-cuboid",
+    "bone-metatarsals"
+   ],
+   "conditions": [
+    {
+     "name": "Plantar fasciitis",
+     "kind": "know",
+     "note": "Degenerative irritation where the plantar fascia attaches to the heel. Pain is sharp and worst with the first steps in the morning.",
+     "sources": [
+      {
+       "id": "statpearls-plantar-fasciitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Ankle sprain",
+     "kind": "local",
+     "note": "An acute ankle sprain is a local contraindication; work around it and refer if the cause is unknown.",
+     "sources": [
+      {
+       "id": "medlineplus-ankle-sprain"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Numb feet (neuropathy)",
+     "kind": "caution",
+     "note": "Neuropathy and poor circulation can hide wounds and infections in the feet: check the skin and keep pressure light.",
+     "sources": [
+      {
+       "id": "abmp-diabetes-complications-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-neck",
+   "nerves": [
+    "nrv-cervical-nerves",
+    "nrv-dorsal-rami",
+    "nrv-cn-accessory"
+   ],
+   "bones": [
+    "bone-occipital",
+    "bone-atlas",
+    "bone-axis",
+    "bone-c3-c6",
+    "bone-c7"
+   ],
+   "conditions": [
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the vertebrae. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Stroke warning signs",
+     "kind": "refer",
+     "note": "Sudden weakness, numbness or trouble speaking needs prompt emergency medical care.",
+     "sources": [
+      {
+       "id": "statpearls-ischemic-stroke"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-shoulder",
+   "nerves": [
+    "nrv-axillary",
+    "nrv-suprascapular",
+    "nrv-dorsal-scapular"
+   ],
+   "bones": [
+    "bone-scapula",
+    "bone-clavicle",
+    "bone-humerus"
+   ],
+   "conditions": [
+    {
+     "name": "Bursitis",
+     "kind": "know",
+     "note": "Inflammation of a bursa, a fluid-filled sac near bony prominences. Acute inflammation is a local contraindication.",
+     "sources": [
+      {
+       "id": "statpearls-bursitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Sprain or strain",
+     "kind": "local",
+     "note": "Sprain is a ligament; strain is a muscle or tendon. Acute injuries are a local contraindication.",
+     "sources": [
+      {
+       "id": "medlineplus-sprains-strains"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-upper",
+   "nerves": [
+    "nrv-dorsal-scapular",
+    "nrv-thoracodorsal",
+    "nrv-thoracic-nerves",
+    "nrv-dorsal-rami"
+   ],
+   "bones": [
+    "bone-thoracic-vertebrae",
+    "bone-scapula",
+    "bone-true-ribs"
+   ],
+   "conditions": [
+    {
+     "name": "Kyphosis",
+     "kind": "know",
+     "note": "An exaggerated forward curve of the upper spine.",
+     "sources": [
+      {
+       "id": "statpearls-kyphosis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the vertebrae and ribs. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Shingles (herpes zoster)",
+     "kind": "local",
+     "note": "Reactivated chickenpox virus: a painful one-sided rash along a dermatome. Avoid contact with the rash.",
+     "sources": [
+      {
+       "id": "statpearls-herpes-zoster"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-arm",
+   "nerves": [
+    "nrv-radial",
+    "nrv-ulnar"
+   ],
+   "bones": [
+    "bone-humerus",
+    "bone-ulna"
+   ],
+   "conditions": [
+    {
+     "name": "Lateral epicondylitis (tennis elbow)",
+     "kind": "know",
+     "note": "Overuse of the common wrist-extensor tendon at the lateral elbow, from repeated gripping and wrist extension.",
+     "sources": [
+      {
+       "id": "statpearls-lateral-epicondylitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Bursitis",
+     "kind": "know",
+     "note": "Inflammation of a bursa, a fluid-filled sac near bony prominences. Acute inflammation is a local contraindication.",
+     "sources": [
+      {
+       "id": "statpearls-bursitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-hand",
+   "nerves": [
+    "nrv-radial",
+    "nrv-ulnar",
+    "nrv-median"
+   ],
+   "bones": [
+    "bone-radius",
+    "bone-ulna",
+    "bone-metacarpals"
+   ],
+   "conditions": [
+    {
+     "name": "Carpal tunnel syndrome",
+     "kind": "know",
+     "note": "Pressure on the median nerve at the wrist, causing numbness, tingling and weakness in the hand.",
+     "sources": [
+      {
+       "id": "niams-carpal-tunnel"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoarthritis and rheumatoid arthritis",
+     "kind": "caution",
+     "note": "Osteoarthritis is cartilage breakdown; rheumatoid arthritis is autoimmune and flares.",
+     "sources": [
+      {
+       "id": "niams-healthy-joints"
+      },
+      {
+       "id": "niams-rheumatoid-arthritis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-low",
+   "nerves": [
+    "nrv-lumbar-nerves",
+    "nrv-lumbar-plexus",
+    "nrv-iliohypogastric",
+    "nrv-subcostal"
+   ],
+   "bones": [
+    "bone-lumbar-vertebrae",
+    "bone-floating-ribs"
+   ],
+   "conditions": [
+    {
+     "name": "Sciatica",
+     "kind": "know",
+     "note": "Pain or tingling along the sciatic nerve down one leg, most often from a herniated lumbar disc.",
+     "sources": [
+      {
+       "id": "statpearls-sciatica"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the vertebrae. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Recent insulin injection site",
+     "kind": "local",
+     "note": "Ask about insulin and avoid the most recent injection site (often the abdomen or thigh).",
+     "sources": [
+      {
+       "id": "abmp-elderly-diabetes-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-glute",
+   "nerves": [
+    "nrv-sciatic",
+    "nrv-superior-gluteal",
+    "nrv-inferior-gluteal",
+    "nrv-posterior-femoral-cutaneous"
+   ],
+   "bones": [
+    "bone-sacrum",
+    "bone-coccyx",
+    "bone-hip-bone"
+   ],
+   "conditions": [
+    {
+     "name": "Sciatica",
+     "kind": "know",
+     "note": "Pain or tingling along the sciatic nerve down one leg, most often from a herniated lumbar disc.",
+     "sources": [
+      {
+       "id": "statpearls-sciatica"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Osteoporosis",
+     "kind": "caution",
+     "note": "Fragile bones can fracture with very little force, especially the hip and pelvis. Never press straight down into them; angle pressure away from bone.",
+     "sources": [
+      {
+       "id": "abmp-osteoporosis-2024"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Recent insulin injection site",
+     "kind": "local",
+     "note": "Ask about insulin and avoid the most recent injection site (often the abdomen or thigh).",
+     "sources": [
+      {
+       "id": "abmp-elderly-diabetes-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-thigh",
+   "nerves": [
+    "nrv-sciatic",
+    "nrv-tibial",
+    "nrv-common-fibular",
+    "nrv-posterior-femoral-cutaneous"
+   ],
+   "bones": [
+    "bone-femur"
+   ],
+   "conditions": [
+    {
+     "name": "Sprain or strain",
+     "kind": "local",
+     "note": "Sprain is a ligament; strain is a muscle or tendon. Acute injuries are a local contraindication.",
+     "sources": [
+      {
+       "id": "medlineplus-sprains-strains"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Sciatica",
+     "kind": "know",
+     "note": "Pain or tingling along the sciatic nerve down one leg, most often from a herniated lumbar disc.",
+     "sources": [
+      {
+       "id": "statpearls-sciatica"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Deep vein thrombosis (DVT)",
+     "kind": "stop",
+     "note": "A clot in a deep vein, usually of the leg: pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
+     "sources": [
+      {
+       "id": "medlineplus-dvt"
+      },
+      {
+       "id": "nhlbi-dvt"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-calf",
+   "nerves": [
+    "nrv-tibial",
+    "nrv-sural",
+    "nrv-common-fibular"
+   ],
+   "bones": [
+    "bone-tibia",
+    "bone-fibula"
+   ],
+   "conditions": [
+    {
+     "name": "Deep vein thrombosis (DVT)",
+     "kind": "stop",
+     "note": "A clot in a deep vein, usually of the leg: pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
+     "sources": [
+      {
+       "id": "medlineplus-dvt"
+      },
+      {
+       "id": "nhlbi-dvt"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Varicose veins",
+     "kind": "local",
+     "note": "Dilated, twisted superficial veins, usually in the legs. Avoid direct pressure over them.",
+     "sources": [
+      {
+       "id": "statpearls-varicose-veins"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Unexplained or new swelling",
+     "kind": "refer",
+     "note": "New or unexplained swelling, especially in both legs with shortness of breath, needs a medical referral first.",
+     "sources": [
+      {
+       "id": "statpearls-edema"
+      },
+      {
+       "id": "smj-2023-lower-limb-oedema"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  },
+  {
+   "id": "b-foot",
+   "nerves": [
+    "nrv-tibial",
+    "nrv-sural"
+   ],
+   "bones": [
+    "bone-calcaneus",
+    "bone-talus"
+   ],
+   "conditions": [
+    {
+     "name": "Plantar fasciitis",
+     "kind": "know",
+     "note": "Degenerative irritation where the plantar fascia attaches to the heel. Pain is sharp and worst with the first steps in the morning.",
+     "sources": [
+      {
+       "id": "statpearls-plantar-fasciitis"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Ankle sprain",
+     "kind": "local",
+     "note": "An acute ankle sprain is a local contraindication; work around it and refer if the cause is unknown.",
+     "sources": [
+      {
+       "id": "medlineplus-ankle-sprain"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    },
+    {
+     "name": "Numb feet (neuropathy)",
+     "kind": "caution",
+     "note": "Neuropathy and poor circulation can hide wounds and infections in the feet: check the skin and keep pressure light.",
+     "sources": [
+      {
+       "id": "abmp-diabetes-complications-2023"
+      }
+     ],
+     "status": "draft",
+     "author": "claude"
+    }
+   ]
+  }
+ ]
+}

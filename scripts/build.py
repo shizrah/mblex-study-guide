@@ -246,15 +246,19 @@ def inline_atlas(html, inline=True, lazy=None):
         img = ROOT / p["image"]
         if inline:
             p["image"] = f"data:{MIME[img.suffix.lower()]};base64," + base64.b64encode(img.read_bytes()).decode()
+    regions = json.loads((atlas / "regions.json").read_text(encoding="utf-8")) if (atlas / "regions.json").exists() else None
     cited = {s["id"] for sy in systems for x in sy.get("items", []) for s in x.get("sources", [])}
+    if regions:  # the body-region pane's endangerment sites and conditions (assets/js/bodymap.js)
+        cited |= {s["id"] for x in regions["sites"] for s in x.get("sources", [])}
+        cited |= {s["id"] for r in regions["regions"] for c in r.get("conditions", []) for s in c.get("sources", [])}
     cited |= {s["id"] for p in plates for s in p.get("sources", [])}
     sources = [s for s in json.loads((DATA / "sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] in cited]
-    data = {"systems": systems, "plates": plates, "sources": sources}
+    data = {"systems": systems, "plates": plates, "sources": sources, **({"regions": regions} if regions else {})}
     if not inline and lazy is not None:
         js = "MBLEX_ATLAS_PLATES(" + json.dumps(plates, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ");\n"
         src = f"data/diagrams/atlas-plates-{hashlib.sha1(js.encode()).hexdigest()[:10]}.js"
         lazy[src] = js
-        data = {"systems": systems, "platesSrc": src, "sources": sources}
+        data = {"systems": systems, "platesSrc": src, "sources": sources, **({"regions": regions} if regions else {})}
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("</", "<\\/")
     css = (ROOT / "assets/css/atlas.css").read_text(encoding="utf-8")

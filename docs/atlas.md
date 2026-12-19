@@ -14,6 +14,7 @@ The atlas sits under the main study panel. It shows realistic plates (licensed i
 | `scripts/skeleton_render/` | Renders the eight skeleton plates and traces their bone outlines from the BodyParts3D model (see its README) |
 | `scripts/muscle_render/` | Renders the thirteen deep-muscle plates and the pelvis and ossicle bone plates from Z-Anatomy (see its README) |
 | `scripts/nerve_render/` | Renders the fourteen nerve plates and traces their outlines from the Z-Anatomy model; `mapping.py` decides which model structure carries which atlas label (see its README) |
+| `data/atlas/regions.json` | Content for the By body region pane (`assets/js/bodymap.js`): the ten endangerment sites (what is at risk, why, region) and, per region, the nerves and bones underneath (atlas ids) and conditions and cautions (wording taken from the Pathology notes, with sources). Checked by `atlas_check.py` |
 | `data/images/ORIGIN/` | The images themselves, shared with `data/diagrams/`. Keep each small: the build inlines them |
 | `assets/js/atlas.js`, `assets/css/atlas.css` | The module. It saves progress under its own `localStorage` key (`mblex-atlas-v1`) |
 | `scripts/atlas_check.py` | Validation, run by `scripts/validate.py` |
