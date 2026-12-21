@@ -18,8 +18,10 @@
           "id": "ijerph-2022-movement-planes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t02",
@@ -49,8 +51,10 @@
           "id": "ijerph-2022-movement-planes"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t03",
@@ -74,8 +78,10 @@
           "note": "glenohumeral mobility vs stability"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t04",
@@ -100,8 +106,10 @@
           "note": "cross-bridge cycle, ATP and rigor; concentric vs eccentric"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t05",
@@ -122,8 +130,10 @@
           "id": "willmore-2015-scapular-dyskinesia"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t06",
@@ -151,8 +161,10 @@
           "note": "axioappendicular and scapulohumeral muscle tables"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t07",
@@ -184,8 +196,10 @@
           "note": "gluteus medius primary abductor"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t08",
@@ -211,8 +225,10 @@
           "note": "gastrocnemius origin, insertion, triceps surae, knee flexion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t09",
@@ -262,8 +278,10 @@
           "note": "four muscles of mastication"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-t10",
@@ -285,8 +303,10 @@
           "note": "common flexor and extensor origins, pronator quadratus, supinator, brachioradialis"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     }
   ],
   "facts": [
@@ -301,8 +321,10 @@
           "id": "statpearls-skeletal-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f02",
@@ -312,8 +334,10 @@
           "id": "statpearls-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f03",
@@ -323,8 +347,10 @@
           "id": "willmore-2015-scapular-dyskinesia"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f04",
@@ -335,8 +361,10 @@
           "note": "spindles sense stretch; GTOs sense force; autogenic reflex"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f05",
@@ -347,8 +375,10 @@
           "note": "reciprocal inhibition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f06",
@@ -374,8 +404,10 @@
           "id": "statpearls-joints"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     },
     {
       "id": "kin-f08",
@@ -385,8 +417,10 @@
           "id": "statpearls-rotator-cuff"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-20"
     }
   ],
   "flashcards": [
