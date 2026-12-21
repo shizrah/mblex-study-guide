@@ -36,7 +36,9 @@ navigator.serviceWorker.register('sw.js').then(reg => {
   const done = () => { ready = true; draw(); };
   if (reg.active) done(); else navigator.serviceWorker.ready.then(done);
   // then save the pictures (separate files on the live site) for offline use, after the page has loaded
-  const warm = () => setTimeout(() => navigator.serviceWorker.ready.then(r => r.active?.postMessage('warm-images')), 2000);
+  // skip the ~3 MB background download on Data Saver or a 2G link; pictures then load (and cache) as they are shown
+  const cn = navigator.connection, thin = cn && (cn.saveData || /2g/.test(cn.effectiveType || ''));
+  const warm = () => thin ? 0 : setTimeout(() => navigator.serviceWorker.ready.then(r => r.active?.postMessage('warm-images')), 2000);
   if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
   // an installed app can stay open for days: look for a new worker when it comes back to the front
   let lastCheck = Date.now();
