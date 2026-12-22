@@ -18,7 +18,8 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Scenario mode: a sequence of linked questions about one client (intake, assessment, treatment, documentation).
 - [ ] Print view: study notes and flashcards per area in a clean printable layout.
 - [ ] Export and import progress as a JSON file, so progress can move between devices.
-- [ ] Keyboard shortcuts for flashcards and quizzes (space to flip, 1 to 4 to answer, arrow keys to move).
+- [x] Keyboard shortcuts for flashcards and quizzes (space to flip, 1 to 4 to answer, arrow keys to move). Flashcards already had them; the area Quiz tab got 1 to 4 and N/Enter/right arrow on 2026-12-22.
+- [ ] Keyboard shortcut follow-up: the same keys for the Practice view's full-exam and misses quizzes (`#test`), and a visible hint line.
 - [ ] Zoom follow-ups: a full-screen view for diagrams and atlas plates on phones, and a "zoom to marker" button in atlas quizzes so the asked structure is framed automatically.
 - [ ] Find-it follow-up: have `validate.py` check that each `reg` `data-for` names a label in the same diagram (outlines themselves are queued for the illustrator as `outline` tasks).
 - [ ] Body map follow-ups: deep-layer muscles that have no marker on the two muscle plates (for example the foot and back-of-hand regions show none yet; needs atlas markers), a "quiz me on this region" button that starts the atlas Name-it quiz filtered to the region's muscles, and region outlines traced along the figure's real edges (`<path class="reg">`-style) instead of the current polygons.

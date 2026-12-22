@@ -477,6 +477,14 @@ $('panel').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (tab !== 'cards' || !deck.length || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, select, textarea, [contenteditable], #atlas, #test, figure')) return; if (e.key === ' ' && document.activeElement?.id === 'flip') return; if (fl && '1234'.includes(e.key) && e.key) { rateCard([1, 3, 4, 5][+e.key - 1]); panel(); return; } if (e.key === 'ArrowRight') { ci = (ci + 1) % deck.length; fl = false; panel(); } if (e.key === 'ArrowLeft') { ci = (ci - 1 + deck.length) % deck.length; fl = false; panel(); } });
 
+// area quiz keys: 1 to 4 pick an answer; N, Enter or the right arrow go to the next question (clicks the same buttons)
+document.addEventListener('keydown', e => { if (tab !== 'quiz' || !qz || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input, select, textarea, button, a, [contenteditable], #atlas, #test, figure')) return;
+  if (!$('panel')?.offsetParent) return;
+  let b = null;
+  if (qz.ans < 0 && '1234'.includes(e.key) && e.key.length === 1) b = $('panel').querySelector(`.opts .opt[data-o="${+e.key - 1}"]`);
+  else if (qz.ans >= 0 && (e.key === 'n' || e.key === 'N' || e.key === 'Enter' || e.key === 'ArrowRight')) b = $('panel').querySelector('[data-a="next"]');
+  if (b) { e.preventDefault(); b.click(); } });
+
 // progress: shown in the area list and the strip at the top of the open area (there is no separate Progress view)
 const prog = () => { nav(); upStrip(); };
 

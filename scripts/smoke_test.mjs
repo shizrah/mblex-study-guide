@@ -703,6 +703,14 @@ let dueOk = false;
       await p2.click('#panel [data-a="qall"]');
     }
   }
+  // quiz keyboard: 1 answers, N moves on
+  {
+    await p2.evaluate(() => { document.activeElement?.blur?.(); window.MBLEX_APP.go({ area: 'asmt', tab: 'quiz' }); });
+    await p2.keyboard.press('2');
+    if (!(await p2.$('#panel .opt.right'))) problems.push('quiz keys: pressing 2 did not answer the question');
+    await p2.keyboard.press('n');
+    if (!/Question 2 of/.test(await p2.textContent('#panel'))) problems.push('quiz keys: pressing N did not go to question 2');
+  }
   await ctx.close();
 }
 
