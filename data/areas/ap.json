@@ -21,8 +21,10 @@
           "id": "statpearls-xray-positioning"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t02",
@@ -41,8 +43,10 @@
           "id": "openrn-medterm-ch2-whole-body"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t03",
@@ -84,8 +88,10 @@
           "id": "openrn-medterm-ch14-muscular"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t04",
@@ -109,8 +115,10 @@
           "id": "statpearls-integument-physiology"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t05",
@@ -133,8 +141,10 @@
           "id": "openrn-medterm-ch13-skeletal"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t06",
@@ -167,8 +177,10 @@
           "id": "statpearls-muscle-contraction"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t07",
@@ -180,7 +192,7 @@
         "Sympathetic outflow is thoracolumbar; parasympathetic outflow is craniosacral.",
         "A neuron receives signals on its dendrites and sends them along a single axon. Myelin, made by glial cells, insulates many axons.",
         "Brain regions: cerebrum, diencephalon (thalamus and hypothalamus, which regulates homeostasis), brain stem and cerebellum. Meninges, outer to inner: dura mater, arachnoid mater, pia mater.",
-        "Plexuses: cervical (neck; phrenic nerve to the diaphragm), brachial (arm), lumbar (anterior leg), sacral (posterior leg; sciatic nerve = tibial + fibular).",
+        "Plexuses: cervical (neck; phrenic nerve to the diaphragm), brachial (arm), lumbar (anterior leg), sacral (posterior leg; the sciatic nerve divides into the tibial and common fibular nerves).",
         "Receptors: mechanoreceptors (touch, pressure), thermoreceptors, nociceptors (pain), proprioceptors such as muscle spindles (muscle stretch) and Golgi tendon organs (tendon stretch)."
       ],
       "sources": [
@@ -203,8 +215,10 @@
           "id": "statpearls-lumbar-plexus"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t08",
@@ -238,8 +252,10 @@
           "id": "statpearls-varicose-veins"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-t09",
@@ -272,9 +288,11 @@
           "id": "statpearls-anterolateral-abdominal-muscles"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
-      "diagram": "ap-organs"
+      "diagram": "ap-organs",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     }
   ],
   "facts": [
@@ -289,8 +307,10 @@
           "id": "statpearls-bones"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f02",
@@ -300,12 +320,14 @@
           "id": "statpearls-histology-cell"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f03",
-      "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. Moderate-pressure massage has been shown to shift activity toward the parasympathetic side.",
+      "text": "Sympathetic = fight or flight; parasympathetic = rest and digest. In a small study, moderate-pressure massage shifted heart-rate variability toward the parasympathetic side more than light pressure did.",
       "sources": [
         {
           "id": "diego-field-moderate-pressure",
@@ -319,8 +341,10 @@
           "id": "statpearls-ans"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f04",
@@ -330,8 +354,10 @@
           "id": "statpearls-lymphatic-system"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f05",
@@ -342,8 +368,10 @@
           "note": "most important muscle of inspiration"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f06",
@@ -358,8 +386,10 @@
           "note": "ascending, transverse, descending"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f07",
@@ -378,8 +408,10 @@
           "note": "hemostasis sometimes included in inflammatory"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     },
     {
       "id": "ap-f08",
@@ -398,8 +430,10 @@
           "note": "seven major chakras"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-22"
     }
   ],
   "flashcards": [
