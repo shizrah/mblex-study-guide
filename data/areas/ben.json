@@ -273,10 +273,10 @@
           "note": "Massage: effects"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f02",
@@ -287,10 +287,10 @@
           "note": "Massage: effects, physiologic vs mechanical"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f03",
@@ -301,14 +301,14 @@
           "note": "Swedish massage five basic strokes; tapotement = percussion"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f04",
-      "text": "Sequence: general to specific to general; superficial to deep to superficial. Effleurage opens and closes the session and prepares tissue for deeper, more specific work.",
+      "text": "Common sequence: general to specific to general; superficial to deep to superficial. Effleurage often opens and closes the session and prepares tissue for deeper, more specific work.",
       "sources": [
         {
           "id": "abmp-essential-effleurage-2017",
@@ -319,12 +319,14 @@
           "note": "begin and end with effleurage, the most gentle technique; frictions start light and go deeper"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f05",
-      "text": "Heat: vasodilation and muscle relaxation, for chronic tension. Not for acute inflammation or reduced sensation.",
+      "text": "Heat: vasodilation and muscle relaxation, often used for chronic tension. Not for acute inflammation or reduced sensation.",
       "sources": [
         {
           "id": "aapmr-thermal-modalities"
@@ -334,14 +336,14 @@
           "note": "heat contraindications"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f06",
-      "text": "Cold: vasoconstriction, less swelling and pain; used for acute injury, especially the first day or two. Stages: cold, burning, aching, numb. Avoid with Raynaud's or impaired sensation.",
+      "text": "Cold: vasoconstriction, less swelling and pain; used for acute injury, often in the first day or two. Stages: cold, burning, aching, numb. Avoid with Raynaud's or impaired sensation.",
       "sources": [
         {
           "id": "uw-physical-agents",
@@ -355,10 +357,10 @@
           "note": "ice for the first 24 hours and after"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f07",
@@ -369,24 +371,24 @@
           "note": "Vodder: light touch instead of heavy pressure"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     },
     {
       "id": "ben-f08",
-      "text": "Trigger points are hyperirritable spots in a taut band that refer pain; treated with ischemic compression.",
+      "text": "Trigger points are hyperirritable spots in a taut band that refer pain; ischemic compression is one common way to treat them.",
       "sources": [
         {
           "id": "statpearls-myofascial-pain",
           "note": "Introduction; Treatment/Management"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-23"
     }
   ],
   "flashcards": [
