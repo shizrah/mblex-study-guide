@@ -1507,9 +1507,8 @@
           "note": "some also target hands and ears"
         }
       ],
-      "status": "reviewed",
+      "status": "draft",
       "author": "claude",
-      "reviewedBy": "perplexity",
       "reviewedOn": "2026-12-12"
     },
     {
