@@ -21,8 +21,10 @@
           "note": "definition and sites by location"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-t02",
@@ -66,9 +68,11 @@
           "note": "insulin injection site"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
-      "diagram": "path-contraindication-triage"
+      "diagram": "path-contraindication-triage",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-t03",
@@ -364,8 +368,10 @@
           "note": "definition, risk factors"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-t09",
@@ -395,8 +401,10 @@
           "note": "inflammation without a known cause"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     }
   ],
   "facts": [
@@ -417,8 +425,10 @@
           "note": "refuse a client under the influence of drugs or alcohol"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-f02",
@@ -473,8 +483,10 @@
           "note": "course outline and objectives"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-f05",
@@ -505,8 +517,10 @@
           "note": "left side-lying"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-f07",
@@ -521,8 +535,10 @@
           "note": "anticoagulants; position changes with BP meds"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     },
     {
       "id": "path-f08",
@@ -533,8 +549,10 @@
           "note": "injury at or above T6"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-24"
     }
   ],
   "flashcards": [
