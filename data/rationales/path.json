@@ -137,7 +137,8 @@
     "Massage the face wearing gloves": "The face should be avoided, not just touched with gloves.",
     "Use friction on the lesion to dry it out": "Touching the lesion spreads the virus.",
     "No change; cold sores are not contagious": "Cold sores are contagious."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q015",
@@ -306,7 +307,8 @@
     "Use vigorous tapotement to reduce spasticity": "Vigorous work can trigger spasms.",
     "Use hot stones throughout": "Many people with MS are heat sensitive.",
     "Use deep, fast strokes": "Deep or fast work can trigger spasms."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q032",
@@ -345,7 +347,8 @@
     "Both feet": "The feet need care with neuropathy, but the injection site is the local contraindication.",
     "The whole abdomen": "Only the recent injection site is avoided.",
     "The hands": "Hands aren't usual injection sites."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q036",
@@ -381,10 +384,11 @@
    "id": "path-q039",
    "author": "claude",
    "why": {
-    "Work deeply around the port to improve circulation": "Deep work near a port risks dislodging or damaging it.",
+    "Work deeply around the port to improve circulation": "Deep pressure is almost never appropriate for a client in cancer treatment, and the port area is left untouched.",
     "Massage directly over the port": "The port itself must be avoided.",
     "Refuse; massage is never safe with cancer": "With precautions, massage can be supportive care."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q040",
@@ -392,17 +396,19 @@
    "why": {
     "Normal deep work, since it was years ago": "The lymphedema risk is lifelong.",
     "Vigorous friction to stimulate drainage": "Vigorous work can trigger lymphedema.",
-    "Hot packs before massage": "Heat can increase lymph load."
-   }
+    "Hot packs before massage": "Heat is not a light-touch measure, and this arm gets nothing but the lightest touch."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q041",
    "author": "claude",
    "why": {
     "Massaged with deep friction": "Irradiated skin is fragile and sensitive.",
-    "Warmed with hot packs": "Heat can damage irradiated skin.",
-    "Exfoliated": "Exfoliating damages fragile skin."
-   }
+    "Warmed with hot packs": "Irradiated skin is sensitive and is avoided, so applying a hot pack there is not appropriate either.",
+    "Exfoliated": "Irradiated skin is sensitive and is avoided, so exfoliating it is not appropriate either."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q042",
@@ -411,7 +417,8 @@
     "Hemostasis": "Hemostasis is clotting, the first step.",
     "Inflammation": "Inflammation clears debris before new tissue forms.",
     "Remodeling": "Remodeling reorganizes collagen after proliferation."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q043",
@@ -420,7 +427,8 @@
     "Pallor": "Inflammation causes redness, not paleness.",
     "Coldness": "Inflammation causes heat.",
     "Numbness": "Inflammation causes pain, not numbness."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q044",
@@ -429,7 +437,8 @@
     "Avoid that area and massage the rest of the body": "Working around one area is the response to a local contraindication. An absolute contraindication affects the whole body, so no area is safe to massage.",
     "Use lighter pressure and check in more often": "Adapting pressure is the response to a caution. It doesn't remove the risk of an absolute contraindication such as fever or a suspected clot.",
     "Massage as planned but shorten the session": "A shorter session still carries the same risk. An absolute contraindication means no massage this session."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q045",
@@ -438,7 +447,8 @@
     "A fever of 38.6 °C (101.5 °F)": "Fever affects the whole body, so it is an absolute contraindication, not a local one.",
     "Flu with coughing and sneezing": "An acute contagious illness is an absolute contraindication: it puts the therapist and other clients at risk.",
     "Suspected deep vein thrombosis (DVT)": "Suspected deep vein thrombosis (DVT) is an absolute contraindication that rules out massage for the session, not just over the leg."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q046",
@@ -447,7 +457,8 @@
     "Work deeper on the feet to restore feeling": "Where sensation is impaired the client can't report too much pressure, so the therapist doesn't try to change the tissue there. Massage does not restore feeling.",
     "Cancel the session and reschedule": "Numbness is a caution, not an absolute contraindication. The session can go ahead with adaptations.",
     "Use the client's usual deep pressure everywhere": "Usual deep pressure ignores the caution. The client can't give reliable feedback from the numb feet, so pressure there should be conservative."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q047",
@@ -456,7 +467,8 @@
     "Supine and flat, with a bolster under the knees only": "Lying flat is the problem the client described; the torso needs raising.",
     "Seated in a massage chair leaning on the sternum pad": "Pressure on the sternum from a massage chair can feel oppressive to someone with COPD."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q048",
@@ -465,7 +477,8 @@
     "Keep going and coach the client to breathe more deeply": "Continuing delays the medicine the client needs during a flare.",
     "Apply a hot pack to the upper back and continue": "Heat doesn't treat an asthma flare, and continuing delays the rescue inhaler."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "path-q049",
@@ -474,7 +487,8 @@
     "The space behind the knee": "The popliteal fossa holds the tibial nerve and popliteal vessels.",
     "The posterior triangle of the neck": "The posterior triangle holds the brachial plexus roots and external jugular vein."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   }
  ]
 }
