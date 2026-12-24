@@ -723,6 +723,17 @@ if (start) { await start.click(); await a11y('timed test');
   const mk = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mblex-stats-v1') || '{}').mocks || {}).length);
   if (mk) problems.push('timed test: a full exam ended early was saved as a mock exam'); }
 else problems.push('timed test: no start button');
+// Practice keys: 1 to 4 answer, N moves on, and a hint line is shown
+{ await page.reload(); await view('practice');
+  const st = await page.$('#test [data-a=start]');
+  if (st) { await st.click();
+    if (!/1 to 4 pick an answer/.test(await page.textContent('#test'))) problems.push('exam keys: no key hint under the question');
+    await page.keyboard.press('2');
+    if (!(await page.$('#test .opt.sel'))) problems.push('exam keys: pressing 2 did not pick an answer');
+    await page.keyboard.press('n');
+    if (!/Question 2 of/.test(await page.textContent('#test'))) problems.push('exam keys: pressing N did not go to question 2');
+    await page.click('#test [data-a=tend]'); await page.click('#test [data-a=tquit]'); }
+  else problems.push('exam keys: no start button'); }
 
 // Partial exam: pick length and areas; one area means every question comes from it; untimed hides the clock
 await page.evaluate(() => document.querySelector('#test [data-a=reset]')?.click());
