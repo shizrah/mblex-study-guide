@@ -504,9 +504,10 @@
    "author": "claude",
    "why": {
     "Answer briefly to build rapport": "Sharing dating details invites a personal relationship.",
-    "Say nothing and keep working": "Silence leaves the boundary unclear.",
-    "End the session immediately": "Ending is for continued or sexual behavior, not a first personal question."
-   }
+    "Say nothing and keep working": "Silence doesn't set the boundary; a short, friendly redirect does.",
+    "End the session immediately": "A single personal question doesn't call for ending the session; that is for persistent or sexual boundary violations."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q052",
@@ -515,16 +516,18 @@
     "Raising your voice so the client knows you are angry": "Anger escalates instead of stating the boundary calmly.",
     "Laughing it off to keep the mood light": "This suggests the joke is acceptable.",
     "Making a sarcastic comment back": "Sarcasm is aggressive and unclear."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q053",
    "author": "claude",
    "why": {
     "Accept once so the client stops asking": "Accepting creates a dual relationship and rewards the behavior.",
-    "Keep declining politely at every session indefinitely": "When a stated boundary keeps being crossed, the next step is to end care.",
-    "Ask a coworker to take the client without explaining why": "The client needs to hear the boundary and consequence directly."
-   }
+    "Keep declining politely at every session indefinitely": "After repeated clear warnings, continuing to decline without consequence doesn't enforce the boundary; ending care does.",
+    "Ask a coworker to take the client without explaining why": "Handing the client off silently skips telling them the boundary and its consequence directly."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q054",
@@ -533,7 +536,8 @@
     "Accept it, since it helps retain the client": "Mixing personal and professional accounts creates a dual relationship.",
     "Accept it but don't post about work": "The connection itself blurs the relationship.",
     "Block the client and cancel future appointments": "Too harsh for a first request; redirect them to the business page."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q055",
@@ -542,16 +546,18 @@
     "Countertransference": "Countertransference is the therapist's own feelings shaping their behaviour; here it is the client personalising the relationship.",
     "Informed consent": "Informed consent is the client agreeing to treatment after it is explained, not a behaviour pattern after sessions.",
     "Resistance": "Resistance is pushing back against treatment or change; this client wants more time and contact, not less."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q056",
    "author": "claude",
    "why": {
     "Transference": "Transference is the client's feelings toward the therapist; here the therapist's own feelings are driving the change.",
-    "A dual relationship": "A dual relationship is a second role with the client, such as friend or business partner; none exists here.",
+    "A dual relationship": "A dual relationship is a second role with the client, such as friend or business partner; none is described here, though the free extra time still blurs the boundary.",
     "Appropriate client care": "Giving free extra time because of personal feelings treats this client differently and blurs the boundary."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q057",
@@ -560,16 +566,18 @@
     "Tell the client and let them decide": "Disclosing the attraction puts the therapist's feelings on the client and crosses the professional boundary.",
     "Ask the client out once the session is over": "Sexual or romantic relationships with clients are prohibited, even if the client agrees.",
     "Do nothing; the feeling will pass": "Countertransference needs to be recognised and managed, and supervision or consultation helps with that."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q058",
    "author": "claude",
    "why": {
-    "Give advice, since the client trusts them": "Advising on personal decisions is outside massage scope and deepens the transference.",
+    "Give advice, since the client trusts them": "Advising on personal decisions is outside massage scope and blurs the professional boundary.",
     "Psychoanalyse why the client feels this way": "Analysing the client's feelings is outside massage scope; the therapist only needs to hold the boundary.",
     "End the relationship at once without explanation": "Ending abruptly isn't needed for transference signs like these; kindly keeping boundaries comes first."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q059",
@@ -578,7 +586,8 @@
     "Proof the boundary was wrong": "A client being hurt doesn't make a boundary wrong; the boundary still stands.",
     "Countertransference": "Countertransference is the therapist's reaction, while this is the client's reaction to the boundary.",
     "A sign the client should be discharged": "Hurt or anger at a boundary is a common response and isn't by itself a reason to end care."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q060",
@@ -587,16 +596,18 @@
     "Deciding the whole treatment plan on their own, without the client": "Leaving the client out of decisions widens the power differential instead of reducing it.",
     "Telling the client massage will cure their condition": "Promising a cure overstates what massage can do and puts the therapist's authority above the client's judgement.",
     "Discouraging questions during the session": "Discouraging questions keeps the client from voicing concerns, which widens the power differential."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q068",
    "why": {
-    "Confront the parent at the end of the session": "Confronting a suspected abuser can put the child at more risk and isn't the therapist's role; the report goes to the proper agency.",
+    "Confront the parent at the end of the session": "Confronting a suspected abuser isn't the therapist's role; the report goes to the proper agency.",
     "Wait until they have proof before reporting": "Reporters need only reasonable suspicion, and delays can break a legal deadline.",
     "Keep it confidential, since the child is a client": "A legal duty to report is an exception to confidentiality."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q069",
@@ -605,7 +616,8 @@
     "The victim must ask them to report": "The duty to report doesn't depend on the victim's request.",
     "A physician must confirm it first": "No outside confirmation is required before reporting."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q070",
@@ -614,7 +626,8 @@
     "Repeat the same action at every session": "Repeating an action without checking results can keep a dead-end approach going.",
     "Ask the client to make the next decision alone": "The client's values guide decisions, but the therapist still evaluates the outcome."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q071",
@@ -623,7 +636,8 @@
     "Shorten the session without explanation": "Cutting a session short over personal discomfort is not a professional response.",
     "Refuse to see the client again": "The client has done nothing inappropriate; personal disagreement isn't grounds to end care."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q072",
@@ -632,7 +646,8 @@
     "Only diagnoses written by a physician": "Any individually identifiable health information counts, not only diagnoses.",
     "Only billing records sent to insurers": "Billing is one kind of PHI, but session notes and intake details count too."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q073",
@@ -641,7 +656,8 @@
     "Yes, if they include their MBLEx score in the ad": "Listing a score doesn't change the rule; only the state's license allows the claim.",
     "Yes, but only on social media": "The rule applies to all advertising, online or in print."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q074",
@@ -650,25 +666,28 @@
     "The title personal trainer": "Personal trainer isn't covered by massage title protection.",
     "The title yoga instructor": "Yoga instructor isn't covered by massage title protection."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q075",
    "why": {
-    "It doesn't list the therapist's prices": "Prices aren't required in every ad; the problem is the false claim.",
+    "It doesn't list the therapist's prices": "The false cure claim is the problem, not whether prices are listed.",
     "It names a medical condition": "Naming a condition isn't wrong in itself; claiming a cure is.",
     "It is posted online rather than in print": "The same truthfulness rules apply in any medium."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q076",
    "why": {
-    "Wait to see whether another complaint comes in": "Clear sexual misconduct calls for immediate action, not waiting for a pattern.",
+    "Wait to see whether another complaint comes in": "A sexual-misconduct complaint is serious enough to act on at once, not to wait for a pattern.",
     "Move the therapist to a different shift": "Moving the therapist leaves other clients at risk and isn't an investigation.",
     "Tell the client it was probably an accident": "Dismissing the complaint fails the client; complaints of a sexual nature are taken seriously."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q077",
@@ -677,7 +696,8 @@
     "Yes, if the client signs a waiver": "A waiver doesn't make an untrained therapist competent.",
     "Yes, if they watch a video first": "Watching a video isn't adequate training for a new technique."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q061",
@@ -686,7 +706,8 @@
     "Give her the full hour and make the next client wait": "Running over makes another client pay for a family member's lateness, which is unfair and blurs the professional role.",
     "Charge her double for the inconvenience": "A penalty fee made up on the spot is not the same policy other clients get; the point is consistent rules, not punishment.",
     "Cancel the session and stop seeing family members": "Treating family can be managed with clear, consistent policies, so ending the session and the arrangement is more than the situation calls for."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q062",
@@ -695,16 +716,18 @@
     "Friends are not allowed to receive massage by law": "Friends can be clients; the issue is keeping the session professional, not a legal ban.",
     "It automatically cancels the therapist's professional liability insurance": "Personal chat doesn't void insurance. The problem is that the session stops being about the client.",
     "It is not a problem because the friendship came first": "A session with a friend is still a professional session, so the therapist's personal life stays out of it."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q063",
    "author": "claude",
    "why": {
     "Ask the question briefly during the massage, since the client is also a professional": "Even a short question turns the client's session into work for them and mixes the two roles.",
-    "Offer a discount on the massage in exchange for tax advice": "Trading services deepens the dual relationship and makes the boundaries harder to keep.",
+    "Offer a discount on the massage in exchange for tax advice": "Trading a discount for tax advice turns the session into an exchange of services and deepens the dual relationship.",
     "Wait until the client is relaxed near the end, then ask": "Timing doesn't fix it: the session is still being used for the therapist's own business."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q064",
@@ -713,7 +736,8 @@
     "Any client who lives in the same town": "Living nearby is not itself a dual relationship; the standard targets relationships that could impair judgment or exploit someone.",
     "Any client referred by a friend": "A referral is not a dual relationship; the concern is a second relationship that could impair judgment or lead to exploitation.",
     "Any client who buys a gift certificate for a friend or family member": "Buying a gift certificate creates no second relationship with the therapist, so it is not what the standard addresses."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q065",
@@ -722,7 +746,8 @@
     "Assume they are fine because they said so": "A friend may hide discomfort to protect the friendship, so the wince is a cue to make feedback easier.",
     "Use more pressure next time to build their tolerance": "Pressure should follow the client's comfort; increasing it after signs of pain ignores their feedback.",
     "End the friendship so that the professional relationship stays clear and separate": "The friendship doesn't have to end; checking in and offering a referral protects honest communication."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q066",
@@ -731,16 +756,18 @@
     "Always prohibited": "The NCBTMB standard discourages it but allows it with informed consent, so it is not an outright ban.",
     "Allowed only after the couple files a written report about the relationship with the state board": "The standard asks for informed consent, not a report to the state board.",
     "No different from treating any other client": "The standard treats it as a dual relationship with a power differential that needs informed consent, so it is not the same as any other client."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "eth-q067",
    "author": "claude",
    "why": {
     "\"I'll do it, but only for free so it stays a personal favour between us.\"": "Free work for a friend deepens the dual relationship instead of avoiding it, and goes against the therapist's own decision.",
-    "\"I'll do it after hours at your house.\"": "A home visit outside normal policy mixes the personal and professional roles even more.",
+    "\"I'll do it after hours at your house.\"": "An after-hours home visit departs from the therapist's decision not to treat friends and mixes personal and professional roles further.",
     "\"I'll massage you if you help with my yard work.\"": "Bartering adds another layer to the dual relationship the therapist decided to avoid."
-   }
+   },
+   "reviewedBy": "perplexity"
   }
  ]
 }
