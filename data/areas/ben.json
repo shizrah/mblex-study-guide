@@ -184,7 +184,7 @@
         "Massage styles fall into four broad goals: relaxation (Swedish, spa), clinical (trigger point, myofascial release), movement re-education (PNF, Trager) and energy work (reiki, polarity, acupressure).",
         "Shiatsu is Japanese bodywork that works along the acupuncture meridians; acupressure presses meridian points without needles; tuina is Chinese massage.",
         "Thai massage stretches and pulls the limbs, with rhythmic pressure from the hands, elbows, knees or feet.",
-        "Reflexology applies pressure to areas of the feet, hands or ears thought to correspond to other parts of the body.",
+        "Reflexology applies pressure to areas of the feet or hands (some practitioners also use the ears) thought to correspond to other parts of the body.",
         "Reiki: hands rest lightly on or just above the body to direct energy. Craniosacral therapy uses light touch on the cranial bones, spine and sacrum. Neither has strong scientific support for health effects."
       ],
       "sources": [
@@ -1490,13 +1490,13 @@
       "id": "ben-q006",
       "stem": "Reflexology works mainly with points on the:",
       "options": [
-        "Feet, hands and ears",
+        "Feet and hands",
         "Spine meridians",
         "Cranial bones",
         "Fascial planes"
       ],
       "answer": 0,
-      "explanation": "Reflexology maps the body onto feet, hands and ears.",
+      "explanation": "Reflexology applies pressure to mapped points on the feet and hands (some practitioners also use points on the ears).",
       "sources": [
         {
           "id": "nccih-reflexology",
@@ -1504,12 +1504,13 @@
         },
         {
           "id": "cleveland-reflexology",
-          "note": "some also target hands and ears"
+          "note": "points on the foot; some practitioners also use hands and ears"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
-      "reviewedOn": "2026-12-12"
+      "reviewedOn": "2026-12-25",
+      "reviewedBy": "perplexity"
     },
     {
       "id": "ben-q007",
