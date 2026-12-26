@@ -328,10 +328,10 @@
           "note": "item 25: wash all linens between clients"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-26"
     },
     {
       "id": "prac-f04",
@@ -342,10 +342,10 @@
           "note": "item 26"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-26"
     },
     {
       "id": "prac-f05",

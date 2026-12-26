@@ -333,7 +333,8 @@
     "General liability": "General liability covers accidents such as slips and falls.",
     "Fire legal liability": "Covers fire damage to rented premises.",
     "Workers' compensation": "Covers injuries to employees, not clients."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q035",
@@ -442,7 +443,8 @@
     "Limited liability company": "An LLC is a separate legal entity.",
     "Corporation": "A corporation is a separate legal entity.",
     "Limited partnership": "A partnership has more than one owner."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q046",
@@ -451,7 +453,8 @@
     "Increase pressure to release the tension": "The tension may be emotional, not muscular; more pressure doesn't address it.",
     "Say nothing and finish the area quickly": "Rushing on without asking skips the check-in that keeps the client safe and in control."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q047",
@@ -460,7 +463,8 @@
     "\"Do you want a relaxing massage?\"": "A yes-or-no question gathers little information about goals or health.",
     "\"Have you had a massage before?\"": "Useful later, but a yes-or-no question doesn't open the interview."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q048",
@@ -469,7 +473,8 @@
     "Put a rolled towel in their mouth": "Nothing goes in the mouth; it can damage teeth or the jaw.",
     "Give them water as soon as the shaking eases": "Nothing by mouth until fully alert, because of the choking risk."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q049",
@@ -478,7 +483,8 @@
     "State license type, education and certifications": "Credentials don't decide how the IRS classifies a worker.",
     "Business name, location and advertising": "These aren't among the IRS common-law categories."
    },
-   "author": "claude"
+   "author": "claude",
+   "reviewedBy": "perplexity"
   }
  ]
 }
