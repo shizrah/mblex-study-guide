@@ -404,7 +404,7 @@ const body = () => {
     // one collapsible section per topic, so the area opens as a short list; open ones stay open across re-renders (openT)
     const open = d.t.filter(t => openT.has(t.id)).length, kf = `${d.id}:facts`;
     const topics = d.t.map((t, i) => `<details class="topic" id="topic-${esc(t.id)}" data-t="${esc(t.id)}"${openT.has(t.id) ? ' open' : ''}><summary><span class="tn">${i + 1}</span><h3>${t.title}</h3>${t.diagram ? '<span class="mut tdg">diagram</span>' : ''}</summary>${t.diagram ? fig(t.diagram, 'show') : ''}<ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul></details>`).join('');
-    return `<div class="row toc"><span class="mut">${pl(d.t.length, 'topic')} · ${open} open. Read one at a time, then test yourself under Flashcards and Quiz.</span><span class="sp"></span><button class="btn" data-a="topen">Open all</button><button class="btn" data-a="tclose">Close all</button></div>${topics}<details class="topic" data-t="${kf}"${openT.has(kf) ? ' open' : ''}><summary><span class="tn">★</span><h3>Key facts</h3><span class="mut tdg">${d.f.length}</span></summary><ul class="cols">${d.f.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
+    return `<div class="row toc"><span class="mut">${pl(d.t.length, 'topic')} · ${open} open. Read one at a time, then test yourself under Flashcards and Quiz.</span><span class="sp"></span><button class="btn" data-a="topen">Open all</button><button class="btn" data-a="tclose">Close all</button><button class="btn" data-a="print" title="Print this area's notes, key facts and flashcards">Print notes and cards</button></div>${topics}<details class="topic" data-t="${kf}"${openT.has(kf) ? ' open' : ''}><summary><span class="tn">★</span><h3>Key facts</h3><span class="mut tdg">${d.f.length}</span></summary><ul class="cols">${d.f.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
   }
   if (tab === 'diagrams') {
     if (!d.g.length) return '<p class="mut">Diagrams for this area are coming in a later batch.</p>';
@@ -432,6 +432,18 @@ const panel = () => {
   markHL(p); tapInit(p); onRender.forEach(f => f());
 };
 const onRender = [];
+// print view: study notes, key facts and flashcards of one area in a plain layout (only #print-sheet shows in print)
+const printArea = d => {
+  document.getElementById('print-sheet')?.remove();
+  const el = document.createElement('div'); el.id = 'print-sheet';
+  el.innerHTML = `<h1>${d.n} (${esc(d.w)}% of the exam)</h1><p class="pr-n">Original study notes for MBLEx preparation. Not official FSMTB material.</p>`
+    + d.t.map((t, i) => `<h2>${esc(i + 1)}. ${t.title}</h2><ul>${t.body.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')
+    + `<h2>Key facts</h2><ul>${d.f.map(x => `<li>${x}</li>`).join('')}</ul>`
+    + `<h2>Flashcards (${esc(d.k.length)})</h2><table><thead><tr><th>Front</th><th>Back</th></tr></thead><tbody>${d.k.map(k => `<tr><td>${k.f}</td><td>${k.b}</td></tr>`).join('')}</tbody></table>`;
+  document.body.appendChild(el);
+  window.addEventListener('afterprint', () => el.remove(), { once: true });
+  window.print();
+};
 const pick = i => { cur = Math.max(0, D.findIndex((_, j) => j === Number(i))); // a fresh index, not the select or button value
   i = cur; if (!D[i].t.some(t => openT.has(t.id)) && D[i].t[0]) openT.add(D[i].t[0].id); startDeck(); startQuiz(); startMatch(); nav(); panel(); };
 $('nav').addEventListener('change', e => { if (e.target.id === 'nav-sel') { pick(+e.target.value); $('nav-sel')?.focus(); } });
@@ -458,6 +470,7 @@ $('panel').addEventListener('click', e => {
   if (a === 'psdue') { tab = 'cards'; cf = 'due'; startDeck(); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
   if (a === 'psmiss') { tab = 'quiz'; startQuiz(true); panel(); $('panel').querySelector('.pb')?.scrollIntoView({ block: 'nearest' }); return; }
   if (a === 'dgm') { dgMode[b.dataset.g] = b.dataset.m; panel(); return; }
+  if (a === 'print') { printArea(d); return; }
   if (a === 'topen' || a === 'tclose') { d.t.forEach(t => a === 'topen' ? openT.add(t.id) : openT.delete(t.id)); if (a === 'topen') openT.add(`${d.id}:facts`); else openT.delete(`${d.id}:facts`); }
   if (a === 'mnew') startMatch();
   if (a === 'showall' || a === 'hideall') { const f = $('panel').querySelector(`figure[data-dg="${b.dataset.g}"]`); if (f) reveal(f, a === 'showall'); return; }

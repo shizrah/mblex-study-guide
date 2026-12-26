@@ -766,6 +766,15 @@ else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can 
   await page.click('#pt [data-a=ptweak]');
   if ((await page.$$eval('#pt [data-pt=a]:checked', c => c.length)) !== 3) problems.push('partial exam: My 3 weakest did not pick three areas');
   await page.click('#pt [data-a=ptall]'); }
+// print view: the button builds #print-sheet (notes, facts, flashcards) and calls print; the sheet is hidden on screen
+{ await page.setViewportSize({ width: 1280, height: 900 }); await view('study');
+  await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; window.__sheet = document.getElementById('print-sheet')?.innerHTML || ''; }; });
+  const pb = await page.$('#panel [data-a=print]');
+  if (!pb) problems.push('print: no "Print notes and cards" button on the Study notes tab');
+  else { await pb.click();
+    const r = await page.evaluate(() => ({ n: window.__printed, h: /<h1>/.test(window.__sheet) && /Key facts/.test(window.__sheet) && /<table>/.test(window.__sheet), vis: getComputedStyle(document.getElementById('print-sheet')).display }));
+    if (r.n !== 1 || !r.h) problems.push('print: sheet not built or print not called');
+    if (r.vis !== 'none') problems.push('print: sheet is visible on screen'); } }
 problems.push(...a11yViolations.values());
 
 await browser.close();

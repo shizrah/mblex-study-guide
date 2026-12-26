@@ -16,8 +16,9 @@ The builder agent (`docs/agents/builder.md`) takes the first unchecked item, bui
 - [ ] Tag content: the writer/reviewer add `tags` (topic names) to cards and questions in `data/areas`; the filter chips on both tabs appear by themselves once tags exist.
 - [ ] Progress dashboard: a per-area chart of mastery over time and weakest areas first, plus a "today's plan" from `data/study-plan.json`.
 - [ ] Scenario mode: a sequence of linked questions about one client (intake, assessment, treatment, documentation).
-- [ ] Print view: study notes and flashcards per area in a clean printable layout.
-- [ ] Export and import progress as a JSON file, so progress can move between devices.
+- [x] Print view: study notes, key facts and flashcards per area in a clean printable layout (2026-12-26; Study notes tab, "Print notes and cards"; questions are left out on purpose).
+- [ ] Print view follow-up: an optional questions-with-answers page and a facts-only cheat-sheet option.
+- [x] Export and import progress as a JSON file, so progress can move between devices. (Already built: assets/js/backup.js, #backup in Settings.)
 - [x] Keyboard shortcuts for flashcards and quizzes (space to flip, 1 to 4 to answer, arrow keys to move). Flashcards already had them; the area Quiz tab got 1 to 4 and N/Enter/right arrow on 2026-12-22.
 - [x] Keyboard shortcut follow-up: the same keys for the Practice view's full-exam, partial-exam and misses quizzes (`#test`), and a visible hint line (2026-12-24).
 - [ ] Zoom follow-ups: a full-screen view for diagrams and atlas plates on phones, and a "zoom to marker" button in atlas quizzes so the asked structure is framed automatically.

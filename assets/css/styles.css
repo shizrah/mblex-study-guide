@@ -536,3 +536,17 @@ footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bm-drill[data-dview=front] .bm-fig[data-view=back],.bm-drill[data-dview=back] .bm-fig[data-view=front]{display:none}
 .bm-drill[data-dview=front] .bm-figs,.bm-drill[data-dview=back] .bm-figs{grid-template-columns:minmax(0,1fr)}
 @media(max-width:860px){.bm-drill .bm-figs .dg svg{max-height:52vh}.bm-drill[data-dview=front] .bm-figs,.bm-drill[data-dview=back] .bm-figs{max-width:420px;margin:0 auto}}
+
+/* print view (Study notes > Print notes and cards) */
+#print-sheet{display:none}
+@media print{
+  body>*:not(#print-sheet){display:none!important}
+  #print-sheet{display:block;color:#000;background:#fff;font:11pt/1.4 "Source Sans 3",system-ui,sans-serif}
+  #print-sheet h1{font-size:18pt;margin:0 0 4pt}
+  #print-sheet h2{font-size:13pt;margin:14pt 0 4pt;break-after:avoid}
+  #print-sheet .pr-n{font-size:9pt;margin:0 0 8pt}
+  #print-sheet ul{margin:0 0 6pt;padding-left:16pt}
+  #print-sheet table{width:100%;border-collapse:collapse}
+  #print-sheet th,#print-sheet td{border:1px solid #888;padding:3pt 5pt;text-align:left;vertical-align:top}
+  #print-sheet tr{break-inside:avoid}
+}
