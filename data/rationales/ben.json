@@ -105,8 +105,9 @@
    "why": {
     "Light effleurage toward the heart": "Light flushing strokes suit post-event work.",
     "Gentle, broad compression": "Gentle compression is appropriate after an event.",
-    "Slow, light petrissage": "Light, slow kneading is appropriate after an event."
-   }
+    "Slow, light petrissage": "Light, slow kneading is gentle enough for post-event work, unlike brisk percussion."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "ben-q012",
@@ -292,19 +293,21 @@
    "id": "ben-q030",
    "author": "claude",
    "why": {
-    "Deep cross-fiber friction": "Deep pressure collapses the small lymph vessels MLD aims to stimulate.",
+    "Deep cross-fiber friction": "MLD uses very light, skin-level strokes; deep friction is not part of it.",
     "Brisk percussion": "Percussion is too forceful for lymphatic work.",
     "Firm compression into the muscle": "MLD works the skin, not the muscle."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "ben-q031",
    "author": "claude",
    "why": {
-    "At the fingertips, pushing fluid upward": "Pushing fluid toward blocked areas doesn't help; central areas are cleared first.",
+    "At the fingertips, pushing fluid upward": "Drainage clears the central pathways first, so starting at the fingertips is the wrong order.",
     "Only on the most swollen part of the forearm": "Treatment starts centrally, not at the swelling.",
     "With deep kneading in the armpit": "MLD uses very light pressure, never deep kneading."
-   }
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "ben-q032",
@@ -441,9 +444,10 @@
    "author": "claude",
    "why": {
     "Light effleurage on healthy adults": "Light work on healthy adults is low risk.",
-    "Hand reflexology during a short session": "Not the pattern seen in reported serious events.",
-    "Seated chair massage given over clothing": "Not the pattern seen in reported serious events."
-   }
+    "Hand reflexology during a short session": "Nothing in the cited review ties serious events to short reflexology sessions.",
+    "Seated chair massage given over clothing": "Nothing in the cited review ties serious events to seated chair massage."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "ben-q046",
