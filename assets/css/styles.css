@@ -549,4 +549,8 @@ footer .lnk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   #print-sheet table{width:100%;border-collapse:collapse}
   #print-sheet th,#print-sheet td{border:1px solid #888;padding:3pt 5pt;text-align:left;vertical-align:top}
   #print-sheet tr{break-inside:avoid}
+  #print-sheet ol{margin:0;padding-left:18pt}
+  #print-sheet .pr-q{margin:0 0 8pt;break-inside:avoid}
+  #print-sheet .pr-o{list-style:none;padding-left:8pt;margin:2pt 0}
+  #print-sheet .pr-n{font-style:italic}
 }
