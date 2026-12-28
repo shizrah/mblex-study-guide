@@ -7,7 +7,7 @@
       "diagram": "prac-body-mechanics",
       "body": [
         "Bow (lunge) stance: one foot forward, one back, facing the direction of the stroke. Use it for long strokes along the table.",
-        "Horse stance: feet wide, knees soft, facing the table. Use it for work directly in front of you, such as petrissage.",
+        "Horse stance: feet wide, knees soft, facing the table. Use it when the work is directly in front of you, such as petrissage or work at the head of the table.",
         "Move from the legs and torso, keep the back straight, keep wrists neutral and lean in with body weight rather than pushing with the arms.",
         "Table height: AMTA suggests starting at about half your own height, a little higher if you have long legs and lower if you have a long torso. A table that is too low makes you bend and strains the back and wrists."
       ],
@@ -21,8 +21,10 @@
           "note": "lunge and squat stances, neutral wrists"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t02",
@@ -31,7 +33,7 @@
         "Hand washing (CDC): wet, lather the backs of the hands, between the fingers and under the nails, scrub for at least 20 seconds, rinse, dry. If soap and water are not available, use a hand sanitizer with at least 60% alcohol.",
         "Clean your hands before and after every client, and when moving from a less clean area (such as the feet) to a clean one (such as the face).",
         "Therapist hygiene: short, smooth, natural nails; no rings, watches or bracelets while working; freshly laundered clothing; reschedule clients while you have a contagious illness such as a cold or flu.",
-        "Standard precautions apply to every client: treat blood, body fluids, non-intact skin and mucous membranes as possibly infectious. Wear gloves for expected contact and wash your hands after taking them off.",
+        "Standard precautions apply to every client: treat blood, body fluids, non-intact skin and mucous membranes as possibly infectious. Wear gloves for expected contact and clean your hands right after taking them off.",
         "Between clients: fresh linens, then disinfect the table, face cradle, bolster, lubricant bottle, door handles and any tools. End of day: wash linens in hot water and clean the bathroom. Weekly: deep clean the whole space.",
         "Cleaning removes visible soil; disinfection kills many or all pathogens on surfaces but not bacterial spores; sterilization destroys all microbial life."
       ],
@@ -57,8 +59,10 @@
           "note": "Definition of Terms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t03",
@@ -68,7 +72,7 @@
         "Drape securely and uncover only the area you are working on. Never work under the drape.",
         "Always covered: genitals, women's breasts and the gluteal cleft. The buttocks are undraped only with explicit permission, one side at a time. Keep the upper inner thigh covered.",
         "Supine, the drape usually comes up to the armpits. Prone, it may be lowered to the base of the sacrum.",
-        "Side-lying: an L-shaped back drape tucked under the hip; a pillow under the head, one in front of the chest and one or more between the knees and ankles.",
+        "Side-lying: for work on the back, an L-shaped drape along the underwear line and the side of the torso, anchored by tucking it under the gluteals and thigh on the table side.",
         "Get explicit permission before working near sensitive areas such as the upper chest or buttocks, and explain before you undrape."
       ],
       "sources": [
@@ -89,18 +93,20 @@
           "note": "Side-lying Fundamentals: Draping"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t04",
       "title": "Therapist self-care and injury prevention",
       "body": [
         "Common overuse injuries in massage therapists: the saddle (carpometacarpal) joint of the thumb, de Quervain's tenosynovitis and carpal tunnel syndrome (median nerve compression at the wrist).",
-        "Protect the thumb: stack it in line with the forearm, brace it with the other thumb for deep work, or swap in knuckles, forearms or a tool.",
-        "Protect the wrist: avoid working with the wrist extended and the fingers flexed, and don't rely only on heavy palm pressure.",
+        "Protect the thumb: stack it in line with the forearm, brace it with the other thumb for deep work, and use it less. Forearms are a good alternative contact.",
+        "Protect the wrist: keep it neutral and avoid working with a bent wrist. Slightly supinate the forearm to contact with the hypothenar or ulnar side of the hand instead of the center of the wrist or palm.",
         "Move your feet instead of reaching across the client; use a split stance and a table at the right height so you don't stoop.",
-        "Pace the day: breaks between clients, fewer back-to-back deep sessions, warm up and stretch the hands, and receive bodywork yourself."
+        "Pace the day: breaks between clients, spread out the workload, warm up and stretch the hands, and receive bodywork yourself."
       ],
       "sources": [
         {
@@ -116,8 +122,10 @@
           "note": "risk factors and recommendations"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t05",
@@ -152,8 +160,10 @@
           "note": "Heat stones properly; Why clients get burned"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t06",
@@ -203,11 +213,11 @@
       "id": "prac-t07",
       "title": "Business planning, marketing, hiring and policies",
       "body": [
-        "A traditional business plan (SBA) has an executive summary, company description, market analysis, organization and management, marketing and sales, a funding request if needed, and financial projections.",
+        "A traditional business plan (SBA) has an executive summary, company description, market analysis, organization and management, service or product line, marketing and sales, a funding request if needed, and financial projections.",
         "Competitive analysis looks at competitors' market share, strengths and weaknesses, barriers to entry and your window of opportunity.",
         "Advertising must be truthful and not deceptive, and you must have evidence for your claims (FTC). This includes websites and social media.",
-        "When hiring, ask only about what the job needs. Questions about race, religion, national origin, age, sex, marital status or children should be avoided, and disability questions are not allowed before a job offer (EEOC).",
-        "Write down your cancellation, late-arrival and no-show policies, give them to clients at intake (with a signature), and post them online. Then apply them consistently.",
+        "When hiring, ask only about what the job needs. Information about race, sex, national origin, age and religion is irrelevant to whether a person is qualified, so avoid questions that point to it. Employers may not ask about disability before a job offer (EEOC).",
+        "Write down your cancellation, late-arrival and no-show policies, give them to clients at intake (with a signature), and post them online. Apply them fairly, adjusting only for a good reason such as a hospitalization.",
         "HIPAA applies to a health care provider only if it sends health information electronically for standard transactions such as insurance billing. Keep client records confidential either way."
       ],
       "sources": [
@@ -239,8 +249,10 @@
           "note": "health care provider definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-t08",
@@ -251,7 +263,7 @@
         "Suffixes: -itis inflammation; -algia pain; -ectomy surgical removal; -logy study of; -osis abnormal condition.",
         "Chart abbreviations: Hx history, Dx diagnosis, Tx treatment.",
         "Strategic planning (SCORE): write a vision statement, do a SWOT analysis, then set SMART goals (specific, measurable, attainable, relevant, timely).",
-        "SWOT: strengths and weaknesses are internal to the business; opportunities and threats are external, such as a new competitor or a market change."
+        "SWOT: strengths and weaknesses describe the business itself; opportunities and threats are external factors, such as a new competitor or rising interest rates."
       ],
       "sources": [
         {
@@ -270,8 +282,10 @@
           "id": "score-swot-questions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-28"
     }
   ],
   "facts": [
@@ -292,10 +306,10 @@
           "note": "table height; stacked joints; lean from the core"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
       "reviewedBy": "perplexity",
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-28"
     },
     {
       "id": "prac-f02",
