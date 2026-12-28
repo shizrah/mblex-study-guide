@@ -774,7 +774,13 @@ else { await page.evaluate(() => scrollTo(0, 0)); // the last test's scroll can 
   else { await pb.click();
     const r = await page.evaluate(() => ({ n: window.__printed, h: /<h1>/.test(window.__sheet) && /Key facts/.test(window.__sheet) && /<table>/.test(window.__sheet), vis: getComputedStyle(document.getElementById('print-sheet')).display }));
     if (r.n !== 1 || !r.h) problems.push('print: sheet not built or print not called');
-    if (r.vis !== 'none') problems.push('print: sheet is visible on screen'); } }
+    if (r.vis !== 'none') problems.push('print: sheet is visible on screen'); }
+  for (const [a, re, name] of [['printfacts', /Key facts/, 'cheat sheet'], ['printq', /\(correct\)/, 'questions and answers']]) {
+    const b = await page.$(`#panel [data-a=${a}]`);
+    if (!b) { problems.push(`print: no ${name} button`); continue; }
+    await b.click();
+    const h = await page.evaluate(() => window.__sheet);
+    if (!re.test(h) || (a === 'printfacts' && /<table>/.test(h))) problems.push(`print: ${name} sheet has the wrong content`); } }
 problems.push(...a11yViolations.values());
 
 await browser.close();
