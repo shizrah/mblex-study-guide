@@ -22,8 +22,10 @@
           "note": "effleurage, petrissage, friction, percussion"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-29"
     },
     {
       "id": "ben-t02",
@@ -53,8 +55,10 @@
           "note": "lactate, blood flow, soreness, psychological effects"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-29"
     },
     {
       "id": "ben-t03",
@@ -83,8 +87,10 @@
           "note": "psychological mechanisms"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-29"
     },
     {
       "id": "ben-t04",
@@ -93,7 +99,7 @@
         "Heat: vasodilation and muscle relaxation, used for subacute to chronic problems. Superficial heat (hot packs, paraffin) reaches less than 1 cm deep.",
         "Hot pack: wrap in several towel layers, check the skin after a few minutes, about 15 to 20 minutes. Paraffin suits irregular surfaces such as hands and feet.",
         "Do not use heat with acute inflammation or injury, impaired sensation, bleeding disorders, malignancy, open wounds, edema or poor circulation.",
-        "Cold: vasoconstriction, less swelling and pain; used for acute injury. Cold packs about 15 to 20 minutes (no more than 20 at a time); ice massage about 5 to 10 minutes.",
+        "Cold: vasoconstriction, less swelling and pain; used for acute injury. Cold packs about 15 to 20 minutes; ice massage about 5 to 10 minutes.",
         "Do not use cold with Raynaud's, cold intolerance, impaired sensation, peripheral vascular disease or open wounds. Impaired sensation rules out both heat and cold."
       ],
       "sources": [
@@ -106,9 +112,11 @@
           "note": "heat and cryotherapy guidelines and contraindications"
         }
       ],
-      "status": "draft",
+      "status": "reviewed",
       "author": "claude",
-      "diagram": "ben-hot-cold"
+      "diagram": "ben-hot-cold",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-29"
     },
     {
       "id": "ben-t05",
@@ -138,8 +146,10 @@
           "note": "tapotement cautions"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-29"
     },
     {
       "id": "ben-t06",
