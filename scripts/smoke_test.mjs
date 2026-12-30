@@ -501,6 +501,19 @@ let todayOk = false;
   if (Object.values(srs.c || {}).filter(r => r.t).length !== 1) problems.push('today: rating a card did not schedule it');
   await a11y('today flashcards');
   await page.click('#today [data-s="close"]');
+  // due cards from two areas: Today offers a per-area button that starts a stack of just that area
+  await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('mblex-srs-v1') || '{}'); r.c = r.c || {};
+    for (const id of ['asmt-c001', 'eth-c001']) r.c[id] = { e: 2.5, n: 1, i: 1, d: '2000-01-01', t: 1 };
+    localStorage.setItem('mblex-srs-v1', JSON.stringify(r)); });
+  await page.reload(); await view('today');
+  const dueBtns = await page.$$('#today .td-due [data-area]');
+  if (dueBtns.length < 2) problems.push('today: no per-area due buttons with cards due in two areas');
+  else {
+    await page.click('#today .td-due [data-area="eth"]');
+    const info = await page.textContent('#today .td-work');
+    if (!/Card 1 of 1 · /.test(info)) problems.push(`today: per-area stack not limited to one area (${info.slice(0, 60)})`);
+    await page.click('#today [data-s="close"]');
+  }
   // weak-area practice lives on Practice; Today's one-line shortcut starts a round there
   await page.click('#today .td-weak [data-s="sp"]');
   if (await page.evaluate(() => window.MBLEX_VIEWS.current()) !== 'practice') problems.push('today: weak-area shortcut did not open Practice');
