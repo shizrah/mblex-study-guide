@@ -81,7 +81,7 @@
         "DVT: a clot in a deep vein, usually of the leg. Signs are pain or tenderness, warmth, redness and swelling, usually on one side. Do not massage; refer right away.",
         "Varicose veins: dilated, twisted superficial veins, usually in the legs, caused by faulty (incompetent) valves and raised venous pressure. Avoid direct pressure over them.",
         "Hypertension (high blood pressure): massage is expected to be safe for a client whose blood pressure is managed. Screen for other contraindications and encourage the client to keep taking prescribed medication.",
-        "Edema is excess fluid in the tissues. Pitting edema keeps a dent after you press; lymphedema is usually nonpitting.",
+        "Edema is excess fluid in the tissues. Pitting edema keeps a dent after you press; lymphedema is often nonpitting, though early lymphedema can pit.",
         "Common systemic causes of edema are heart failure, kidney disease, liver disease and some medications. New or unexplained swelling, especially in both legs with shortness of breath, needs a medical referral first.",
         "Stroke: sudden weakness, numbness or trouble speaking needs prompt emergency medical care."
       ],
@@ -119,8 +119,10 @@
           "note": "warning signs, prompt evaluation"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-t04",
@@ -177,8 +179,10 @@
           "note": "definition"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-t05",
@@ -230,8 +234,10 @@
           "note": "T6 or above"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-t06",
@@ -290,8 +296,10 @@
           "note": "cancel when contagious; mites or lice"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-t07",
@@ -337,8 +345,10 @@
           "id": "abmp-hypothyroidism-2026"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-t08",
@@ -432,7 +442,7 @@
     },
     {
       "id": "path-f02",
-      "text": "Local contraindications (avoid the area, massage the rest): open wounds, burns, acute injury, local infection or rash, varicose veins, recent surgery sites, tumor sites.",
+      "text": "Local contraindications (avoid the area, massage the rest): open wounds, burns, acute injury, local infection or rash, varicose veins, recent surgery sites, tumor sites (ask the client's healthcare provider about the last two).",
       "sources": [
         {
           "id": "ijspt-2018-roller-massage",
@@ -447,8 +457,10 @@
           "note": "avoid local massage to skin irritations"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-f03",
@@ -467,8 +479,10 @@
           "note": "avoid massage in a limb with DVT"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-f04",
@@ -501,8 +515,10 @@
           "note": "sprain, strain"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-30"
     },
     {
       "id": "path-f06",
