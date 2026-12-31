@@ -157,7 +157,7 @@
       "body": [
         "Trigger point work: sustained (ischemic) compression on a hyperirritable spot in a taut band.",
         "Myofascial release: sustained pressure combined with stretching to restore tissue length and reduce pain.",
-        "Manual lymphatic drainage: very light, rhythmic skin stretching (about 30 to 45 mmHg) that starts by clearing central and unaffected areas, then works the limb from proximal to distal.",
+        "Manual lymphatic drainage: very light, gentle stroking that starts by clearing central and unaffected areas, then works the limb from proximal to distal.",
         "PNF contract-relax: the muscle is lengthened, contracts isometrically against resistance, relaxes, then is stretched further. Proposed mechanisms include autogenic inhibition (via the Golgi tendon organ) and reciprocal inhibition (contracting the opposite muscle).",
         "Muscle energy technique is direct and active: the client contracts against the therapist's counterforce at the barrier. Strain-counterstrain is indirect: a tender point is held in a position of ease for about 90 seconds."
       ],
@@ -184,8 +184,10 @@
           "id": "statpearls-met-counterstrain-psoas"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-31"
     },
     {
       "id": "ben-t07",
@@ -217,18 +219,20 @@
           "id": "nccih-reiki"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-31"
     },
     {
       "id": "ben-t08",
       "title": "Adapting for specific clients",
       "body": [
-        "Athletes: pre-event massage is short, quick and light; post-event is gentle and flushing. Massage after hard exercise reduces delayed-onset muscle soreness (DOMS), but it does not improve maximal strength or jump performance before an event.",
+        "Athletes: pre-event massage is short, quick and light; post-event is gentle, with smooth strokes toward the heart. Massage after hard exercise reduces delayed-onset muscle soreness (DOMS), but it does not improve maximal strength or jump performance before an event.",
         "Older adults: skin tears easily and heals slowly, so reduce pressure and sliding force. Supine and seated positions are safest; keep position changes few and sessions shorter for frail clients.",
         "Cancer: with appropriate precautions massage can be part of supportive care. Use lighter pressure on areas sensitive from cancer or treatment and avoid direct firm pressure over an active tumour site.",
         "Clients on anticoagulants or with bleeding disorders: avoid forceful and deep tissue work. Avoid weakened skin such as healing wounds.",
-        "Serious harm from massage is rare (blood clot, nerve injury, fracture) and has mostly involved vigorous techniques or higher-risk clients such as the elderly."
+        "Serious harm from massage is rare (blood clot, nerve injury, fracture); some reported cases involved vigorous techniques such as deep tissue massage, or clients at higher risk such as older adults."
       ],
       "sources": [
         {
@@ -265,8 +269,10 @@
           "note": "risks"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2026-12-31"
     }
   ],
   "facts": [
