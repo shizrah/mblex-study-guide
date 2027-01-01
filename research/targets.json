@@ -2,6 +2,7 @@
   "_comment": "Targets and topic queue for the research agent (docs/research-agent.md). Question and flashcard targets match docs/expansion-plan.md. Topics are candidate research topics in plain words, not official FSMTB outline wording; a topic counts as covered once a research note's filename contains its slug. Edit freely.",
   "staleDays": {"official": 90, "default": 365},
   "examFactsRecheckDays": 60,
+  "heldSources": ["niams-sports-injuries", "niams-carpal-tunnel", "niams-rheumatoid-arthritis", "niams-healthy-joints"],
   "areas": {
     "asmt": {
       "questions": 51, "flashcards": 55,
