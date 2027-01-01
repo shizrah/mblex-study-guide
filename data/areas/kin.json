@@ -393,8 +393,10 @@
           "note": "manual resistance loads the muscle"
         }
       ],
-      "status": "draft",
-      "author": "claude"
+      "status": "reviewed",
+      "author": "claude",
+      "reviewedBy": "perplexity",
+      "reviewedOn": "2027-01-01"
     },
     {
       "id": "kin-f07",
