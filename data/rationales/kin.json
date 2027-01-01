@@ -34,9 +34,10 @@
    "id": "kin-q004",
    "author": "claude",
    "why": {
-    "Active": "Active movement loads both muscle and inert tissue, so it can't isolate a ligament.",
-    "Resisted": "Resisted testing loads contractile tissue, not ligaments."
-   }
+    "Active": "Active movement involves muscle contraction as well as inert tissue, so a result can't be pinned on a ligament.",
+    "Resisted": "Resisted testing mainly loads contractile tissue (muscle and tendon) and tests strength, so it doesn't isolate a ligament."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "kin-q005",
