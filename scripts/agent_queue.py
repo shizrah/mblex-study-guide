@@ -17,6 +17,7 @@ already editing.
 """
 import json
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -111,7 +112,16 @@ def builder(_skip):
 def freshness(_skip):
     """Exam-facts recheck and stale sources, from the research queue rules."""
     r = rq.build(date.today())
-    return [t for t in r["tasks"] if t["kind"] in ("exam-facts", "flagged-sources", "stale-sources")]
+    tasks = [t for t in r["tasks"] if t["kind"] in ("exam-facts", "flagged-sources", "stale-sources")]
+    # The weekly link check keeps one open issue labelled source-links (runbook step 3 starts there).
+    try:
+        out = subprocess.run(["gh", "api", "repos/shizrah/mblex-study-guide/issues?state=open&labels=source-links"],
+                             capture_output=True, text=True, timeout=60, check=True).stdout
+        for i in json.loads(out):
+            tasks.append({"kind": "source-links", "area": "sources", "issue": i["number"], "why": i["title"]})
+    except (OSError, subprocess.SubprocessError, ValueError):
+        pass  # gh missing or offline: fall back to the file-based queue
+    return tasks
 
 
 def researcher(skip):

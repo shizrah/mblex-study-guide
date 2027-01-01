@@ -74,6 +74,8 @@ def build(today):
     sources = load(DATA / "sources.json")["sources"]
     on_hold = {s["id"] for s in sources
                if "openstax" in s["id"] or "openstax.org" in s.get("url", "")}
+    # Sources whose page moved or went generic and need a replacement (targets.json "heldSources").
+    on_hold |= set(targets.get("heldSources", []))
     all_notes = notes()
     tasks, pending, unreviewed, coverage = [], [], {}, []
 
