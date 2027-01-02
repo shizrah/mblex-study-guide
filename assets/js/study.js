@@ -416,7 +416,9 @@ window.MBLEX_STUDY = { sm2, gen, ics, setStart, planStart: () => P.start || '', 
     return { v, label: RLAB[v] || '', flag: mm === 'low' ? `your score is ${Math.round(a.raw * 100)}%` : mm === 'high' ? `your score is ${Math.round(a.raw * 100)}%, maybe stronger than you think` : '' }; },
   rateCard: (id, q) => { rateId(id, q); A.prog(); if (!FS) render(); else renderReady(); },
   preview: (id, q) => ivl(sm2(R.c[id], q).i),
-  isDue: id => !!R.c[id] && R.c[id].d <= T0() };
+  isDue: id => !!R.c[id] && R.c[id].d <= T0(),
+  // earliest future due date among these card ids: {date: 'YYYY-MM-DD', days} or null when none is scheduled ahead
+  nextDue: ids => { const t = T0(), f = ids.map(i => R.c[i] && R.c[i].d).filter(d => d && d > t).sort()[0]; if (!f) return null; const [y, m, d] = f.split('-').map(Number); return { date: f, days: Math.round((new Date(y, m - 1, d) - new Date(...t.split('-').map((v, i) => i === 1 ? v - 1 : +v))) / 864e5) }; } };
 document.dispatchEvent(new Event('mblex:srs')); // app.js redraws the area list with due counts
 };
 if (window.MBLEX_APP) start(); else document.addEventListener('mblex:ready', start, { once: true });

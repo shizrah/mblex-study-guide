@@ -668,6 +668,7 @@ let dueOk = false;
     await p2.click('#panel [data-a="show"]');
     await p2.click('#panel [data-a="rate"][data-q="4"]');
     if (!/Nothing due in this area today/.test(await p2.textContent('#panel'))) problems.push('due: rating the due card did not clear the Due today deck');
+    if (!/Next card due (tomorrow|in \d+ days) \(/.test(await p2.textContent('#panel'))) problems.push('due: the empty Due today deck does not show when the next card is due');
     if (await p2.$('#nav .due')) problems.push('due: the area badge stayed after the card was rated');
     dueOk = !problems.some(x => x.startsWith('due:'));
   }
