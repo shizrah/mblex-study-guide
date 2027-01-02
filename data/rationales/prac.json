@@ -71,10 +71,11 @@
    "id": "prac-q008",
    "author": "claude",
    "why": {
-    "Level with the therapist's elbows": "Not the AMTA starting point; AMTA starts at half the therapist's height, then adjusts for leg and torso length.",
+    "Level with the therapist's elbows": "AMTA does not use a body landmark such as the elbows; it starts from half the therapist's own height.",
     "As low as it goes": "A lower table makes the therapist bend over more, shifting the center of gravity forward and stressing the low back.",
-    "Level with the therapist's hips": "Not the AMTA starting point; AMTA starts at half the therapist's height, then adjusts for leg and torso length."
-   }
+    "Level with the therapist's hips": "AMTA does not use the hips as the reference; its starting point is half the therapist's height, then a slight shift up for longer legs or down for a longer torso."
+   },
+   "reviewedBy": "perplexity"
   },
   {
    "id": "prac-q009",
